@@ -7,7 +7,7 @@
 ![Standard](https://img.shields.io/badge/Ka0s-WoW_Addon_Standard-yellow)
 ![Tests](https://img.shields.io/badge/Tests-982%2F982_passing-green)
 
-![Search Master: Every item and creature, where it comes from and what it's worth](https://media.forgecdn.net/attachments/2491/602/searchmaster-showcase-gif.gif)
+![Search Master: Every item and creature, where it comes from and what it's worth](https://media.forgecdn.net/attachments/2505/16/searchmaster-showcase-webp.webp)
 
 Ka0s Search Master tells you two things about any item: where it comes from, and whether you should
 keep it. Every item tooltip gets a short block listing where the item drops, which herbs, veins or
@@ -26,31 +26,31 @@ WoW Forever only. It reads its item, drop and quest data from the ForeverDB addo
 
 **_Where does it come from, and is it worth keeping?_**
 
-![Where does it come from, and is it worth keeping?](https://media.forgecdn.net/attachments/2491/603/searchmaster-showcase-01-jpg.jpg)
+![Where does it come from, and is it worth keeping?](https://media.forgecdn.net/attachments/2505/17/searchmaster-showcase-01-jpg.jpg)
 
 **_The answer is already on the tooltip_**
 
-![The answer is already on the tooltip](https://media.forgecdn.net/attachments/2491/604/searchmaster-showcase-02-jpg.jpg)
+![The answer is already on the tooltip](https://media.forgecdn.net/attachments/2505/18/searchmaster-showcase-02-jpg.jpg)
 
 **_Items, creatures, quests, one search_**
 
-![Items, creatures, quests, one search](https://media.forgecdn.net/attachments/2491/605/searchmaster-showcase-03-jpg.jpg)
+![Items, creatures, quests, one search](https://media.forgecdn.net/attachments/2505/19/searchmaster-showcase-03-jpg.jpg)
 
 **_Keep it, or sell it?_**
 
-![Keep it, or sell it?](https://media.forgecdn.net/attachments/2491/606/searchmaster-showcase-04-jpg.jpg)
+![Keep it, or sell it?](https://media.forgecdn.net/attachments/2505/20/searchmaster-showcase-04-jpg.jpg)
 
 **_Every creature, inside out_**
 
-![Every creature, inside out](https://media.forgecdn.net/attachments/2491/607/searchmaster-showcase-05-jpg.jpg)
+![Every creature, inside out](https://media.forgecdn.net/attachments/2505/21/searchmaster-showcase-05-jpg.jpg)
 
 **_Know a creature before you pull it_**
 
-![Know a creature before you pull it](https://media.forgecdn.net/attachments/2491/608/searchmaster-showcase-06-jpg.jpg)
+![Know a creature before you pull it](https://media.forgecdn.net/attachments/2505/22/searchmaster-showcase-06-jpg.jpg)
 
 **_Nine skins, one click_**
 
-![Nine skins, one click](https://media.forgecdn.net/attachments/2491/609/searchmaster-showcase-07-jpg.jpg)
+![Nine skins, one click](https://media.forgecdn.net/attachments/2505/23/searchmaster-showcase-07-jpg.jpg)
 
 ## Usage
 
