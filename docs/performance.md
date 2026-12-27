@@ -792,6 +792,12 @@ repeat hover costs what it did: `itemSearchTipWarm` 10,696.7 bytes, `npcTipWarm`
 `itemHoverFirstIdle`, the session's first item hover, reads 177,972 bytes (176,702; ceiling 177,600 to
 178,900), one more table growth of some 1,280 bytes inside the title's line, once a session.
 
+**Show section icons (2026-12-27).** One new setting, so `/sm list` prints one row more: `reportList`
+77,670 bytes and 125 lines (73,158 and 124 before; ceilings 74,200 and 124, now 79,300 and 125). Some 416
+bytes are the row's; the other 4,096 fit the list's tables growing past 128 slots, a step taken once. No
+hover, window or settings check passed its ceiling: the creature tooltip's two worth rows replace the
+two it drew.
+
 ### The search tabs (IR-IS-W2, 2026-12-22)
 
 The left pane's search tabs (Items, NPCs, Quests; ruling R6, LibKa0s#156, spec §3.2) run only the
