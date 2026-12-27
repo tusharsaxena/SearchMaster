@@ -918,7 +918,7 @@ creature a quest in your log names.
   never two. Untick Show the key hint → the block ends on its last row with no gap after it. Failure: a
   line flush under the title or the hint flush under the last row, a full blank line, two gaps in a row,
   or a Lua error.
-  Result:
+  Result: owner reported pass (2026-12-28)
 
 ## NPC Search window
 
@@ -1841,7 +1841,6 @@ window titled "Wowhead Link" (a line, a one-line box holding the address, a Clos
 
 | ID | Origin | Why it is owed |
 |---|---|---|
-| NS-TIP-36 | The owner, 2026-12-27: a small gap below the main header and above the key hint, in every addon's tooltip block (LibKa0s v1.147.0's `block:Header` and `block:Hint`) | the two gaps on both blocks are not yet run in the client |
 | NS-TIP-34 | The shared tooltip header (the owner, 2026-12-27; LibKa0s v1.146.0's `block:Header`): the item and the creature block open as Loot History's Holdings does | the title gold, the facts at the game's size, the badge on the new title line and the live size change are not yet run in the client |
 | NS-TM-2, NS-TM-6, NS-TM-7, WH-10 | TS-1 to TS-6, the test-sim re-look of 2026-12-26 (docs/test-sim/2026-12-26): In your log's objective sub-lines and a ready quest, the common turn-ins, Still need and no Wowhead link on test mode's canned creatures and quests | NS-TM-2 was rewritten for In your log (its 2026-12-25 pass cleared); NS-TM-6, NS-TM-7 and WH-10 are new and not yet run in the client |
 | NS-SN-7 .. NS-SN-9 | IS-TOY-2, toys in Still need (the owner, 2026-12-24: "Add toys"; Ka0sAddonsCommonTasks docs/2026-12-24-IS_TOYS, ItemSearch-only re-vendor of LibKa0s v1.141.0, the verdict engine decides) | a toy you lack listed, one you have left out, and whether `C_ToyBox.GetToyInfo` answers on WoW Forever at all are not yet run in the client |
