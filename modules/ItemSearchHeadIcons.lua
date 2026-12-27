@@ -4,6 +4,10 @@ local _, NS = ...
 -- Tooltip > Containers page picks a container's; the semantic marks, the recipe glyphs, the quest marks
 -- and the badge's icons, stay fixed).
 --
+-- THE SWITCH. `tooltip.sectionIcons` (Show section icons), off by default (the owner, 2026-12-27:
+-- "remove section header icons by default, but leave the option"): both blocks' headings and the
+-- window's section header draw their words alone until it is on. The picks below are kept either way.
+--
 -- THE STORE. Two whole-value map rows, keyed by section (IST.ORDER's keys): `tooltip.icons`, the
 -- player's pick (a texture path or a FileDataID; a glyph is its path at this addon's folder), and
 -- `tooltip.iconColors`, a picked glyph's color (six lowercase hex digits). None is the shipped icon
@@ -26,6 +30,7 @@ NS.ItemSearchHeadIcons = NS.ItemSearchHeadIcons or {}
 local HI = NS.ItemSearchHeadIcons
 local C  = NS.Constants
 
+HI.ON_PATH = "tooltip.sectionIcons"
 HI.ICONS_PATH, HI.COLORS_PATH = "tooltip.icons", "tooltip.iconColors"
 HI.DEFAULTS = C.ITEM_SEARCH.HEAD_ICONS
 
@@ -48,6 +53,13 @@ local function copyOf(t)
     local out = {}
     for k, v in pairs(t) do out[k] = v end
     return out
+end
+
+--- Whether the section headings carry their icons (Show section icons; the window's read, the
+--- tooltip's is IST.Options' `sectionIcons`).
+--- @return boolean
+function HI.On()
+    return NS.GetSetting(HI.ON_PATH) == true
 end
 
 --- Whether `icon` is a glyph (a Media catalog icon, which takes a color).

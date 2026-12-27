@@ -660,7 +660,7 @@ so their ceilings rise to 11,111 and 8,809. In the frame budgets, `npcHoverCold`
 ### The gap under a section heading (FU-IS-HEADGAP, 2026-12-23)
 
 Both tooltip blocks put a small gap under every section heading (the owner, 2026-12-23). A tooltip line
-has no padding, so the gap is a line of its own: `" "` drawn at `C.ITEM_SEARCH.TIP_HEAD_GAP` (1 point)
+has no padding, so the gap is a line of its own: `" "` drawn at 1 point (TooltipBlock's `GAP` since LibKa0s v1.147.0)
 through the block's `gap` role font. It is kept with the lines (the lines caches), and it is written
 and sized as any row is, so a warm hover keeps nothing new. Measured with the collector stopped, one
 paint of the blade's block allocates 7,280 bytes with its three gaps, 6,064 without, and 7,280 with
@@ -791,6 +791,18 @@ repeat hover costs what it did: `itemSearchTipWarm` 10,696.7 bytes, `npcTipWarm`
 `itemSearchTipCold` 29,769.7 bytes (29,913.5), `npcTipCold` some 12,500 (some 12,860). One ceiling moved:
 `itemHoverFirstIdle`, the session's first item hover, reads 177,972 bytes (176,702; ceiling 177,600 to
 178,900), one more table growth of some 1,280 bytes inside the title's line, once a session.
+
+**The small gap under the title (LibKa0s v1.147.0, 2026-12-28).** The header writes it, so an item block with the
+badge's reasons has one line more, and a line costs 320 bytes in the tooltip double: `itemSearchTipWarm` 11,016.8 bytes
+(10,696.7 before) and `itemSearchTipCold` 30,089.5 (ceilings 10,724 and 29,941, now 11,041 and 30,114). The creature
+block's first heading gives up its own gap for the header's, so `npcTipWarm` 9,504.8 and `npcTipCold` 12,324.2 stay
+under theirs. No frame budget passed its ceiling.
+
+**Show section icons (2026-12-27).** One new setting, so `/sm list` prints one row more: `reportList`
+77,670 bytes and 125 lines (73,158 and 124 before; ceilings 74,200 and 124, now 79,300 and 125). Some 416
+bytes are the row's; the other 4,096 fit the list's tables growing past 128 slots, a step taken once. No
+hover, window or settings check passed its ceiling: the creature tooltip's two worth rows replace the
+two it drew.
 
 ### The search tabs (IR-IS-W2, 2026-12-22)
 

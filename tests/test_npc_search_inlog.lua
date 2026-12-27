@@ -230,10 +230,10 @@ test("npc inlog: the cap and \"and N more\" count quests, not lines (IS17-1)", f
                 { relation = "kill", name = "B slain", have = 0, need = 3 } } }
     end
     local t = texts(lines(NS, { npc = {}, quests = { q(1), q(2), q(3) } }, INLOG, 2))
-    -- the label (the separator's spacer is the header's, no line of the list), the gap above the heading, the heading and its gap, then two quests of
+    -- the label (the separator's spacer is the header's, nor is the gap under the label), the heading and its gap, then two quests of
     -- three lines each, then "and 1 more"
     -- red under: the cap counting lines (one quest and a half), or "and N more" counting lines
-    assertEqual(#t, 1 + 3 + 2 * 3 + 1, table.concat(t, " / "))
+    assertEqual(#t, 1 + 2 + 2 * 3 + 1, table.concat(t, " / "))
     assertEqual(t[#t], "  and 1 more")
     assertTrue(find(t, "Quest 2") ~= nil); assertNil(find(t, "Quest 3"))
 end)

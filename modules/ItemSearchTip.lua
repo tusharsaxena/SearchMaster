@@ -604,7 +604,7 @@ end
 
 -- The gap under a heading (FU-IS-HEADGAP, the owner 2026-12-23: "a minor gap below sub section
 -- headers"): a tooltip line has no padding, so the gap is a spacer line of its own, " " drawn at
--- C.ITEM_SEARCH.TIP_HEAD_GAP points (NS.ItemSearchTipFonts' `gap` size): about 3 px with the
+-- the library's GAP, 1 point (NS.ItemSearchTipFonts' `gap` size): about 3 px with the
 -- client's line spacing. No role, no right side, nothing hung on it; IST.Paint claims by line index,
 -- so every icon, column and rule after it follows its own line.
 local function gap(out)
@@ -622,14 +622,15 @@ local function above(out)
     gap(out)
 end
 
--- A section's heading (Drops from, Crafting, ...): the gap above it, its icon (the player's pick or
--- the shipped one, NS.ItemSearchHeadIcons; IS-7), then the text, unbulleted, in the library's heading
+-- A section's heading (Drops from, Crafting, ...): the gap above it, its icon while Show section icons
+-- is on (the player's pick or the shipped one, NS.ItemSearchHeadIcons; IS-7), then the text, unbulleted, in the library's heading
 -- role (gtip.title, IR-IS-T5), drawn at the heading size (IST.Paint, NS.ItemSearchTipFonts), then the
 -- gap under it. Every caller writes a row after it, so the block never ends on a gap. Answers the
 -- heading's line (out[#out] is the gap).
 local function heading(out, text, key, o)
     above(out)
-    add(out, NS.ItemSearchHeadIcons.Title(key, text, o.icons, o.iconColors), nil, nil, nil, "heading")
+    if o.sectionIcons then text = NS.ItemSearchHeadIcons.Title(key, text, o.icons, o.iconColors) end
+    add(out, text, nil, nil, nil, "heading")
     local line = out[#out]
     line.heading = true
     gap(out)
@@ -649,10 +650,20 @@ local function more(out, n)
     if n > 0 then add(out, INDENT .. L["and %d more"]:format(n), nil, nil, nil, "note") end
 end
 
--- The key hint closing a block (both blocks): the key in the hint-key role's color inside a
+-- `body` under the head's lines `out`. Right under the label the header has drawn the gap already (block:Header,
+-- LibKa0s v1.147.0), so the first heading's own is left out: the two never stack.
+local function join(out, body)
+    local skip = #out == 1 and body[1].headGap and 1 or 0
+    for i = 1 + skip, #body do out[#out + 1] = body[i] end
+    return out
+end
+
+-- The key hint closing a block (both blocks), the gap above it (the owner, 2026-12-27; block:Hint's look,
+-- in this block's own text sizes): the key in the hint-key role's color inside a
 -- hint-action line (IR-IS-T5, the library's one-line hint).
 local function hint(out, keyText)
     local key = block and block:RoleText("hint-key", keyText) or keyText
+    above(out)
     add(out, L["%s: open in Search Master"]:format(key), nil, nil, nil, "hint-action")
 end
 
@@ -896,8 +907,8 @@ end
 
 -- The line helpers the creature block (modules/NPCSearchTip.lua, ItemSearch#10) writes with, so both
 -- blocks share one bullet, heading, cap and "and N more" (and their memos, emptied on a skin switch).
-IST.Parts = { rgb = rgb, colored = colored, bullet = bullet, indent = INDENT, add = add, heading = heading, gap = gap, above = above,
-    more = more, hint = hint, capped = capped, verdictLook = VERDICT_LOOK, unknownRate = UNKNOWN_RATE }
+IST.Parts = { rgb = rgb, colored = colored, bullet = bullet, indent = INDENT, add = add, heading = heading,
+    more = more, hint = hint, join = join, capped = capped, verdictLook = VERDICT_LOOK, unknownRate = UNKNOWN_RATE }
 
 local SECTION = { drops = dropsLines, gathered = gatheredLines, vendors = vendorLines, quests = questLines, crafting = craftingLines,
     skinned = skinnedLines }
@@ -937,8 +948,7 @@ function IST.Lines(facts, o, keyText, me, verdict)
         if o.sections[key] and SECTION[key] then SECTION[key](facts, ranked, o, body, me) end
     end
     if #body == 0 then return body end
-    local out = head(o, verdict)
-    for _, line in ipairs(body) do out[#out + 1] = line end
+    local out = join(head(o, verdict), body)
     if o.hint and keyText then hint(out, keyText) end
     return out
 end
@@ -1007,7 +1017,7 @@ local opts = {}
 
 --- The tooltip block's settings, read now (spec §4.7; every key under tooltip):
 --- `{ enabled, shiftOnly, header, hint, comparison, hideCompleted, craftSkill, badge, reasons, rows,
---- mine, hideOtherFaction, craftChar, sections, order, icons, iconColors, test }` (`mine`: myProfessionsOnly, feedback spec
+--- mine, hideOtherFaction, craftChar, sections, order, sectionIcons, icons, iconColors, test }` (`mine`: myProfessionsOnly, feedback spec
 --- §4; `hideOtherFaction`: hideOtherFaction, R4-DW-08; `craftSkill`: round 3 §4.2;
 --- `badge` and `reasons`: round 3 §4.5; `craftChar`: IST.CraftChar at the body text size, read now,
 --- R5-REV; `test`:
@@ -1027,6 +1037,7 @@ function IST.Options()
     o.craftChar = IST.CraftChar(F.Sizes().body)
     o.sections, o.order = sectionsOf(setting("sections")), orderOf(setting("order"))
     -- The headings' icon picks (IS-7): the stored tables themselves, so the lines cache sees a write.
+    o.sectionIcons = setting("sectionIcons", false) == true
     o.icons, o.iconColors = setting("icons"), setting("iconColors")
     o.test = NS.IsTestMode ~= nil and NS.IsTestMode() == true
     return o
@@ -1276,7 +1287,8 @@ function IST.RepaintFonts()
 end
 
 -- The label line through the library's header (block:Header): the spacer with the separator on it when
--- `line.rule` is on, then the title, its right side the badge's reserved room or the creature's facts.
+-- `line.rule` is on, then the title, its right side the badge's reserved room or the creature's facts, and
+-- the small gap under it.
 -- The badge hangs from the title's line and the title takes the label size. The header answers no line
 -- when the tooltip's count is not a plain number: the badge stays hidden and no font is drawn.
 local function paintHead(tip, line, p)
@@ -1392,7 +1404,7 @@ local firstItemBlock = true
 local function yes(b) return b and "yes" or "no" end
 
 -- How many tooltip lines IST.Paint writes for `lines`: the header's spacer is no line of the list.
-local function written(lines) return #lines + (lines[1].rule and 1 or 0) end
+local function written(lines) return #lines + (lines[1].rule and 2 or 1) end
 
 -- Whether the options leave this tooltip alone: a comparison tooltip with comparison off, or no Shift
 -- held with Shift only on.

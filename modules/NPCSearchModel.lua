@@ -181,6 +181,8 @@ end
 --- copper (rounded), with `best` true and `vendor` (the counted drops at the vendor's price alone,
 --- chance x `sell`) only when at least one counted drop counted at its auction net (NPC.AtAuction),
 --- so the words can say the sum takes auction prices in (with none, `drops` is the vendor's sum).
+--- `priced` is true when an auction price was compared for a counted drop, whichever won: without it
+--- there is no auction figure to give.
 --- Only `auction` (the net, when a price was compared) is on the row: a field more on every drop
 --- row, or on this table, grows every creature's static and live copies (tests/perf_budgets.lua's
 --- npcHoverColdAuction: a `via` field measured some 113 KB more a cold hover over 200 drops).
@@ -188,18 +190,19 @@ end
 --- @param money table|nil the reader's Money answer
 --- @return table
 function NPC.Worth(drops, money)
-    local sum, vendor, best = 0, 0, false
+    local sum, vendor, best, priced = 0, 0, false, nil
     for _, d in ipairs(list(drops)) do
         local perKill = num(d.perKill)
         if perKill then
             sum = sum + perKill
             vendor = vendor + (num(d.chance) or 0) * (num(d.sell) or 0)
             best = best or NPC.AtAuction(d)
+            if num(d.auction) then priced = true end
         end
     end
     local avg = type(money) == "table" and num(money.average) or 0
     local fromDrops = floor(sum + 0.5)
-    local out = { drops = fromDrops, money = avg, total = fromDrops + avg }
+    local out = { drops = fromDrops, money = avg, total = fromDrops + avg, priced = priced }
     if best then out.best, out.vendor = true, floor(vendor + 0.5) end
     return out
 end

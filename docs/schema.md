@@ -67,6 +67,7 @@ SearchMasterDB
       badgeColors = { keep, hold, auction, vendor, toss = { text = {r,g,b}, background = {r,g,b} } },
       sections = { drops, gathered, vendors, quests, crafting, skinned = true },   -- Quests: every quest the item ties to (IS-9)
       order = { "drops", "gathered", "vendors", "quests", "crafting", "skinned" },
+      sectionIcons = false,      -- Show section icons: an icon in front of each section heading
       icons = {},                -- IS-7: [section] = a texture path or FileDataID; none: the shipped icon
       iconColors = {},           -- IS-7: [section] = "rrggbb", a picked glyph's color; none: white
     }

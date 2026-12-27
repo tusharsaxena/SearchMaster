@@ -228,6 +228,9 @@
 -- Moved by the shared tooltip header (LibKa0s v1.146.0's block:Header, 2026-12-27; the same figure on each
 -- run; reason in docs/performance.md): the session's first item hover alone, once:
 --   itemHoverFirstIdle                bytes 177,972 (176,702; ceiling 177,600)
+-- Moved by Show section icons (`tooltip.sectionIcons`, 2026-12-27; the same figure on each run; reason in
+-- docs/performance.md): `/sm list` prints one row more:
+--   reportList                        bytes 77,670, lines 125 (ceilings 74,200 and 124)
 local CEIL = {
     isFirstOpen              = { bytes = 3948000, api = 671, frames = 112, rows = 0, fdbLoads = 0 },
     isLoadFrame1             = { bytes = 17900, api = 24, frames = 1, rows = 0, fdbLoads = 1 },
@@ -281,7 +284,7 @@ local CEIL = {
     historyForward           = { bytes = 921300, api = 222, frames = 0, rows = 28, fdbLoads = 0 },
     wowheadFirstOpen         = { bytes = 131900, api = 34, frames = 11, rows = 0, fdbLoads = 0 },
     reportDiagnostics        = { bytes = 325000, api = 132, frames = 18, lines = 50 },
-    reportList               = { bytes = 74200, api = 0, frames = 0, lines = 124 },
+    reportList               = { bytes = 79300, api = 0, frames = 0, lines = 125 },
     testModeStart            = { bytes = 3897900, api = 1007, frames = 43, rows = 73, fdbLoads = 0 },
     testModeEnd              = { bytes = 2600, api = 2, frames = 0, rows = 0, fdbLoads = 0 },
     settingsItemSearchFirst  = { bytes = 405500, api = 11, frames = 7, widgets = 30 },

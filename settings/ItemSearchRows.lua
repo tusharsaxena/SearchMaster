@@ -279,17 +279,21 @@ local function contentsTab()
         L["Leave the quests you have completed out of the tooltip. The Search Master window still lists them. Needs Quests."],
         { page = PAGE, group = L["Contents"], subgroup = L["Details"],
             disabledIf = function() return off() or NS.GetSetting("tooltip.sections.quests") ~= true end })
-    -- Each section heading's icon (IS-7, ItemSearch#7): two map rows written whole, skipRender, drawn
+    -- Each section heading's icon (IS-7, ItemSearch#7): the switch, off by default (the owner,
+    -- 2026-12-27), a plain checkbox; then two map rows written whole, skipRender, drawn
     -- as one O.IconChooser per section by the page's afterSubgroup hook under Section icons
     -- (settings/ItemSearchPage.lua). A write repaints the window's section header; the tooltip's lines
     -- cache sees the new tables (IST.Options). Not dimmed with the block: the window draws them too.
     local HI = NS.ItemSearchHeadIcons
     local icons = { page = PAGE, group = L["Contents"], subgroup = Settings.ITEM_SEARCH_SECTION_ICONS,
         onChange = repaintSearchWindow }
+    local needsIcons = " " .. L["Needs Show section icons."]
+    M.bool(HI.ON_PATH, T.sectionIcons, L["Show section icons"],
+        L["Put a small icon in front of each section's heading, in the item and creature tooltips and the Search Master window. Pick each section's icon below."], icons)
     M.map(HI.ICONS_PATH, T.icons, HI.ValidIcons, L["Section icons"],
-        L["The icon in front of each section's heading, in the tooltip and the Search Master window. Reset icon puts the section's own icon back."], icons)
+        L["The icon in front of each section's heading, in the tooltip and the Search Master window. Reset icon puts the section's own icon back."] .. needsIcons, icons)
     M.map(HI.COLORS_PATH, T.iconColors, HI.ValidColors, L["Section icon colors"],
-        L["The color each section's glyph icon is drawn in. Only a glyph takes a color; white is none."], icons)
+        L["The color each section's glyph icon is drawn in. Only a glyph takes a color; white is none."] .. needsIcons, icons)
     local data = { page = PAGE, group = L["Contents"], subgroup = L["Filters and data"] }
     -- One switch for the tooltip and the window's Crafting tab (spec §4).
     M.bool("myProfessionsOnly", D.myProfessionsOnly, L["Only professions you know"],

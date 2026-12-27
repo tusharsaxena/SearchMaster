@@ -12,6 +12,8 @@ local test, assertEqual, assertTrue, assertFalse =
 local FDB = dofile("tests/_kit/mock_foreverdb.lua")
 local TDP = dofile("tests/mock_tooltip_data.lua")
 local IDS = FDB.IDS
+-- LibKa0s-TooltipBlock-1.0's GAP: the size, in points, of every small gap line a block draws.
+local GAP = 1
 
 local function tipSettings(NS) return NS.db.profile.tooltip end
 
@@ -65,7 +67,7 @@ end
 
 -- One line past the label: a gap line beside a heading at the gap's size, a body line at the body size
 -- ("and N more" at the note size), each side and the line's own flags; a heading is checked by the case.
-local function checkTipLine(NS, m, tip, n, base, heads)
+local function checkTipLine(m, tip, n, base, heads)
     local gapAt, isHead = false, false
     for _, h in ipairs(heads) do
         gapAt = gapAt or n == h + 1 or n == h - 1
@@ -73,7 +75,7 @@ local function checkTipLine(NS, m, tip, n, base, heads)
     end
     if gapAt then
         -- the gap line under a heading (FU-IS-HEADGAP) or above one (FU-IS-HEADGAP2), at its own size
-        assertEqual(sizeOf(m, n), NS.Constants.ITEM_SEARCH.TIP_HEAD_GAP, "the gap under a heading")
+        assertEqual(sizeOf(m, n), GAP, "the gap under a heading")
     elseif not isHead then
         -- "and N more" in the library's note role, a step under the body (IR-IS-T5, LibKa0s#142)
         local want = tostring(tip.__lines[n].text):find("more$") and 10 or 11
@@ -92,7 +94,7 @@ test("item search tip: each line is drawn at its role's size: label 14, headings
     assertTrue(NS.Constants.ITEM_SEARCH.LABEL_FONT_DELTA == nil, "the delta is the label setting now")
     local tip = tdp.tooltip("GameTooltip")
     tdp.show(tip, IDS.blade)
-    -- line 1 the client's item name, 2 the separator's spacer, 3 the label, then the reasons and the sections
+    -- line 1 the client's item name, 2 the separator's spacer, 3 the label, 4 the header's gap, then the reasons and the sections
     assertEqual(tip.__lines[3].text, "Search Master")
     local face, size, flags = fontOf(m, 3)
     -- red under: the label at the old delta alone, or the rows left at the client's 12
@@ -100,17 +102,18 @@ test("item search tip: each line is drawn at its role's size: label 14, headings
     -- red under: the right side sized with the title (the shared header leaves it at the line's own size)
     assertEqual(sizeOf(m, 3, "Right"), base.size, "the label's right side (the badge's room) at the client's size")
     local drops, sold, quests = lineOf(tip, "Drops from"), lineOf(tip, "Sold by"), lineOf(tip, "Quests")
-    assertTrue(drops ~= nil and sold ~= nil and quests ~= nil and drops > 4, "the reasons, then the sections")
+    assertTrue(drops ~= nil and sold ~= nil and quests ~= nil and drops > 5, "the reasons, then the sections")
     assertEqual(sizeOf(m, drops), 12, "a heading"); assertEqual(sizeOf(m, sold), 12, "every heading")
     assertEqual(sizeOf(m, quests), 12, "the Quests heading (IS-9: the blade's reward quest)")
-    for n = 4, #tip.__lines do checkTipLine(NS, m, tip, n, base, { drops, sold, quests }) end
+    assertEqual(tip.__lines[4].text, " "); assertEqual(sizeOf(m, 4), GAP, "the gap under the title")
+    for n = 5, #tip.__lines do checkTipLine(m, tip, n, base, { drops, sold, quests }) end
     assertEqual(sizeOf(m, 2), base.size, "the spacer untouched")
     assertTrue(m.GameTooltipTextLeft2.__face == nil, "never even set")
     -- the reasons and the hint are body lines too
     local reasons = IST.ReasonLines(NS.ItemSearchVerdict.For(IDS.blade, NS.ItemSearch.Get(IDS.blade), NS.ItemSearch.Me()))
     assertTrue(#reasons > 0, "the badge explains itself")
-    assertEqual(tip.__lines[4].text, reasons[1].text, "the first reason under the label")
-    assertEqual(sizeOf(m, 4), 11, "drawn at the body size")
+    assertEqual(tip.__lines[5].text, reasons[1].text, "the first reason under the label's gap")
+    assertEqual(sizeOf(m, 5), 11, "drawn at the body size")
     -- the badge still hangs from the label line's right side
     local badge = IST.BadgeOf(tip)
     local p = { badge.frame:GetPoint(1) }
@@ -154,7 +157,7 @@ test("item search tip: every font string the block sized is put back on a clear 
     end
     assertEqual(F:Held(tip), 0, "nothing held after the restore")
     tdp.show(tip, IDS.blade)
-    assertEqual(sizeOf(m, 3), 14); assertEqual(sizeOf(m, 4), 11)
+    assertEqual(sizeOf(m, 3), 14); assertEqual(sizeOf(m, 5), 11)
     tdp.hide(tip)
     for n = 1, count do assertEqual(sizeOf(m, n), base.size, "line " .. n .. " back on the hide") end
 end)
@@ -184,7 +187,8 @@ test("item search tip: a repost or a refill never compounds a size; a moved labe
     tdp.hide(tip); tdp.show(tip, IDS.blade)
     assertEqual(tip.__lines[2].text, "Search Master", "the label on line 2 without the separator")
     assertEqual(sizeOf(m, 2), 14)
-    assertEqual(sizeOf(m, 3), 11, "line 3 a reason now: the body size, never the label's")
+    assertEqual(sizeOf(m, 3), GAP, "line 3 the gap now: never the label's size")
+    assertEqual(sizeOf(m, 4), 11, "then a reason at the body size")
     local p = { IST.BadgeOf(tip).frame:GetPoint(1) }
     assertTrue(p[2] == m.GameTooltipTextRight2, "the badge follows the label")
 end)
@@ -204,7 +208,7 @@ test("item search tip: a size setting shows on the next paint, kept lines or not
     assertEqual(sizeOf(m, lineOf(tip, "Drops from")), 15, "the heading's")
     NS.SchemaRuntime.Set("tooltip.bodySize", 9)
     tip:ClearLines(); tdp.show(tip, IDS.blade)
-    assertEqual(sizeOf(m, 4), 9, "the body's")
+    assertEqual(sizeOf(m, 5), 9, "the body's")
     -- the seam refuses a size out of range; a stored one past it is clamped
     assertFalse((NS.SchemaRuntime.Set("tooltip.bodySize", 7)), "below 8")
     assertFalse((NS.SchemaRuntime.Set("tooltip.bodySize", 21)), "past 20")
@@ -225,7 +229,7 @@ test("item search tip: after a hover and a clear, a change to the tooltip font's
         local count = #tip.__lines
         -- the lines are drawn through the block's role fonts: a size write repaints the shown lines
         NS.SchemaRuntime.Set("tooltip.bodySize", 9)
-        assertEqual(sizeOf(m, 4), 9, "a body line follows the size row at once, no refill")
+        assertEqual(sizeOf(m, 5), 9, "a body line follows the size row at once, no refill")
         tip:ClearLines()
         base.size = 15   -- the client's tooltip text grows (a font size or UI change)
         -- red under: a restore by SetFont (today's), a font of the string's own that beats its
@@ -266,9 +270,8 @@ end)
 
 -- ── the gap under a section heading (FU-IS-HEADGAP, the owner 2026-12-23) ─────────────────────
 
-test("item search tip gap: a gap line under every section heading in TIP_HEAD_GAP points, the rows after it (FU-IS-HEADGAP)", function()
+test("item search tip gap: a gap line under every section heading in GAP points, the rows after it (FU-IS-HEADGAP)", function()
     local NS, m, tdp = enabled({ badge = true })
-    local C = NS.Constants
     local tip = tdp.tooltip("GameTooltip")
     tdp.show(tip, IDS.blade)
     for _, h in ipairs({ "Drops from", "Sold by", "Quests" }) do
@@ -276,7 +279,7 @@ test("item search tip gap: a gap line under every section heading in TIP_HEAD_GA
         assertTrue(n ~= nil, h)
         -- red under: the first row flush under its heading
         assertEqual(tip.__lines[n + 1].text, " ", "a gap line under " .. h)
-        assertEqual(sizeOf(m, n + 1), C.ITEM_SEARCH.TIP_HEAD_GAP, "drawn at the gap's size under " .. h)
+        assertEqual(sizeOf(m, n + 1), GAP, "drawn at the gap's size under " .. h)
         assertTrue(tip.__lines[n + 1].right == nil, "no right side on the gap")
         local after = tip.__lines[n + 2]
         assertTrue(after ~= nil and after.text ~= " ", "a row after the gap under " .. h)
@@ -286,7 +289,7 @@ test("item search tip gap: a gap line under every section heading in TIP_HEAD_GA
     local drops = lineOf(tip, "Drops from")
     NS.SchemaRuntime.Set("tooltip.bodySize", 13)
     assertEqual(sizeOf(m, drops + 2), 13, "the row follows")
-    assertEqual(sizeOf(m, drops + 1), C.ITEM_SEARCH.TIP_HEAD_GAP, "the gap stays")
+    assertEqual(sizeOf(m, drops + 1), GAP, "the gap stays")
 end)
 
 test("item search tip gap: one gap a drawn heading; a section switched off leaves none behind (FU-IS-HEADGAP)", function()
@@ -315,7 +318,6 @@ end)
 
 test("item search tip gap: the same small gap above every section heading as below it, one spacer each (FU-IS-HEADGAP2)", function()
     local NS, m, tdp = enabled({ badge = true })
-    local C = NS.Constants
     local tip = tdp.tooltip("GameTooltip")
     tdp.show(tip, IDS.blade)
     for _, h in ipairs({ "Drops from", "Sold by", "Quests" }) do
@@ -323,19 +325,18 @@ test("item search tip gap: the same small gap above every section heading as bel
         assertTrue(n ~= nil, h)
         -- red under: "Drops from" flush under the last reason, "Sold by" under "and N more"
         assertEqual(tip.__lines[n - 1].text, " ", "a gap line above " .. h)
-        assertEqual(sizeOf(m, n - 1), C.ITEM_SEARCH.TIP_HEAD_GAP, "drawn at the gap's size above " .. h)
-        assertEqual(sizeOf(m, n + 1), C.ITEM_SEARCH.TIP_HEAD_GAP, "and the same under " .. h)
+        assertEqual(sizeOf(m, n - 1), GAP, "drawn at the gap's size above " .. h)
+        assertEqual(sizeOf(m, n + 1), GAP, "and the same under " .. h)
         assertTrue(tip.__lines[n - 2].text ~= " ", "one spacer above " .. h .. ", never two")
     end
     assertTrue(tip.__lines[#tip.__lines].text ~= " ", "the block never ends on a gap")
     -- a size write: the gaps above stay
     NS.SchemaRuntime.Set("tooltip.bodySize", 13)
-    assertEqual(sizeOf(m, lineOf(tip, "Sold by") - 1), C.ITEM_SEARCH.TIP_HEAD_GAP, "the gap above keeps its size")
+    assertEqual(sizeOf(m, lineOf(tip, "Sold by") - 1), GAP, "the gap above keeps its size")
 end)
 
 test("item search tip gap: the first heading right under the label gets the gap too; no reasons, no hint (FU-IS-HEADGAP2)", function()
     local NS, m, tdp = enabled()
-    local C = NS.Constants
     local s = tipSettings(NS)
     s.hint, s.sections = false, { drops = true, vendors = false, quests = false }
     local tip = tdp.tooltip("GameTooltip")
@@ -343,6 +344,6 @@ test("item search tip gap: the first heading right under the label gets the gap 
     local label, drops = lineOf(tip, "Search Master"), lineOf(tip, "Drops from")
     -- red under: the heading straight under the label
     assertEqual(drops, label + 2, "the label, a gap, the heading")
-    assertEqual(sizeOf(m, label + 1), C.ITEM_SEARCH.TIP_HEAD_GAP)
+    assertEqual(sizeOf(m, label + 1), GAP)
     assertTrue(tip.__lines[#tip.__lines].text ~= " ", "the last line a row, never a gap")
 end)

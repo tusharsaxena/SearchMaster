@@ -76,10 +76,11 @@ What Search Master does not do, or does only in part. Moved out of ARCHITECTURE.
 - The Skinning skill a creature needs is worked out by the classic rule from its level (level 20 or
   less: (level - 10) x 10, at least 1; above 20: level x 5), since ForeverDB has no column for it.
   WoW Forever's own requirement is not probed.
-- Worth per kill is each drop's chance times its vendor sell price (the client's, else ForeverDB's
+- Worth per kill (the window's figure, and the creature tooltip's Auction worth) is each drop's chance times its vendor sell price (the client's, else ForeverDB's
   `iprice`), or its auction net when the Keep or Sell verdict's own rule says Auction (owner call C4,
   FU-IS-WORTH; quest items and unpriced items count 0), plus the money ForeverDB's `gold` table records
-  as the average per kill. The net is Auctionator's last scanned price after the house's cut and the
+  as the average per kill. The tooltip's Vendor worth is the same sum with every drop at the vendor's, and
+  its Auction worth reads "–" when no counted drop has an auction price (`worth.priced`). The net is Auctionator's last scanned price after the house's cut and the
   deposit, and the drop is judged by `NS.ItemSearchAuction.Via` over the facts the badge reads, so a
   drop's Value and its Verdict badge never disagree: with Compare with Auctionator prices off, without
   Auctionator, for a bound item, with no price, or with a net short of the margin, the drop counts at

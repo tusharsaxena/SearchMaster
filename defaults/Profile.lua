@@ -81,6 +81,8 @@ NS.defaults = {
             sections = { drops = true, gathered = true, vendors = true, quests = true, crafting = true,
                 skinned = true },
             order = { "drops", "gathered", "vendors", "quests", "crafting", "skinned" },
+            -- Whether the section headings carry an icon (the owner, 2026-12-27: off).
+            sectionIcons = false,
             -- Each section heading's icon (IS-7, ItemSearch#7), keyed by section and written whole:
             -- the player's pick, a texture path or FileDataID (none: the shipped icon,
             -- C.ITEM_SEARCH.HEAD_ICONS), and a picked glyph's color, six lowercase hex digits (none: white).

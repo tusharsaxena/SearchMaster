@@ -587,6 +587,7 @@ test("test mode: one canned item ties to all six sections: its block draws six h
     local NS = enabled()
     local W, IST, IS, C = NS.ItemSearchWindow, NS.ItemSearchTip, NS.ItemSearch, NS.Constants
     NS.ToggleTestMode()
+    NS.db.profile.tooltip.sectionIcons = true   -- off by default
     local o = IST.Options()
     o.hideCompleted = false
     local headings = {}

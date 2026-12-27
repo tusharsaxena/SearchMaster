@@ -35,6 +35,7 @@ local ROWS = {
     { "tooltip.sections.skinned",  "Contents", "Sections" },
     { "tooltip.order",             "Contents", "Sections" },
     { "tooltip.hideCompleted",     "Contents", "Details" },
+    { "tooltip.sectionIcons",      "Contents", "Section icons" },
     { "tooltip.icons",             "Contents", "Section icons" },
     { "tooltip.iconColors",        "Contents", "Section icons" },
     { "myProfessionsOnly",         "Contents", "Filters and data" },
