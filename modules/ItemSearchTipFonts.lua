@@ -14,8 +14,9 @@ local _, NS = ...
 --   * the gap line under a section heading (FU-IS-HEADGAP) and the one above it (FU-IS-HEADGAP2)
 --                                                          C.ITEM_SEARCH.TIP_HEAD_GAP (1), never a
 --     setting: about 3 px with the client's line spacing
--- The separator's spacer line keeps its own font. A line's left font string, and its right one when
--- the line has a right side, take the size. The crafting rows' profession column, font strings of
+-- The header's spacer line (block:Header's) keeps its own font. A line's left font string, and its right
+-- one when the line has a right side, take the size; the label line's right side (the badge's room, the
+-- creature's facts) keeps the client's, as every Ka0s tooltip header's does. The crafting rows' profession column, font strings of
 -- the block's own, take the body size too (ISTF.SizeOwn).
 --
 -- THE ROLE FONTS (review 2026-11-28-2, F-002 / C-2; LibKa0s-TooltipBlock-1.0 since TB-IS). A tooltip
@@ -101,11 +102,10 @@ end
 
 --- The size a block line is drawn in: "label", "heading", "small" (a library note or hint role,
 --- IR-IS-T5), "gap" (the gap line under or above a heading, FU-IS-HEADGAP,
---- FU-IS-HEADGAP2) or "body" (ISTF.Sizes' keys); nil for the separator's spacer (its font is left as it is).
+--- FU-IS-HEADGAP2) or "body" (ISTF.Sizes' keys).
 --- @param line table IST.Lines' line
---- @return string|nil
+--- @return string
 function ISTF.Role(line)
-    if line.rule then return nil end
     if line.headGap then return "gap" end
     if line.label then return "label" end
     if line.heading then return "heading" end

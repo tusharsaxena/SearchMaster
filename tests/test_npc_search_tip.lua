@@ -20,7 +20,7 @@ local function guid(id, kind) return ("%s-0-1234-0-12-%d-0000ABCDEF"):format(kin
 local function enabled(opts)
     opts = opts or {}
     local tdp, fake
-    local NS, _, m = T.enableAddon{ mock = function(mm)
+    local NS, _, m = T.enableAddon{ skin = opts.skin, mock = function(mm)
         fake = FDB.install(mm, { preset = "present", full = opts.full, data = opts.data })
         tdp = TDP.install(mm, { fonts = true })
         mm.GetCoinTextureString = function(copper) return ("%dc"):format(copper) end
@@ -974,13 +974,15 @@ test("npc tip roles: each line names its library role; a role's side has no tone
     local hint = lines[#lines]
     assertEqual(hint.role, "hint-action"); assertNil(hint.tone)
     assertEqual(hint.text, NS.ItemSearchTip.Block:RoleText("hint-key", "K") .. ": open in Search Master")
-    -- the label line is no role: the client's own first line is the title, the label stays the addon's
+    -- the label line is no role: the library's header draws it, in its own title color
     local label = lineWith(lines, "Search Master")
-    assertTrue(label.label); assertNil(label.role); assertEqual(label.tone, "mutedGold")
+    -- red under: a tone of the addon's own on the label, or the separator's spacer still a line of the list
+    assertTrue(label.label); assertNil(label.role); assertNil(label.tone)
+    assertTrue(lines[1] == label and label.rule == true, "the label first, carrying the separator's switch")
 end)
 
 test("npc tip roles: the painter draws a role's side in the library's role color, a meaning tone in its own (IR-IS-T5)", function()
-    local NS, _, tdp = enabled()
+    local NS, _, tdp = enabled({ skin = "ka0s" })   -- the one skin whose is.tipLabel is not its gtip.title
     local IST = NS.ItemSearchTip
     local B = IST.Block
     local tip = tdp.tooltip("GameTooltip")
@@ -1009,7 +1011,34 @@ test("npc tip roles: the painter draws a role's side in the library's role color
     assertEqual(left(drawn("and 2 more")), role("note"))
     assertEqual(left(drawn("open in Search Master")), role("hint-action"))
     assertEqual(left(drawn("Yeti Hunt")), tone("inLog"))
-    assertEqual(left(tip.__lines[2]), tone("mutedGold"), "the label line keeps its muted gold")
+    -- red under: the label in the addon's muted gold (is.tipLabel)
+    assertEqual(left(tip.__lines[2]), table.concat({ NS.SkinColor("gtip.title") }, ",", 1, 3), "the label in the title gold")
+    assertEqual(right(tip.__lines[2]), tone("muted"), "its facts keep their muted tone")
+end)
+
+-- ── the shared header (LibKa0s v1.146.0's block:Header, the owner 2026-12-27) ─────────────────
+
+test("npc tip header: the block opens through block:Header: the title at the label size, its facts at the line's own", function()
+    local NS, m, tdp = enabled()
+    local B, calls = NS.ItemSearchTip.Block, 0
+    B.Header = function(...) calls = calls + 1; return getmetatable(B).__index.Header(...) end
+    local tip = tdp.tooltip("GameTooltip")
+    local b = hover(tdp, tip, IDS.stalker)
+    -- red under: the block's own spacer, label line, separator claim and label font
+    assertEqual(calls, 1, "one header a paint")
+    assertEqual(b[2], "Search Master | Level 30-31 · Rare Elite · 4 spawns")
+    local function size(side) return select(2, m["GameTooltipText" .. side .. "3"]:GetFont()) end
+    assertEqual(size("Left"), 14, "the label size setting")
+    assertEqual(size("Right"), TDP.LINE_FONT.size, "the facts at the client's size")
+    NS.SchemaRuntime.Set("tooltip.labelSize", 18)
+    -- red under: a repaint in another font role than the header's, or none until the next hover
+    assertEqual(size("Left"), 18, "a size write shows at once")
+    assertEqual(size("Right"), TDP.LINE_FONT.size, "the facts stay")
+    -- the separator switched off: the title takes the first line
+    NS.db.profile.tooltip.header = false
+    b = hover(tdp, tip, IDS.stalker)
+    assertEqual(b[1], "Search Master | Level 30-31 · Rare Elite · 4 spawns")
+    assertFalse(B:RuleOf(tip):IsShown(), "no separator")
 end)
 
 test("npc tip roles: a note and the hint draw one point under the body size, at the role's step (IR-IS-T5)", function()
@@ -1177,7 +1206,7 @@ test("npc tip gap: every section heading has one small gap line above it as well
     end
     -- the first heading: right under the label line, a gap between them
     local lines = roleLines(NS, "K")
-    assertTrue(lines[2].label == true and lines[3].headGap == true and lines[4].heading == true,
+    assertTrue(lines[1].label == true and lines[2].headGap == true and lines[3].heading == true,
         "the label, a gap, the first heading")
 end)
 

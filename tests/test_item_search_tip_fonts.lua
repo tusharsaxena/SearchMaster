@@ -97,7 +97,8 @@ test("item search tip: each line is drawn at its role's size: label 14, headings
     local face, size, flags = fontOf(m, 3)
     -- red under: the label at the old delta alone, or the rows left at the client's 12
     assertEqual(size, 14, "the label"); assertEqual(face, base.face, "the same face"); assertEqual(flags, base.flags)
-    assertEqual(sizeOf(m, 3, "Right"), 14, "the label's right side (the badge's room) too")
+    -- red under: the right side sized with the title (the shared header leaves it at the line's own size)
+    assertEqual(sizeOf(m, 3, "Right"), base.size, "the label's right side (the badge's room) at the client's size")
     local drops, sold, quests = lineOf(tip, "Drops from"), lineOf(tip, "Sold by"), lineOf(tip, "Quests")
     assertTrue(drops ~= nil and sold ~= nil and quests ~= nil and drops > 4, "the reasons, then the sections")
     assertEqual(sizeOf(m, drops), 12, "a heading"); assertEqual(sizeOf(m, sold), 12, "every heading")
