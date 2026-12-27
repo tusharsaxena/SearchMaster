@@ -80,14 +80,14 @@ the settings pages.
 
 Libraries (`library-stack-§3`, vendored under `libs/`): Ace3 (AceAddon, AceEvent, AceTimer, AceDB,
 AceDBOptions, AceConsole, AceGUI, AceConfig), LibStub, CallbackHandler-1.0, LibSharedMedia-3.0,
-LibDataBroker-1.1 and LibDBIcon-1.0 (the launcher), and LibKa0s v1.145.0, whole, its icon catalog
+LibDataBroker-1.1 and LibDBIcon-1.0 (the launcher), and LibKa0s v1.146.0, whole, its icon catalog
 included (`LibKa0s icons: all`, IS-7: the Section icons rows' browser offers every glyph), and its WoW Forever
 data files too (`LibKa0s forever: yes`: `libs\LibKa0s\LibKa0sForever.xml`, listed in the TOC right after
 `LibKa0s.xml`, loads ForeverDB, Recipes and the gathering nodes; library-stack-§7). The addon wires Core, Env, Media, Skin, Bus, Schema, Widgets, Pool, Lifecycle, Perf,
 DebugLog, Slash, Options, Launcher, Compat (`IsSecret`), ForeverDB, Verdict, Recipes (the recipe table and the gathering nodes, through
 `core/RecipesSetup.lua`), Tooltip (the placers,
 `PlaceOr`, `FollowGrowth` and `HideFor`, through `modules/RowTooltip.lua`), TooltipBlock (the item
-tooltip's block: `HookType`, the readers and one `NewBlock`, `modules/ItemSearchTip.lua`; the creature
+tooltip's block: `HookType`, the readers and one `NewBlock`, opened by its `Header`, `modules/ItemSearchTip.lua`; the creature
 block is a second `HookType`, for the Unit data type, drawn through the same block,
 `modules/NPCSearchTip.lua`),
 IconBrowser (the section headings' icons, `core/IconBrowserSetup.lua`; the browser is Options'
@@ -98,7 +98,7 @@ name, `AddTomTomWaypoint`, the one chat line `SetLine`, `ProviderValues` for the
 the library's `ICON_CROP` (0.08, skinning-§11, R10): Core's `SetIcon` on the window's item header,
 match rows and tab cells and the tooltip's hung drop icons, Widgets' `IconText` for a section
 heading's game icon (`modules/ItemSearchHeadIcons.lua`); glyphs are drawn whole. The window's section headers carry their Filter, Sort and Reset
-marks on Widgets' `HeaderButtons` strip (`modules/ItemSearchGrid.lua`), and the block's `Separator` takes its
+marks on Widgets' `HeaderButtons` strip (`modules/ItemSearchGrid.lua`), and the block's separator (`Header`'s) takes its
 pixel from Core's `PixelSize`. Optional addons, each presence-guarded at its one read
 ([compat-layer.md](compat-layer.md)): ForeverDB, ForeverDB_Full, Auctionator, Pawn; TomTom is read
 through LibKa0s-WaypointArrow-1.0 (by its folder name, its `AddWaypoint` under pcall).

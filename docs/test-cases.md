@@ -355,7 +355,7 @@ Total.
 - item search tip gap: the same small gap above every section heading as below it, one spacer each (FU-IS-HEADGAP2)
 - item search tip gap: the first heading right under the label gets the gap too; no reasons, no hint (FU-IS-HEADGAP2)
 
-### test_item_search_tip_block.lua (10)
+### test_item_search_tip_block.lua (13)
 
 - tip block: a fill draws the rule, the label and rows in role fonts, and the badge on the label line
 - tip block: the badge and the crafting column survive a refill of the same item and are swept after another
@@ -366,9 +366,12 @@ Total.
 - tip block: the key reads an item tooltip that answers only its tooltip data
 - tip block: a repaint after a hover on one tooltip and a block on another never touches the first one's lines
 - tip block: a size row's repaint reaches a pinned tooltip after a hover on another one cleared
+- tip block header: one block:Header a paint opens the block, its badge on the line the header answers
+- tip block header: a refill reads no color of the skin again; a skin switch does
+- tip block header: with no plain line count the block is written bare: no rule, no badge, no font
 - tip block: a paint after a clear hangs exactly what it draws (no region of the last item counted)
 
-### test_npc_search_tip.lua (52)
+### test_npc_search_tip.lua (53)
 
 - npc tip compat: a creature's or vehicle's id from its GUID; players, pets, secrets and junk none
 - npc tip compat: the unit tooltip's GUID from the post call's data, else GetUnit and UnitGUID
@@ -412,6 +415,7 @@ Total.
 - npc tip: every section's "and N more" carries no dot, as Quests' (FU-IS-MOREBULLET)
 - npc tip roles: each line names its library role; a role's side has no tone, a meaning tone stays (IR-IS-T5, #142)
 - npc tip roles: the painter draws a role's side in the library's role color, a meaning tone in its own (IR-IS-T5)
+- npc tip header: the block opens through block:Header: the title at the label size, its facts at the line's own
 - npc tip roles: a note and the hint draw one point under the body size, at the role's step (IR-IS-T5)
 - npc tip rules: no rule between the sections, only the separator above the label; the switch takes it (FU-IS-HEADGAP3)
 - npc tip gap: every section heading is followed by a gap line in the gap size, then its rows (FU-IS-HEADGAP)
@@ -1233,8 +1237,8 @@ Total.
 | test_item_search_auction.lua | 16 |
 | test_item_search_tip.lua | 43 |
 | test_item_search_tip_fonts.lua | 11 |
-| test_item_search_tip_block.lua | 10 |
-| test_npc_search_tip.lua | 52 |
+| test_item_search_tip_block.lua | 13 |
+| test_npc_search_tip.lua | 53 |
 | test_item_search_verdict.lua | 38 |
 | test_item_search_badge.lua | 5 |
 | test_item_search_key.lua | 18 |
@@ -1288,4 +1292,4 @@ Total.
 | test_toc_paths.lua | 2 |
 | test_foreverdb_loads.lua | 3 |
 | Skipped | 1 |
-| **Total** | **982** |
+| **Total** | **986** |

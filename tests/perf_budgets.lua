@@ -225,6 +225,9 @@
 -- mount, and ForeverDB's base ships a `toy` table, so IsToy makes no client call):
 --   npcHoverToysCold                  796,814 bytes, 743 API calls, frames 3
 --   npcHoverToysWarm                  5,359 bytes, 2 API calls
+-- Moved by the shared tooltip header (LibKa0s v1.146.0's block:Header, 2026-12-27; the same figure on each
+-- run; reason in docs/performance.md): the session's first item hover alone, once:
+--   itemHoverFirstIdle                bytes 177,972 (176,702; ceiling 177,600)
 local CEIL = {
     isFirstOpen              = { bytes = 3948000, api = 671, frames = 112, rows = 0, fdbLoads = 0 },
     isLoadFrame1             = { bytes = 17900, api = 24, frames = 1, rows = 0, fdbLoads = 1 },
@@ -300,7 +303,7 @@ local CEIL = {
     npcHoverIconsWarm        = { bytes = 9526, api = 2, frames = 0, rows = 0, fdbLoads = 0 },
     itemHoverFirst           = { bytes = 3363600, api = 38, frames = 2, rows = 0, fdbLoads = 0 },
     recipeIndexStep          = { bytes = 3187800, frames = 1 },
-    itemHoverFirstIdle       = { bytes = 177600, api = 32, frames = 1, rows = 0, fdbLoads = 0 },
+    itemHoverFirstIdle       = { bytes = 178900, api = 32, frames = 1, rows = 0, fdbLoads = 0 },
     npcHoverIconsFirstIdle   = { bytes = 930700, api = 301, frames = 6, rows = 0, fdbLoads = 0 },
     npcHoverCommonCold       = { bytes = 178700, api = 34, frames = 1, rows = 0, fdbLoads = 0 },
     npcHoverCommonWarm       = { bytes = 4100, api = 2, frames = 0, rows = 0, fdbLoads = 0 },

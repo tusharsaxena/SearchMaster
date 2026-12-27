@@ -19,7 +19,7 @@ local LINEN = 2589   -- Linen Cloth: a First Aid and Tailoring reagent in the sh
 local function enabled(opts)
     opts = opts or {}
     local tdp
-    local NS, _, m = T.enableAddon{ mock = function(mm)
+    local NS, _, m = T.enableAddon{ skin = opts.skin, mock = function(mm)
         FDB.install(mm, { preset = "present" })
         tdp = TDP.install(mm, { fonts = true })
         mm.GetCoinTextureString = function(copper) return ("%dc"):format(copper) end
@@ -269,6 +269,70 @@ test("tip block: a size row's repaint reaches a pinned tooltip after a hover on 
     -- red under: a repaint that returns unless the last tooltip drawn still shows its item
     assertEqual(select(2, m.ItemRefTooltipTextLeft3:GetFont()), 16, "the pinned label grows at once")
     assertEqual(sizedBoth(m, gt), 0, "the cleared GameTooltip stays put back")
+end)
+
+-- ── the shared header (LibKa0s v1.146.0's block:Header, the owner 2026-12-27) ─────────────────
+
+test("tip block header: one block:Header a paint opens the block, its badge on the line the header answers", function()
+    local NS, m, tdp = enabled({ badge = true, skin = "ka0s" })
+    local B, seen = NS.ItemSearchTip.Block, {}
+    local header = B.Header
+    B.Header = function(self, tip, title, right, opts)
+        local first, at = header(self, tip, title, right, opts)
+        seen[#seen + 1] = { title = title, first = first, at = at, opts = opts }
+        return first, at
+    end
+    local tip = tdp.tooltip("GameTooltip")
+    tdp.show(tip, IDS.blade)
+    -- red under: the block's own spacer, label line, separator claim and label font
+    assertEqual(#seen, 1, "one header a paint")
+    assertEqual(seen[1].title, "Search Master")
+    assertEqual(seen[1].first, 2); assertEqual(seen[1].at, 3)
+    local label = tip.__lines[3]
+    assertEqual(table.concat({ label.r, label.g, label.b }, ","), table.concat({ NS.SkinColor("gtip.title") }, ",", 1, 3))
+    assertTrue(select(2, NS.ItemSearchTip.BadgeOf(tip).frame:GetPoint(1)) == m.GameTooltipTextRight3, "the badge on it")
+    assertEqual(NS.ItemSearchTipCache.Of(tip)[1].text, "Search Master", "no spacer in the kept lines")
+    -- a refill with the separator off: the same opts table, the title one line up, the badge with it
+    NS.db.profile.tooltip.header = false
+    tip:ClearLines(); tdp.show(tip, IDS.blade)
+    assertEqual(#seen, 2); assertEqual(seen[2].at, 2)
+    assertTrue(seen[1].opts == seen[2].opts, "one opts table, refilled")
+    assertTrue(ruleDrawn(tip) == nil, "the separator down with its switch")
+    assertTrue(select(2, NS.ItemSearchTip.BadgeOf(tip).frame:GetPoint(1)) == m.GameTooltipTextRight2, "the badge follows")
+end)
+
+test("tip block header: a refill reads no color of the skin again; a skin switch does", function()
+    local NS, _, tdp = enabled({ skin = "ka0s" })
+    local reads, color = 0, NS.SkinColor
+    NS.SkinColor = function(name)
+        if name == "gtip.title" then reads = reads + 1 end
+        return color(name)
+    end
+    NS.ItemSearchTip.ForgetLooks()
+    local tip = tdp.tooltip("GameTooltip")
+    tdp.show(tip, IDS.blade)
+    assertTrue(reads > 0, "read for the first block")
+    local before = reads
+    tip:ClearLines(); tdp.show(tip, IDS.blade)
+    -- red under: the title's token read through the skin on every paint (two client calls a read)
+    assertEqual(reads, before, "kept for the refill")
+    NS.SkinColor = function(name) if name == "gtip.title" then return 0.1, 0.2, 0.3 end return color(name) end
+    NS.ItemSearchTip.ForgetLooks()
+    tip:ClearLines(); tdp.show(tip, IDS.blade)
+    assertEqual(table.concat({ tip.__lines[3].r, tip.__lines[3].g, tip.__lines[3].b }, ","), "0.1,0.2,0.3", "the new skin's")
+end)
+
+test("tip block header: with no plain line count the block is written bare: no rule, no badge, no font", function()
+    local NS, m, tdp = enabled({ badge = true })
+    local tip = tdp.tooltip("GameTooltip")
+    tip.NumLines = function() return nil end
+    tdp.show(tip, IDS.blade)
+    assertEqual(tip.__lines[2].text, " "); assertEqual(tip.__lines[3].text, "Search Master")
+    assertTrue(#tip.__lines > 4, "the rows written")
+    -- red under: a line index guessed for the badge or the title's font
+    assertTrue(ruleDrawn(tip) == nil, "no separator")
+    assertFalse(badgeDrawn(NS, tip), "no badge")
+    assertEqual(sized(m, tip), 0, "no line in a font of the block's")
 end)
 
 test("tip block: a paint after a clear hangs exactly what it draws (no region of the last item counted)", function()

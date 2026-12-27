@@ -25,7 +25,7 @@ local function tipSettings(NS) return NS.db.profile.tooltip end
 local function enabled(opts)
     opts = opts or {}
     local tdp, fake
-    local NS, _, m = T.enableAddon{ mock = function(mm)
+    local NS, _, m = T.enableAddon{ skin = opts.skin, mock = function(mm)
         fake = FDB.install(mm, { preset = opts.preset or "present" })
         tdp = TDP.install(mm, { fonts = true })
         mm.GetCoinTextureString = function(copper) return ("%dc"):format(copper) end
@@ -388,7 +388,7 @@ test("item search tip: the post call never shows the tooltip mid-fill; a paint o
 end)
 
 test("item search tip: Separator line off: no spacer and no hairline; the label line stays", function()
-    local NS, _, tdp = enabled()
+    local NS, _, tdp = enabled({ skin = "ka0s" })   -- the one skin whose is.tipLabel is not its gtip.title
     local tip = tdp.tooltip("GameTooltip")
     tdp.show(tip, IDS.blade)
     local tex = NS.ItemSearchTip.Block:RuleOf(tip)
@@ -399,8 +399,9 @@ test("item search tip: Separator line off: no spacer and no hairline; the label 
     assertEqual(b[1], "Search Master"); assertEqual(b[2], " ", "the gap above the first heading"); assertEqual(b[3], "Drops from")
     assertFalse(tex:IsShown(), "no hairline")
     local label = tip.__lines[2]
-    local t = NS.Constants.TONE.mutedGold
-    assertEqual(table.concat({ label.r, label.g, label.b }, ","), table.concat({ t.r, t.g, t.b }, ","), "the label's muted gold")
+    -- red under: the label in the addon's muted gold (is.tipLabel), not the shared header's title color
+    local r, g, bl = NS.SkinColor("gtip.title")
+    assertEqual(table.concat({ label.r, label.g, label.b }, ","), table.concat({ r, g, bl }, ","), "the title gold")
     -- the settings row's name and words (spec §5)
     local row = NS.SchemaRuntime.FindRow("tooltip.header")
     assertEqual(row.label, "Separator line")

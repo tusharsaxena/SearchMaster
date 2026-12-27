@@ -219,6 +219,9 @@ test("debug timing: an item hover writes its parts, the recipe index and gear sn
         "gear snapshot taken here ", "lines=", "first block on this tooltip yes" }) do
         assertTrue(line:find(part, 1, true) ~= nil, part .. " in: " .. line)
     end
+    -- red under: the kept lines counted alone, one short of the block with its separator's spacer (the
+    -- header writes it, no line of the list); line 1 is the client's item name
+    assertEqual(tonumber(line:match("lines=(%d+)")), #tip.__lines - 1, "every line the block wrote")
     local n = #lines
     NS.ItemSearch.Invalidate()
     tdp.show(tip, IDS.blade)

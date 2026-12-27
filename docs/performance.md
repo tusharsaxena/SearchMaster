@@ -781,6 +781,17 @@ so the client is asked for the same twelve: 796,814 bytes and 743 API calls cold
 warm, the same as `npcHoverNeedCold`/`Warm` (the world-drop counts it no longer reads were memoized after
 the first iteration there).
 
+### One header through the library (LibKa0s v1.146.0, 2026-12-27)
+
+Both blocks open through `block:Header`, which reads two color tokens on every paint, and each read of the
+skin makes two client calls (is EllesmereUI loaded). `tokenColor` in `modules/ItemSearchTip.lua` answers
+them without the skin: the title's color is kept until the looks change, the facts' is `C.TONE`'s own. So a
+repeat hover costs what it did: `itemSearchTipWarm` 10,696.7 bytes, `npcTipWarm` 9,664.8, `npcHoverWarm`
+5,359 with 2 API calls, all as before. A cold build is smaller, the lines holding no spacer:
+`itemSearchTipCold` 29,769.7 bytes (29,913.5), `npcTipCold` some 12,500 (some 12,860). One ceiling moved:
+`itemHoverFirstIdle`, the session's first item hover, reads 177,972 bytes (176,702; ceiling 177,600 to
+178,900), one more table growth of some 1,280 bytes inside the title's line, once a session.
+
 ### The search tabs (IR-IS-W2, 2026-12-22)
 
 The left pane's search tabs (Items, NPCs, Quests; ruling R6, LibKa0s#156, spec §3.2) run only the

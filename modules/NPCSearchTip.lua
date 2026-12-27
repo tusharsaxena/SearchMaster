@@ -25,8 +25,9 @@ local _, NS = ...
 --
 -- WHAT IT WRITES (NT.Lines, pure over NS.NPCSearch.Live's facts; spec §4's order, each section
 -- switched by creatures.sections and capped at tooltip.rows with "and N more"):
---   * the separator and the label line "Search Master", whose right side carries the facts: "Level a-b
---     · <rank> · N spawns" (the spawns with the Rare and spawn count switch);
+--   * the library's header (block:Header, through IST.Paint): the separator and the label line "Search
+--     Master" in the title gold, whose right side carries the facts, muted, at the client's own size:
+--     "Level a-b · <rank> · N spawns" (the spawns with the Rare and spawn count switch);
 --   * In your log (ItemSearch#17, IS17-1, the owner's rulings of 2026-12-24): every quest in your log,
 --     ready to turn in too, each a block: the title line (the in-log `?` and the title in is.inLog, the
 --     green `?` and the good tone once ready; no level, nothing on the right), then one objective
@@ -69,7 +70,7 @@ local _, NS = ...
 -- under a row ("for <quest>", Worth's two parts) `subrow`, "and N more" `note`, the key hint
 -- `hint-action` with the key in `hint-key`. A side with no tone takes its role's color (IST.Paint);
 -- a meaning keeps its own tone and wins (in your log orange, done green, too low red, a quest's level
--- color, a dim qualifier, an item's quality color in its name). The label line is the addon's own,
+-- color, a dim qualifier, an item's quality color in its name). The label line is the header's,
 -- not a role. The sizes stay the block's settings (label, heading, body), a note and the hint a step
 -- under the body (NS.ItemSearchTipFonts). The Separator line setting draws the separator above the
 -- label alone, as on the item block: no rule lies between the sections (FU-IS-HEADGAP3, the owner
@@ -453,11 +454,9 @@ function NT.Facts(f, co)
     return table.concat(parts, " · ")
 end
 
+-- The label line (block:Header draws it, the facts in its `rt` tone; `rule`: the separator's switch).
 local function head(f, o, co)
-    local out = {}
-    if o.header then out[1] = { text = " ", rule = true } end
-    P.add(out, L["Search Master"], "mutedGold", NT.Facts(f, co), "muted")
-    out[#out].label = true
+    local out = { { text = L["Search Master"], label = true, right = NT.Facts(f, co), rule = o.header } }
     if o.test then P.add(out, L["Test data: these sources are made up"], "warn") end
     return out
 end

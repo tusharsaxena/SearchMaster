@@ -30,6 +30,8 @@ local _, NS = ...
 -- secret).
 --
 -- WHAT IT WRITES (IST.Lines, pure; IST.Paint writes it):
+--   * the header, the library's (block:Header, LibKa0s v1.146.0; the owner, 2026-12-27: the one opening
+--     every Ka0s tooltip block shares), which writes the separator and the label line below;
 --   * the separator (round 3 spec §4.2, item 14b; the "Separator line" setting): one blank spacer
 --     line with a hairline lying across its middle, the block's Separator (a texture of the
 --     tooltip's own, one per tooltip, made on first use), C.ITEM_SEARCH.RULE_INSET in from each edge,
@@ -42,7 +44,7 @@ local _, NS = ...
 --     clear or a hide only marks the line stale; the next block claims it again, and a line no
 --     block claimed comes off on the next frame. Hiding it on every clear was the one-frame blink;
 --     measuring it up to three times a rebuild from half-finished layouts was the dim ghost line;
---   * the label line, always (item 14a): "Search Master" (owner ruling R11) in the tooltip label's muted gold,
+--   * the label line, always (item 14a): "Search Master" (owner ruling R11) in the title gold (`gtip.title`),
 --     at the label size (the "Search Master label" setting, 14 by default; the owner, 2026-11-28);
 --     see THE SIZES below. The
 --     verdict badge on the line's right side (round 4, R4-DW-07; the "Show the Keep / Hold / Auction /
@@ -114,7 +116,8 @@ local _, NS = ...
 --
 -- THE SIZES (the owner, 2026-11-28; NS.ItemSearchTipFonts, modules/ItemSearchTipFonts.lua): IST.Paint
 -- draws every line it writes at its role's size, the label's, a heading's or the body's (rows,
--- reasons, hint; 1 smaller than the client's 12 by default), through the block's LineFont: a font
+-- reasons, hint; 1 smaller than the client's 12 by default), through the block's LineFont (the label in
+-- the header's own font role, TipBlock.HEADER.font; its right side keeps the client's size): a font
 -- object of the block's per role in the face and flags of the line's own (never a font set on the
 -- client's string, review F-002), and the tooltip's clear or hide points every font string it changed
 -- back at its own font object; the client's lines above the block are never touched.
@@ -198,9 +201,23 @@ local tipParent = false
 local blockPerf = setmetatable({
     Note = function(key, ms) Perf.Note(key, ms, tipParent) end,
 }, { __index = function(_, k) if k == "on" then return Perf.on end end })
-local block = TipBlock and TipBlock.NewBlock({
-    name = "SearchMaster", perf = blockPerf, colorOf = function(token) return NS.SkinColor(token) end,
-}) or nil
+-- The block's token colors, asked of the skin as seldom as the hover allows (each read asks the client
+-- which addons are loaded). block:Header reads two on every paint: the title's, kept here once a skin
+-- (forgetLooks), and the facts', a tone's token, which answers C.TONE's own color (refilled in place on
+-- a switch). The roles' are kept by roleRGB and the separator's by the library.
+local TITLE_TOKEN = TipBlock and TipBlock.HEADER.token
+local titleColor, TONE_OF = { r = false, g = false, b = false }, {}
+for tone, token in pairs(C.TONE_TOKEN) do TONE_OF[token] = tone end
+local function tokenColor(token)
+    local c = C.TONE[TONE_OF[token]]
+    if token == TITLE_TOKEN then
+        c = titleColor
+        if not c.r then c.r, c.g, c.b = NS.SkinColor(token) end
+    end
+    if c and c.r then return c.r, c.g, c.b end
+    return NS.SkinColor(token)
+end
+local block = TipBlock and TipBlock.NewBlock({ name = "SearchMaster", perf = blockPerf, colorOf = tokenColor }) or nil
 IST.Block = block
 
 local badges = setmetatable({}, { __mode = "k" })    -- tooltip -> its verdict badge { icon, text, piece, regions, frame }
@@ -223,7 +240,7 @@ local looksGeneration = 0   -- moves on every skin switch: the lines cache's key
 local function forgetLooks()
     markMemo, partsMemo, badgeMemo, reasonMemo, hintMemo, rightMemo, relationMemo = {}, {}, {}, {}, {}, {}, {}
     roleMemo, roleMemoRight = {}, {}
-    reasonCount, bulletText = 0, nil
+    titleColor.r, reasonCount, bulletText = false, 0, nil
     looksGeneration = looksGeneration + 1
     if block then block:Repaint() end   -- the separator in the new skin's is.tipRule
     if IST.RepaintFonts then IST.RepaintFonts() end   -- the role fonts follow the profile's sizes (F-002)
@@ -885,19 +902,16 @@ IST.Parts = { rgb = rgb, colored = colored, bullet = bullet, indent = INDENT, ad
 local SECTION = { drops = dropsLines, gathered = gatheredLines, vendors = vendorLines, quests = questLines, crafting = craftingLines,
     skinned = skinnedLines }
 
--- The block's head: the separator's spacer (the "Separator line" setting), the label line with the
+-- The block's head: the label line, which carries whether the separator is drawn over it (`rule`, the
+-- "Separator line" setting; block:Header writes the spacer, so no line of the list is one), with the
 -- badge after the label (the "Show the Keep / Hold / Auction / Vendor / Toss badge" setting; the line's `badge`,
 -- IST.Badge's parts, which IST.Paint draws), and the badge's reasons (the "Explain the badge"
 -- setting). While test mode is on (`o.test`), a line straight under the label says the sources are
 -- made up: test mode's canned reader answers every hovered item, so the block is placeholder data on
 -- a display that is not the window, and carries its own text marker (preview-mode, v2.86.0).
 local function head(o, verdict)
-    local out = {}
-    if o.header then out[1] = { text = " ", rule = true } end
     verdict = o.badge and verdict or nil
-    add(out, L["Search Master"], "mutedGold")
-    out[#out].label = true
-    if verdict then out[#out].badge = IST.Badge(verdict) end
+    local out = { { text = L["Search Master"], label = true, rule = o.header, badge = verdict and IST.Badge(verdict) or nil } }
     if o.test then add(out, L["Test data: these sources are made up"], "warn") end
     if verdict and o.reasons then addReasons(out, verdict) end
     return out
@@ -912,9 +926,10 @@ end
 --- @param keyText string|nil
 --- @param me table|nil
 --- @param verdict table|nil
---- @return table lines `{ { text, tone, right, rightTone, rule, badge, label, heading } ... }` (`rule`: the
---- separator's spacer; `badge`: the label line's badge, IST.Badge's parts; `label`: the label line and
---- `heading` a section's heading, which IST.Paint draws at their sizes, NS.ItemSearchTipFonts)
+--- @return table lines `{ { text, tone, right, rightTone, rule, badge, label, heading } ... }` (`label`: the
+--- label line, always the first, which block:Header draws; its `rule`: whether the separator is drawn
+--- over it, and its `badge`: IST.Badge's parts; `heading`: a section's heading; IST.Paint draws both at
+--- their sizes, NS.ItemSearchTipFonts)
 function IST.Lines(facts, o, keyText, me, verdict)
     local ranked = IS.Ranked(facts, me or {}, o.mine)
     local body = {}
@@ -1027,6 +1042,12 @@ end
 -- The separator's look, one constant table (the block sets a part again only when it moved):
 -- WHITE8X8 tinted `is.tipRule`, C.ITEM_SEARCH.RULE_INSET in from each edge.
 local RULE = { token = "is.tipRule", inset = C.ITEM_SEARCH.RULE_INSET, texture = IST.RULE_TEXTURE }
+-- block:Header's opts, one table, `rule` refilled per paint (RULE, or false for no line and no spacer).
+-- `step` 0: tooltip.labelSize is a size, not a step, so the title is drawn at it after the header
+-- (paintHead). `rt`: the creature facts' tone, C.TONE's `muted`.
+local HEAD = { rule = RULE, step = 0, rt = C.TONE_TOKEN.muted }
+-- The header's own font role, in which the label's size is drawn (so one font object holds the title).
+local TITLE_FONT = TipBlock and TipBlock.HEADER.font
 -- The badge's frame and each crafting column hang by their right edge from the line's right text.
 local ON_RIGHT = { side = "right", point = "RIGHT" }
 
@@ -1176,10 +1197,10 @@ local row, oneRow = {}, {}
 oneRow[1] = row
 
 -- Write one line through the block (AppendRows: AddDoubleLine with a right side, else AddLine, each
--- in its tone); `text` and `right` in place of the line's own when given (the label's right side: the
--- badge's room). Answers the line's index, or nil when the tooltip's line count is not a plain number.
-local function addTo(tip, line, text, right)
-    row.left, row.right = text or line.text, right or line.right
+-- in its tone); `text` in place of the line's own when given (an icon's room before it). Answers the
+-- line's index, or nil when the tooltip's line count is not a plain number.
+local function addTo(tip, line, text)
+    row.left, row.right = text or line.text, line.right
     row.lr, row.lg, row.lb = sideRGB(line.role, line.tone)
     if row.right then
         row.rr, row.rg, row.rb = sideRGB(line.role, line.rightTone, "right")
@@ -1212,11 +1233,16 @@ local function drawRecord(tip, key)
     return rec
 end
 
--- Line `n`'s font string `fs` drawn in `role` at `size` (the block's LineFont), recorded on the paint's
--- record `rec` for IST.RepaintFonts. Recorded whether drawn or not: a string at its own size now is
--- left in its own font, and a later size write draws it in the role's.
+-- `fs` in `role`'s font at `size` (the block's LineFont): the label in the header's own font role.
+local function drawFont(tip, fs, role, size)
+    block:LineFont(tip, fs, role == "label" and TITLE_FONT or role, size)
+end
+
+-- Line `n`'s font string `fs` drawn in `role` at `size`, recorded on the paint's record `rec` for
+-- IST.RepaintFonts. Recorded whether drawn or not: a string at its own size now is left in its own
+-- font, and a later size write draws it in the role's.
 local function lineFont(tip, fs, role, size, rec)
-    block:LineFont(tip, fs, role, size)
+    drawFont(tip, fs, role, size)
     if rec and fs then
         local k = rec.n + 1
         rec.n, rec.fs[k], rec.role[k] = k, fs, role
@@ -1224,14 +1250,14 @@ local function lineFont(tip, fs, role, size, rec)
 end
 
 -- The line `n` just written on `tip` at its role's size (NS.ItemSearchTipFonts): the label's, a
--- heading's or the body's; its right font string too when it has a right side (the badge's room on
--- the label line). The separator's spacer keeps its font.
+-- heading's or the body's; its right font string too when it has a right side, but the label line's,
+-- which keeps the client's size (block:Header's rule).
 local function sizeLine(tip, line, p, n)
+    if not n then return end
     local role = F.Role(line)
-    if not (role and n) then return end
     local size = p.sizes[role]
     lineFont(tip, TipBlock.LeftLine(tip, n), role, size, p.rec)
-    if line.right or line.badge then lineFont(tip, TipBlock.RightLine(tip, n), role, size, p.rec) end
+    if line.right and not line.label then lineFont(tip, TipBlock.RightLine(tip, n), role, size, p.rec) end
 end
 
 --- Draw the block's lines again at their role's size setting now, on every tooltip that still shows the
@@ -1244,14 +1270,23 @@ function IST.RepaintFonts()
     local s = F.Sizes()
     for tip, rec in pairs(drewOn) do
         if block:Marked(tip, rec.key) then
-            for k = 1, rec.n do block:LineFont(tip, rec.fs[k], rec.role[k], s[rec.role[k]]) end
+            for k = 1, rec.n do drawFont(tip, rec.fs[k], rec.role[k], s[rec.role[k]]) end
         end
     end
 end
 
--- A rule line's separator, claimed (the pass keeps the first it got).
-local function claimRule(tip, p, n)
-    p.rule = block:Separator(tip, n, RULE) or p.rule
+-- The label line through the library's header (block:Header): the spacer with the separator on it when
+-- `line.rule` is on, then the title, its right side the badge's reserved room or the creature's facts.
+-- The badge hangs from the title's line and the title takes the label size. The header answers no line
+-- when the tooltip's count is not a plain number: the badge stays hidden and no font is drawn.
+local function paintHead(tip, line, p)
+    local badge, right = line.badge, line.right
+    p.bt = badge and badgeOf(tip) or nil
+    if p.bt then right = IST.Blank(fillBadge(p.bt, badge), badge.height) end
+    HEAD.rule = line.rule and RULE or false
+    local _, at = block:Header(tip, line.text, right, HEAD)
+    if p.bt then claimBadge(tip, p.bt, at) end
+    sizeLine(tip, line, p, at)
 end
 
 -- A crafting line's column, claimed when the tooltip has its columns.
@@ -1262,19 +1297,16 @@ local function claimCol(tip, line, p, n)
     claimColumn(tip, p.ct, p.k, n, line, p.sizes.body)
 end
 
--- One line onto `tip`: its text (a badge line with its pill's room reserved), drawn at its role's
--- size, and the separator, the badge, an item icon (IR-IS-T3) or a crafting column claimed for it.
--- `p` carries the pass's state: the badge `bt`, whether a rule was claimed `rule`, the columns `ct`,
+-- One line onto `tip`: the label line through the header (paintHead), any other its text drawn at its
+-- role's size, with an item icon (IR-IS-T3) or a crafting column claimed for it.
+-- `p` carries the pass's state: the badge `bt`, the columns `ct`,
 -- the columns claimed so far `k`, the item icons claimed `ik`, the item `key`, the sizes
 -- (NS.ItemSearchTipFonts.Sizes) and the tooltip's font record `rec` (IST.RepaintFonts'; its key nil
 -- for a paint with no item).
 local function paintLine(tip, line, p)
-    p.bt = line.badge and badgeOf(tip) or p.bt
+    if line.label then paintHead(tip, line, p); return end
     local n, roomSize
-    if line.badge and p.bt then
-        n = addTo(tip, line, nil, IST.Blank(fillBadge(p.bt, line.badge), line.badge.height))
-        claimBadge(tip, p.bt, n)
-    elseif line.icon or line.underIcon then
+    if line.icon or line.underIcon then
         -- a creature row's item icon (IR-IS-T3): the text after its room, the icon hung on the line; its
         -- sub-line (underIcon) takes the same room and no icon, so it starts under the name (FU-IS-GAP)
         local ISTI = NS.ItemSearchTipIcons
@@ -1294,7 +1326,6 @@ local function paintLine(tip, line, p)
     -- the room measured in the font the line now has, the line written again if it asks otherwise (FU-IS-GAP2)
     if roomSize and n then NS.ItemSearchTipIcons.Fit(tip, line, roomSize, TipBlock.LeftLine(tip, n)) end
     if line.underMark and n then NS.ItemSearchTipIcons.FitLead(tip, line, TipBlock.LeftLine(tip, n)) end
-    if line.rule then claimRule(tip, p, n) end
     if line.col then claimCol(tip, line, p, n) end
 end
 
@@ -1303,8 +1334,8 @@ local pass = {}
 -- The tooltips a block (an item's or a creature's) was painted on, for the item hover's timing line.
 local blockedTips = setmetatable({}, { __mode = "k" })
 
---- Write `lines` onto `tip`, each in its tone, the separator claimed for its spacer line (anchored,
---- so the client places it). `filling`: the client is filling the tooltip now (the post call), and
+--- Write `lines` onto `tip`, each in its tone, the label line through block:Header (its separator
+--- anchored, so the client places it). `filling`: the client is filling the tooltip now (the post call), and
 --- shows it itself once every post call has run (TooltipDataHandler); otherwise a shown tooltip is
 --- shown again, so it lays itself out around the new lines. The post call never shows it mid-fill:
 --- that resized the tooltip before later post calls added their lines (R4-DW-06). `key`: the item
@@ -1316,13 +1347,12 @@ local blockedTips = setmetatable({}, { __mode = "k" })
 function IST.Paint(tip, lines, filling, key)
     if not block then return end
     local p = pass
-    p.bt, p.rule, p.ct, p.k, p.ik, p.key, p.sizes = nil, false, nil, 0, 0, key, F.Sizes()
+    p.bt, p.ct, p.k, p.ik, p.key, p.sizes = nil, nil, 0, 0, key, F.Sizes()
     p.rec = drawRecord(tip, key)
     blockedTips[tip] = true
     for _, line in ipairs(lines) do paintLine(tip, line, p) end
     settleColumns(tip, p.k)
     NS.ItemSearchTipIcons.Settle(tip, p.ik)
-    if not p.rule then block:Separator(tip, nil) end
     if not p.bt and badges[tip] then badges[tip].frame:Hide() end
     if not filling and type(tip.IsShown) == "function" and tip:IsShown() and type(tip.Show) == "function" then
         tip:Show()
@@ -1361,6 +1391,9 @@ local firstItemBlock = true
 
 local function yes(b) return b and "yes" or "no" end
 
+-- How many tooltip lines IST.Paint writes for `lines`: the header's spacer is no line of the list.
+local function written(lines) return #lines + (lines[1].rule and 1 or 0) end
+
 -- Whether the options leave this tooltip alone: a comparison tooltip with comparison off, or no Shift
 -- held with Shift only on.
 local function optionsSkip(tip, o)
@@ -1393,7 +1426,7 @@ local function onTooltip(tip, data)
     if t then
         NS.Timing.Mark(t, "paint")
         NS.Timing.Done(t, ("recipes ready before the hover %s, gear snapshot taken here %s, lines=%d,"
-            .. " first block on this tooltip %s"):format(yes(ready), yes(NS.VerdictGearReads ~= reads), #lines,
+            .. " first block on this tooltip %s"):format(yes(ready), yes(NS.VerdictGearReads ~= reads), written(lines),
             yes(firstOnTip)))
         if firstItemBlock then NS.Timing.TraceFrames("first item block") end
     end
