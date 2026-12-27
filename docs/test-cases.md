@@ -419,10 +419,10 @@ Total.
 - npc tip roles: a note and the hint draw one point under the body size, at the role's step (IR-IS-T5)
 - npc tip rules: no rule between the sections, only the separator above the label; the switch takes it (FU-IS-HEADGAP3)
 - npc tip gap: every section heading is followed by a gap line in the gap size, then its rows (FU-IS-HEADGAP)
-- npc tip gap: no stray gap: a heading with nothing under it, a section switched off, every section off (FU-IS-HEADGAP)
+- npc tip gap: no stray gap: a worth of money alone, a section switched off, every section off (FU-IS-HEADGAP)
 - npc tip gap: painted at TIP_HEAD_GAP points, kept by a size repaint; the hung icons stay on their rows (FU-IS-HEADGAP)
 - npc tip gap: every section heading has one small gap line above it as well as below, separator on or off (FU-IS-HEADGAP2, FU-IS-HEADGAP3)
-- npc tip gap: no stray gap above: a lone heading closes on itself, a switched-off section leaves none (FU-IS-HEADGAP2)
+- npc tip gap: no stray gap above: a lone section closes on its last row, a switched-off section leaves none (FU-IS-HEADGAP2)
 - npc tip gap: the gap above Top drops is drawn at TIP_HEAD_GAP, no rule on it, never a full blank line (FU-IS-HEADGAP2, FU-IS-HEADGAP3)
 - npc tip gap: a creature heading's spacing is the item block's: the same gap lines, roles and sizes around it (FU-IS-HEADGAP3)
 - npc tip settings: the Separator line row names the line above the block alone (FU-IS-HEADGAP3)
@@ -900,8 +900,9 @@ Total.
 - fade: the debug console follows the Window tab
 - fade: test mode opens the window through the fader, and its end fades out the window it opened with nothing canned on it
 
-### test_item_search_head_icons.lua (6)
+### test_item_search_head_icons.lua (7)
 
+- head icons: off by default: a bare heading in both blocks and the window; the switch brings them back at once, picks kept
 - head icons: every section ships an icon, drawn cropped at the text's height in front of its tooltip heading
 - head icons: a pick shows on the next tooltip and the window header; the shipped icon is stored as none
 - head icons: a glyph keeps its color, drawn whole and tinted; a reset drops both
@@ -1265,7 +1266,7 @@ Total.
 | test_item_search_fold.lua | 10 |
 | test_item_search_grip_lock.lua | 8 |
 | test_item_search_fade.lua | 7 |
-| test_item_search_head_icons.lua | 6 |
+| test_item_search_head_icons.lua | 7 |
 | test_item_search_panel.lua | 17 |
 | test_item_search_round7.lua | 5 |
 | test_item_search_settings.lua | 28 |
@@ -1292,4 +1293,4 @@ Total.
 | test_toc_paths.lua | 2 |
 | test_foreverdb_loads.lua | 3 |
 | Skipped | 1 |
-| **Total** | **986** |
+| **Total** | **987** |

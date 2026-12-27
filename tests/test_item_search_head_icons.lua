@@ -1,5 +1,6 @@
 -- tests/test_item_search_head_icons.lua — each section heading's icon (IS-7, ItemSearch#7;
--- modules/ItemSearchHeadIcons.lua): the shipped icon in front of every tooltip heading and the
+-- modules/ItemSearchHeadIcons.lua), off until Show section icons is on (`tooltip.sectionIcons`, the
+-- owner 2026-12-27; `enabled()` turns it on unless told not to): the shipped icon in front of every tooltip heading and the
 -- window's section header, the player's pick and a glyph's color stored whole (`tooltip.icons`,
 -- `tooltip.iconColors`), a pick equal to the shipped icon stored as none, a color kept only with a
 -- glyph, the rows' checks, the Section icons rows (one LibKa0s O.IconChooser per section) and the
@@ -13,7 +14,7 @@ local FDB = dofile("tests/_kit/mock_foreverdb.lua")
 local TDP = dofile("tests/mock_tooltip_data.lua")
 local IDS = FDB.IDS
 
-local function enabled()
+local function enabled(off)
     local tdp
     local NS, _, m = T.enableAddon{ mock = function(mm)
         FDB.install(mm, { preset = "present" })
@@ -21,6 +22,7 @@ local function enabled()
         mm.GetCoinTextureString = function(copper) return ("%dc"):format(copper) end
     end }
     NS.db.profile.tooltip.badge = false
+    if not off then NS.db.profile.tooltip.sectionIcons = true end
     m.fireEvent("PLAYER_ENTERING_WORLD", true, false)
     NS.ForeverDB.Available()   -- ForeverDB loaded (the scheduler loads it; a lookup loads in the harness)
     return NS, m, tdp
@@ -38,6 +40,37 @@ end
 -- A game icon through LibKa0s-Widgets-1.0's IconText: the library's ICON_CROP (0.08) a side on a 100 grid
 -- (skinning-§11, IR-IS-ADOPT); a hand-written 4 of 64 (0.0625) before.
 local GAME = "|T%s:0:0:0:0:100:100:8:92:8:92|t"
+
+test("head icons: off by default: a bare heading in both blocks and the window; the switch brings them back at once, picks kept", function()
+    local NS, _, tdp = enabled(true)
+    local HI, W = NS.ItemSearchHeadIcons, NS.ItemSearchWindow
+    local pick = "Interface\\Icons\\INV_Misc_Gem_01"
+    assertFalse(NS.GetSetting("tooltip.sectionIcons"), "off by default")
+    assertTrue(HI.Set("drops", pick))
+    local tip = tdp.tooltip("GameTooltip")
+    local function bare(words)
+        for _, line in ipairs(tip.__lines) do
+            if line.text == words then return true end
+        end
+        return false
+    end
+    tdp.show(tip, IDS.blade)
+    -- red under: a heading that still carries its icon, shipped or picked
+    assertTrue(bare("Drops from") and bare("Sold by"), "the item block's headings are words alone")
+    for _, l in ipairs(NS.NPCSearchTip.Lines({ drops = { { id = IDS.ore, name = "Invented Ore", chance = 0.5 } } },
+        NS.ItemSearchTip.Options(), NS.NPCSearchTip.Options(), nil, {})) do
+        if l.heading then assertEqual(l.text, "Top drops", "the creature block's too") end
+    end
+    W.ShowItem(IDS.blade)
+    assertEqual(W.Frame().section.title:GetText(), "Drops from", "the window's section header too")
+    assertTrue(NS.SetByPath("tooltip.sectionIcons", true))
+    -- red under: a switch the window follows only on its next show
+    assertEqual(W.Frame().section.title:GetText(), GAME:format(pick) .. " Drops from", "the window follows at once")
+    tdp.hide(tip); tdp.show(tip, IDS.blade)
+    -- red under: the lines cache keeping the bare heading (the switch not in its key)
+    assertEqual(headingOf(tip, "Drops from"), GAME:format(pick) .. " Drops from", "the pick was kept")
+    assertEqual(headingOf(tip, "Sold by"), GAME:format(HI.DEFAULTS.vendors) .. " Sold by")
+end)
 
 test("head icons: every section ships an icon, drawn cropped at the text's height in front of its tooltip heading", function()
     local NS, _, tdp = enabled()

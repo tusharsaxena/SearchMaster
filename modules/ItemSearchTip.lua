@@ -622,14 +622,15 @@ local function above(out)
     gap(out)
 end
 
--- A section's heading (Drops from, Crafting, ...): the gap above it, its icon (the player's pick or
--- the shipped one, NS.ItemSearchHeadIcons; IS-7), then the text, unbulleted, in the library's heading
+-- A section's heading (Drops from, Crafting, ...): the gap above it, its icon while Show section icons
+-- is on (the player's pick or the shipped one, NS.ItemSearchHeadIcons; IS-7), then the text, unbulleted, in the library's heading
 -- role (gtip.title, IR-IS-T5), drawn at the heading size (IST.Paint, NS.ItemSearchTipFonts), then the
 -- gap under it. Every caller writes a row after it, so the block never ends on a gap. Answers the
 -- heading's line (out[#out] is the gap).
 local function heading(out, text, key, o)
     above(out)
-    add(out, NS.ItemSearchHeadIcons.Title(key, text, o.icons, o.iconColors), nil, nil, nil, "heading")
+    if o.sectionIcons then text = NS.ItemSearchHeadIcons.Title(key, text, o.icons, o.iconColors) end
+    add(out, text, nil, nil, nil, "heading")
     local line = out[#out]
     line.heading = true
     gap(out)
@@ -896,7 +897,7 @@ end
 
 -- The line helpers the creature block (modules/NPCSearchTip.lua, ItemSearch#10) writes with, so both
 -- blocks share one bullet, heading, cap and "and N more" (and their memos, emptied on a skin switch).
-IST.Parts = { rgb = rgb, colored = colored, bullet = bullet, indent = INDENT, add = add, heading = heading, gap = gap, above = above,
+IST.Parts = { rgb = rgb, colored = colored, bullet = bullet, indent = INDENT, add = add, heading = heading,
     more = more, hint = hint, capped = capped, verdictLook = VERDICT_LOOK, unknownRate = UNKNOWN_RATE }
 
 local SECTION = { drops = dropsLines, gathered = gatheredLines, vendors = vendorLines, quests = questLines, crafting = craftingLines,
@@ -1007,7 +1008,7 @@ local opts = {}
 
 --- The tooltip block's settings, read now (spec §4.7; every key under tooltip):
 --- `{ enabled, shiftOnly, header, hint, comparison, hideCompleted, craftSkill, badge, reasons, rows,
---- mine, hideOtherFaction, craftChar, sections, order, icons, iconColors, test }` (`mine`: myProfessionsOnly, feedback spec
+--- mine, hideOtherFaction, craftChar, sections, order, sectionIcons, icons, iconColors, test }` (`mine`: myProfessionsOnly, feedback spec
 --- §4; `hideOtherFaction`: hideOtherFaction, R4-DW-08; `craftSkill`: round 3 §4.2;
 --- `badge` and `reasons`: round 3 §4.5; `craftChar`: IST.CraftChar at the body text size, read now,
 --- R5-REV; `test`:
@@ -1027,6 +1028,7 @@ function IST.Options()
     o.craftChar = IST.CraftChar(F.Sizes().body)
     o.sections, o.order = sectionsOf(setting("sections")), orderOf(setting("order"))
     -- The headings' icon picks (IS-7): the stored tables themselves, so the lines cache sees a write.
+    o.sectionIcons = setting("sectionIcons", false) == true
     o.icons, o.iconColors = setting("icons"), setting("iconColors")
     o.test = NS.IsTestMode ~= nil and NS.IsTestMode() == true
     return o

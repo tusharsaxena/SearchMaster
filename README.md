@@ -5,7 +5,7 @@
 <br>
 ![License](https://img.shields.io/badge/License-MIT-orange)
 ![Standard](https://img.shields.io/badge/Ka0s-WoW_Addon_Standard-yellow)
-![Tests](https://img.shields.io/badge/Tests-986%2F986_passing-green)
+![Tests](https://img.shields.io/badge/Tests-987%2F987_passing-green)
 
 ![Search Master: Every item and creature, where it comes from and what it's worth](https://media.forgecdn.net/attachments/2505/16/searchmaster-showcase-webp.webp)
 
@@ -112,7 +112,7 @@ Creatures get the same treatment. Hover one and its tooltip gains a **Search Mas
 level, rank and spawn count, the quests in your log first (each with your progress on what this
 creature gives, such as "3/10 Okra (48%)" with its drop chance), its other quests, its top drops with
 their badges (a drop one of your quests needs comes first), the recipes, pets, mounts and toys you
-still lack from it, what a kill is worth on average, and what it sells, trains or skins into. Press
+still lack from it, what a kill is worth on average at the vendor and at auction, and what it sells, trains or skins into. Press
 the Search Master key over a creature, or type `/sm npc` and a name or id, and the window opens on it
 with Drops, Quests, Where, Related, Sells, Trains and Skinned into tabs and a Nearest spawn button
 that sets a waypoint. Settings → Creatures turns the block or any of its sections off, or shows it
@@ -151,9 +151,10 @@ mark the samples. Type `/sm test` again, or enter combat, to turn it off.
 
 `/sm skin` opens the skin picker, which also appears the first time you log in and shows the window in
 test mode while it's up, so you can see each skin on it. **Apply** saves your pick; close the picker
-without it and your old skin stays. Each section heading in the tooltip and the window carries a small
-icon. Pick your own on Settings → Items → Contents → Section icons (a game icon, a raid marker or a
-glyph in any color), or press Reset icon to put the original back.
+without it and your old skin stays. Section headings in the tooltips and the window are plain words by
+default. To put a small icon in front of each, turn on Show section icons on Settings → Items →
+Contents → Section icons. Pick your own there too (a game icon, a raid marker or a glyph in any color),
+or press Reset icon to put the original back.
 
 Everything else is on the addon's page under Settings → AddOns, which `/sm` on its own (or `/sm config`) opens, and `/sm
 help` (or `/searchmaster help`) lists every command.

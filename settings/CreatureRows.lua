@@ -51,7 +51,7 @@ local SECTIONS = {
     { key = "stillNeed", label = L["Still need (recipes and collectibles)"],
       tip = L["The drops you would collect: a recipe for one of your professions you do not know, a companion pet, mount or toy you lack; world-drop recipes only while Include world-drop recipes in Still need is on."] },
     { key = "worth", label = L["Worth per kill"],
-      tip = L["What a kill brings on average: each drop's chance times its vendor price, or its auction price after the cut and deposit when the Keep or Sell comparison says Auction, plus the money it drops."] },
+      tip = L["What a kill brings on average, the money it drops included. Vendor worth: each drop's chance times its vendor price. Auction worth: the same, with every drop the Keep or Sell comparison says to auction at its auction price after the cut and deposit; a dash when no drop has an auction price."] },
     { key = "vendor", label = L["Vendor stock"],
       tip = L["What a vendor sells, the best three for you first (a recipe you lack, a reagent your recipes use, food, drink and ammunition for your level), with the price and limited stock marked."] },
     { key = "trainer", label = L["Trainer spells"],

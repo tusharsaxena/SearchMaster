@@ -69,6 +69,7 @@ test("npc model: worth per kill keeps the vendor-only sum and says when a drop c
     assertFalse(NPC.AtAuction({ perKill = 12, chance = 0.6, sell = 8 }), "no net compared")
     assertFalse(NPC.AtAuction({ chance = 0.6, sell = 8, auction = 20 }), "not counted")
     assertNil(NPC.Worth(nil, nil).best)
+    assertNil(NPC.Worth({ { perKill = 4.8, chance = 0.6, sell = 8 } }, nil).priced, "no price compared")
 end)
 
 -- ── the static half on the kit's fake ───────────────────────────────────────────────────────
@@ -151,6 +152,8 @@ test("npc model: a drop counts at its auction net only when the verdict's rule s
     s = NS.NPCSearch.StaticFacts(IDS.stalker, ctx)
     assertEqual(s.drops[2].auction, 20 * 0.95 - 100); assertFalse(NS.NPCSearch.AtAuction(s.drops[2]))
     assertEqual(s.drops[2].perKill, 0.6 * 8); assertNil(s.worth.best); assertEqual(s.worth.drops, 5)
+    -- red under: a price known and beaten told apart from none by nothing (the tooltip's Auction worth)
+    assertTrue(s.worth.priced, "a price was compared")
     -- a bound drop (bind on pickup): the vendor's whatever the price, and no net compared
     ctx.auctionFacts = factsOf({ [IDS.tonic] = 2000 }, { [IDS.tonic] = 1 })
     s = NS.NPCSearch.StaticFacts(IDS.stalker, ctx)

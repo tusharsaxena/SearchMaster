@@ -20,8 +20,8 @@ local _, NS = ...
 --     in, skill, trade skill, level, recipe, spell learned and collectible event moves it, and those are what the live
 --     half reads: the quest states, the ranks, the known spells, the collection), the skin's looks
 --     (IST.LooksGeneration), the key hint's text and the player's level;
---   * every option the lines read: the item block's (header, hint, hideCompleted, badge, rows, icons,
---     iconColors, test) and the creature block's (order, hideGray, otherFaction, groupRepeat, worldDrops,
+--   * every option the lines read: the item block's (header, hint, hideCompleted, badge, rows,
+--     sectionIcons, icons, iconColors, test) and the creature block's (order, hideGray, otherFaction, groupRepeat, worldDrops,
 --     the sections' order, FU-IS-SECTLIST: NT.Options answers the same table while it is unchanged, and
 --     each section's switch; hideCommon and the questHide and questShow sets, ItemSearch#15: each the
 --     same set while its stored list is unchanged; stillNeedWorld, ItemSearch#16).
@@ -35,7 +35,8 @@ local Compat = NS.Compat
 
 local cache = setmetatable({}, { __mode = "k" })   -- tooltip -> { last, by = { [npcID] = entry }, order }
 
-local OPTIONS = { "header", "hint", "hideCompleted", "badge", "rows", "icons", "iconColors", "test" }
+local OPTIONS = { "header", "hint", "hideCompleted", "badge", "rows", "sectionIcons", "icons", "iconColors",
+    "test" }
 local CREATURE = { "order", "hideGray", "otherFaction", "groupRepeat", "worldDrops", "sectionOrder", "hideCommon",
     "questHide", "questShow", "stillNeedWorld" }
 

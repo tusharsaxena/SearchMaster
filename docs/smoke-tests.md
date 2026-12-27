@@ -13,8 +13,8 @@ free number in its theme, and a retired number is never reused.
 | INSTALL-1..3 | Install | Load on Forever, absent on Retail, the first-run skin picker |
 | SLASH-1..2 | Slash | `/sm` and `/searchmaster`, help, the bare command |
 | WINDOW-1..25 | Window | Toggle, drag and lock, test mode, the key binding, the title-bar marks' tooltips, the lock mark's face, test mode's badge words, test mode's tabs and kinds, test mode never naming the player, the fold to the title bar, the folded window's test-mode word, test mode's unknown-quest item, completed quest and six-section item, the window's fade in and out, its reversal, 0 s and the fade off, the folded marker on the library fold, the locked window's hidden grip, test mode through the fade, test mode expanding a folded locked window |
-| IS-1..73 | Item Search | The tooltip block and badge, the Search Master key, the window's search, tabs, pins, bars and verdict panel, ForeverDB and ForeverDB_Full, recorded prices, Auctionator, the profession window, the gathering nodes, the Keep or Sell page; the shared waypoint list and Chat only, the withdrawn load and a failed Full, the pooled section order list, kept settings bodies, the 0.08 icon crop; a Skyborne character's race-limited quests (FU-IS-RACEBIT) |
-| NS-TIP-1..34 | NPC Search tooltip | The creature block on unit tooltips (ItemSearch#10): its label facts and sections, the in-log quests and drops, the badge glyphs, the first-hover load and index build, the gates and modifier, never on players or pets, the refill, combat and the stand-down; the game's quest marks (R1): ready to turn in, too low, completed; the verbs and progress (R2, R3); item icons (R4), their edge neutral and the name in its quality color (FU-IS-EDGE); worth per kill at the vendor price or the auction net the verdict picks (R5, C4); a gap after each item icon (F1), measured (FU-IS-GAP2); no dot before Quests or Worth per kill rows (FU-IS-NODOT) nor any "and N more" (FU-IS-MOREBULLET); the same small gap above and below every section heading (FU-IS-HEADGAP, FU-IS-HEADGAP2); the creature block spaced like the item block, no line between its sections (FU-IS-HEADGAP3); no stutter on the first tooltips (FU-IS-STUT1); a Skyborne character's race-limited quests (FU-IS-RACEBIT); the shared Ka0s header on both blocks (LibKa0s v1.146.0) |
+| IS-1..74 | Item Search | The tooltip block and badge, the Search Master key, the window's search, tabs, pins, bars and verdict panel, ForeverDB and ForeverDB_Full, recorded prices, Auctionator, the profession window, the gathering nodes, the Keep or Sell page; the shared waypoint list and Chat only, the withdrawn load and a failed Full, the pooled section order list, kept settings bodies, the 0.08 icon crop; a Skyborne character's race-limited quests (FU-IS-RACEBIT) |
+| NS-TIP-1..35 | NPC Search tooltip | The creature block on unit tooltips (ItemSearch#10): its label facts and sections, the in-log quests and drops, the badge glyphs, the first-hover load and index build, the gates and modifier, never on players or pets, the refill, combat and the stand-down; the game's quest marks (R1): ready to turn in, too low, completed; the verbs and progress (R2, R3); item icons (R4), their edge neutral and the name in its quality color (FU-IS-EDGE); worth per kill at the vendor price or the auction net the verdict picks (R5, C4); a gap after each item icon (F1), measured (FU-IS-GAP2); no dot before Quests or Worth per kill rows (FU-IS-NODOT) nor any "and N more" (FU-IS-MOREBULLET); the same small gap above and below every section heading (FU-IS-HEADGAP, FU-IS-HEADGAP2); the creature block spaced like the item block, no line between its sections (FU-IS-HEADGAP3); no stutter on the first tooltips (FU-IS-STUT1); a Skyborne character's race-limited quests (FU-IS-RACEBIT); the shared Ka0s header on both blocks (LibKa0s v1.146.0) |
 | NS-WIN-1..27 | NPC Search window | The window as one browser (ItemSearch#10): the grouped search (Items, Creatures, Quests), the group folds and sorts, the creature and quest panes, back and forward, the cross-links from an item's creature sources, the Search Master key over a creature; the creature's header (con color, worth, Nearest spawn) and its tabs, their sorts and filters, the Drops tab's columns and its Value hover (R8), the one column grammar of every creature and quest tab (R9), the quest view, row clicks through the history; the worth and per kill at the vendor price or the auction net the verdict picks (R5, C4); the worth kept in view at the 900 px minimum, the Drops Item header's words, a search the index finished while the window was closed (IR-IS-REV) |
 | NS-SET-1..9 | NPC Search settings and slash | The Creatures page (ItemSearch#10): its tabs and rows, the switches, Show it and dimming, the top drops order and the sections, the quest switches, what the search finds, the Drops table's start order, `/sm npc`; the Sections drag list with a checkbox a row and its order (FU-IS-SECTLIST) |
 | NS-TM-1..7 | NPC Search test mode | Test mode's canned creatures and quests (ItemSearch#10): the canned groups, the creature sample tooltip, every state, the quest view, the sample's end, the common turn-ins, Still need |
@@ -453,8 +453,9 @@ free number in its theme, and a retired number is never reused.
   Settings → Item Search → Contents → Sections shown lists six switches (no "Reward from / starts
   quest") and Section order six rows. A profile that had the old switch on keeps Quests on after the
   update; Defaults puts the six back in their order. No Lua error on login. Result: pass (owner-marked 2026-12-16)
-- **IS-46. Every section heading carries its shipped icon (IS-7, ItemSearch#7).** With the
-  defaults, hover an item with several sections (Thorium Bar, Linen Cloth) → each heading starts with
+- **IS-46. Every section heading carries its shipped icon (IS-7, ItemSearch#7).** With Show section
+  icons on (off by default since 2026-12-27, IS-74; IS-47 and IS-48 need it on too), hover an item with
+  several sections (Thorium Bar, Linen Cloth) → each heading starts with
   a small game icon at the heading's own height, its border cropped: Drops from a skull, Gathered from
   the herbalism flower, Sold by a coin, Quests a note, Crafting the blacksmith's hammer, Skinned from a
   wolf pelt. Show the item in the window → the section header above the table carries the same icon
@@ -645,6 +646,13 @@ free number in its theme, and a retired number is never reused.
   character with Westfall Stew in the log, hover Okra (in your bags, or by `/sm` search) → Westfall Stew is
   listed under Quests, marked in your log. Failure: Westfall Stew missing from the item tooltip, or a Lua
   error. Result: owner reported pass (2026-12-25)
+- **IS-74. Section icons off by default (IS-7).** On a profile that never touched it, hover an item with
+  several sections, then a creature, and open the window → every section heading is words alone, no
+  icon, on both tooltips and above the window's table. Settings → Items → Contents → Section icons → tick
+  Show section icons → the window's header gains its icon at once and the next tooltips carry theirs.
+  Pick another icon for Drops from, untick → the icons go; tick again → your pick is back. Failure: an
+  icon while it is off, a pick lost, or a Lua error.
+  Result:
 
 ## NPC Search tooltip
 
@@ -655,8 +663,8 @@ creature a quest in your log names.
 - **NS-TIP-1. The block on a creature (ItemSearch#10).** `/reload`, then hover a hostile creature that
   drops things → under the game's lines a separator and the "Item Search" label with "Level a-b ·
   <rank> · N spawns" on its right, then the sections that have rows, in this order: Quests, Top
-  drops (with "by chance" on its heading's right), Still need, Worth per kill (copper total, then "in
-  drops" and "money (average)"), Sells N, Trains N, Skinned into (the skill it needs on the right, red
+  drops (with "by chance" on its heading's right), Still need, Worth per kill (Vendor worth and
+  Auction worth since 2026-12-27, NS-TIP-35), Sells N, Trains N, Skinned into (the skill it needs on the right, red
   above your Skinning), then the key hint. Each section at most 3 rows and "and N more". Failure: a
   section out of order, more than 3 rows, a raw `%s`/`%d`, or a Lua error. Result: owner reported pass (2026-12-25)
 - **NS-TIP-2. Quests in your log (orange).** With a quest in your log that needs a kill or a drop of
@@ -759,17 +767,17 @@ creature a quest in your log names.
 - **NS-TIP-20. Worth per kill matches the Keep or Sell verdict (IR-IS-T4, R5, FU-IS-WORTH, C4).** With
   Auctionator loaded, Compare with Auctionator prices on (Keep or Sell → Prices) and a scan done, hover
   a creature whose drops include a tradeable item that sells on the auction house for well over a
-  vendor's price (e.g. a cloth or a potion) → Worth per kill is higher than with Auctionator disabled,
-  and its sub-line reads "in drops (with auction)". Open that drop in the window → its Verdict badge
+  vendor's price (e.g. a cloth or a potion) → Worth per kill's Auction worth is higher than its
+  Vendor worth. Open that drop in the window → its Verdict badge
   says Auction (when its verdict is a sale), and its Value hover's Auction line reads "~<net>", the same
   figure as the badge's "Auction: ~<net>" line (the price after the 5% cut and the deposit, not
   Auctionator's raw price). Turn Compare with Auctionator prices off and hover the creature again → the
-  plain vendor figure and "in drops", at once, with no /reload; turn it back on → the auction figure
-  returns. Hover a creature whose drops are bound, unpriced, cheap (under about 1s, where the deposit
-  eats the price) or only a little over the vendor price (short of the margin) → plain "in drops".
+  Auction worth reads "–" at once, with no /reload, and Vendor worth stays; turn it back on → the auction
+  figure returns. Hover a creature whose drops are priced but cheap (under about 1s, where the deposit eats
+  the price) or only a little over the vendor price (short of the margin) → both figures the same.
   Failure: the same figure with the switch on and off over an auction-priced drop, a drop counted at
-  Auction its badge calls Vendor, a Value hover showing the raw price, or the "with auction" words with
-  no auction net counted. Result: owner reported pass (2026-12-25)
+  Auction its badge calls Vendor, a Value hover showing the raw price, or an
+  Auction worth under the Vendor worth. Result:
 - **NS-TIP-21. The worth follows a new scan or a new rule (IR-IS-T4, R5, FU-IS-WORTH).** Hover a
   creature from NS-TIP-20 and note its Worth per kill; open the auction house, run Auctionator's full or
   item scan so a drop's price moves, close the house, and hover the creature again → the figure follows
@@ -783,7 +791,7 @@ creature a quest in your log names.
   with quests, drops, Worth per kill and a vendor or skins section → each section heading is in the
   tooltip title's gold (`gtip.title`; the role wins, so it is brighter than the "Item Search" label's
   muted gold, which stays as it was); a row's label is in the body color and its value (a chance, a
-  price) in the value color; Worth's "in drops" and "money (average)" lines are a softer gray; "and N
+  price) in the value color; Worth's two rows are drawn as any row (2026-12-27); "and N
   more" is one point smaller in the footer gray; the key hint is one point smaller, the key in the
   emphasis yellow and the rest muted. The meaning colors are unchanged: a quest in your log orange,
   "turn in" and finished objectives green, a too-high Skinning need red, a quest's level color, item
@@ -835,8 +843,8 @@ creature a quest in your log names.
   about 3 px before its first row, the same under each heading in both tooltips; each Top drops and
   Still need icon sits beside its own item row (never beside a heading or in a gap); the tooltip is no
   wider than before. With EllesmereUI's tooltip skin on, hover again → the gaps stay small. Move the
-  body text size to 13 → the rows grow, the gaps stay the same. A Worth per kill with no parts under it
-  has no gap. Failure: a full blank line under a heading (the gap's 1-point font refused), no gap, an
+  body text size to 13 → the rows grow, the gaps stay the same. Failure: a full blank line under a
+  heading (the gap's 1-point font refused), no gap, an
   icon a line off its row, or the gaps growing with the text size.
   Result: pass (the owner, 2026-12-23: "tooltips look great now")
 
@@ -893,6 +901,14 @@ creature a quest in your log names.
   title and what sits on its right stay. Switch to another skin and back → the title follows. Failure: a
   dull gold title, two lines or two blank lines, a badge off its line, a size change that waits for the
   next hover, or a Lua error.
+  Result:
+- **NS-TIP-35. Worth per kill is a section with two rows.** With Auctionator loaded and a scan done,
+  hover a creature that drops coins and a tradeable item → "Worth per kill" is a heading like the others,
+  with no figure on its right and the same small gaps around it; under it "Vendor worth" and "Auction
+  worth", each with its amount on the right in the same colors as the other rows. Auction worth is never
+  under Vendor worth, and equals the window's Worth per kill for that creature. Disable Auctionator,
+  `/reload` and hover again → Auction worth reads a dim "–", Vendor worth is unchanged. Failure: a total on
+  the heading, a missing row, "in drops" or "money (average)", or a Lua error.
   Result:
 
 ## NPC Search window
@@ -1816,6 +1832,7 @@ window titled "Wowhead Link" (a line, a one-line box holding the address, a Clos
 
 | ID | Origin | Why it is owed |
 |---|---|---|
+| NS-TIP-35, NS-TIP-20, IS-74 | The owner, 2026-12-27: Worth per kill a section with Vendor worth and Auction worth; section heading icons off by default behind Show section icons | NS-TIP-20 was reworded for the two rows (its 2026-12-25 pass cleared); NS-TIP-35 and IS-74 are new and not yet run in the client |
 | NS-TIP-34 | The shared tooltip header (the owner, 2026-12-27; LibKa0s v1.146.0's `block:Header`): the item and the creature block open as Loot History's Holdings does | the title gold, the facts at the game's size, the badge on the new title line and the live size change are not yet run in the client |
 | NS-TM-2, NS-TM-6, NS-TM-7, WH-10 | TS-1 to TS-6, the test-sim re-look of 2026-12-26 (docs/test-sim/2026-12-26): In your log's objective sub-lines and a ready quest, the common turn-ins, Still need and no Wowhead link on test mode's canned creatures and quests | NS-TM-2 was rewritten for In your log (its 2026-12-25 pass cleared); NS-TM-6, NS-TM-7 and WH-10 are new and not yet run in the client |
 | NS-SN-7 .. NS-SN-9 | IS-TOY-2, toys in Still need (the owner, 2026-12-24: "Add toys"; Ka0sAddonsCommonTasks docs/2026-12-24-IS_TOYS, ItemSearch-only re-vendor of LibKa0s v1.141.0, the verdict engine decides) | a toy you lack listed, one you have left out, and whether `C_ToyBox.GetToyInfo` answers on WoW Forever at all are not yet run in the client |

@@ -55,9 +55,10 @@ local _, NS = ...
 --     creatures drop it) only with creatures.stillNeedWorld on (IS16-2), within the same scan of at most
 --     C.ITEM_SEARCH.STILL_NEED_SCAN candidates; an uncached one it judged is asked of the client and the
 --     tooltip refreshed when it arrives (THE REFRESH, IS16-3);
---   * Worth per kill: drops (chance x the vendor price, or the auction net when the verdict's rule
---     says Auction, FU-IS-WORTH) plus money's
---     average, with the two parts under it;
+--   * Worth per kill (the owner, 2026-12-27: a section with two rows): Vendor worth, every drop at chance
+--     x its vendor price, and Auction worth, the same with each drop the verdict's rule says Auction for
+--     at its auction net (FU-IS-WORTH), so never under the first; "–" when no drop has an auction price.
+--     Each has the money's average in it;
 --   * Sells N: the vendor's stock, best for you first, its price, limited stock marked;
 --   * Trains N: how many you can learn now and the next one;
 --   * Skinned into: what it skins into, with the skill it needs on the heading's right (red above
@@ -67,7 +68,7 @@ local _, NS = ...
 --
 -- THE ROLES AND RULES (IR-IS-T5, LibKa0s#142, spec §2.5). Every line names a LibKa0s-TooltipBlock-1.0
 -- line role: a section heading `heading`, a quest, drop, vendor, trainer or skin row `row`, the line
--- under a row ("for <quest>", Worth's two parts) `subrow`, "and N more" `note`, the key hint
+-- under a row ("for <quest>") `subrow`, "and N more" `note`, the key hint
 -- `hint-action` with the key in `hint-key`. A side with no tone takes its role's color (IST.Paint);
 -- a meaning keeps its own tone and wins (in your log orange, done green, too low red, a quest's level
 -- color, a dim qualifier, an item's quality color in its name). The label line is the header's,
@@ -75,8 +76,8 @@ local _, NS = ...
 -- under the body (NS.ItemSearchTipFonts). The Separator line setting draws the separator above the
 -- label alone, as on the item block: no rule lies between the sections (FU-IS-HEADGAP3, the owner
 -- 2026-12-23: "make npc tooltips also like item tooltips"; IR-IS-T5's rules are gone). Under every
--- heading with rows a gap line (P.gap, C.ITEM_SEARCH.TIP_HEAD_GAP points; FU-IS-HEADGAP), and above
--- every heading the same gap line (P.above; FU-IS-HEADGAP2): the item block's spacing exactly.
+-- heading with rows a gap line (P.heading's, C.ITEM_SEARCH.TIP_HEAD_GAP points; FU-IS-HEADGAP), and above
+-- every heading the same gap line (FU-IS-HEADGAP2): the item block's spacing exactly.
 --
 -- THE LINES ARE KEPT per tooltip (NS.NPCSearchTipCache, modules/NPCSearchTipCache.lua), so a refill
 -- of a held creature paints the kept lines without NPC.Live or NT.Lines.
@@ -124,6 +125,9 @@ local RELATION = { kill = L["kill"], drop = L["loot"], gives = L["starts"], ends
 local RELATION_HERE = { kill = L["kill"], drop = L["loot"], gives = L["starts here"], ends = L["ends here"] }
 local ORDER_WORD = { chance = L["by chance"], quality = L["by quality"], value = L["by value"],
     quests = L["quests first"] }
+
+-- No auction price for any drop (Worth per kill), as the window's cells write a missing value.
+local DASH = "–"
 
 -- ── small parts ─────────────────────────────────────────────────────────────────────────────
 
@@ -369,19 +373,15 @@ local function stillNeedLines(f, o, _, out)
     P.more(out, rest)   -- no dot, as Quests' (FU-IS-MOREBULLET)
 end
 
-local function worthLines(f, _o, _, out)
+local function worthLines(f, o, _, out)
     local w = f.worth
     if type(w) ~= "table" or (w.total or 0) <= 0 then return end
-    P.above(out)   -- the gap above, as every heading's (FU-IS-HEADGAP2)
-    add(out, L["Worth per kill"], nil, Compat.CoinText(w.total), nil, "heading")
-    out[#out].heading = true
-    if (w.drops or 0) > 0 and (w.money or 0) > 0 then
-        P.gap(out)   -- the gap under a heading with lines under it (FU-IS-HEADGAP); none under a lone total
-        -- an auction net counted for a drop (FU-IS-WORTH): the sum takes auction prices in, and says so
-        local word = w.best and L["in drops (with auction)"] or L["in drops"]
-        add(out, P.indent .. word, nil, Compat.CoinText(w.drops), nil, "subrow")
-        add(out, P.indent .. L["money (average)"], nil, Compat.CoinText(w.money), nil, "subrow")
-    end
+    heading(out, L["Worth per kill"], "worth", o)
+    -- the counted drops at the vendor's price alone (`vendor` only when an auction net was counted)
+    local vendor = (w.vendor or w.drops or 0) + (w.money or 0)
+    add(out, P.indent .. L["Vendor worth"], nil, Compat.CoinText(vendor))
+    add(out, P.indent .. L["Auction worth"], nil, w.priced and Compat.CoinText(w.total) or DASH,
+        not w.priced and "muted" or nil)
 end
 
 local function vendorRight(v)

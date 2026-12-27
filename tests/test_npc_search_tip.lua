@@ -121,8 +121,11 @@ test("npc tip: a rare's hover draws the label with its facts and its sections in
     assertTrue(b[drops + 2]:find("Invented Fang | 60%", 1, true) ~= nil, b[drops + 2])
     assertTrue(b[skins + 2]:find("Invented Pelt | 90%", 1, true) ~= nil, b[skins + 2])
     assertTrue(b[skins]:find("Skinning 150", 1, true) ~= nil, "the classic rule from level 30 (x5): " .. b[skins])
-    assertEqual(b[worth], "Worth per kill | 905c")
-    assertEqual(b[worth + 2], "  in drops | 5c"); assertEqual(b[worth + 3], "  money (average) | 900c")
+    -- red under: the total on the heading with "in drops" and "money (average)" under it (the owner,
+    -- 2026-12-27: a section of its own with a vendor and an auction worth, the coins in both)
+    assertEqual(b[worth], "Worth per kill")
+    assertEqual(b[worth + 2], "  Vendor worth | 905c")
+    assertEqual(b[worth + 3], "  Auction worth | –", "no auction price known: no figure")
 end)
 
 test("npc tip: worth per kill counts a drop at its auction net when the verdict's rule says Auction (FU-IS-WORTH, C4)", function()
@@ -137,22 +140,20 @@ test("npc tip: worth per kill counts a drop at its auction net when the verdict'
     local b = hover(tdp, tip, IDS.stalker)
     local worth = find(b, "Worth per kill")
     -- red under: the raw 2000c counted (2100c), not 2000 less the 5% cut less the 100c deposit
-    assertEqual(b[worth], "Worth per kill | 1980c")
-    assertEqual(b[worth + 2], "  in drops (with auction) | 1080c")
-    assertEqual(b[worth + 3], "  money (average) | 900c")
+    assertEqual(b[worth + 2], "  Vendor worth | 905c")
+    assertEqual(b[worth + 3], "  Auction worth | 1980c")
     -- the comparison off: the plain vendor figure at once (the Prices tab's change moves the stamp)
     NS.SchemaRuntime.Set("auction.enabled", false)
     b = hover(tdp, tip, IDS.stalker)
     worth = find(b, "Worth per kill")
-    assertEqual(b[worth], "Worth per kill | 905c")
-    assertEqual(b[worth + 2], "  in drops | 5c")
-    -- a price the deposit eats (20c less 5% less 100c): the vendor's, with no "with auction" words
+    assertEqual(b[worth + 2], "  Vendor worth | 905c"); assertEqual(b[worth + 3], "  Auction worth | –")
+    -- a price the deposit eats (20c less 5% less 100c): a price is known, the vendor's is the better one
     NS.SchemaRuntime.Set("auction.enabled", true)
     price = 20
     NS.ItemSearchAuction.Touch()
     b = hover(tdp, tip, IDS.stalker)
     worth = find(b, "Worth per kill")
-    assertEqual(b[worth], "Worth per kill | 905c"); assertEqual(b[worth + 2], "  in drops | 5c")
+    assertEqual(b[worth + 2], "  Vendor worth | 905c"); assertEqual(b[worth + 3], "  Auction worth | 905c")
 end)
 
 test("npc tip: no block for a player, a pet, a secret GUID or a creature with nothing to show", function()
@@ -920,7 +921,7 @@ end)
 -- ── the library's line roles and section rules (IR-IS-T5, LibKa0s#142, spec §2.5) ─────────────
 
 -- A creature's facts with a row in most sections: a quest in your log, five drops (the second for
--- that quest; two past the cap of three), the worth's two parts and one vendor row.
+-- that quest; two past the cap of three), the worth (its two rows) and one vendor row.
 local function roleFacts()
     return { npc = { minLevel = 30 },
         quests = { { id = 1, title = "Yeti Hunt", level = 30, relation = "kill", status = "log", inLog = true } },
@@ -966,8 +967,11 @@ test("npc tip roles: each line names its library role; a role's side has no tone
     assertEqual(fang.role, "row"); assertNil(fang.tone); assertNil(fang.rightTone)
     local sub = lineWith(lines, "for Yeti Hunt")
     assertEqual(sub.role, "subrow"); assertEqual(sub.tone, "objProgress", "its objective's progress tone (IS17-1)")
-    local part = lineWith(lines, "in drops")
-    assertEqual(part.role, "subrow"); assertNil(part.tone); assertNil(part.rightTone)
+    local vendor, auction = lineWith(lines, "Vendor worth"), lineWith(lines, "Auction worth")
+    -- red under: the two figures drawn as sub-lines of a total
+    assertEqual(vendor.role, "row"); assertNil(vendor.tone); assertNil(vendor.rightTone)
+    assertEqual(auction.role, "row"); assertEqual(auction.rightTone, "muted", "no auction price: a dim dash")
+    assertNil(lineWith(lines, "Worth per kill").right, "no figure on the heading")
     local more = lineWith(lines, "and 2 more")
     assertEqual(more.role, "note"); assertNil(more.tone)
     -- the key hint: the key in hint-key's color inside a hint-action line
@@ -1007,7 +1011,7 @@ test("npc tip roles: the painter draws a role's side in the library's role color
     assertEqual(right(drawn("Top drops")), tone("muted"), "the order word: its own dim tone")
     assertEqual(left(drawn("Invented Fang")), role("row")); assertEqual(right(drawn("Invented Fang")), role("row", "right"))
     assertEqual(left(drawn("for Yeti Hunt")), tone("objProgress"), "a meaning tone wins")
-    assertEqual(left(drawn("in drops")), role("subrow")); assertEqual(right(drawn("in drops")), role("subrow", "right"))
+    assertEqual(left(drawn("Vendor worth")), role("row")); assertEqual(right(drawn("Vendor worth")), role("row", "right"))
     assertEqual(left(drawn("and 2 more")), role("note"))
     assertEqual(left(drawn("open in Search Master")), role("hint-action"))
     assertEqual(left(drawn("Yeti Hunt")), tone("inLog"))
@@ -1122,18 +1126,19 @@ test("npc tip gap: every section heading is followed by a gap line in the gap si
     assertTrue(C.ITEM_SEARCH.TIP_HEAD_GAP < C.ITEM_SEARCH.TIP_FONT.MIN, "smaller than any text line")
 end)
 
-test("npc tip gap: no stray gap: a heading with nothing under it, a section switched off, every section off (FU-IS-HEADGAP)", function()
+test("npc tip gap: no stray gap: a worth of money alone, a section switched off, every section off (FU-IS-HEADGAP)", function()
     local NS = enabled()
     local NT, IST = NS.NPCSearchTip, NS.ItemSearchTip
     local co = NT.Options()
     for k in pairs(co.sections) do co.sections[k] = k == "worth" end
     local o = IST.Options()
     o.header, o.hint = false, false
-    -- Worth per kill with no parts: the heading's line alone, no gap under it (the gap above it,
-    -- FU-IS-HEADGAP2, is the only one)
-    local lines = NT.Lines({ worth = { total = 120 } }, o, co, nil, { level = 30 })
-    assertTrue(lines[#lines].heading == true, "the lone heading last, no gap under it")
-    assertEqual(#lines, 3, "the label, the gap above, Worth per kill")
+    -- a worth of money alone is a section as any other: both rows, a gap above and under the heading
+    local lines = NT.Lines({ worth = { drops = 0, money = 120, total = 120 } }, o, co, nil, { level = 30 })
+    assertEqual(#lines, 6, "the label, the gap above, Worth per kill, the gap under, its two rows")
+    assertTrue(lines[3].heading == true and lines[4].headGap == true)
+    -- red under: a heading over nothing for a creature whose kill brings nothing
+    assertEqual(#NT.Lines({ worth = { drops = 0, money = 0, total = 0 } }, o, co, nil, { level = 30 }), 0)
     -- one section on: one gap
     for k in pairs(co.sections) do co.sections[k] = k == "vendor" end
     local count = 0
@@ -1210,15 +1215,15 @@ test("npc tip gap: every section heading has one small gap line above it as well
         "the label, a gap, the first heading")
 end)
 
-test("npc tip gap: no stray gap above: a lone heading closes on itself, a switched-off section leaves none (FU-IS-HEADGAP2)", function()
+test("npc tip gap: no stray gap above: a lone section closes on its last row, a switched-off section leaves none (FU-IS-HEADGAP2)", function()
     local NS = enabled()
     local NT, IST = NS.NPCSearchTip, NS.ItemSearchTip
     local co = NT.Options()
     for k in pairs(co.sections) do co.sections[k] = k == "worth" end
     local o = IST.Options()
     o.header, o.hint = false, false
-    local lines = NT.Lines({ worth = { total = 120 } }, o, co, nil, { level = 30 })
-    assertEqual(#lines, 3, "the label, the gap above Worth per kill, the heading")
+    local lines = NT.Lines({ worth = { drops = 0, money = 120, total = 120 } }, o, co, nil, { level = 30 })
+    assertEqual(#lines, 6, "the label, the gap above Worth per kill, the heading, its gap, its two rows")
     assertTrue(lines[2].headGap == true and lines[3].heading == true)
     assertFalse(gapLine(lines[#lines]), "never a gap last")
     -- Quests off: Top drops is the first heading, one gap above it; no gap where Quests was

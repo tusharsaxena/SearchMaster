@@ -120,11 +120,12 @@ The tooltip's look rows (2026-11-28): the block's text sizes (`tooltip.labelSize
 badge's look (`tooltip.badgeSize` 10, `tooltip.badgeFlags` `""` (no outline), `tooltip.badgeColorsFromSkin`
 on, `tooltip.badgeColors.<look>.text` / `.background` per verdict), the badge's read by both the
 tooltip and the window's verdict panel; a badge row's change empties the badge memo
-(`IST.ForgetLooks`) and repaints the window. The section headings' icons (IS-7, ItemSearch#7):
+(`IST.ForgetLooks`) and repaints the window. The section headings' icons (IS-7, ItemSearch#7),
+drawn only while `tooltip.sectionIcons` (Show section icons) is on, off by default (the owner, 2026-12-27):
 `tooltip.icons` and `tooltip.iconColors`, map rows keyed by section and written whole, the player's
 pick in front of each tooltip heading and the window's section header alike
 (`modules/ItemSearchHeadIcons.lua`; the shipped icons are `C.ITEM_SEARCH.HEAD_ICONS`); the escape is
-kept per pick, and the lines cache keys on both tables. The recipe glyphs, quest marks and badge
+kept per pick, and the lines cache keys on the switch and both tables. The recipe glyphs, quest marks and badge
 icons are semantic and stay fixed (the owner's ruling, 2026-12-13). The panel rows:
 [settings-panel.md](settings-panel.md).
 
