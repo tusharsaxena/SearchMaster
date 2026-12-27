@@ -63,9 +63,10 @@ seam over the recipe table and the gathering nodes (`core/RecipesSetup.lua`, Ite
 holds the model, the tooltip block and its lines cache (`modules/ItemSearchTipCache.lua`, one entry
 per tooltip, ItemSearch#4; the block's kept content is a LibKa0s-TooltipBlock-1.0 block), its text
 sizes (`modules/ItemSearchTipFonts.lua`, the roles and sizes the block's LineFont draws, the gap line under
-every section heading in both blocks at `C.ITEM_SEARCH.TIP_HEAD_GAP` points among them, FU-IS-HEADGAP, and the
+every section heading in both blocks at TooltipBlock's `GAP` points among them, FU-IS-HEADGAP, and the
 same gap above every heading, FU-IS-HEADGAP2, the only thing parting sections in either block (no rule
-between the creature block's sections, FU-IS-HEADGAP3); the library
+between the creature block's sections, FU-IS-HEADGAP3), and above the key hint; the one under the title is
+`block:Header`'s own, LibKa0s v1.147.0); the library
 block puts every font string back on a clear or a hide), the badge's look and frames (`modules/ItemSearchTipBadge.lua`,
 one builder for the tooltip's pill and the verdict panel's), the creature block's hung item icons
 (`modules/ItemSearchTipIcons.lua`, IR-IS-T3; the name's room after each icon measured on a hidden probe in the line's
@@ -80,7 +81,7 @@ the settings pages.
 
 Libraries (`library-stack-§3`, vendored under `libs/`): Ace3 (AceAddon, AceEvent, AceTimer, AceDB,
 AceDBOptions, AceConsole, AceGUI, AceConfig), LibStub, CallbackHandler-1.0, LibSharedMedia-3.0,
-LibDataBroker-1.1 and LibDBIcon-1.0 (the launcher), and LibKa0s v1.146.0, whole, its icon catalog
+LibDataBroker-1.1 and LibDBIcon-1.0 (the launcher), and LibKa0s v1.147.0, whole, its icon catalog
 included (`LibKa0s icons: all`, IS-7: the Section icons rows' browser offers every glyph), and its WoW Forever
 data files too (`LibKa0s forever: yes`: `libs\LibKa0s\LibKa0sForever.xml`, listed in the TOC right after
 `LibKa0s.xml`, loads ForeverDB, Recipes and the gathering nodes; library-stack-§7). The addon wires Core, Env, Media, Skin, Bus, Schema, Widgets, Pool, Lifecycle, Perf,

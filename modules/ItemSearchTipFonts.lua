@@ -11,9 +11,9 @@ local _, NS = ...
 --   * a line in a library role a step under the body (IR-IS-T5, LibKa0s#142: "and N more", the note
 --     role, and the key hint, the hint roles)  the body size plus TooltipBlock's SIZES.small (-1),
 --     never under C.ITEM_SEARCH.TIP_FONT.MIN
---   * the gap line under a section heading (FU-IS-HEADGAP) and the one above it (FU-IS-HEADGAP2)
---                                                          C.ITEM_SEARCH.TIP_HEAD_GAP (1), never a
---     setting: about 3 px with the client's line spacing
+--   * the gap line under a section heading (FU-IS-HEADGAP), the one above it (FU-IS-HEADGAP2) and
+--     the one above the key hint           TooltipBlock's GAP (1, LibKa0s v1.147.0; the header's too),
+--     never a setting: about 3 px with the client's line spacing
 -- The header's spacer line (block:Header's) keeps its own font. A line's left font string, and its right
 -- one when the line has a right side, take the size; the label line's right side (the badge's room, the
 -- creature's facts) keeps the client's, as every Ka0s tooltip header's does. The crafting rows' profession column, font strings of
@@ -42,6 +42,8 @@ local Compat = NS.Compat
 local TipBlock = LibStub and LibStub("LibKa0s-TooltipBlock-1.0", true)
 -- The library's step for its small roles (note, hint-key, hint-action), -1 without the library.
 local SMALL_STEP = TipBlock and type(TipBlock.SIZES) == "table" and TipBlock.SIZES.small or -1
+-- The library's one gap size, 1 point without the library.
+local GAP = TipBlock and TipBlock.GAP or 1
 local SMALL_ROLE = { note = true, ["hint-key"] = true, ["hint-action"] = true }
 
 -- ── the sizes ───────────────────────────────────────────────────────────────────────────────
@@ -62,13 +64,13 @@ local sizes = {}
 
 --- The block's text sizes, read now: `{ label, heading, body, small, gap }`, each in points, clamped to
 --- C.ITEM_SEARCH.TIP_FONT's MIN..MAX; `small` is the body's plus the library's small step (IR-IS-T5);
---- `gap` the heading gap line's, C.ITEM_SEARCH.TIP_HEAD_GAP (FU-IS-HEADGAP), under MIN on purpose.
+--- `gap` the gap lines', the library's GAP (FU-IS-HEADGAP), under MIN on purpose.
 --- ONE TABLE, REFILLED: read within the call, never kept.
 --- @return table
 function ISTF.Sizes()
     sizes.label, sizes.heading, sizes.body = sizeOf("labelSize"), sizeOf("headingSize"), sizeOf("bodySize")
     sizes.small = math.max(C.ITEM_SEARCH.TIP_FONT.MIN, sizes.body + SMALL_STEP)
-    sizes.gap = C.ITEM_SEARCH.TIP_HEAD_GAP
+    sizes.gap = GAP
     return sizes
 end
 
@@ -101,8 +103,8 @@ end
 -- ── the roles ──────────────────────────────────────────────────────────────────────────────
 
 --- The size a block line is drawn in: "label", "heading", "small" (a library note or hint role,
---- IR-IS-T5), "gap" (the gap line under or above a heading, FU-IS-HEADGAP,
---- FU-IS-HEADGAP2) or "body" (ISTF.Sizes' keys).
+--- IR-IS-T5), "gap" (the gap line under or above a heading or above the key hint,
+--- FU-IS-HEADGAP, FU-IS-HEADGAP2) or "body" (ISTF.Sizes' keys).
 --- @param line table IST.Lines' line
 --- @return string
 function ISTF.Role(line)

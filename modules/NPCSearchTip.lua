@@ -76,7 +76,7 @@ local _, NS = ...
 -- under the body (NS.ItemSearchTipFonts). The Separator line setting draws the separator above the
 -- label alone, as on the item block: no rule lies between the sections (FU-IS-HEADGAP3, the owner
 -- 2026-12-23: "make npc tooltips also like item tooltips"; IR-IS-T5's rules are gone). Under every
--- heading with rows a gap line (P.heading's, C.ITEM_SEARCH.TIP_HEAD_GAP points; FU-IS-HEADGAP), and above
+-- heading with rows a gap line (P.heading's, the library's GAP, 1 point; FU-IS-HEADGAP), and above
 -- every heading the same gap line (FU-IS-HEADGAP2): the item block's spacing exactly.
 --
 -- THE LINES ARE KEPT per tooltip (NS.NPCSearchTipCache, modules/NPCSearchTipCache.lua), so a refill
@@ -477,8 +477,7 @@ function NT.Lines(facts, o, co, keyText, me)
         if co.sections[key] then SECTION[key](facts, o, co, body, me) end
     end
     if #body == 0 then return body end
-    local out = head(facts, o, co)
-    for _, line in ipairs(body) do out[#out + 1] = line end
+    local out = P.join(head(facts, o, co), body)
     if o.hint and keyText then P.hint(out, keyText) end
     return out
 end

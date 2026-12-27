@@ -1203,7 +1203,7 @@ test("item search tip: a held item's refill reuses its lines and still paints th
     assertTrue(NS.ItemSearchTipCache.Of(tip) == kept, "the same lines")
     assertTrue(IST.BadgeOf(tip).frame:IsShown(), "the badge claimed again")
     assertEqual(sizeOf(m, 3), NS.defaults.profile.tooltip.labelSize, "the label drawn at its size from the kept lines too")
-    assertEqual(sizeOf(m, 4), NS.defaults.profile.tooltip.bodySize, "and the body lines at theirs")
+    assertEqual(sizeOf(m, 5), NS.defaults.profile.tooltip.bodySize, "and the body lines at theirs, after the header's gap")
 end)
 
 test("item search tip: every input the lines read forces a rebuild (ItemSearch#4)", function()

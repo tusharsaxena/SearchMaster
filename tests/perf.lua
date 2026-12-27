@@ -696,7 +696,12 @@ end
 -- session, here 200 times:
 --   npcIndexStep       38243 = 38218.7 + 24
 -- ---------------------------------------------------------------------------------------------
-local CEILINGS = { itemSearchTipCold = 29941, itemSearchTipWarm = 10724, itemSearchTipAsk = 24,
+-- The small gap under the title (LibKa0s v1.147.0's block:Header, the owner 2026-12-27): the item block has one
+-- line more, and a line costs 320 bytes in the tooltip double. The creature block's first heading gives its own
+-- gap up for it, so its two figures stay under their ceilings:
+--   itemSearchTipCold  30114 = 30089.5 + 24
+--   itemSearchTipWarm  11041 = 11016.8 + 24
+local CEILINGS = { itemSearchTipCold = 30114, itemSearchTipWarm = 11041, itemSearchTipAsk = 24,
     npcTipCold = 13140, npcTipWarm = 10409, npcIndexBuild = 14217, npcIndexStep = 38243,
     npcWindowShowMany = 1150000, npcWindowShowWorld = 225000, npcWindowShowRelated = 78100 }
 
