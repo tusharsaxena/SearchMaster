@@ -575,7 +575,7 @@
       "blocks_release": false,
       "answer": "yes",
       "date": "2026-12-28",
-      "applied": false
+      "applied": true
     },
     {
       "id": "SIM:2026-12-28:TS-6:followup",
