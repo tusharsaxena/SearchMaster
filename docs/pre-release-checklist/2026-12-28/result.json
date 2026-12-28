@@ -4,7 +4,7 @@
   "date": "2026-12-28",
   "moment": "check",
   "verdict": "blocked",
-  "evaluated_head": "b3924fd8ece24e88de5c6d35cee80ff2ff721b5d",
+  "evaluated_head": "77ade6c6e224a71906445d6799051196ffde0b09",
   "standard_version": "2.151.0",
   "libka0s": "v1.147.0",
   "interface": {
@@ -29,16 +29,16 @@
     "B13": "block",
     "B14": "owed",
     "B15": "block",
-    "B16": "block",
-    "B17": "block",
-    "B18": "block",
+    "B16": "pass",
+    "B17": "pass",
+    "B18": "pass",
     "W1": "warn",
     "W2": "warn",
     "W3": "warn",
     "W4": "pass",
     "W5": "n/a",
     "W6": "warn",
-    "W7": "warn"
+    "W7": "pass"
   },
   "version": {
     "value": "2.3.0",
@@ -47,7 +47,7 @@
     "why": [
       "a742331db1 Creature tooltip: Worth per kill is a section with Vendor worth and Auction worth; section heading icons off by default"
     ],
-    "notes": "- Split Worth per kill in the creature tooltip into two rows, Vendor worth and Auction worth, so you can see what selling at the auction house would add. Auction worth shows a dash when none of the drops has an auction price<br>- Turned off the icons in front of section headings, in the tooltips and the window. To get them back, tick Show section icons on Settings > Items > Contents > Section icons; any icons you picked are kept<br>- Changed the Search Master title in tooltips to the same gold as the section headings, and added a small gap above the key hint",
+    "notes": "- Split Worth per kill in the creature tooltip into two rows, Vendor worth and Auction worth, so you can see what selling at the auction house would add. Auction worth shows a dash when none of the drops has an auction price<br>- Turned off the icons in front of section headings, in the tooltips and the window. To get them back, tick Show section icons on Settings > Items > Contents > Section icons; any icons you picked are kept<br>- Changed the Search Master title in tooltips to the same gold as the section headings, and added small gaps under it and above the key hint<br>- Added more detail to the debug log you copy into a bug report: it now says why a tooltip or window did not appear, and what verdict or worth per kill a tooltip showed",
     "perf_note": null
   },
   "battery": {
@@ -55,7 +55,48 @@
     "sha": null,
     "release": null
   },
-  "closed_deviations": [],
+  "closed_deviations": [
+    {
+      "id": "IS-47",
+      "commit": "2c1b55a6b9a3ad6a3c452b4bf7562d0b84834895",
+      "read_at": "core/DebugTiming.lua:234"
+    },
+    {
+      "id": "IS-49",
+      "commit": "b402fa478324834ab8e23292f40b0c7ed9872172",
+      "read_at": "modules/Wowhead.lua:186"
+    },
+    {
+      "id": "IS-50",
+      "commit": "7d15a97d06386148981921c02125f17346f4978f",
+      "read_at": "docs/ARCHITECTURE.md:327"
+    },
+    {
+      "id": "IS-51",
+      "commit": "111ddb9a160952dcc2d2ca366d8838d695d80477",
+      "read_at": "docs/ARCHITECTURE.md:328"
+    },
+    {
+      "id": "IS-52",
+      "commit": "99e7dc31cfa7540fb07d8a1962750a387db31c38",
+      "read_at": "settings/ItemSearchRows.lua:292"
+    },
+    {
+      "id": "IS-53",
+      "commit": "e2bebd5d67a2f1e5cdfbda0ec719ea570b5db6f4",
+      "read_at": "docs/automated-tests/RESULTS.md:204"
+    },
+    {
+      "id": "IS-54",
+      "commit": "38543ea28c8e59a8bd3eb488fcccec9e9dfb39c7",
+      "read_at": "tests/test_disabled.lua:40"
+    },
+    {
+      "id": "IS-55",
+      "commit": "bd4a00d5b8738d9b16613957afb2e3f939699875",
+      "read_at": "docs/forever-quirks.md:325"
+    }
+  ],
   "waivers": [],
   "questions": [
     {
@@ -70,10 +111,10 @@
       "recommendation": "Yes. It is the only finding that blocks the release by its grade, and it only shows with debug logging on.",
       "changes_files": true,
       "blocks_release": true,
-      "answer": null,
-      "date": null,
-      "applied": false,
-      "open": true,
+      "answer": "yes",
+      "date": "2026-12-28",
+      "applied": true,
+      "open": false,
       "waiting": false
     },
     {
@@ -88,10 +129,10 @@
       "recommendation": "Yes. Low by impact, but the release's test gate needs the complexity suite to pass.",
       "changes_files": true,
       "blocks_release": false,
-      "answer": null,
-      "date": null,
-      "applied": false,
-      "open": true,
+      "answer": "yes",
+      "date": "2026-12-28",
+      "applied": true,
+      "open": false,
       "waiting": false
     },
     {
@@ -106,10 +147,10 @@
       "recommendation": "Yes.",
       "changes_files": true,
       "blocks_release": false,
-      "answer": null,
-      "date": null,
-      "applied": false,
-      "open": true,
+      "answer": "yes",
+      "date": "2026-12-28",
+      "applied": true,
+      "open": false,
       "waiting": false
     },
     {
@@ -124,10 +165,10 @@
       "recommendation": "Yes, record the waiver. Say \"add the gear\" for the other way.",
       "changes_files": true,
       "blocks_release": false,
-      "answer": null,
-      "date": null,
-      "applied": false,
-      "open": true,
+      "answer": "yes",
+      "date": "2026-12-28",
+      "applied": true,
+      "open": false,
       "waiting": false
     },
     {
@@ -142,10 +183,10 @@
       "recommendation": "Yes, keep it and record it: the layout came from your request of 2026-12-22. Say \"remove the button\" for the other way.",
       "changes_files": true,
       "blocks_release": false,
-      "answer": null,
-      "date": null,
-      "applied": false,
-      "open": true,
+      "answer": "yes",
+      "date": "2026-12-28",
+      "applied": true,
+      "open": false,
       "waiting": false
     },
     {
@@ -160,10 +201,10 @@
       "recommendation": "Yes.",
       "changes_files": true,
       "blocks_release": false,
-      "answer": null,
-      "date": null,
-      "applied": false,
-      "open": true,
+      "answer": "yes",
+      "date": "2026-12-28",
+      "applied": true,
+      "open": false,
       "waiting": false
     },
     {
@@ -178,10 +219,10 @@
       "recommendation": "Yes. Splitting drawing code just before a release is the riskier choice.",
       "changes_files": true,
       "blocks_release": false,
-      "answer": null,
-      "date": null,
-      "applied": false,
-      "open": true,
+      "answer": "yes",
+      "date": "2026-12-28",
+      "applied": true,
+      "open": false,
       "waiting": false
     },
     {
@@ -196,10 +237,10 @@
       "recommendation": "Yes.",
       "changes_files": true,
       "blocks_release": false,
-      "answer": null,
-      "date": null,
-      "applied": false,
-      "open": true,
+      "answer": "yes",
+      "date": "2026-12-28",
+      "applied": true,
+      "open": false,
       "waiting": false
     },
     {
@@ -214,10 +255,10 @@
       "recommendation": "Yes.",
       "changes_files": true,
       "blocks_release": false,
-      "answer": null,
-      "date": null,
-      "applied": false,
-      "open": true,
+      "answer": "yes",
+      "date": "2026-12-28",
+      "applied": true,
+      "open": false,
       "waiting": false
     },
     {
@@ -232,10 +273,10 @@
       "recommendation": "Yes. Small strings, but the rule allows none, and hovers are the busiest path the addon has.",
       "changes_files": true,
       "blocks_release": true,
-      "answer": null,
-      "date": null,
-      "applied": false,
-      "open": true,
+      "answer": "yes",
+      "date": "2026-12-28",
+      "applied": true,
+      "open": false,
       "waiting": false
     },
     {
@@ -250,10 +291,10 @@
       "recommendation": "Yes. \"Nothing shows in my tooltip\" is the likeliest report, and today the trace is silent. Put the helper outside modules/ItemSearchTip.lua, which has 3 lines left under the 1500 cap.",
       "changes_files": true,
       "blocks_release": true,
-      "answer": null,
-      "date": null,
-      "applied": false,
-      "open": true,
+      "answer": "yes",
+      "date": "2026-12-28",
+      "applied": true,
+      "open": false,
       "waiting": false
     },
     {
@@ -268,10 +309,10 @@
       "recommendation": "Yes. A copied log does not carry chat. The library already logs the refusals of its own slash gate, so those are not repeated.",
       "changes_files": true,
       "blocks_release": true,
-      "answer": null,
-      "date": null,
-      "applied": false,
-      "open": true,
+      "answer": "yes",
+      "date": "2026-12-28",
+      "applied": true,
+      "open": false,
       "waiting": false
     },
     {
@@ -286,10 +327,10 @@
       "recommendation": "Yes. It answers \"the window is empty\" and \"rows are missing\".",
       "changes_files": true,
       "blocks_release": true,
-      "answer": null,
-      "date": null,
-      "applied": false,
-      "open": true,
+      "answer": "yes",
+      "date": "2026-12-28",
+      "applied": true,
+      "open": false,
       "waiting": false
     },
     {
@@ -304,10 +345,10 @@
       "recommendation": "Yes. The rule names pruning as a flow to trace, and this is the only deletion with no line.",
       "changes_files": true,
       "blocks_release": true,
-      "answer": null,
-      "date": null,
-      "applied": false,
-      "open": true,
+      "answer": "yes",
+      "date": "2026-12-28",
+      "applied": true,
+      "open": false,
       "waiting": false
     },
     {
@@ -322,10 +363,10 @@
       "recommendation": "Yes. The library already takes a format function for this; the addon passes none.",
       "changes_files": true,
       "blocks_release": false,
-      "answer": null,
-      "date": null,
-      "applied": false,
-      "open": true,
+      "answer": "yes",
+      "date": "2026-12-28",
+      "applied": true,
+      "open": false,
       "waiting": false
     },
     {
@@ -340,10 +381,10 @@
       "recommendation": "Yes. A side feature, so it does not block.",
       "changes_files": true,
       "blocks_release": false,
-      "answer": null,
-      "date": null,
-      "applied": false,
-      "open": true,
+      "answer": "yes",
+      "date": "2026-12-28",
+      "applied": true,
+      "open": false,
       "waiting": false
     },
     {
@@ -358,10 +399,10 @@
       "recommendation": "Yes. The report gives the state at one moment; the trace should show that it was held and then let go.",
       "changes_files": true,
       "blocks_release": false,
-      "answer": null,
-      "date": null,
-      "applied": false,
-      "open": true,
+      "answer": "yes",
+      "date": "2026-12-28",
+      "applied": true,
+      "open": false,
       "waiting": false
     },
     {
@@ -376,10 +417,10 @@
       "recommendation": "Yes. Without it, a broken scorer looks like a wrong badge.",
       "changes_files": true,
       "blocks_release": false,
-      "answer": null,
-      "date": null,
-      "applied": false,
-      "open": true,
+      "answer": "yes",
+      "date": "2026-12-28",
+      "applied": true,
+      "open": false,
       "waiting": false
     },
     {
@@ -394,10 +435,10 @@
       "recommendation": "Yes. Open bug #21 is about a wrong worth per kill, and no log line today shows the figure. No line is added.",
       "changes_files": true,
       "blocks_release": false,
-      "answer": null,
-      "date": null,
-      "applied": false,
-      "open": true,
+      "answer": "yes",
+      "date": "2026-12-28",
+      "applied": true,
+      "open": false,
       "waiting": false
     },
     {
@@ -412,10 +453,10 @@
       "recommendation": "Yes. One line per click, in place of the arrow's own line.",
       "changes_files": true,
       "blocks_release": false,
-      "answer": null,
-      "date": null,
-      "applied": false,
-      "open": true,
+      "answer": "yes",
+      "date": "2026-12-28",
+      "applied": true,
+      "open": false,
       "waiting": false
     },
     {
@@ -430,10 +471,10 @@
       "recommendation": "Yes.",
       "changes_files": true,
       "blocks_release": false,
-      "answer": null,
-      "date": null,
-      "applied": false,
-      "open": true,
+      "answer": "yes",
+      "date": "2026-12-28",
+      "applied": true,
+      "open": false,
       "waiting": false
     },
     {
@@ -448,10 +489,10 @@
       "recommendation": "Yes. A report on one item or creature starts with which one it was.",
       "changes_files": true,
       "blocks_release": false,
-      "answer": null,
-      "date": null,
-      "applied": false,
-      "open": true,
+      "answer": "yes",
+      "date": "2026-12-28",
+      "applied": true,
+      "open": false,
       "waiting": false
     },
     {
@@ -466,10 +507,10 @@
       "recommendation": "Yes. A minute on one item could push about 300 lines into a 3000-line log. Slow hovers, which these lines exist for, still show.",
       "changes_files": true,
       "blocks_release": false,
-      "answer": null,
-      "date": null,
-      "applied": false,
-      "open": true,
+      "answer": "yes",
+      "date": "2026-12-28",
+      "applied": true,
+      "open": false,
       "waiting": false
     },
     {
@@ -484,10 +525,10 @@
       "recommendation": "Yes.",
       "changes_files": true,
       "blocks_release": false,
-      "answer": null,
-      "date": null,
-      "applied": false,
-      "open": true,
+      "answer": "yes",
+      "date": "2026-12-28",
+      "applied": true,
+      "open": false,
       "waiting": false
     },
     {
@@ -502,10 +543,10 @@
       "recommendation": "Yes, as a low-severity issue. A yes files a public issue on LibKa0s; nothing changes in this addon. The engine's other lines are rare, so the cost is small.",
       "changes_files": false,
       "blocks_release": false,
-      "answer": null,
-      "date": null,
-      "applied": false,
-      "open": true,
+      "answer": "yes",
+      "date": "2026-12-28",
+      "applied": true,
+      "open": false,
       "waiting": false
     },
     {
@@ -520,10 +561,10 @@
       "recommendation": "Yes. One new string and one test; nothing else moves.",
       "changes_files": true,
       "blocks_release": false,
-      "answer": null,
-      "date": null,
-      "applied": false,
-      "open": true,
+      "answer": "yes",
+      "date": "2026-12-28",
+      "applied": true,
+      "open": false,
       "waiting": false
     },
     {
@@ -538,10 +579,10 @@
       "recommendation": "Leave. A made-up judge would hide the library's real answer, and the comparison tooltip is the game's own.",
       "changes_files": true,
       "blocks_release": false,
-      "answer": null,
-      "date": null,
+      "answer": "leave",
+      "date": "2026-12-28",
       "applied": false,
-      "open": true,
+      "open": false,
       "waiting": false
     },
     {
@@ -556,10 +597,10 @@
       "recommendation": "Yes. One line, no player sees a change.",
       "changes_files": true,
       "blocks_release": false,
-      "answer": null,
-      "date": null,
-      "applied": false,
-      "open": true,
+      "answer": "yes",
+      "date": "2026-12-28",
+      "applied": true,
+      "open": false,
       "waiting": false
     },
     {
@@ -574,10 +615,10 @@
       "recommendation": "Yes. One line, no player sees a change.",
       "changes_files": true,
       "blocks_release": false,
-      "answer": null,
-      "date": null,
-      "applied": false,
-      "open": true,
+      "answer": "yes",
+      "date": "2026-12-28",
+      "applied": true,
+      "open": false,
       "waiting": false
     },
     {
@@ -592,10 +633,10 @@
       "recommendation": "Yes. No player sees a change.",
       "changes_files": true,
       "blocks_release": false,
-      "answer": null,
-      "date": null,
-      "applied": false,
-      "open": true,
+      "answer": "yes",
+      "date": "2026-12-28",
+      "applied": true,
+      "open": false,
       "waiting": false
     },
     {
@@ -610,10 +651,10 @@
       "recommendation": "Yes. No player sees a change.",
       "changes_files": true,
       "blocks_release": false,
-      "answer": null,
-      "date": null,
-      "applied": false,
-      "open": true,
+      "answer": "yes",
+      "date": "2026-12-28",
+      "applied": true,
+      "open": false,
       "waiting": false
     },
     {
@@ -628,10 +669,10 @@
       "recommendation": "Yes. Comments only; the docs already say the same after this sync.",
       "changes_files": true,
       "blocks_release": false,
-      "answer": null,
-      "date": null,
-      "applied": false,
-      "open": true,
+      "answer": "yes",
+      "date": "2026-12-28",
+      "applied": true,
+      "open": false,
       "waiting": false
     },
     {
@@ -646,10 +687,10 @@
       "recommendation": "Yes. Players see it without asking for it, and Usage stays within its word limits.",
       "changes_files": true,
       "blocks_release": false,
-      "answer": null,
-      "date": null,
-      "applied": false,
-      "open": true,
+      "answer": "yes",
+      "date": "2026-12-28",
+      "applied": true,
+      "open": false,
       "waiting": false
     },
     {
@@ -664,10 +705,10 @@
       "recommendation": "Yes. Two short sentences, and clearing a waypoint is something every player will want.",
       "changes_files": true,
       "blocks_release": false,
-      "answer": null,
-      "date": null,
-      "applied": false,
-      "open": true,
+      "answer": "yes",
+      "date": "2026-12-28",
+      "applied": true,
+      "open": false,
       "waiting": false
     },
     {
@@ -682,10 +723,10 @@
       "recommendation": "Yes. It is the only thing failing the release's test gate, and no addon code changes.",
       "changes_files": true,
       "blocks_release": true,
-      "answer": null,
-      "date": null,
-      "applied": false,
-      "open": true,
+      "answer": "yes",
+      "date": "2026-12-28",
+      "applied": true,
+      "open": false,
       "waiting": false
     },
     {
@@ -700,6 +741,96 @@
       "recommendation": "Yes. One number in one document.",
       "changes_files": true,
       "blocks_release": false,
+      "answer": "yes",
+      "date": "2026-12-28",
+      "applied": true,
+      "open": false,
+      "waiting": false
+    },
+    {
+      "id": "SIM:2026-12-28:TS-6:followup",
+      "asked_by": "fixes",
+      "apply_in": "fixes",
+      "kind": "code",
+      "question": "Should the Search Master window's creature line also read \"1 spawn\" for a creature with a single spawn?",
+      "evidence": "modules/ItemSearchBrowse.lua:224",
+      "before": "TS-6 fixed the creature tooltip only, as its row said. The window's facts line still reads \"... · 1 spawns · id 990001\".",
+      "after": "The window reads \"1 spawn\" too, from the string TS-6 added; every other count is unchanged.",
+      "recommendation": "Yes. The same small wording fix in the second place it is drawn, with one test.",
+      "changes_files": true,
+      "blocks_release": false,
+      "answer": null,
+      "date": null,
+      "applied": false,
+      "open": true,
+      "waiting": false
+    },
+    {
+      "id": "DOCS:comments:stale-statements-2",
+      "asked_by": "docs",
+      "apply_in": "docs",
+      "kind": "docs",
+      "question": "Should four more code comments that describe older behavior be corrected, with no code changed?",
+      "evidence": "modules/NPCSearchBadges.lua:52",
+      "before": "The first question left these out. modules/NPCSearchBadges.lua:52-54 says the badge fill's pace does not depend on the frame rate from about 60 fps up, and takes some 10 s at 30 fps. That was true with the old 8 ms slice. tests/test_item_search.lua:633 says the library cannot build the item-name index in steps. tests/test_locale.lua:12 and tests/test_item_search_settings.lua:547 call the Keep or Sell page the Comparison page.",
+      "after": "They say: a 4 ms badge goes one a frame at 60 fps and below, so the fill slows with the frame rate there (some 19 s at 30 fps over 577 drops); the library steps the item-name index since v1.138.0; the Keep or Sell page.",
+      "recommendation": "Yes. Comments only, and they would then agree with the ones just corrected.",
+      "changes_files": true,
+      "blocks_release": false,
+      "answer": null,
+      "date": null,
+      "applied": false,
+      "open": true,
+      "waiting": false
+    },
+    {
+      "id": "DEAD:modules/ItemSearchBrowse.lua:B.TITLE",
+      "asked_by": "checklist",
+      "apply_in": "fixes",
+      "kind": "code",
+      "question": "Should the unused table B.TITLE (the window's group names) be removed?",
+      "evidence": "modules/ItemSearchBrowse.lua:35",
+      "before": "B.TITLE holds Items, Creatures and Quests, and nothing in the code, tests or docs reads it.",
+      "after": "The line is gone; the window looks the same.",
+      "recommendation": "Yes. One line, no player sees a change.",
+      "changes_files": true,
+      "blocks_release": false,
+      "answer": null,
+      "date": null,
+      "applied": false,
+      "open": true,
+      "waiting": false
+    },
+    {
+      "id": "DEAD:settings/ItemSearchRows.lua:Settings.ValidSectionOrder",
+      "asked_by": "checklist",
+      "apply_in": "fixes",
+      "kind": "code",
+      "question": "Should the unused name Settings.ValidSectionOrder be removed?",
+      "evidence": "settings/ItemSearchRows.lua:75",
+      "before": "The name is exported, but only the local validOrder behind it is used.",
+      "after": "The export is gone; the local stays, and the settings page is unchanged.",
+      "recommendation": "Yes. One line, no player sees a change.",
+      "changes_files": true,
+      "blocks_release": false,
+      "answer": null,
+      "date": null,
+      "applied": false,
+      "open": true,
+      "waiting": false
+    },
+    {
+      "id": "DEAD:settings/CreatureRows.lua:Settings.CREATURE_ORDER_KEYS",
+      "asked_by": "checklist",
+      "apply_in": "fixes",
+      "kind": "code",
+      "question": "Should the unused name Settings.CREATURE_ORDER_KEYS be removed?",
+      "evidence": "settings/CreatureRows.lua:125",
+      "before": "The name is exported, but only the local ORDER_KEYS behind it is used.",
+      "after": "The export is gone; the local stays, and the settings page is unchanged.",
+      "recommendation": "Yes. One line, no player sees a change.",
+      "changes_files": true,
+      "blocks_release": false,
       "answer": null,
       "date": null,
       "applied": false,
@@ -711,86 +842,104 @@
     {
       "id": "libka0s",
       "status": "unchanged",
-      "head": "64c78f87f1640644efd71fc61c46e3792424078c",
+      "head": "53dd30347454b1f878f4bb6b33bdda9519729bf4",
       "commits": []
     },
     {
       "id": "standard",
       "status": "unchanged",
-      "head": "64c78f87f1640644efd71fc61c46e3792424078c",
+      "head": "53dd30347454b1f878f4bb6b33bdda9519729bf4",
       "commits": []
     },
     {
       "id": "interface",
       "status": "unchanged",
-      "head": "64c78f87f1640644efd71fc61c46e3792424078c",
+      "head": "53dd30347454b1f878f4bb6b33bdda9519729bf4",
       "commits": []
     },
     {
       "id": "audit",
-      "status": "done",
-      "head": "dbdba2da3a9822548a0bbcf110cf43fd460bcd49",
-      "commits": [
-        "dbdba2da3a9822548a0bbcf110cf43fd460bcd49"
-      ]
+      "status": "unchanged",
+      "head": "53dd30347454b1f878f4bb6b33bdda9519729bf4",
+      "commits": []
     },
     {
       "id": "fixes",
-      "status": "unchanged",
-      "head": "dbdba2da3a9822548a0bbcf110cf43fd460bcd49",
-      "commits": []
+      "status": "done",
+      "head": "4f21763d712e520b92e55d5ebfa6f4a8b76490ab",
+      "commits": [
+        "2c1b55a6b9a3ad6a3c452b4bf7562d0b84834895",
+        "f345c6a3dc57c43c71c888a53bc37936b3491e62",
+        "b402fa478324834ab8e23292f40b0c7ed9872172",
+        "38543ea28c8e59a8bd3eb488fcccec9e9dfb39c7",
+        "7d15a97d06386148981921c02125f17346f4978f",
+        "111ddb9a160952dcc2d2ca366d8838d695d80477",
+        "99e7dc31cfa7540fb07d8a1962750a387db31c38",
+        "e2bebd5d67a2f1e5cdfbda0ec719ea570b5db6f4",
+        "bd4a00d5b8738d9b16613957afb2e3f939699875",
+        "35a2412a4a38d0492e80c5dbea83d7fe0db65681",
+        "3f083f4b4905ba1c83e0218cf398ea4f09bf45ae",
+        "d35c14dbe837680aad742fee560fc1de569f46da",
+        "18e2227eb1c3f7355d6228857c683b621841e2a3",
+        "2cfcf6fa8859dc82bd87884cffa07470aac9a1a4",
+        "4f21763d712e520b92e55d5ebfa6f4a8b76490ab"
+      ]
     },
     {
       "id": "seeds",
       "status": "n/a",
-      "head": "dbdba2da3a9822548a0bbcf110cf43fd460bcd49",
+      "head": "4f21763d712e520b92e55d5ebfa6f4a8b76490ab",
       "commits": []
     },
     {
       "id": "debug",
       "status": "done",
-      "head": "60da390598c29d0fd266910c61c4dc1bdc332b41",
+      "head": "a7572c3218c3eccd450d3aba762d8c58a2bf4c1f",
       "commits": [
-        "60da390598c29d0fd266910c61c4dc1bdc332b41"
+        "b373c6580dfd93186c720ba609a31e4e90617fa0",
+        "9806f7c9336343153fc36cee3041551f841197bf",
+        "e56818e78a5741ee24153673b45b3229e4a0abd0",
+        "d5d9e0fa0b75ea9248bc404bb5045ad41ce4f984",
+        "05e233c14817cd0a8a619d9782e49ab1e9d870a3",
+        "a7572c3218c3eccd450d3aba762d8c58a2bf4c1f"
       ]
     },
     {
       "id": "sim",
       "status": "done",
-      "head": "810f97a97b1d8b05827382024095cb999374d24d",
+      "head": "04697da4c6f16844f1324db804fccd42950fa4a2",
       "commits": [
-        "810f97a97b1d8b05827382024095cb999374d24d"
+        "04697da4c6f16844f1324db804fccd42950fa4a2"
       ]
     },
     {
       "id": "docs",
       "status": "done",
-      "head": "d4e7e32329cfce0bde77ee95c9c935ac28b7309d",
+      "head": "4f56bf0d577caed62239a611773b602f41ac48a9",
       "commits": [
-        "d4e7e32329cfce0bde77ee95c9c935ac28b7309d"
+        "4f56bf0d577caed62239a611773b602f41ac48a9"
       ]
     },
     {
       "id": "readme",
       "status": "done",
-      "head": "874cc052ea9cab7df54aaba2755da8598b9fa826",
+      "head": "49854f1f49bec6a9508a847bdbb8244e4d80aa96",
       "commits": [
-        "874cc052ea9cab7df54aaba2755da8598b9fa826"
+        "49854f1f49bec6a9508a847bdbb8244e4d80aa96"
       ]
     },
     {
       "id": "version",
       "status": "done",
-      "head": "874cc052ea9cab7df54aaba2755da8598b9fa826",
+      "head": "49854f1f49bec6a9508a847bdbb8244e4d80aa96",
       "commits": []
     },
     {
       "id": "tests",
       "status": "done",
-      "head": "b3924fd8ece24e88de5c6d35cee80ff2ff721b5d",
+      "head": "77ade6c6e224a71906445d6799051196ffde0b09",
       "commits": [
-        "d7e7aacc34a74e9d1ab4e089f0a7902abd1f3ef6",
-        "b3924fd8ece24e88de5c6d35cee80ff2ff721b5d"
+        "77ade6c6e224a71906445d6799051196ffde0b09"
       ]
     }
   ]

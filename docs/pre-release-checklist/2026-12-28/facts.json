@@ -1,7 +1,7 @@
 {
   "repo": "/mnt/d/Profile/Users/Tushar/Documents/GIT/SearchMaster",
   "addon": "SearchMaster",
-  "head": "b3924fd8ece24e88de5c6d35cee80ff2ff721b5d",
+  "head": "77ade6c6e224a71906445d6799051196ffde0b09",
   "roster": {
     "roster": "/mnt/d/Profile/Users/Tushar/Documents/GIT/WowAddonStandards/standards/ADDONS.md",
     "clients": "forever",
@@ -11,7 +11,15 @@
     "current": "feat/2026-12-28-pre-release",
     "default": "master",
     "dirty": [],
-    "record": [],
+    "record": [
+      " M docs/pre-release-checklist/2026-12-28/00_SUMMARY.md",
+      " M docs/pre-release-checklist/2026-12-28/01_CHECKLIST.md",
+      " M docs/pre-release-checklist/2026-12-28/02_OWED.md",
+      " M docs/pre-release-checklist/2026-12-28/03_VERSION.md",
+      " M docs/pre-release-checklist/2026-12-28/facts.json",
+      " M docs/pre-release-checklist/2026-12-28/result.json",
+      " M docs/pre-release-checklist/attempt.json"
+    ],
     "upstream": null,
     "ahead": null,
     "behind": null,
@@ -24,10 +32,10 @@
     "date": "2026-12-26",
     "ancestor_of_head": true
   },
-  "commits_since_tag": 18,
+  "commits_since_tag": 45,
   "smoke": {
     "file": "docs/smoke-tests.md",
-    "checks": 287,
+    "checks": 295,
     "since_tag": [
       {
         "id": "WINDOW-17",
@@ -86,8 +94,22 @@
         "why": "new since tag"
       },
       {
+        "id": "IS-75",
+        "line": 665,
+        "state": "blank",
+        "results": [
+          {
+            "label": null,
+            "value": "",
+            "state": "blank",
+            "date": null
+          }
+        ],
+        "why": "new since tag"
+      },
+      {
         "id": "NS-TIP-34",
-        "line": 902,
+        "line": 905,
         "state": "blank",
         "results": [
           {
@@ -101,7 +123,7 @@
       },
       {
         "id": "NS-TIP-35",
-        "line": 914,
+        "line": 917,
         "state": "cleared",
         "results": [
           {
@@ -115,7 +137,7 @@
       },
       {
         "id": "NS-TIP-36",
-        "line": 922,
+        "line": 925,
         "state": "cleared",
         "results": [
           {
@@ -128,8 +150,106 @@
         "why": "new since tag"
       },
       {
+        "id": "NS-TIP-37",
+        "line": 934,
+        "state": "blank",
+        "results": [
+          {
+            "label": null,
+            "value": "",
+            "state": "blank",
+            "date": null
+          }
+        ],
+        "why": "new since tag"
+      },
+      {
         "id": "NS-TM-8",
-        "line": 1225,
+        "line": 1232,
+        "state": "blank",
+        "results": [
+          {
+            "label": null,
+            "value": "",
+            "state": "blank",
+            "date": null
+          }
+        ],
+        "why": "new since tag"
+      },
+      {
+        "id": "DIAG-8",
+        "line": 1846,
+        "state": "blank",
+        "results": [
+          {
+            "label": null,
+            "value": "",
+            "state": "blank",
+            "date": null
+          }
+        ],
+        "why": "new since tag"
+      },
+      {
+        "id": "DIAG-9",
+        "line": 1851,
+        "state": "blank",
+        "results": [
+          {
+            "label": null,
+            "value": "",
+            "state": "blank",
+            "date": null
+          }
+        ],
+        "why": "new since tag"
+      },
+      {
+        "id": "DIAG-10",
+        "line": 1857,
+        "state": "blank",
+        "results": [
+          {
+            "label": null,
+            "value": "",
+            "state": "blank",
+            "date": null
+          }
+        ],
+        "why": "new since tag"
+      },
+      {
+        "id": "DIAG-11",
+        "line": 1863,
+        "state": "blank",
+        "results": [
+          {
+            "label": null,
+            "value": "",
+            "state": "blank",
+            "date": null
+          }
+        ],
+        "why": "new since tag"
+      },
+      {
+        "id": "DIAG-12",
+        "line": 1867,
+        "state": "blank",
+        "results": [
+          {
+            "label": null,
+            "value": "",
+            "state": "blank",
+            "date": null
+          }
+        ],
+        "why": "new since tag"
+      },
+      {
+        "id": "DIAG-13",
+        "line": 1872,
         "state": "blank",
         "results": [
           {
@@ -145,8 +265,16 @@
     "blocking": [
       "WINDOW-17",
       "WINDOW-26",
+      "IS-75",
       "NS-TIP-34",
-      "NS-TM-8"
+      "NS-TIP-37",
+      "NS-TM-8",
+      "DIAG-8",
+      "DIAG-9",
+      "DIAG-10",
+      "DIAG-11",
+      "DIAG-12",
+      "DIAG-13"
     ],
     "older_open": [
       "WINDOW-5",
@@ -235,6 +363,168 @@
       }
     ],
     "commits": [
+      {
+        "sha": "77ade6c6e2",
+        "subject": "DOCS:docs/performance.md:budget-check-count: say 82 frame-budget checks",
+        "level": "none",
+        "why": "touches only paths .pkgmeta ignores"
+      },
+      {
+        "sha": "49854f1f49",
+        "subject": "README: explain the \"Indexing done\" chat line and the waypoint arrow's drag and menu",
+        "level": "patch",
+        "why": "player files changed, nothing new named"
+      },
+      {
+        "sha": "4f56bf0d57",
+        "subject": "DOCS:comments:stale-statements: correct the comments that describe older behavior",
+        "level": "patch",
+        "why": "player files changed, nothing new named"
+      },
+      {
+        "sha": "04697da4c6",
+        "subject": "Record the second test and sim data re-look: nothing to fix",
+        "level": "none",
+        "why": "touches only paths .pkgmeta ignores"
+      },
+      {
+        "sha": "a7572c3218",
+        "subject": "Record the second debug coverage check and close the first",
+        "level": "none",
+        "why": "touches only paths .pkgmeta ignores"
+      },
+      {
+        "sha": "05e233c148",
+        "subject": "DC-1: the prewarm, the badge passes and Full's load build no text while logging is off",
+        "level": "patch",
+        "why": "player files changed, nothing new named"
+      },
+      {
+        "sha": "d5d9e0fa0b",
+        "subject": "DC-9: one guarded read of the verdict engine, so PeekJudge is back under CCN 15",
+        "level": "patch",
+        "why": "player files changed, nothing new named"
+      },
+      {
+        "sha": "e56818e78a",
+        "subject": "DC-6 + DC-7 + DC-9 + DC-11 + DC-12 + DC-13: trace settings, visits, errors, waypoints and addons",
+        "level": "patch",
+        "why": "player files changed, nothing new named"
+      },
+      {
+        "sha": "9806f7c933",
+        "subject": "DC-3 + DC-4 + DC-5 + DC-8 + DC-15: trace the window, its refusals and the work combat holds",
+        "level": "patch",
+        "why": "player files changed, nothing new named"
+      },
+      {
+        "sha": "b373c6580d",
+        "subject": "DC-1 + DC-2 + DC-10 + DC-14: explain a hover in the trace, once, and build nothing while it is off",
+        "level": "patch",
+        "why": "player files changed, nothing new named"
+      },
+      {
+        "sha": "4f21763d71",
+        "subject": "Ask about the window's \"1 spawns\", the same wording TS-6 fixed on the tooltip",
+        "level": "none",
+        "why": "touches only paths .pkgmeta ignores"
+      },
+      {
+        "sha": "2cfcf6fa88",
+        "subject": "DEAD:modules/TipMarks.lua:TM.ItemName: remove it with its test",
+        "level": "patch",
+        "why": "player files changed, nothing new named"
+      },
+      {
+        "sha": "18e2227eb1",
+        "subject": "DEAD:modules/ItemSearchModel.lua:IS.Cap: remove it with its test cases",
+        "level": "patch",
+        "why": "player files changed, nothing new named"
+      },
+      {
+        "sha": "d35c14dbe8",
+        "subject": "DEAD:settings/Schema.lua:NS.ResolvePath: remove the unused name",
+        "level": "patch",
+        "why": "player files changed, nothing new named"
+      },
+      {
+        "sha": "3f083f4b49",
+        "subject": "DEAD:modules/ItemSearchGrid.lua:ISG.PaintLabel: remove the unused name",
+        "level": "patch",
+        "why": "player files changed, nothing new named"
+      },
+      {
+        "sha": "35a2412a4a",
+        "subject": "SIM:2026-12-28:TS-6: say \"1 spawn\" for a creature with a single spawn",
+        "level": "patch",
+        "why": "player files changed, nothing new named"
+      },
+      {
+        "sha": "bd4a00d5b8",
+        "subject": "IS-55: correct four stale statements in the docs",
+        "level": "none",
+        "why": "touches only paths .pkgmeta ignores"
+      },
+      {
+        "sha": "e2bebd5d67",
+        "subject": "IS-53: track the five long-standing large files under one ID with an owner",
+        "level": "none",
+        "why": "touches only paths .pkgmeta ignores"
+      },
+      {
+        "sha": "99e7dc31cf",
+        "subject": "IS-52: end the Show section icons tooltip with its default",
+        "level": "patch",
+        "why": "player files changed, nothing new named"
+      },
+      {
+        "sha": "111ddb9a16",
+        "subject": "IS-51: record the Wowhead Link window's bottom Close button as a waiver",
+        "level": "none",
+        "why": "touches only paths .pkgmeta ignores"
+      },
+      {
+        "sha": "7d15a97d06",
+        "subject": "IS-50: record the Wowhead Link window's missing settings gear as a waiver",
+        "level": "none",
+        "why": "touches only paths .pkgmeta ignores"
+      },
+      {
+        "sha": "38543ea28c",
+        "subject": "IS-54: cover every surface and key in the disabled suite",
+        "level": "none",
+        "why": "touches only paths .pkgmeta ignores"
+      },
+      {
+        "sha": "b402fa4783",
+        "subject": "IS-49: name the Wowhead Link window's layers in the layers table",
+        "level": "patch",
+        "why": "player files changed, nothing new named"
+      },
+      {
+        "sha": "f345c6a3dc",
+        "subject": "IS-48 + BLIND:tests/test_item_search_head_icons.lua: bind the loop's list to a local",
+        "level": "none",
+        "why": "touches only paths .pkgmeta ignores"
+      },
+      {
+        "sha": "2c1b55a6b9",
+        "subject": "IS-47: stop the hitch watch while the addon is stood down",
+        "level": "patch",
+        "why": "player files changed, nothing new named"
+      },
+      {
+        "sha": "53dd303474",
+        "subject": "Save the owner's answers to the pre-release questions of 2026-12-28",
+        "level": "none",
+        "why": "touches only paths .pkgmeta ignores"
+      },
+      {
+        "sha": "8c5fddee13",
+        "subject": "Record release checklist 2026-12-28",
+        "level": "none",
+        "why": "touches only paths .pkgmeta ignores"
+      },
       {
         "sha": "b3924fd8ec",
         "subject": "Ask about the frame-budget count in docs/performance.md: 83 written, 82 measured",
@@ -359,7 +649,60 @@
     },
     "files": [
       {
+        "path": "core/AnnounceSetup.lua",
+        "vendored": false,
+        "debug_named": false,
+        "markers_in_diff": [],
+        "markers_in_file": []
+      },
+      {
+        "path": "core/Bus.lua",
+        "vendored": false,
+        "debug_named": false,
+        "markers_in_diff": [],
+        "markers_in_file": []
+      },
+      {
         "path": "core/Constants.lua",
+        "vendored": false,
+        "debug_named": false,
+        "markers_in_diff": [],
+        "markers_in_file": []
+      },
+      {
+        "path": "core/DebugLogSetup.lua",
+        "vendored": false,
+        "debug_named": true,
+        "markers_in_diff": [],
+        "markers_in_file": []
+      },
+      {
+        "path": "core/DebugTiming.lua",
+        "vendored": false,
+        "debug_named": true,
+        "markers_in_diff": [
+          "OnUpdate"
+        ],
+        "markers_in_file": [
+          "OnUpdate"
+        ]
+      },
+      {
+        "path": "core/DebugTrace.lua",
+        "vendored": false,
+        "debug_named": true,
+        "markers_in_diff": [],
+        "markers_in_file": []
+      },
+      {
+        "path": "core/SearchMaster.lua",
+        "vendored": false,
+        "debug_named": false,
+        "markers_in_diff": [],
+        "markers_in_file": []
+      },
+      {
+        "path": "core/VerdictSetup.lua",
         "vendored": false,
         "debug_named": false,
         "markers_in_diff": [],
@@ -401,7 +744,63 @@
         "markers_in_file": []
       },
       {
+        "path": "modules/Diagnostics.lua",
+        "vendored": false,
+        "debug_named": true,
+        "markers_in_diff": [],
+        "markers_in_file": []
+      },
+      {
+        "path": "modules/ItemSearch.lua",
+        "vendored": false,
+        "debug_named": false,
+        "markers_in_diff": [],
+        "markers_in_file": []
+      },
+      {
+        "path": "modules/ItemSearchGrid.lua",
+        "vendored": false,
+        "debug_named": false,
+        "markers_in_diff": [],
+        "markers_in_file": []
+      },
+      {
         "path": "modules/ItemSearchHeadIcons.lua",
+        "vendored": false,
+        "debug_named": false,
+        "markers_in_diff": [],
+        "markers_in_file": []
+      },
+      {
+        "path": "modules/ItemSearchKey.lua",
+        "vendored": false,
+        "debug_named": false,
+        "markers_in_diff": [],
+        "markers_in_file": []
+      },
+      {
+        "path": "modules/ItemSearchLearn.lua",
+        "vendored": false,
+        "debug_named": false,
+        "markers_in_diff": [],
+        "markers_in_file": []
+      },
+      {
+        "path": "modules/ItemSearchModel.lua",
+        "vendored": false,
+        "debug_named": false,
+        "markers_in_diff": [],
+        "markers_in_file": []
+      },
+      {
+        "path": "modules/ItemSearchPrices.lua",
+        "vendored": false,
+        "debug_named": false,
+        "markers_in_diff": [],
+        "markers_in_file": []
+      },
+      {
+        "path": "modules/ItemSearchSubject.lua",
         "vendored": false,
         "debug_named": false,
         "markers_in_diff": [],
@@ -431,6 +830,20 @@
         "markers_in_file": []
       },
       {
+        "path": "modules/ItemSearchVerdict.lua",
+        "vendored": false,
+        "debug_named": false,
+        "markers_in_diff": [],
+        "markers_in_file": []
+      },
+      {
+        "path": "modules/ItemSearchWaypoint.lua",
+        "vendored": false,
+        "debug_named": false,
+        "markers_in_diff": [],
+        "markers_in_file": []
+      },
+      {
         "path": "modules/ItemSearchWindow.lua",
         "vendored": false,
         "debug_named": false,
@@ -438,7 +851,35 @@
         "markers_in_file": []
       },
       {
+        "path": "modules/ItemSearchWindowSearch.lua",
+        "vendored": false,
+        "debug_named": false,
+        "markers_in_diff": [],
+        "markers_in_file": []
+      },
+      {
+        "path": "modules/NPCSearch.lua",
+        "vendored": false,
+        "debug_named": false,
+        "markers_in_diff": [],
+        "markers_in_file": []
+      },
+      {
+        "path": "modules/NPCSearchBadges.lua",
+        "vendored": false,
+        "debug_named": false,
+        "markers_in_diff": [],
+        "markers_in_file": []
+      },
+      {
         "path": "modules/NPCSearchModel.lua",
+        "vendored": false,
+        "debug_named": false,
+        "markers_in_diff": [],
+        "markers_in_file": []
+      },
+      {
+        "path": "modules/NPCSearchPane.lua",
         "vendored": false,
         "debug_named": false,
         "markers_in_diff": [],
@@ -473,6 +914,27 @@
         "markers_in_file": []
       },
       {
+        "path": "modules/TipMarks.lua",
+        "vendored": false,
+        "debug_named": false,
+        "markers_in_diff": [],
+        "markers_in_file": []
+      },
+      {
+        "path": "modules/Window.lua",
+        "vendored": false,
+        "debug_named": false,
+        "markers_in_diff": [],
+        "markers_in_file": []
+      },
+      {
+        "path": "modules/Wowhead.lua",
+        "vendored": false,
+        "debug_named": false,
+        "markers_in_diff": [],
+        "markers_in_file": []
+      },
+      {
         "path": "settings/CreatureRows.lua",
         "vendored": false,
         "debug_named": false,
@@ -488,6 +950,13 @@
       },
       {
         "path": "settings/ItemSearchRows.lua",
+        "vendored": false,
+        "debug_named": false,
+        "markers_in_diff": [],
+        "markers_in_file": []
+      },
+      {
+        "path": "settings/Schema.lua",
         "vendored": false,
         "debug_named": false,
         "markers_in_diff": [],
@@ -515,6 +984,81 @@
   "screenshots": {
     "last_commit_date": "2026-12-27",
     "visual_candidates": [
+      {
+        "sha": "49854f1f49",
+        "date": "2026-12-28",
+        "subject": "README: explain the \"Indexing done\" chat line and the waypoint arrow's drag and menu"
+      },
+      {
+        "sha": "4f56bf0d57",
+        "date": "2026-12-28",
+        "subject": "DOCS:comments:stale-statements: correct the comments that describe older behavior"
+      },
+      {
+        "sha": "05e233c148",
+        "date": "2026-12-28",
+        "subject": "DC-1: the prewarm, the badge passes and Full's load build no text while logging is off"
+      },
+      {
+        "sha": "d5d9e0fa0b",
+        "date": "2026-12-28",
+        "subject": "DC-9: one guarded read of the verdict engine, so PeekJudge is back under CCN 15"
+      },
+      {
+        "sha": "e56818e78a",
+        "date": "2026-12-28",
+        "subject": "DC-6 + DC-7 + DC-9 + DC-11 + DC-12 + DC-13: trace settings, visits, errors, waypoints and addons"
+      },
+      {
+        "sha": "9806f7c933",
+        "date": "2026-12-28",
+        "subject": "DC-3 + DC-4 + DC-5 + DC-8 + DC-15: trace the window, its refusals and the work combat holds"
+      },
+      {
+        "sha": "b373c6580d",
+        "date": "2026-12-28",
+        "subject": "DC-1 + DC-2 + DC-10 + DC-14: explain a hover in the trace, once, and build nothing while it is off"
+      },
+      {
+        "sha": "2cfcf6fa88",
+        "date": "2026-12-28",
+        "subject": "DEAD:modules/TipMarks.lua:TM.ItemName: remove it with its test"
+      },
+      {
+        "sha": "18e2227eb1",
+        "date": "2026-12-28",
+        "subject": "DEAD:modules/ItemSearchModel.lua:IS.Cap: remove it with its test cases"
+      },
+      {
+        "sha": "d35c14dbe8",
+        "date": "2026-12-28",
+        "subject": "DEAD:settings/Schema.lua:NS.ResolvePath: remove the unused name"
+      },
+      {
+        "sha": "3f083f4b49",
+        "date": "2026-12-28",
+        "subject": "DEAD:modules/ItemSearchGrid.lua:ISG.PaintLabel: remove the unused name"
+      },
+      {
+        "sha": "35a2412a4a",
+        "date": "2026-12-28",
+        "subject": "SIM:2026-12-28:TS-6: say \"1 spawn\" for a creature with a single spawn"
+      },
+      {
+        "sha": "99e7dc31cf",
+        "date": "2026-12-28",
+        "subject": "IS-52: end the Show section icons tooltip with its default"
+      },
+      {
+        "sha": "b402fa4783",
+        "date": "2026-12-28",
+        "subject": "IS-49: name the Wowhead Link window's layers in the layers table"
+      },
+      {
+        "sha": "2c1b55a6b9",
+        "date": "2026-12-28",
+        "subject": "IS-47: stop the hitch watch while the addon is stood down"
+      },
       {
         "sha": "810f97a97b",
         "date": "2026-12-28",
@@ -551,25 +1095,51 @@
     ],
     "player_files_changed": [
       "README.md",
+      "SearchMaster.toc",
+      "core/AnnounceSetup.lua",
+      "core/Bus.lua",
       "core/Constants.lua",
+      "core/DebugLogSetup.lua",
+      "core/DebugTiming.lua",
+      "core/DebugTrace.lua",
+      "core/SearchMaster.lua",
+      "core/VerdictSetup.lua",
       "defaults/Profile.lua",
       "libs/LibKa0s/Charts.lua",
       "libs/LibKa0s/ChartsRender.lua",
       "libs/LibKa0s/TooltipBlockRoles.lua",
       "locales/enUS.lua",
+      "modules/Diagnostics.lua",
+      "modules/ItemSearch.lua",
+      "modules/ItemSearchGrid.lua",
       "modules/ItemSearchHeadIcons.lua",
+      "modules/ItemSearchKey.lua",
+      "modules/ItemSearchLearn.lua",
+      "modules/ItemSearchModel.lua",
+      "modules/ItemSearchPrices.lua",
+      "modules/ItemSearchSubject.lua",
       "modules/ItemSearchTip.lua",
       "modules/ItemSearchTipCache.lua",
       "modules/ItemSearchTipFonts.lua",
+      "modules/ItemSearchVerdict.lua",
+      "modules/ItemSearchWaypoint.lua",
       "modules/ItemSearchWindow.lua",
+      "modules/ItemSearchWindowSearch.lua",
+      "modules/NPCSearch.lua",
+      "modules/NPCSearchBadges.lua",
       "modules/NPCSearchModel.lua",
+      "modules/NPCSearchPane.lua",
       "modules/NPCSearchTip.lua",
       "modules/NPCSearchTipCache.lua",
       "modules/TestMode.lua",
       "modules/TestModeCreatures.lua",
+      "modules/TipMarks.lua",
+      "modules/Window.lua",
+      "modules/Wowhead.lua",
       "settings/CreatureRows.lua",
       "settings/ItemSearchPage.lua",
-      "settings/ItemSearchRows.lua"
+      "settings/ItemSearchRows.lua",
+      "settings/Schema.lua"
     ],
     "nothing_for_players": false
   },
@@ -587,7 +1157,48 @@
     "bundle": "docs/audits/2026-12-28",
     "commit": "dbdba2da3a9822548a0bbcf110cf43fd460bcd49",
     "standard_version": "2.151.0",
-    "claimed": [],
+    "claimed": [
+      {
+        "id": "IS-47",
+        "commit": "2c1b55a6b9",
+        "subject": "IS-47: stop the hitch watch while the addon is stood down"
+      },
+      {
+        "id": "IS-49",
+        "commit": "b402fa4783",
+        "subject": "IS-49: name the Wowhead Link window's layers in the layers table"
+      },
+      {
+        "id": "IS-54",
+        "commit": "38543ea28c",
+        "subject": "IS-54: cover every surface and key in the disabled suite"
+      },
+      {
+        "id": "IS-50",
+        "commit": "7d15a97d06",
+        "subject": "IS-50: record the Wowhead Link window's missing settings gear as a waiver"
+      },
+      {
+        "id": "IS-51",
+        "commit": "111ddb9a16",
+        "subject": "IS-51: record the Wowhead Link window's bottom Close button as a waiver"
+      },
+      {
+        "id": "IS-52",
+        "commit": "99e7dc31cf",
+        "subject": "IS-52: end the Show section icons tooltip with its default"
+      },
+      {
+        "id": "IS-53",
+        "commit": "e2bebd5d67",
+        "subject": "IS-53: track the five long-standing large files under one ID with an owner"
+      },
+      {
+        "id": "IS-55",
+        "commit": "bd4a00d5b8",
+        "subject": "IS-55: correct four stale statements in the docs"
+      }
+    ],
     "note": "claimed = a commit after the audit starts with the id. That alone never closes a deviation: read its cited lines at HEAD and find the rule met (releasing-§2.B17)"
   },
   "attempt": {
@@ -596,42 +1207,11 @@
     "interface": null,
     "waivers": [],
     "open_questions": [
-      "IS-47",
-      "IS-48",
-      "IS-49",
-      "IS-50",
-      "IS-51",
-      "IS-52",
-      "IS-53",
-      "IS-54",
-      "IS-55",
-      "DEBUG:unsafe:modules/ItemSearchTip.lua:onTooltip",
-      "DEBUG:missing:modules/ItemSearchTip.lua:onTooltip",
-      "DEBUG:missing:modules/Window.lua:Show",
-      "DEBUG:missing:modules/ItemSearchWindow.lua:paintTab",
-      "DEBUG:missing:modules/ItemSearch.lua:Learned",
-      "DEBUG:missing:settings/Schema.lua:SchemaRuntime:tooltip.order",
-      "DEBUG:missing:modules/ItemSearchPrices.lua:Visit",
-      "DEBUG:missing:modules/ItemSearch.lua:Ask",
-      "DEBUG:missing:modules/ItemSearchVerdict.lua:PeekJudge",
-      "DEBUG:missing:modules/ItemSearchTip.lua:onTooltip:answer",
-      "DEBUG:missing:modules/ItemSearchWaypoint.lua:Set",
-      "DEBUG:missing:core/SearchMaster.lua:OnEnable",
-      "DEBUG:missing:diagnostics:state",
-      "DEBUG:noise:modules/ItemSearchTip.lua:onTooltip",
-      "DEBUG:noise:modules/ItemSearchWindow.lua:paintLeft",
-      "DEBUG:unsafe:LibKa0s/Verdict.lua:Debug",
-      "SIM:2026-12-28:TS-6",
-      "SIM:2026-12-09:TS-8",
-      "DEAD:modules/ItemSearchGrid.lua:ISG.PaintLabel",
-      "DEAD:settings/Schema.lua:NS.ResolvePath",
-      "DEAD:modules/ItemSearchModel.lua:IS.Cap",
-      "DEAD:modules/TipMarks.lua:TM.ItemName",
-      "DOCS:comments:stale-statements",
-      "README:the Indexing done chat line",
-      "README:the waypoint arrow's drag and right-click menu",
-      "BLIND:tests/test_item_search_head_icons.lua",
-      "DOCS:docs/performance.md:budget-check-count"
+      "SIM:2026-12-28:TS-6:followup",
+      "DOCS:comments:stale-statements-2",
+      "DEAD:modules/ItemSearchBrowse.lua:B.TITLE",
+      "DEAD:settings/ItemSearchRows.lua:Settings.ValidSectionOrder",
+      "DEAD:settings/CreatureRows.lua:Settings.CREATURE_ORDER_KEYS"
     ]
   }
 }
