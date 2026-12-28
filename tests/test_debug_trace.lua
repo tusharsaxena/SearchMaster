@@ -359,8 +359,10 @@ test("debug trace: work combat holds says so once, and says when it goes on (DC-
     m.fireEvent("PLAYER_REGEN_ENABLED")
     assertEqual(#c.said("combat over"), 3, "once a hold")
     m.inCombat = true
-    NS.ItemSearch.WarmNames()
-    m.__fireTimers()
+    c.mark()
+    NS.db.char.keyDefaulted = nil
+    NS.ItemSearchKey.OnWorld()
+    c.one("held for combat: default keys")
     c.mark()
     NS.SetByPath("enabled", false)
     m.inCombat = false

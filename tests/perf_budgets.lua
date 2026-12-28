@@ -19,9 +19,8 @@
 --   Window      first open (W1: the frame, its chrome and panes, its partial state; the base ForeverDB
 --               load is asked of the scheduler, `fdbLoads` = 0), the three frames after (the base's
 --               load, the after-load work and repaint, Full's load: `fdbLoads` 1, 0, 1), full
---               repaint, close, reopen (W2), the settings re-apply (W15). The item-name index warm
---               (30,000 invented names, the audit's row 6, over budget) runs unmeasured: the runner
---               has no expected-over mark (docs/performance.md, its deviation)
+--               repaint, close, reopen (W2), the settings re-apply (W15). The item-name index
+--               (30,000 invented names) is part of the stepped build, measured by `npcIndexStep`
 --   Search      a two-letter query over the 30,000 names (W4), the box's clear mark (W6), the matches'
 --               sort (W5), the fold and an unfold that runs a pending search (W14); the search tabs
 --               (IR-IS-W2): a tab's click, a keystroke's frame (the open tab's search alone) and the

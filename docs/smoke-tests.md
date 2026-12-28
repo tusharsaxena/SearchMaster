@@ -27,7 +27,7 @@ free number in its theme, and a retired number is never reused.
 | PROFILE-1 | Profile | A profile switch re-applies the window |
 | STATE-1 | State | Disable and enable |
 | COMBAT-1..2 | Combat | Combat ends test mode; the panel refuses in combat; Reset all settings refused in combat |
-| DIAG-1..13 | Diagnostics | The report, the perf workflow, feature verbs during a capture, the capture's client line, the debug console's fold, the debug console's fade, the load-time indexing lines in chat, the hitch watch stopped while disabled, the debug trace's hover lines, the debug trace's window and refusal lines, the debug trace in combat, the debug trace of a click and a setting, the report's window line |
+| DIAG-1..14 | Diagnostics | The report, the perf workflow, feature verbs during a capture, the capture's client line, the debug console's fold, the debug console's fade, the load-time indexing lines in chat, the hitch watch stopped while disabled, the debug trace's hover lines, the debug trace's window and refusal lines, the debug trace in combat, the debug trace of a click and a setting, the report's window line, how each ForeverDB index was made (DIAG-14) |
 | DEGRADED-1 | Degraded | A library-absent install |
 | LOC-1 | Non-English client | What the addon reads that a translation could break |
 | SMR-1..10 | Rename to Search Master | The rename from Ka0s Item Search (ItemSearch#11): the AddOns list and icon, `/sm` and `/searchmaster` with `/is` and `/itemsearch` gone, the launcher logo, the settings pages and landing logo, the key bindings and their defaults, fresh saved data, the names in the window, tooltip, chat, debug console and perf window, the old keys carried over |
@@ -510,11 +510,10 @@ free number in its theme, and a retired number is never reused.
   the open itself; ForeverDB_Full loads on a later frame of its own. Enter combat right after `/reload`
   and stay in it past 10 s → no load during combat; it loads just after combat ends. Failure: a freeze on
   the open, a load in combat, no diagnostics line, or a Lua error. Result: owner reported pass (2026-12-25)
-- **IS-52. The item-name warm and the steps keep apart (PL-R-ItemSearch STEP).** `/sm debug on`,
-  `/reload`, wait 20 s → one `item-name index: N ms` line after the `index build:` line, never in the same
-  second as the load line. Type `li` in the window's box → the matches list without a stall. Failure: two
-  name-index lines, the warm before the creature steps end, a stall on the first search, or a Lua error.
-  Result: owner reported pass (2026-12-25)
+- **IS-52. No separate item-name build (SM-19A).** `/sm debug on`, `/reload`, wait 20 s → one
+  `index build:` line and no `item-name index:` line. Type `li` in the window's box → the matches list
+  without a stall. Failure: an `item-name index:` line, a stall on the first search, or a Lua error.
+  Result:
 - **IS-53. The badge passes at 5 ms a step (PL-R-ItemSearch STEP).** Open the window over a creature with
   hundreds of drops (7444) and sort Drops by Badge → the frame rate holds while the badges fill (a 4 ms
   badge a frame: some ten seconds over 577 drops at 60 fps), and no `index step N: X ms (over the 5 ms
@@ -547,10 +546,9 @@ free number in its theme, and a retired number is never reused.
   Search", not "Ka0s Item Search". Failure: the branded title, or a Lua error. Result: owner reported pass (2026-12-25)
 - **IS-59. Switched off, another addon's load builds nothing (PL-R-ItemSearch review).** In Item
   Search's settings turn off both the tooltip block and the window, `/sm debug on`, `/reload`, then open
-  TradeCraft's Recipe tree (it loads ForeverDB) and wait 20 s → no `index build:` or `item-name index:`
-  line from Item Search. Turn the window back on and wait 20 s → the `index build:` line, then one
-  `item-name index:` line. Failure: an index line while switched off, none after the switch, or a Lua
-  error. Result: owner reported pass (2026-12-25)
+  TradeCraft's Recipe tree (it loads ForeverDB) and wait 20 s → no `index build:` line
+  from Item Search. Turn the window back on and wait 20 s → the `index build:` line. Failure: an index
+  line while switched off, none after the switch, or a Lua error. Result:
 - **IS-60. Item Search's own Full load is named (PL-R-ItemSearch review).** `/sm debug on`, `/reload`,
   open the window (`fullDB` at "window") → a `ForeverDB_Full load: N ms, heap +X MB` line and a
   `ForeverDB_Full loaded: X MB, N ms` line, and no "already loaded by another addon" line. Failure: the
@@ -1902,6 +1900,10 @@ window titled "Wowhead Link" (a line, a one-line box holding the address, a Clos
   filter on, then `/sm diagnostics` → the `state` section's `window subject=` line names that creature, tab,
   search and filter, and the `optional:` line names Pawn. Failure: a wrong subject or tab, or a section that
   says it raised. Result: owner reported pass (2026-12-28)
+- **DIAG-14. How each index came to be (SearchMaster#19).** `/reload`, wait 20 s, `/sm diagnostics` → each
+  `creature index` line ends `how=built`, `how=kept` or `how=saved`. Open the window so ForeverDB (Full)
+  loads, wait 20 s and run it again → `skins` and `vendors` say `kept`, and `drops` says `built` with
+  `origin=full`. Failure: `how=nil` on a built index, or a Lua error. Result:
 
 ## Degraded
 
@@ -1923,6 +1925,7 @@ window titled "Wowhead Link" (a line, a one-line box holding the address, a Clos
 
 | ID | Origin | Why it is owed |
 |---|---|---|
+| IS-52, IS-59, DIAG-14 | SM-19A (SearchMaster#19, 2026-12-28; Ka0sAddonsCommonTasks `docs/2026-12-28-ISSUE_BATCH/`): the item names are built by the steps alone, and the report says how each index was made | IS-52 and IS-59 are reworded, so their Results are cleared; DIAG-14 is new; not yet run in the client |
 | IS-76 | SM-20B (SearchMaster#20, 2026-12-28; Ka0sAddonsCommonTasks `docs/2026-12-28-ISSUE_BATCH/`): the Search Master key opens the quest under the pointer | new and not yet run in the client |
 | WH-11 | SM-20A (SearchMaster#20, 2026-12-28; Ka0sAddonsCommonTasks `docs/2026-12-28-ISSUE_BATCH/`): one quest read for both keys, over the map's quest list and both trackers | new and not yet run in the client |
 | PANEL-5, PANEL-6 | RV-SM (2026-12-28, LibKa0s v1.148.0; `docs/revendor/2026-12-28-v1.148.0/`, Ka0sAddonsCommonTasks `docs/2026-12-28-ISSUE_BATCH/`): Tool window scale and the default a composed row's tooltip says | new and not yet run in the client |

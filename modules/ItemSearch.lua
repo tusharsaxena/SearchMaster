@@ -12,9 +12,8 @@ local _, NS = ...
 -- after the combat's end, never in the regen frame), and the window shows its partial state
 -- ("ForeverDB: loading…") until it lands. A frame after the load (RequestLoad's onDone, or for a
 -- load no ask of ours made, the frame after its ADDON_LOADED) Search Master notices it and does its
--- after-load work once: the item-name index warmed in a frame of its own (IS.WarmNames), the
--- creature indexes' stepper armed (they and the item -> quests index build stepped,
--- modules/NPCSearch.lua), ForeverDB_Full asked if the open window wants it, and an open window
+-- after-load work once: the creature indexes' stepper armed (they, the item-name index and the
+-- item -> quests index build stepped, modules/NPCSearch.lua), ForeverDB_Full asked if the open window wants it, and an open window
 -- repainted. Nothing is asked while Search Master is off, stood down, or test mode is on (its canned
 -- reader stands in); a switch moving records the wish again (IS.Refresh) and loads nothing. The
 -- after-load work is Search Master's own: a load another addon made while Search Master is off or stood
@@ -66,8 +65,8 @@ local loadMark
 local present
 local pruned = false
 -- The one-shot timers this file arms, each a cancelable handle the stand-down cancels
--- (slash-commands-§7, IS-26): the item-name warm, Full's repaint, the after-load work.
-local timers = { warm = nil, full = nil, landed = nil }
+-- (slash-commands-§7, IS-26): Full's repaint, the after-load work.
+local timers = { full = nil, landed = nil }
 
 local HOST = NS.Constants.BRAND   -- Search Master's name to the load scheduler
 local stateNow, repaintWindow     -- defined under "the load"
@@ -268,9 +267,9 @@ stateNow = function()
 end
 
 -- What follows a load, once, a frame after it at the earliest (never in the load's frame, never in
--- the regen frame of a load combat put off: the scheduler tells a frame after the load): the item-name
--- index warmed in idle time (warmNames), ForeverDB_Full asked if the open window wants it, the creature
--- indexes' stepper armed (NPC.PrepareSoon: stepped, a few ms a frame) and an open window repainted.
+-- the regen frame of a load combat put off: the scheduler tells a frame after the load):
+-- ForeverDB_Full asked if the open window wants it, the creature indexes' stepper armed (NPC.PrepareSoon:
+-- stepped, a few ms a frame, the item names among them) and an open window repainted.
 local after = false
 local function afterLoad(painted)
     if after or not (load.done and load.ok) then return end
@@ -285,7 +284,6 @@ local function afterLoad(painted)
     -- never loads Full; IS-27).
     if not IS.NoticeFull() and full.asked and windowShown() then IS.TryFull() end
     if NS.NPCSearch and NS.NPCSearch.PrepareSoon then NS.NPCSearch.PrepareSoon() end
-    IS.WarmNames()
     if not painted then repaintWindow() end
 end
 
@@ -309,32 +307,6 @@ local function resumeAfterLoad()
     if not IS.Wanted() or not ((load.done or notice()) and load.ok) then return end
     if not after then return nextFrame("landed", afterLoad) end
     if NS.NPCSearch and NS.NPCSearch.PrepareSoon then NS.NPCSearch.PrepareSoon() end
-end
-
---- The item-name index (SearchItems'), built once a session in idle time after the load, so no search
---- pays for it: a frame of its own once the creature indexes' stepper is done, out of combat (it waits
---- for the combat's end), never in a load's frame. The item -> quests index is not warmed here: the
---- creature indexes' stepper builds it, stepped (LibKa0s PrepareIndexesStep's order, PL-LK-R). The library
---- steps the name index too since LibKa0s v1.138.0 (docs/performance.md, "The LibKa0s v1.138.0 re-vendor").
-local named, warmWait = false, false
-function IS.WarmNames()
-    if named then return end
-    warmWait = false
-    nextFrame("warm", function()
-        if named or not (load.done and load.ok) then return end
-        if NS.Compat.InCombatLockdown() then   -- combat's end arms it again
-            warmWait = true
-            return NS.Trace.Held("item-name index")
-        end
-        -- never in a load's frame or under a load the scheduler holds armed, nor beside a creature
-        -- index step (its own frame: the stepper first, then this)
-        local NPC = NS.NPCSearch
-        if IS.LoadedThisFrame() or (NPC and NPC.Stepping and NPC.Stepping()) then return IS.WarmNames() end
-        named = true
-        local t0 = NS.Timing.Clock()
-        NS.ForeverDB.SearchItems("zz", 1)
-        if t0 then NS.Debug("TIMING", "item-name index: %.1f ms", (NS.Timing.Clock() or t0) - t0) end
-    end)
 end
 
 -- ── the recipe index at idle (FU-IS-STUT1) ──────────────────────────────────────────────────
@@ -767,7 +739,6 @@ end
 -- the combat's end itself and loads on a later frame (never the regen frame).
 function NS.addon.OnItemSearchRegen()
     NS.Trace.CombatOver()
-    if warmWait then IS.WarmNames() end   -- arms the warm for a later frame; nothing runs in this one
     if NS.ItemSearchKey then NS.ItemSearchKey.OnRegen() end
     if NS.ItemSearchPrices then NS.ItemSearchPrices.OnRegen() end
 end
@@ -780,9 +751,8 @@ end
 -- records the wish again (the idle moment, once a session) and notices a Full another addon loaded
 -- meanwhile; its next ask asks afresh.
 NS.STAND_DOWN[#NS.STAND_DOWN + 1] = function()
-    cancel("warm"); cancel("full"); cancel("landed")
+    cancel("full"); cancel("landed")
     if recipeIdle.stepper then recipeIdle.stepper:Cancel() end   -- the recipe build goes on at the stand-up
-    warmWait = false
     load.waitCombat, load.deferred = false, false
     full.asked, full.waitCombat, full.requested = false, false, false
     IS.Schedule()

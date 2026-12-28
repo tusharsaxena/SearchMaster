@@ -109,7 +109,7 @@ Total.
 - item search: before the load the state asks the adapter's Status() once a session, not once a hover (IS-SD-6)
 - item search: a stand-down withdraws the idle wish: no idle load, and the stand-up records it again
 - item search: a stand-down withdraws Search Master's pending ask, so the armed load does not land; the stand-up asks again (IR-IS-ADOPT, #155)
-- item search: after the load the creature steps run first, then the item-name warm alone in a later frame, once
+- item search: after the load the creature steps build the item names too; no search runs for them
 - item search: switched off, another addon's ForeverDB load builds no index; switched on, the after-load work runs
 - item search: ForeverDB loaded by another addon while stood down: the stand-up runs the after-load work
 - item search: the facts read the fake: drops, vendors, each vendor's price, the quest it rewards
@@ -1148,7 +1148,7 @@ Total.
 - disabled 9: re-enabling restores the registration set from current state
 - disabled 10: releasing ONE hold does not resurrect an addon the other holds down
 
-### test_diagnostics.lua (8)
+### test_diagnostics.lua (9)
 
 - diagnostics: the console's title is the short brand, the report's markers the full one
 - diagnostics: the report carries this addon's sections and raises in none
@@ -1158,6 +1158,7 @@ Total.
 - diagnostics: the search section's lines, word for word, with every store present and with none (RG, CCN split)
 - diagnostics: the report names the large load's time and memory and the moment that asked (performance-§14)
 - diagnostics: the creatures section names the index builds and their costs, and builds nothing (NPC Search)
+- diagnostics: each index line says how the index came to be: built, kept or saved (SearchMaster#19)
 
 ### test_diagnostics_contract.lua (9)
 
@@ -1326,7 +1327,7 @@ Total.
 | test_surface_parity.lua | 13 |
 | test_vendor_sync.lua | 3 |
 | test_disabled.lua | 12 |
-| test_diagnostics.lua | 8 |
+| test_diagnostics.lua | 9 |
 | test_diagnostics_contract.lua | 8 |
 | test_eol.lua | 2 |
 | test_prose.lua | 16 |
@@ -1338,4 +1339,4 @@ Total.
 | test_toc_paths.lua | 2 |
 | test_foreverdb_loads.lua | 3 |
 | Skipped | 1 |
-| **Total** | **1028** |
+| **Total** | **1029** |

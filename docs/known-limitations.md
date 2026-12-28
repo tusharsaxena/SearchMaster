@@ -11,9 +11,7 @@ What Search Master does not do, or does only in part. Moved out of ARCHITECTURE.
 - ForeverDB loads through the library's shared scheduler, idle some 5 s after login (performance-§14),
   so a hover after that shows the block at once. A hover or an open before it asks for the load, which
   runs on a later frame (the window paints "ForeverDB: loading…" meanwhile); the load itself is still a
-  one-time hitch of the 12 MB load, at a moment the player is idle. The item-name index is the first of the
-  library's stepped build (at most 5 ms a step, since LibKa0s v1.138.0): a search typed before it is ready
-  reads "Indexing…" and runs again when it is.
+  one-time hitch of the 12 MB load, at a moment the player is idle.
 - LibKa0s-Recipes-1.0's recipe index (some 3 MB, the first item hover's crafting rows read it) is built
   at the idle moment, a step a frame (`IS.StartRecipeIndex`, the `ItemSearch-recipes` WhenIdle job queued
   at the stand-up; FU-IS-STUT1). A hover before it finishes still builds the rest in its own frame (the

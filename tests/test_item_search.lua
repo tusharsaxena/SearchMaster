@@ -629,24 +629,26 @@ test("item search: a stand-down withdraws Search Master's pending ask, so the ar
 end)
 
 -- Audit §5 item 2 (STEP, the audit's row 6): the indexes over the load are never built in the load's
--- frame nor beside each other. The item -> quests index is part of the library's stepped order (the
--- creature stepper's PrepareIndexesStep); the item-name index (the library steps it too since
--- LibKa0s v1.138.0) is warmed once, in a frame of its own after the stepper is done, so a first search
--- pays for neither.
-test("item search: after the load the creature steps run first, then the item-name warm alone in a later frame, once", function()
+-- frame. The item-name index and the item -> quests index are both part of the library's stepped order
+-- (the creature stepper's PrepareIndexesStep), so nothing warms either (SearchMaster#19).
+test("item search: after the load the creature steps build the item names too; no search runs for them", function()
     local NS, m, fake = enabled()
     local F = NS.ForeverDB
-    local log, frameNo = {}, 0
+    local names, lastStep, frameNo = {}, 0, 0
     local step, search = F.PrepareIndexesStep, F.SearchItems
+    local loadedIn
     F.PrepareIndexesStep = function(budget, ...)
-        if (budget or 0) > 0 then log[#log + 1] = { frame = frameNo, what = "step" } end
+        if (budget or 0) > 0 then
+            lastStep = frameNo
+            -- red under: an index step in the load's frame
+            assertTrue(frameNo ~= loadedIn, "a step in the load's frame")
+        end
         return step(budget, ...)
     end
     F.SearchItems = function(...)
-        log[#log + 1] = { frame = frameNo, what = "names" }
+        names[#names + 1] = frameNo
         return search(...)
     end
-    local loadedIn
     NS.ItemSearch.Ask()
     for i = 1, 40 do
         frameNo = i
@@ -655,22 +657,14 @@ test("item search: after the load the creature steps run first, then the item-na
         if fake.loads > before then loadedIn = i end
     end
     assertTrue(loadedIn ~= nil, "loaded")
-    local names, lastStep = {}, 0
-    for _, e in ipairs(log) do
-        if e.what == "names" then names[#names + 1] = e.frame else lastStep = math.max(lastStep, e.frame) end
-        -- red under: an index build in the load's frame
-        assertTrue(e.frame ~= loadedIn, e.what .. " in the load's frame")
-    end
-    -- red under: no warm (a first search builds the name index), or one per ask
-    assertEqual(#names, 1, "the item-name index is warmed once")
-    assertTrue(lastStep > 0, "the creature indexes stepped")
-    -- red under: the warm beside a step (two builds stacked in one frame)
-    assertTrue(names[1] > lastStep, ("the warm (frame %d) after the last step (frame %d)"):format(names[1], lastStep))
-    NS.ItemSearch.Ask(); for _ = 1, 5 do m.__fireTimers() end
-    assertEqual(#names, 1, "once a session")
+    -- red under: IS.WarmNames, a SearchItems call of its own after the steps
+    assertEqual(#names, 0, "no SearchItems call after the load")
+    assertTrue(lastStep > loadedIn, "the steps run after the load's frame")
+    assertTrue(F.IndexReady("itemNames"), "ready once the steps end")
+    assertNil(NS.ItemSearch.WarmNames)
 end)
 
--- PL-R-ItemSearch review: the after-load work (the creature index steps, the item-name warm) is Search
+-- PL-R-ItemSearch review: the after-load work (the index steps, the item names' among them) is Search
 -- Master's, so a load another addon made never runs it while Search Master is switched off or stood down;
 -- a switch turned on, or the stand-up, runs it then.
 local function countBuilds(NS)
@@ -700,13 +694,14 @@ test("item search: switched off, another addon's ForeverDB load builds no index;
     -- red under: afterLoad with no Wanted check (the creature indexes and the name index built for a
     -- feature the player turned off)
     assertEqual(n.steps, 0, "no creature index step while off")
-    assertEqual(n.names, 0, "no item-name warm while off")
+    assertEqual(n.names, 0, "no search while off")
     assertFalse(NS.NPCSearch.Prepared(), "no index build while off")
     p.window.enabled = true
     NS.ItemSearch.Refresh()
     for _ = 1, 60 do m.__fireTimers() end
     assertTrue(n.steps > 0, "switched on: the creature indexes step")
-    assertEqual(n.names, 1, "switched on: the item-name index warmed once")
+    assertEqual(n.names, 0, "switched on: no search runs for the item names")
+    assertTrue(NS.ForeverDB.IndexReady("itemNames"), "the steps built them")
 end)
 
 test("item search: ForeverDB loaded by another addon while stood down: the stand-up runs the after-load work", function()
@@ -718,9 +713,10 @@ test("item search: ForeverDB loaded by another addon while stood down: the stand
     NS.SchemaRuntime.Set("enabled", true)
     for _ = 1, 60 do m.__fireTimers() end
     -- red under: STAND_UP queuing afterLoad only when load.done was already set (no notice() while
-    -- stood down), so nothing ever arms the stepper or the name warm
+    -- stood down), so nothing ever arms the stepper
     assertTrue(n.steps > 0, "the creature indexes step after the stand-up")
-    assertEqual(n.names, 1, "the item-name index warmed after the stand-up")
+    assertEqual(n.names, 0, "no search runs for the item names")
+    assertTrue(NS.ForeverDB.IndexReady("itemNames"), "the steps built them")
 end)
 
 -- ── on WoW Forever: the facts against the kit fake ──────────────────────────────────────────

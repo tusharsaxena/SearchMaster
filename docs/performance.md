@@ -985,9 +985,9 @@ and search figure the other checks hold), and one that 150 of them drop and the 
 | Tooltip | `tipHoverLoadFrame` (the frame after the first item hover: the scheduler's base load, `fdbLoads` 1), `npcHoverCold` and `npcHoverWarm` (a creature hover over the 200-drop creature, cold and warm; PL-IS-14), `npcHoverIconsFirst`, `npcHoverIconsCold` and `npcHoverIconsWarm` (3 Top drops and 3 Still need rows with their item icons; IR-IS-T3), `npcHoverColdAuction` (the cold creature hover with Auctionator loaded, every drop priced; IR-IS-REV), `itemHoverFirst` (the first item hover before the idle recipe build: the sync fallback), `itemHoverFirstIdle` and `npcHoverIconsFirstIdle` (the first item hover and badge-on creature hover after it; FU-IS-STUT1) |
 
 Recorded for step 3 of the run (Ka0sAddonsCommonTasks `docs/2026-12-19-PERF_LOADS_WINDOWS/`): the
-second frame after the first open's load builds the item-name index over the 30,000 names in one frame,
-45 ms offline (the audit's row 6, over the 16 ms frame budget). It has no check yet, because the kit's
-runner has no expected-over mark; it gets one with its stepped build. Since SCHED, `isFirstOpen` asks
+second frame after the first open's load built the item-name index over the 30,000 names in one frame,
+45 ms offline (the audit's row 6, over the 16 ms frame budget). It is part of the stepped build now, and
+`npcIndexStep` measures it. Since SCHED, `isFirstOpen` asks
 the shared load scheduler and loads nothing (`fdbLoads` 0); `isLoadFrame1` and `tipHoverLoadFrame` are
 the scheduler's own load frames, a frame after the asking input, and stay at `fdbLoads` 1 by design. On the watch list, within the limit offline: `searchTwoLetters` (about 20 ms) and
 `testModeStart` (about 17 ms).
@@ -1205,7 +1205,7 @@ and `IS.Ask` turns a hover, a key or a window open into a `RequestLoad`. The sch
 addon reading it; an ask before that loads on the next frame, never in the asking frame; combat waits
 for its end, and the load never shares the regen frame. Its `onDone` arrives a frame after the load, and
 Search Master's after-load work (Full asked for an open window, the creature stepper armed, the window
-repainted from its partial "loading" state, the item-name index warm) runs in that frame or later, never
+repainted from its partial "loading" state) runs in that frame or later, never
 in a load's. Full loads in a frame of its own after the base's, and its repaint runs a frame after that.
 
 | Frame | Before | After |
@@ -1220,20 +1220,7 @@ and with debug logging on each load the library made writes a `[TIMING]` line wi
 moment (`IS.TimeLoad`). `npcBadgeFill`'s API ceiling moved from 7460 to 7694: the badge pass's frame
 check (`IS.LoadedThisFrame`) now also reads the Stepper's `FrameFree`, one `GetTime` a step.
 
-*Closed 2026-12-22 (LibKa0s v1.138.0, LibKa0s#156; IR-RV-ItemSearch and IR-IS-W2): `itemNames` is
-the first index of the library's stepped build (`PrepareIndexesStep`, at most 5 ms a step), so no frame
-builds it whole; a search typed before it is ready shows "Indexing..." and runs again when
-`IndexReady("itemNames")` answers true. `IS.WarmNames` still runs its one `SearchItems` in a frame of
-its own after the load, which over a built index is an ordinary search.*
-**Deviation: the item-name index** (the library steps it from LibKa0s v1.138.0, see *The LibKa0s v1.138.0
-re-vendor*; this paragraph stands until IR-IS-W2 retires `IS.WarmNames`). SearchItems' name index (LibKa0s-ForeverDB-1.0's `nameIndexFor`, one
-pass over every item name plus a sort) has no stepped form, and Search Master cannot step a library build.
-It now runs in a frame of its own, idle after the load, once the creature indexes' stepper is done, out
-of combat and never in a load's frame (`IS.WarmNames`), so no search pays for it. Over the 30,000
-invented names it is some 45 ms offline, over the 16 ms frame budget, and it stays unmeasured in
-`tests/perf_budgets.lua` (the runner has no expected-over mark). The fix is the library's stepped index
-order (the audit's X-4); until then this frame is the one known budget breach. The item -> quests
-index is built stepped in `PrepareIndexesStep`'s order.
+The item-name index is part of the stepped build. Nothing warms it.
 
 ## Capture
 

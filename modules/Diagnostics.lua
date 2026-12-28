@@ -129,7 +129,8 @@ end
 -- kept, the stepper (NS-FIX-3: armed, waiting for combat's end, its steps and runs, and whether the
 -- library has work pending), then one line per reverse index the library builds (LibKa0s-ForeverDB-1.0's
 -- IndexStatus: built, its last build's cost in ms and KB (for a stepped build the sum of its steps),
--- its rows, whether it read ForeverDB_Full, and its steps). Never a
+-- its rows, whether it read ForeverDB_Full, its steps, and how it came to be: built, kept when
+-- ForeverDB_Full came in, or read from the saved copy). Never a
 -- build or a load: IndexStatus only reports. ForeverDB's own reader is asked, test mode or not (the
 -- canned reader builds no index); a payload without the member says so on one line.
 local function round(v, step)
@@ -158,8 +159,8 @@ local function creatures(out)
     table.sort(names)
     for _, name in ipairs(names) do
         local st = type(status[name]) == "table" and status[name] or {}
-        out:add(TAG, "creature index %s: built=%s ms=%s kb=%s rows=%s origin=%s steps=%s", name, st.built == true,
-            round(st.ms, 0.1), round(st.kb, 1), st.rows, st.origin, st.steps)
+        out:add(TAG, "creature index %s: built=%s ms=%s kb=%s rows=%s origin=%s steps=%s how=%s", name,
+            st.built == true, round(st.ms, 0.1), round(st.kb, 1), st.rows, st.origin, st.steps, st.how)
     end
 end
 
