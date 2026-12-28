@@ -4,7 +4,7 @@
   "date": "2026-12-28",
   "moment": "check",
   "verdict": "blocked",
-  "evaluated_head": "77ade6c6e224a71906445d6799051196ffde0b09",
+  "evaluated_head": "3199a4803ba23f2bf1502f5c5dbec6b1da46be10",
   "standard_version": "2.151.0",
   "libka0s": "v1.147.0",
   "interface": {
@@ -38,7 +38,7 @@
     "W4": "pass",
     "W5": "n/a",
     "W6": "warn",
-    "W7": "pass"
+    "W7": "warn"
   },
   "version": {
     "value": "2.3.0",
@@ -97,7 +97,14 @@
       "read_at": "docs/forever-quirks.md:325"
     }
   ],
-  "waivers": [],
+  "waivers": [
+    {
+      "id": "B11",
+      "by": "owner",
+      "date": "2026-12-28",
+      "reason": "Owner, 2026-12-28: \"skip perf capture for now\". No further reason given; the capture is still to be taken."
+    }
+  ],
   "questions": [
     {
       "id": "IS-47",
@@ -113,9 +120,7 @@
       "blocks_release": true,
       "answer": "yes",
       "date": "2026-12-28",
-      "applied": true,
-      "open": false,
-      "waiting": false
+      "applied": true
     },
     {
       "id": "IS-48",
@@ -131,9 +136,7 @@
       "blocks_release": false,
       "answer": "yes",
       "date": "2026-12-28",
-      "applied": true,
-      "open": false,
-      "waiting": false
+      "applied": true
     },
     {
       "id": "IS-49",
@@ -149,9 +152,7 @@
       "blocks_release": false,
       "answer": "yes",
       "date": "2026-12-28",
-      "applied": true,
-      "open": false,
-      "waiting": false
+      "applied": true
     },
     {
       "id": "IS-50",
@@ -167,9 +168,7 @@
       "blocks_release": false,
       "answer": "yes",
       "date": "2026-12-28",
-      "applied": true,
-      "open": false,
-      "waiting": false
+      "applied": true
     },
     {
       "id": "IS-51",
@@ -185,9 +184,7 @@
       "blocks_release": false,
       "answer": "yes",
       "date": "2026-12-28",
-      "applied": true,
-      "open": false,
-      "waiting": false
+      "applied": true
     },
     {
       "id": "IS-52",
@@ -203,9 +200,7 @@
       "blocks_release": false,
       "answer": "yes",
       "date": "2026-12-28",
-      "applied": true,
-      "open": false,
-      "waiting": false
+      "applied": true
     },
     {
       "id": "IS-53",
@@ -221,9 +216,7 @@
       "blocks_release": false,
       "answer": "yes",
       "date": "2026-12-28",
-      "applied": true,
-      "open": false,
-      "waiting": false
+      "applied": true
     },
     {
       "id": "IS-54",
@@ -239,9 +232,7 @@
       "blocks_release": false,
       "answer": "yes",
       "date": "2026-12-28",
-      "applied": true,
-      "open": false,
-      "waiting": false
+      "applied": true
     },
     {
       "id": "IS-55",
@@ -257,9 +248,7 @@
       "blocks_release": false,
       "answer": "yes",
       "date": "2026-12-28",
-      "applied": true,
-      "open": false,
-      "waiting": false
+      "applied": true
     },
     {
       "id": "DEBUG:unsafe:modules/ItemSearchTip.lua:onTooltip",
@@ -275,9 +264,7 @@
       "blocks_release": true,
       "answer": "yes",
       "date": "2026-12-28",
-      "applied": true,
-      "open": false,
-      "waiting": false
+      "applied": true
     },
     {
       "id": "DEBUG:missing:modules/ItemSearchTip.lua:onTooltip",
@@ -293,9 +280,7 @@
       "blocks_release": true,
       "answer": "yes",
       "date": "2026-12-28",
-      "applied": true,
-      "open": false,
-      "waiting": false
+      "applied": true
     },
     {
       "id": "DEBUG:missing:modules/Window.lua:Show",
@@ -311,9 +296,7 @@
       "blocks_release": true,
       "answer": "yes",
       "date": "2026-12-28",
-      "applied": true,
-      "open": false,
-      "waiting": false
+      "applied": true
     },
     {
       "id": "DEBUG:missing:modules/ItemSearchWindow.lua:paintTab",
@@ -329,9 +312,7 @@
       "blocks_release": true,
       "answer": "yes",
       "date": "2026-12-28",
-      "applied": true,
-      "open": false,
-      "waiting": false
+      "applied": true
     },
     {
       "id": "DEBUG:missing:modules/ItemSearch.lua:Learned",
@@ -347,9 +328,7 @@
       "blocks_release": true,
       "answer": "yes",
       "date": "2026-12-28",
-      "applied": true,
-      "open": false,
-      "waiting": false
+      "applied": true
     },
     {
       "id": "DEBUG:missing:settings/Schema.lua:SchemaRuntime:tooltip.order",
@@ -365,9 +344,7 @@
       "blocks_release": false,
       "answer": "yes",
       "date": "2026-12-28",
-      "applied": true,
-      "open": false,
-      "waiting": false
+      "applied": true
     },
     {
       "id": "DEBUG:missing:modules/ItemSearchPrices.lua:Visit",
@@ -383,9 +360,7 @@
       "blocks_release": false,
       "answer": "yes",
       "date": "2026-12-28",
-      "applied": true,
-      "open": false,
-      "waiting": false
+      "applied": true
     },
     {
       "id": "DEBUG:missing:modules/ItemSearch.lua:Ask",
@@ -401,9 +376,7 @@
       "blocks_release": false,
       "answer": "yes",
       "date": "2026-12-28",
-      "applied": true,
-      "open": false,
-      "waiting": false
+      "applied": true
     },
     {
       "id": "DEBUG:missing:modules/ItemSearchVerdict.lua:PeekJudge",
@@ -419,9 +392,7 @@
       "blocks_release": false,
       "answer": "yes",
       "date": "2026-12-28",
-      "applied": true,
-      "open": false,
-      "waiting": false
+      "applied": true
     },
     {
       "id": "DEBUG:missing:modules/ItemSearchTip.lua:onTooltip:answer",
@@ -437,9 +408,7 @@
       "blocks_release": false,
       "answer": "yes",
       "date": "2026-12-28",
-      "applied": true,
-      "open": false,
-      "waiting": false
+      "applied": true
     },
     {
       "id": "DEBUG:missing:modules/ItemSearchWaypoint.lua:Set",
@@ -455,9 +424,7 @@
       "blocks_release": false,
       "answer": "yes",
       "date": "2026-12-28",
-      "applied": true,
-      "open": false,
-      "waiting": false
+      "applied": true
     },
     {
       "id": "DEBUG:missing:core/SearchMaster.lua:OnEnable",
@@ -473,9 +440,7 @@
       "blocks_release": false,
       "answer": "yes",
       "date": "2026-12-28",
-      "applied": true,
-      "open": false,
-      "waiting": false
+      "applied": true
     },
     {
       "id": "DEBUG:missing:diagnostics:state",
@@ -491,9 +456,7 @@
       "blocks_release": false,
       "answer": "yes",
       "date": "2026-12-28",
-      "applied": true,
-      "open": false,
-      "waiting": false
+      "applied": true
     },
     {
       "id": "DEBUG:noise:modules/ItemSearchTip.lua:onTooltip",
@@ -509,9 +472,7 @@
       "blocks_release": false,
       "answer": "yes",
       "date": "2026-12-28",
-      "applied": true,
-      "open": false,
-      "waiting": false
+      "applied": true
     },
     {
       "id": "DEBUG:noise:modules/ItemSearchWindow.lua:paintLeft",
@@ -527,9 +488,7 @@
       "blocks_release": false,
       "answer": "yes",
       "date": "2026-12-28",
-      "applied": true,
-      "open": false,
-      "waiting": false
+      "applied": true
     },
     {
       "id": "DEBUG:unsafe:LibKa0s/Verdict.lua:Debug",
@@ -545,9 +504,7 @@
       "blocks_release": false,
       "answer": "yes",
       "date": "2026-12-28",
-      "applied": true,
-      "open": false,
-      "waiting": false
+      "applied": true
     },
     {
       "id": "SIM:2026-12-28:TS-6",
@@ -563,9 +520,7 @@
       "blocks_release": false,
       "answer": "yes",
       "date": "2026-12-28",
-      "applied": true,
-      "open": false,
-      "waiting": false
+      "applied": true
     },
     {
       "id": "SIM:2026-12-09:TS-8",
@@ -581,9 +536,7 @@
       "blocks_release": false,
       "answer": "leave",
       "date": "2026-12-28",
-      "applied": false,
-      "open": false,
-      "waiting": false
+      "applied": false
     },
     {
       "id": "DEAD:modules/ItemSearchGrid.lua:ISG.PaintLabel",
@@ -599,9 +552,7 @@
       "blocks_release": false,
       "answer": "yes",
       "date": "2026-12-28",
-      "applied": true,
-      "open": false,
-      "waiting": false
+      "applied": true
     },
     {
       "id": "DEAD:settings/Schema.lua:NS.ResolvePath",
@@ -617,9 +568,7 @@
       "blocks_release": false,
       "answer": "yes",
       "date": "2026-12-28",
-      "applied": true,
-      "open": false,
-      "waiting": false
+      "applied": true
     },
     {
       "id": "DEAD:modules/ItemSearchModel.lua:IS.Cap",
@@ -635,9 +584,7 @@
       "blocks_release": false,
       "answer": "yes",
       "date": "2026-12-28",
-      "applied": true,
-      "open": false,
-      "waiting": false
+      "applied": true
     },
     {
       "id": "DEAD:modules/TipMarks.lua:TM.ItemName",
@@ -653,9 +600,7 @@
       "blocks_release": false,
       "answer": "yes",
       "date": "2026-12-28",
-      "applied": true,
-      "open": false,
-      "waiting": false
+      "applied": true
     },
     {
       "id": "DOCS:comments:stale-statements",
@@ -671,9 +616,7 @@
       "blocks_release": false,
       "answer": "yes",
       "date": "2026-12-28",
-      "applied": true,
-      "open": false,
-      "waiting": false
+      "applied": true
     },
     {
       "id": "README:the Indexing done chat line",
@@ -689,9 +632,7 @@
       "blocks_release": false,
       "answer": "yes",
       "date": "2026-12-28",
-      "applied": true,
-      "open": false,
-      "waiting": false
+      "applied": true
     },
     {
       "id": "README:the waypoint arrow's drag and right-click menu",
@@ -707,9 +648,7 @@
       "blocks_release": false,
       "answer": "yes",
       "date": "2026-12-28",
-      "applied": true,
-      "open": false,
-      "waiting": false
+      "applied": true
     },
     {
       "id": "BLIND:tests/test_item_search_head_icons.lua",
@@ -725,9 +664,7 @@
       "blocks_release": true,
       "answer": "yes",
       "date": "2026-12-28",
-      "applied": true,
-      "open": false,
-      "waiting": false
+      "applied": true
     },
     {
       "id": "DOCS:docs/performance.md:budget-check-count",
@@ -743,9 +680,7 @@
       "blocks_release": false,
       "answer": "yes",
       "date": "2026-12-28",
-      "applied": true,
-      "open": false,
-      "waiting": false
+      "applied": true
     },
     {
       "id": "SIM:2026-12-28:TS-6:followup",
@@ -759,11 +694,9 @@
       "recommendation": "Yes. The same small wording fix in the second place it is drawn, with one test.",
       "changes_files": true,
       "blocks_release": false,
-      "answer": null,
-      "date": null,
-      "applied": false,
-      "open": true,
-      "waiting": false
+      "answer": "yes",
+      "date": "2026-12-28",
+      "applied": true
     },
     {
       "id": "DOCS:comments:stale-statements-2",
@@ -777,11 +710,9 @@
       "recommendation": "Yes. Comments only, and they would then agree with the ones just corrected.",
       "changes_files": true,
       "blocks_release": false,
-      "answer": null,
-      "date": null,
-      "applied": false,
-      "open": true,
-      "waiting": false
+      "answer": "yes",
+      "date": "2026-12-28",
+      "applied": true
     },
     {
       "id": "DEAD:modules/ItemSearchBrowse.lua:B.TITLE",
@@ -795,11 +726,9 @@
       "recommendation": "Yes. One line, no player sees a change.",
       "changes_files": true,
       "blocks_release": false,
-      "answer": null,
-      "date": null,
-      "applied": false,
-      "open": true,
-      "waiting": false
+      "answer": "yes",
+      "date": "2026-12-28",
+      "applied": true
     },
     {
       "id": "DEAD:settings/ItemSearchRows.lua:Settings.ValidSectionOrder",
@@ -813,11 +742,9 @@
       "recommendation": "Yes. One line, no player sees a change.",
       "changes_files": true,
       "blocks_release": false,
-      "answer": null,
-      "date": null,
-      "applied": false,
-      "open": true,
-      "waiting": false
+      "answer": "yes",
+      "date": "2026-12-28",
+      "applied": true
     },
     {
       "id": "DEAD:settings/CreatureRows.lua:Settings.CREATURE_ORDER_KEYS",
@@ -831,116 +758,142 @@
       "recommendation": "Yes. One line, no player sees a change.",
       "changes_files": true,
       "blocks_release": false,
+      "answer": "yes",
+      "date": "2026-12-28",
+      "applied": true
+    },
+    {
+      "id": "DEBUG:noise:modules/NPCSearch.lua:Objectives",
+      "asked_by": "debug",
+      "apply_in": "debug",
+      "kind": "debug",
+      "question": "Should the 'quest N objectives' debug line be written only when it changes, instead of once per quest log event while a quest creature's tooltip is held?",
+      "evidence": "modules/NPCSearch.lua:342",
+      "before": "[SEARCH] quest 990204 objectives: 1 (GetQuestObjectives), written again after every unchanged quest log event: 100 lines in 100 events",
+      "after": "The same line once per quest, and again only when the count or the read that answered changes",
+      "recommendation": "Yes: a small change with one test, debug output only. It does not block, so it can also wait.",
+      "changes_files": true,
+      "blocks_release": false,
       "answer": null,
       "date": null,
-      "applied": false,
-      "open": true,
-      "waiting": false
+      "applied": false
+    },
+    {
+      "id": "DEAD:modules/ItemSearchTip.lua:IST.ProfessionTone",
+      "asked_by": "docs",
+      "apply_in": "fixes",
+      "kind": "code",
+      "question": "Should IST.ProfessionTone, which only its own tests call, be removed?",
+      "evidence": "modules/ItemSearchTip.lua:580",
+      "before": "IST.ProfessionTone answers a profession's color key. The tooltip and the window read C.PROFESSION_TONE directly, so only tests/test_item_search_sources.lua and tests/test_item_search_tip.lua call it, and its comment wrongly says they color names with it.",
+      "after": "The function is gone, and the tests that check the colors read C.PROFESSION_TONE instead.",
+      "recommendation": "Yes. No player sees a change. It is harmless, so leaving it for a later release is fine too.",
+      "changes_files": true,
+      "blocks_release": false,
+      "answer": null,
+      "date": null,
+      "applied": false
+    },
+    {
+      "id": "DEAD:modules/NPCSearchModel.lua:out.services",
+      "asked_by": "checklist",
+      "apply_in": "fixes",
+      "kind": "code",
+      "question": "Should the creature facts stop reading ForeverDB's services, which nothing uses?",
+      "evidence": "modules/NPCSearchModel.lua:348",
+      "before": "Each creature's facts read its services (vendor, trainer and so on) and keep them, but no code reads the field. The comment at modules/NPCSearchModel.lua:1000 says the vendor line uses it; the code uses the vendor's stock alone.",
+      "after": "The read is gone, the two comments that name services (modules/NPCSearchModel.lua:10 and :1000) and docs/module-map.md:44 say what the code does, and nothing on screen changes.",
+      "recommendation": "Yes. A small removal, no player sees a change. It is harmless, so leaving it for a later release is fine too.",
+      "changes_files": true,
+      "blocks_release": false,
+      "answer": null,
+      "date": null,
+      "applied": false
     }
   ],
   "steps": [
     {
       "id": "libka0s",
       "status": "unchanged",
-      "head": "53dd30347454b1f878f4bb6b33bdda9519729bf4",
+      "head": "b39cc6dc1dad998619453602a1d9bf4fe727c9b3",
       "commits": []
     },
     {
       "id": "standard",
       "status": "unchanged",
-      "head": "53dd30347454b1f878f4bb6b33bdda9519729bf4",
+      "head": "b39cc6dc1dad998619453602a1d9bf4fe727c9b3",
       "commits": []
     },
     {
       "id": "interface",
       "status": "unchanged",
-      "head": "53dd30347454b1f878f4bb6b33bdda9519729bf4",
+      "head": "b39cc6dc1dad998619453602a1d9bf4fe727c9b3",
       "commits": []
     },
     {
       "id": "audit",
       "status": "unchanged",
-      "head": "53dd30347454b1f878f4bb6b33bdda9519729bf4",
+      "head": "b39cc6dc1dad998619453602a1d9bf4fe727c9b3",
       "commits": []
     },
     {
       "id": "fixes",
       "status": "done",
-      "head": "4f21763d712e520b92e55d5ebfa6f4a8b76490ab",
+      "head": "68fe5645766b94816087519cc18fda18cea376f0",
       "commits": [
-        "2c1b55a6b9a3ad6a3c452b4bf7562d0b84834895",
-        "f345c6a3dc57c43c71c888a53bc37936b3491e62",
-        "b402fa478324834ab8e23292f40b0c7ed9872172",
-        "38543ea28c8e59a8bd3eb488fcccec9e9dfb39c7",
-        "7d15a97d06386148981921c02125f17346f4978f",
-        "111ddb9a160952dcc2d2ca366d8838d695d80477",
-        "99e7dc31cfa7540fb07d8a1962750a387db31c38",
-        "e2bebd5d67a2f1e5cdfbda0ec719ea570b5db6f4",
-        "bd4a00d5b8738d9b16613957afb2e3f939699875",
-        "35a2412a4a38d0492e80c5dbea83d7fe0db65681",
-        "3f083f4b4905ba1c83e0218cf398ea4f09bf45ae",
-        "d35c14dbe837680aad742fee560fc1de569f46da",
-        "18e2227eb1c3f7355d6228857c683b621841e2a3",
-        "2cfcf6fa8859dc82bd87884cffa07470aac9a1a4",
-        "4f21763d712e520b92e55d5ebfa6f4a8b76490ab"
+        "8c3778c9bbe1a459672cf41c318cdd526cd90d3e",
+        "f3974e19cdd7bfd27e74716db17f4ce815c81bc0",
+        "eead2dfb672eab1c7bdc7d86fbca8910a13bae62",
+        "68fe5645766b94816087519cc18fda18cea376f0"
       ]
     },
     {
       "id": "seeds",
       "status": "n/a",
-      "head": "4f21763d712e520b92e55d5ebfa6f4a8b76490ab",
+      "head": "68fe5645766b94816087519cc18fda18cea376f0",
       "commits": []
     },
     {
       "id": "debug",
       "status": "done",
-      "head": "a7572c3218c3eccd450d3aba762d8c58a2bf4c1f",
+      "head": "711ebb9da55a677650ea24e21fea693ea176abef",
       "commits": [
-        "b373c6580dfd93186c720ba609a31e4e90617fa0",
-        "9806f7c9336343153fc36cee3041551f841197bf",
-        "e56818e78a5741ee24153673b45b3229e4a0abd0",
-        "d5d9e0fa0b75ea9248bc404bb5045ad41ce4f984",
-        "05e233c14817cd0a8a619d9782e49ab1e9d870a3",
-        "a7572c3218c3eccd450d3aba762d8c58a2bf4c1f"
+        "711ebb9da55a677650ea24e21fea693ea176abef"
       ]
     },
     {
       "id": "sim",
       "status": "done",
-      "head": "04697da4c6f16844f1324db804fccd42950fa4a2",
+      "head": "f92a799aa8dbba8b588f9f7f3c1a90ebfba7a842",
       "commits": [
-        "04697da4c6f16844f1324db804fccd42950fa4a2"
+        "f92a799aa8dbba8b588f9f7f3c1a90ebfba7a842"
       ]
     },
     {
       "id": "docs",
       "status": "done",
-      "head": "4f56bf0d577caed62239a611773b602f41ac48a9",
+      "head": "3199a4803ba23f2bf1502f5c5dbec6b1da46be10",
       "commits": [
-        "4f56bf0d577caed62239a611773b602f41ac48a9"
+        "3199a4803ba23f2bf1502f5c5dbec6b1da46be10"
       ]
     },
     {
       "id": "readme",
-      "status": "done",
-      "head": "49854f1f49bec6a9508a847bdbb8244e4d80aa96",
-      "commits": [
-        "49854f1f49bec6a9508a847bdbb8244e4d80aa96"
-      ]
+      "status": "unchanged",
+      "head": "3199a4803ba23f2bf1502f5c5dbec6b1da46be10",
+      "commits": []
     },
     {
       "id": "version",
       "status": "done",
-      "head": "49854f1f49bec6a9508a847bdbb8244e4d80aa96",
+      "head": "3199a4803ba23f2bf1502f5c5dbec6b1da46be10",
       "commits": []
     },
     {
       "id": "tests",
       "status": "done",
-      "head": "77ade6c6e224a71906445d6799051196ffde0b09",
-      "commits": [
-        "77ade6c6e224a71906445d6799051196ffde0b09"
-      ]
+      "head": "3199a4803ba23f2bf1502f5c5dbec6b1da46be10",
+      "commits": []
     }
   ]
 }

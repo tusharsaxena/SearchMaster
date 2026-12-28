@@ -688,6 +688,22 @@
       "answer": null,
       "date": null,
       "applied": false
+    },
+    {
+      "id": "DEAD:modules/NPCSearchModel.lua:out.services",
+      "asked_by": "checklist",
+      "apply_in": "fixes",
+      "kind": "code",
+      "question": "Should the creature facts stop reading ForeverDB's services, which nothing uses?",
+      "evidence": "modules/NPCSearchModel.lua:348",
+      "before": "Each creature's facts read its services (vendor, trainer and so on) and keep them, but no code reads the field. The comment at modules/NPCSearchModel.lua:1000 says the vendor line uses it; the code uses the vendor's stock alone.",
+      "after": "The read is gone, the two comments that name services (modules/NPCSearchModel.lua:10 and :1000) and docs/module-map.md:44 say what the code does, and nothing on screen changes.",
+      "recommendation": "Yes. A small removal, no player sees a change. It is harmless, so leaving it for a later release is fine too.",
+      "changes_files": true,
+      "blocks_release": false,
+      "answer": null,
+      "date": null,
+      "applied": false
     }
   ],
   "version": null,

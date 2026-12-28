@@ -1,7 +1,7 @@
 {
   "repo": "/mnt/d/Profile/Users/Tushar/Documents/GIT/SearchMaster",
   "addon": "SearchMaster",
-  "head": "77ade6c6e224a71906445d6799051196ffde0b09",
+  "head": "3199a4803ba23f2bf1502f5c5dbec6b1da46be10",
   "roster": {
     "roster": "/mnt/d/Profile/Users/Tushar/Documents/GIT/WowAddonStandards/standards/ADDONS.md",
     "clients": "forever",
@@ -12,12 +12,6 @@
     "default": "master",
     "dirty": [],
     "record": [
-      " M docs/pre-release-checklist/2026-12-28/00_SUMMARY.md",
-      " M docs/pre-release-checklist/2026-12-28/01_CHECKLIST.md",
-      " M docs/pre-release-checklist/2026-12-28/02_OWED.md",
-      " M docs/pre-release-checklist/2026-12-28/03_VERSION.md",
-      " M docs/pre-release-checklist/2026-12-28/facts.json",
-      " M docs/pre-release-checklist/2026-12-28/result.json",
       " M docs/pre-release-checklist/attempt.json"
     ],
     "upstream": null,
@@ -32,10 +26,10 @@
     "date": "2026-12-26",
     "ancestor_of_head": true
   },
-  "commits_since_tag": 45,
+  "commits_since_tag": 55,
   "smoke": {
     "file": "docs/smoke-tests.md",
-    "checks": 295,
+    "checks": 296,
     "since_tag": [
       {
         "id": "WINDOW-17",
@@ -164,8 +158,22 @@
         "why": "new since tag"
       },
       {
+        "id": "NS-WIN-28",
+        "line": 1050,
+        "state": "blank",
+        "results": [
+          {
+            "label": null,
+            "value": "",
+            "state": "blank",
+            "date": null
+          }
+        ],
+        "why": "new since tag"
+      },
+      {
         "id": "NS-TM-8",
-        "line": 1232,
+        "line": 1237,
         "state": "blank",
         "results": [
           {
@@ -179,20 +187,6 @@
       },
       {
         "id": "DIAG-8",
-        "line": 1846,
-        "state": "blank",
-        "results": [
-          {
-            "label": null,
-            "value": "",
-            "state": "blank",
-            "date": null
-          }
-        ],
-        "why": "new since tag"
-      },
-      {
-        "id": "DIAG-9",
         "line": 1851,
         "state": "blank",
         "results": [
@@ -206,8 +200,22 @@
         "why": "new since tag"
       },
       {
+        "id": "DIAG-9",
+        "line": 1856,
+        "state": "blank",
+        "results": [
+          {
+            "label": null,
+            "value": "",
+            "state": "blank",
+            "date": null
+          }
+        ],
+        "why": "new since tag"
+      },
+      {
         "id": "DIAG-10",
-        "line": 1857,
+        "line": 1862,
         "state": "blank",
         "results": [
           {
@@ -221,7 +229,7 @@
       },
       {
         "id": "DIAG-11",
-        "line": 1863,
+        "line": 1868,
         "state": "blank",
         "results": [
           {
@@ -235,7 +243,7 @@
       },
       {
         "id": "DIAG-12",
-        "line": 1867,
+        "line": 1872,
         "state": "blank",
         "results": [
           {
@@ -249,7 +257,7 @@
       },
       {
         "id": "DIAG-13",
-        "line": 1872,
+        "line": 1877,
         "state": "blank",
         "results": [
           {
@@ -268,6 +276,7 @@
       "IS-75",
       "NS-TIP-34",
       "NS-TIP-37",
+      "NS-WIN-28",
       "NS-TM-8",
       "DIAG-8",
       "DIAG-9",
@@ -363,6 +372,66 @@
       }
     ],
     "commits": [
+      {
+        "sha": "3199a4803b",
+        "subject": "DOCS:comments:stale-statements-2: correct four more comments that describe older behavior",
+        "level": "patch",
+        "why": "player files changed, nothing new named"
+      },
+      {
+        "sha": "f92a799aa8",
+        "subject": "Record the third test and sim data re-look: nothing to fix",
+        "level": "none",
+        "why": "touches only paths .pkgmeta ignores"
+      },
+      {
+        "sha": "711ebb9da5",
+        "subject": "Record the third debug coverage check and ask about one repeating line",
+        "level": "none",
+        "why": "touches only paths .pkgmeta ignores"
+      },
+      {
+        "sha": "68fe564576",
+        "subject": "DEAD:settings/CreatureRows.lua:Settings.CREATURE_ORDER_KEYS: remove the unused export",
+        "level": "patch",
+        "why": "player files changed, nothing new named"
+      },
+      {
+        "sha": "eead2dfb67",
+        "subject": "DEAD:settings/ItemSearchRows.lua:Settings.ValidSectionOrder: remove the unused export",
+        "level": "patch",
+        "why": "player files changed, nothing new named"
+      },
+      {
+        "sha": "f3974e19cd",
+        "subject": "DEAD:modules/ItemSearchBrowse.lua:B.TITLE: remove the unused group names table",
+        "level": "patch",
+        "why": "player files changed, nothing new named"
+      },
+      {
+        "sha": "8c3778c9bb",
+        "subject": "SIM:2026-12-28:TS-6:followup: the window says \"1 spawn\" for a creature with a single spawn",
+        "level": "patch",
+        "why": "player files changed, nothing new named"
+      },
+      {
+        "sha": "b39cc6dc1d",
+        "subject": "Save the owner's answers and the capture waiver for 2.3.0",
+        "level": "none",
+        "why": "touches only paths .pkgmeta ignores"
+      },
+      {
+        "sha": "1d5b995538",
+        "subject": "Save the owner's answer: the window says \"1 spawn\" too",
+        "level": "none",
+        "why": "touches only paths .pkgmeta ignores"
+      },
+      {
+        "sha": "150c15bb3e",
+        "subject": "Record release checklist 2026-12-28",
+        "level": "none",
+        "why": "touches only paths .pkgmeta ignores"
+      },
       {
         "sha": "77ade6c6e2",
         "subject": "DOCS:docs/performance.md:budget-check-count: say 82 frame-budget checks",
@@ -758,6 +827,13 @@
         "markers_in_file": []
       },
       {
+        "path": "modules/ItemSearchBrowse.lua",
+        "vendored": false,
+        "debug_named": false,
+        "markers_in_diff": [],
+        "markers_in_file": []
+      },
+      {
         "path": "modules/ItemSearchGrid.lua",
         "vendored": false,
         "debug_named": false,
@@ -985,6 +1061,31 @@
     "last_commit_date": "2026-12-27",
     "visual_candidates": [
       {
+        "sha": "3199a4803b",
+        "date": "2026-12-28",
+        "subject": "DOCS:comments:stale-statements-2: correct four more comments that describe older behavior"
+      },
+      {
+        "sha": "68fe564576",
+        "date": "2026-12-28",
+        "subject": "DEAD:settings/CreatureRows.lua:Settings.CREATURE_ORDER_KEYS: remove the unused export"
+      },
+      {
+        "sha": "eead2dfb67",
+        "date": "2026-12-28",
+        "subject": "DEAD:settings/ItemSearchRows.lua:Settings.ValidSectionOrder: remove the unused export"
+      },
+      {
+        "sha": "f3974e19cd",
+        "date": "2026-12-28",
+        "subject": "DEAD:modules/ItemSearchBrowse.lua:B.TITLE: remove the unused group names table"
+      },
+      {
+        "sha": "8c3778c9bb",
+        "date": "2026-12-28",
+        "subject": "SIM:2026-12-28:TS-6:followup: the window says \"1 spawn\" for a creature with a single spawn"
+      },
+      {
         "sha": "49854f1f49",
         "date": "2026-12-28",
         "subject": "README: explain the \"Indexing done\" chat line and the waypoint arrow's drag and menu"
@@ -1111,6 +1212,7 @@
       "locales/enUS.lua",
       "modules/Diagnostics.lua",
       "modules/ItemSearch.lua",
+      "modules/ItemSearchBrowse.lua",
       "modules/ItemSearchGrid.lua",
       "modules/ItemSearchHeadIcons.lua",
       "modules/ItemSearchKey.lua",
@@ -1205,13 +1307,18 @@
     "file": "docs/pre-release-checklist/attempt.json",
     "version": null,
     "interface": null,
-    "waivers": [],
+    "waivers": [
+      {
+        "id": "B11",
+        "by": "owner",
+        "date": "2026-12-28",
+        "reason": "Owner, 2026-12-28: \"skip perf capture for now\". No further reason given; the capture is still to be taken."
+      }
+    ],
     "open_questions": [
-      "SIM:2026-12-28:TS-6:followup",
-      "DOCS:comments:stale-statements-2",
-      "DEAD:modules/ItemSearchBrowse.lua:B.TITLE",
-      "DEAD:settings/ItemSearchRows.lua:Settings.ValidSectionOrder",
-      "DEAD:settings/CreatureRows.lua:Settings.CREATURE_ORDER_KEYS"
+      "DEBUG:noise:modules/NPCSearch.lua:Objectives",
+      "DEAD:modules/ItemSearchTip.lua:IST.ProfessionTone",
+      "DEAD:modules/NPCSearchModel.lua:out.services"
     ]
   }
 }

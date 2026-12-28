@@ -6,6 +6,16 @@
 
 | Commit | Level | Reason |
 |---|---|---|
+| 3199a48 DOCS:comments:stale-statements-2: correct four more comments that describe older behavior | patch | player files changed, nothing new named |
+| f92a799 Record the third test and sim data re-look: nothing to fix | none | touches only paths .pkgmeta ignores |
+| 711ebb9 Record the third debug coverage check and ask about one repeating line | none | touches only paths .pkgmeta ignores |
+| 68fe564 DEAD:settings/CreatureRows.lua:Settings.CREATURE_ORDER_KEYS: remove the unused export | patch | player files changed, nothing new named |
+| eead2df DEAD:settings/ItemSearchRows.lua:Settings.ValidSectionOrder: remove the unused export | patch | player files changed, nothing new named |
+| f3974e1 DEAD:modules/ItemSearchBrowse.lua:B.TITLE: remove the unused group names table | patch | player files changed, nothing new named |
+| 8c3778c SIM:2026-12-28:TS-6:followup: the window says "1 spawn" for a creature with a single spawn | patch | player files changed, nothing new named |
+| b39cc6d Save the owner's answers and the capture waiver for 2.3.0 | none | touches only paths .pkgmeta ignores |
+| 1d5b995 Save the owner's answer: the window says "1 spawn" too | none | touches only paths .pkgmeta ignores |
+| 150c15b Record release checklist 2026-12-28 | none | touches only paths .pkgmeta ignores |
 | 77ade6c DOCS:docs/performance.md:budget-check-count: say 82 frame-budget checks | none | touches only paths .pkgmeta ignores |
 | 49854f1 README: explain the "Indexing done" chat line and the waypoint arrow's drag and menu | patch | player files changed, nothing new named |
 | 4f56bf0 DOCS:comments:stale-statements: correct the comments that describe older behavior | patch | player files changed, nothing new named |
@@ -58,8 +68,8 @@ slash verb was removed or renamed.
 
 ## Release notes
 
-Drafted by the version step of this chain, which ran the de-AI pass on them. Only docs/performance.md and the attempt
-file changed since. The fourth line, on the debug log, is new since the first pass.
+Drafted by this chain's version step, which ran the de-AI pass again on this pass and changed nothing. The commits since the
+draft add nothing players would need to read about: the window's "1 spawn", three unused names removed, comments and records.
 
 - Split Worth per kill in the creature tooltip into two rows, Vendor worth and Auction worth, so you can see what selling at the auction house would add. Auction worth shows a dash when none of the drops has an auction price<br>- Turned off the icons in front of section headings, in the tooltips and the window. To get them back, tick Show section icons on Settings > Items > Contents > Section icons; any icons you picked are kept<br>- Changed the Search Master title in tooltips to the same gold as the section headings, and added small gaps under it and above the key hint<br>- Added more detail to the debug log you copy into a bug report: it now says why a tooltip or window did not appear, and what verdict or worth per kill a tooltip showed
 
