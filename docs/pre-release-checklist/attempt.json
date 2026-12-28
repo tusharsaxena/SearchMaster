@@ -560,6 +560,22 @@
       "answer": null,
       "date": null,
       "applied": false
+    },
+    {
+      "id": "DOCS:docs/performance.md:budget-check-count",
+      "asked_by": "tests",
+      "apply_in": "tests",
+      "kind": "docs",
+      "question": "Should docs/performance.md say 82 frame-budget checks instead of 83?",
+      "evidence": "docs/performance.md:942",
+      "before": "The page says 83 checks. That number came in with this chain's docs step (d4e7e32); before that it said 75.",
+      "after": "It says 82, the number the perf run prints and the last release bundle recorded.",
+      "recommendation": "Yes. One number in one document.",
+      "changes_files": true,
+      "blocks_release": false,
+      "answer": null,
+      "date": null,
+      "applied": false
     }
   ],
   "version": null,
