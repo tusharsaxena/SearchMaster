@@ -633,7 +633,6 @@ local function paintLabel(b)
     b.arrow:SetAlpha(on and 1 or ISG.ARROW_HINT_ALPHA)
     b.arrow:SetShown(on or hot)
 end
-ISG.PaintLabel = paintLabel
 
 local function newColumnLabel(t)
     local b = CreateFrame("Button", nil, t.head)
