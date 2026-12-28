@@ -43,13 +43,13 @@ local _, NS = ...
 --   * Top drops, in creatures.order (chance by default; the order word on the heading's right), the
 --     creature's own drops unless creatures.worldDrops is on (ItemSearch#13: a drop with no chance or one
 --     under 0.1% that no quest wants is a world drop, left out of Top drops): the
---     item's own icon (IR-IS-T3, R4; NS.ItemSearchTipIcons), its 1 px edge always neutral (FU-IS-EDGE:
---     a verdict-toned edge read as a wrong quality color, the owner 2026-12-23), no quest mark (a drop for a quest in your log is orange, with
+--     item's own icon (IR-IS-T3, R4; NS.ItemSearchTipIcons), with no border (FU-IS-NOEDGE,
+--     the owner 2026-12-23), no quest mark (a drop for a quest in your log is orange, with
 --     "for <quest> (in your log)" under it, starting where the name does: FU-IS-GAP, in the progress tone of
 --     that quest's objective for the item, ItemSearch#17), the name in its quality color,
 --     C.ITEM_SEARCH.TIP_ICON.GAP past the icon;
 --   * Still need: the recipes, companion pets, mounts and toys you lack past the shown drops
---     (NS.NPCSearch.StillNeed, ItemSearch#16, IS-TOY-2), the item's icon edge neutral, the name in its quality
+--     (NS.NPCSearch.StillNeed, ItemSearch#16, IS-TOY-2), the item's icon with no border, the name in its quality
 --     color, no check mark (it read as a completed quest's); the world drops' finds stay in it whatever
 --     creatures.worldDrops says (IS13-7, the owner's ruling), but a world-drop recipe (20 or more
 --     creatures drop it) only with creatures.stillNeedWorld on (IS16-2), within the same scan of at most

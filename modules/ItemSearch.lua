@@ -314,9 +314,8 @@ end
 --- The item-name index (SearchItems'), built once a session in idle time after the load, so no search
 --- pays for it: a frame of its own once the creature indexes' stepper is done, out of combat (it waits
 --- for the combat's end), never in a load's frame. The item -> quests index is not warmed here: the
---- creature indexes' stepper builds it, stepped (LibKa0s PrepareIndexesStep's order, PL-LK-R). The name
---- index is one library pass with no stepped form (docs/performance.md, "Large loads": a deviation
---- until LibKa0s steps it).
+--- creature indexes' stepper builds it, stepped (LibKa0s PrepareIndexesStep's order, PL-LK-R). The library
+--- steps the name index too since LibKa0s v1.138.0 (docs/performance.md, "The LibKa0s v1.138.0 re-vendor").
 local named, warmWait = false, false
 function IS.WarmNames()
     if named then return end

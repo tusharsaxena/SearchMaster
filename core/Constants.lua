@@ -158,8 +158,8 @@ C.ITEM_SEARCH = {
     MARK_SIZE   = 14,
     -- The creature tooltip's item icons on Top drops and Still need (IR-IS-T3, R4): a hung frame
     -- INDENT units in from the line's left, PAD units taller than the body text (the line's height),
-    -- GAP units before the name and its "for <quest>" sub-line (FU-IS-GAP, F1); its 1 px edge in the
-    -- verdict's tone (BADGE.TONE), NEUTRAL with the badge off or no verdict. FALLBACK is the media icon an item with no icon of its own draws.
+    -- GAP units before the name and its "for <quest>" sub-line (FU-IS-GAP, F1), with no border
+    -- (FU-IS-NOEDGE). FALLBACK is the media icon an item with no icon of its own draws.
     -- STRETCH caps the measured spacer's correction (FU-IS-GAP2, ISTI.Correct) at twice the wanted
     -- width; PROBE_TRIES paints try the measure before a font with no width keeps the wanted one.
     -- LEAD is the room an In your log objective sub-line asks before its quest title's lead (indent, mark,
@@ -265,10 +265,10 @@ C.ITEM_SEARCH = {
     -- badges are worked out in the show's own frame, and none past SHOW_BUDGET ms of them (the owner's
     -- 2026-12-19 log: 20 badges 39 ms in the show's frame, some 19 ms a badge after it). After the show,
     -- only the rows in view, under a hard average cap on the real clock: VIEW's RATE ms of credit a
-    -- frame for the rows in view (at 19 ms a badge, one every third frame). FILL, the rest while the
+    -- frame for the rows in view (at 19 ms a badge, about one every fourth frame). FILL, the rest while the
     -- Drops tab is sorted by Badge (NS-FIX-13): SHARE of the real time since the last frame (at least
     -- FLOOR ms a frame), at most BANK ms banked, and no badge past the first that would carry a frame's
-    -- work past SLICE ms (at 4 ms a badge some 4.6 s over 577 drops at 300 fps, two a frame at 60 fps).
+    -- work past SLICE ms (at 4 ms a badge some 4.6 s over 577 drops at 300 fps, one a frame at 60 fps).
     -- MOST badges a frame at most. SHOW_BUDGET, RATE and SLICE are the owner's 5 ms a step
     -- (performance-§13, 2026-12-19; 8, 6 and 8 before PL-R-ItemSearch). MEMO_CAP answers kept before the memo empties. The creature
     -- tooltip's Still need scans at most STILL_NEED_SCAN collectible drops, most likely first (the

@@ -511,7 +511,7 @@
       "blocks_release": false,
       "answer": "yes",
       "date": "2026-12-28",
-      "applied": false
+      "applied": true
     },
     {
       "id": "README:the Indexing done chat line",
@@ -587,6 +587,22 @@
       "before": "TS-6 fixed the creature tooltip only, as its row said. The window's facts line still reads \"... · 1 spawns · id 990001\".",
       "after": "The window reads \"1 spawn\" too, from the string TS-6 added; every other count is unchanged.",
       "recommendation": "Yes. The same small wording fix in the second place it is drawn, with one test.",
+      "changes_files": true,
+      "blocks_release": false,
+      "answer": null,
+      "date": null,
+      "applied": false
+    },
+    {
+      "id": "DOCS:comments:stale-statements-2",
+      "asked_by": "docs",
+      "apply_in": "docs",
+      "kind": "docs",
+      "question": "Should four more code comments that describe older behavior be corrected, with no code changed?",
+      "evidence": "modules/NPCSearchBadges.lua:52",
+      "before": "The first question left these out. modules/NPCSearchBadges.lua:52-54 says the badge fill's pace does not depend on the frame rate from about 60 fps up, and takes some 10 s at 30 fps. That was true with the old 8 ms slice. tests/test_item_search.lua:633 says the library cannot build the item-name index in steps. tests/test_locale.lua:12 and tests/test_item_search_settings.lua:547 call the Keep or Sell page the Comparison page.",
+      "after": "They say: a 4 ms badge goes one a frame at 60 fps and below, so the fill slows with the frame rate there (some 19 s at 30 fps over 577 drops); the library steps the item-name index since v1.138.0; the Keep or Sell page.",
+      "recommendation": "Yes. Comments only, and they would then agree with the ones just corrected.",
       "changes_files": true,
       "blocks_release": false,
       "answer": null,
