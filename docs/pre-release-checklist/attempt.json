@@ -512,6 +512,38 @@
       "answer": null,
       "date": null,
       "applied": false
+    },
+    {
+      "id": "README:the Indexing done chat line",
+      "asked_by": "readme",
+      "apply_in": "readme",
+      "kind": "readme",
+      "question": "Should the README explain the \"Indexing done\" line that Search Master can print in chat after you log in?",
+      "evidence": "README.md:61 (code: defaults/Profile.lua:36, core/AnnounceSetup.lua:45)",
+      "before": "The line is on by default, and the README never mentions it or the setting that turns it off.",
+      "after": "Added to Getting started: \"Once its data is ready, a chat line starting `Indexing done:` says how long that took. With several Ka0s addons installed, only one of them prints it for the data they share. To turn it off, untick Announce load-time indexing in chat on Settings → General → Master controls.\"",
+      "recommendation": "Yes. Players see it without asking for it, and Usage stays within its word limits.",
+      "changes_files": true,
+      "blocks_release": false,
+      "answer": null,
+      "date": null,
+      "applied": false
+    },
+    {
+      "id": "README:the waypoint arrow's drag and right-click menu",
+      "asked_by": "readme",
+      "apply_in": "readme",
+      "kind": "readme",
+      "question": "Should the README say that Search Master's own arrow can be dragged and has a right-click menu?",
+      "evidence": "README.md:99 (code: modules/ItemSearchWaypoint.lua:165, :178)",
+      "before": "The README names the arrow and where its settings are, but not how to move it, clear the waypoint or share it.",
+      "after": "Added to Waypoints and the window's frame: \"Drag that arrow to move it. Right-click it to clear the waypoint, share it in chat, show it on the map, or lock the arrow in place.\"",
+      "recommendation": "Yes. Two short sentences, and clearing a waypoint is something every player will want.",
+      "changes_files": true,
+      "blocks_release": false,
+      "answer": null,
+      "date": null,
+      "applied": false
     }
   ],
   "version": null,
