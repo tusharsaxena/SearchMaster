@@ -46,6 +46,9 @@ test("head icons: off by default: a bare heading in both blocks and the window; 
     local HI, W = NS.ItemSearchHeadIcons, NS.ItemSearchWindow
     local pick = "Interface\\Icons\\INV_Misc_Gem_01"
     assertFalse(NS.GetSetting("tooltip.sectionIcons"), "off by default")
+    -- red under: the switch's tooltip without its default (options-ui-§32, IS-52)
+    local desc = NS.FindSchemaRow("tooltip.sectionIcons").tooltip
+    assertEqual(desc:match("Default: off%.$"), "Default: off.", desc)
     assertTrue(HI.Set("drops", pick))
     local tip = tdp.tooltip("GameTooltip")
     local function bare(words)

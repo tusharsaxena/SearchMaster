@@ -289,7 +289,7 @@ local function contentsTab()
         onChange = repaintSearchWindow }
     local needsIcons = " " .. L["Needs Show section icons."]
     M.bool(HI.ON_PATH, T.sectionIcons, L["Show section icons"],
-        L["Put a small icon in front of each section's heading, in the item and creature tooltips and the Search Master window. Pick each section's icon below."], icons)
+        L["Put a small icon in front of each section's heading, in the item and creature tooltips and the Search Master window. Pick each section's icon below. Default: off."], icons)
     M.map(HI.ICONS_PATH, T.icons, HI.ValidIcons, L["Section icons"],
         L["The icon in front of each section's heading, in the tooltip and the Search Master window. Reset icon puts the section's own icon back."] .. needsIcons, icons)
     M.map(HI.COLORS_PATH, T.iconColors, HI.ValidColors, L["Section icon colors"],
