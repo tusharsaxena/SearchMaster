@@ -607,7 +607,7 @@
       "blocks_release": false,
       "answer": "yes",
       "date": "2026-12-28",
-      "applied": false
+      "applied": true
     },
     {
       "id": "DEAD:modules/ItemSearchBrowse.lua:B.TITLE",
@@ -667,6 +667,22 @@
       "before": "[SEARCH] quest 990204 objectives: 1 (GetQuestObjectives), written again after every unchanged quest log event: 100 lines in 100 events",
       "after": "The same line once per quest, and again only when the count or the read that answered changes",
       "recommendation": "Yes: a small change with one test, debug output only. It does not block, so it can also wait.",
+      "changes_files": true,
+      "blocks_release": false,
+      "answer": null,
+      "date": null,
+      "applied": false
+    },
+    {
+      "id": "DEAD:modules/ItemSearchTip.lua:IST.ProfessionTone",
+      "asked_by": "docs",
+      "apply_in": "fixes",
+      "kind": "code",
+      "question": "Should IST.ProfessionTone, which only its own tests call, be removed?",
+      "evidence": "modules/ItemSearchTip.lua:580",
+      "before": "IST.ProfessionTone answers a profession's color key. The tooltip and the window read C.PROFESSION_TONE directly, so only tests/test_item_search_sources.lua and tests/test_item_search_tip.lua call it, and its comment wrongly says they color names with it.",
+      "after": "The function is gone, and the tests that check the colors read C.PROFESSION_TONE instead.",
+      "recommendation": "Yes. No player sees a change. It is harmless, so leaving it for a later release is fine too.",
       "changes_files": true,
       "blocks_release": false,
       "answer": null,

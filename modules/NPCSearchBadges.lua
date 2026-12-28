@@ -49,9 +49,9 @@ local _, NS = ...
 -- would carry the frame's work past SLICE ms (a single badge dearer than that still runs alone). At
 -- 4 ms a badge that is some 4.6 s over 577 drops at 300 fps, and one badge a frame at 60 fps (some
 -- 9.6 s where the frame has the idle time, some 12 s where the client already takes the whole 16.7 ms).
--- The pace is independent of the frame rate from about 60 fps up; below that BANK binds every frame,
--- so the fill takes BANK ms a frame and slows with the frame rate (some 10 s at 30 fps), the price of
--- keeping each frame's share bounded (NS-FIX-13 review). Without a clock (no debugprofilestop) no cost
+-- At 60 fps and below a 4 ms badge goes one a frame (SLICE leaves no room for a second), so the fill
+-- slows with the frame rate there (some 19 s at 30 fps over 577 drops), the price of keeping each
+-- frame's share bounded (NS-FIX-13 review). Without a clock (no debugprofilestop) no cost
 -- is measured, and the fill works out at most BLIND badges a frame.
 -- Never in a frame where ForeverDB or ForeverDB_Full loaded (it waits a frame),
 -- never in combat (it waits for PLAYER_REGEN_ENABLED, the progress kept). Each frame's badges land in

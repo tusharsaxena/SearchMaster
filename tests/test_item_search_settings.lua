@@ -544,7 +544,7 @@ test("item search settings: the Search Master window's gear opens the settings p
     assertEqual(opened, 1, "the launcher's opener, the one `/sm config` runs")
 end)
 
--- ── the Comparison page (owner ruling R10: LibKa0s-Verdict-1.0's drop-in section) ────────────
+-- ── the Keep or Sell page (owner ruling R10: LibKa0s-Verdict-1.0's drop-in section) ────────────
 
 test("keep or sell: the Prices rows lead, then the library's six at comparison.*, defaulted from defaults/Profile.lua", function()
     local NS = enabled()

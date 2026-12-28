@@ -9,7 +9,7 @@
 -- accumulates no key nothing reads). The reverse is looser than an `L[...]` call site, because some
 -- keys are reached dynamically (tables of labels read through `L[label]`), but a key whose text
 -- appears nowhere is read by nothing. The library is a reader too: LibKa0s-Verdict-1.0 and its
--- settings section label the verdict and the Comparison page through the host's L (B2/B3), so the
+-- settings section label the verdict and the Keep or Sell page through the host's L (B2/B3), so the
 -- vendored library's files (libs/LibKa0s/LibKa0s.xml and LibKa0sForever.xml, in XML order) count for that direction.
 --
 -- red under: delete any one entry from locales/enUS.lua; or leave an entry behind after its last
