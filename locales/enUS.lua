@@ -67,6 +67,7 @@ L["+%d in professions you don't know"] = true
 L["+%d other-faction vendors"] = true
 L["+1 other-faction vendor"] = true
 L["..."] = true
+L["1 spawn"] = true
 L["1 spot"] = true
 L["1 world drop hidden"] = true
 L["A Hold only because too little is known: %d%%."] = true

@@ -372,11 +372,12 @@ Total.
 - tip block header: with no plain line count the block is written bare: no rule, no badge, no font
 - tip block: a paint after a clear hangs exactly what it draws (no region of the last item counted)
 
-### test_npc_search_tip.lua (54)
+### test_npc_search_tip.lua (55)
 
 - npc tip compat: a creature's or vehicle's id from its GUID; players, pets, secrets and junk none
 - npc tip compat: the unit tooltip's GUID from the post call's data, else GetUnit and UnitGUID
 - npc tip compat: the modifier setting's key: always, Shift, Ctrl, Alt
+- npc tip: the label line counts one spawn as "1 spawn", and more or none as before (TS-6)
 - npc tip: a rare's hover draws the label with its facts and its sections in the spec's order
 - npc tip: worth per kill counts a drop at its auction net when the verdict's rule says Auction (FU-IS-WORTH, C4)
 - npc tip: no block for a player, a pet, a secret GUID or a creature with nothing to show
@@ -1245,7 +1246,7 @@ Total.
 | test_item_search_tip.lua | 43 |
 | test_item_search_tip_fonts.lua | 11 |
 | test_item_search_tip_block.lua | 13 |
-| test_npc_search_tip.lua | 54 |
+| test_npc_search_tip.lua | 55 |
 | test_item_search_verdict.lua | 38 |
 | test_item_search_badge.lua | 5 |
 | test_item_search_key.lua | 18 |
@@ -1299,4 +1300,4 @@ Total.
 | test_toc_paths.lua | 2 |
 | test_foreverdb_loads.lua | 3 |
 | Skipped | 1 |
-| **Total** | **993** |
+| **Total** | **994** |

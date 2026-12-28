@@ -437,7 +437,8 @@ local SECTION = { inLog = inLogLines, quests = questLines, drops = dropsLines, s
 
 -- ── the lines ───────────────────────────────────────────────────────────────────────────────
 
---- The label line's facts: "Level a-b · <rank> · N spawns", the spawns only with `co.sections.rare`.
+--- The label line's facts: "Level a-b · <rank> · N spawns" ("1 spawn" for one), the spawns only with
+--- `co.sections.rare`.
 --- @param f table NS.NPCSearch.Live's facts
 --- @param co table NT.Options' answer
 --- @return string
@@ -450,7 +451,12 @@ function NT.Facts(f, co)
         parts[1] = L["Level %d"]:format(n.minLevel)
     end
     parts[#parts + 1] = f.rankWord or L["Normal"]
-    if co.sections.rare and (f.spawns or 0) > 0 then parts[#parts + 1] = L["%d spawns"]:format(f.spawns) end
+    local spawns = co.sections.rare and f.spawns or 0
+    if spawns == 1 then
+        parts[#parts + 1] = L["1 spawn"]
+    elseif spawns > 0 then
+        parts[#parts + 1] = L["%d spawns"]:format(spawns)
+    end
     return table.concat(parts, " · ")
 end
 

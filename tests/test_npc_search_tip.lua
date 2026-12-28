@@ -110,6 +110,18 @@ end)
 
 -- ── the block ───────────────────────────────────────────────────────────────────────────────
 
+test("npc tip: the label line counts one spawn as \"1 spawn\", and more or none as before (TS-6)", function()
+    local NS = T.newAddon()
+    local co = { sections = { rare = true } }
+    local function facts(spawns) return NS.NPCSearchTip.Facts({ npc = { minLevel = 7, maxLevel = 8 }, spawns = spawns }, co) end
+    -- red under: "%d spawns" for every count (docs/test-sim/2026-12-28)
+    assertEqual(facts(1), "Level 7-8 · Normal · 1 spawn")
+    assertEqual(facts(2), "Level 7-8 · Normal · 2 spawns")
+    assertEqual(facts(0), "Level 7-8 · Normal")
+    co.sections.rare = false
+    assertEqual(facts(1), "Level 7-8 · Normal", "the switch off: no count")
+end)
+
 test("npc tip: a rare's hover draws the label with its facts and its sections in the spec's order", function()
     local _, _, tdp = enabled()
     local tip = tdp.tooltip("GameTooltip")
