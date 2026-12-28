@@ -1,6 +1,7 @@
 local _, NS = ...
 -- core/DebugTrace.lua — the debug console's lines about why nothing happened (the debug coverage check of
--- 2026-12-28, docs/debug-coverage/2026-12-28/): a hover that wrote no block and the answer of one that did.
+-- 2026-12-28, docs/debug-coverage/2026-12-28/): a hover that wrote no block and the answer of one that did,
+-- a window or a key refused, and what the window's right pane shows, and work combat holds.
 --
 -- Every function is gated on debug logging first: off, nothing is read, built or remembered
 -- (debug-logging-§4). A line that a repeating path would repeat goes through the console's own gate
@@ -155,3 +156,66 @@ function Trace.CreatureBlock(t, tip, static, cold, reads, paintAt)
     end
     NS.Timing.DoneHover(t, tip, answer, "%s", note)
 end
+
+-- ── the window (DC-3, DC-4) ─────────────────────────────────────────────────────────────────
+
+--- A window, a key or a verb was refused, which chat says and a copied log would not: `who` was, because
+--- of `why`, or of what stands the addon down when `why` is nil.
+--- @param who string
+--- @param why string|nil
+function Trace.Refused(who, why)
+    if not on() then return end
+    if not why then
+        why = NS.Lifecycle:IsHeld(NS.HOLD_DISABLED) and "the addon is disabled (enabled)" or "a performance capture is running"
+    end
+    NS.Debug("SEARCH", "%s refused: %s", who, why)
+end
+
+--- `who` was refused because the window is switched off.
+--- @param who string
+function Trace.WindowOff(who) Trace.Refused(who, "the window is switched off (window.enabled)") end
+
+--- The window's right pane was painted: its subject, the tab, its rows shown of all, and whether filters
+--- narrow them; with no tab, that nothing is known and where ForeverDB stands. One line when it changes.
+--- @param s table|nil `{ kind, id }`
+--- @param tab string|nil
+--- @param shown number|nil
+--- @param total number|nil
+--- @param narrowed boolean|nil
+--- @param partial boolean|nil a creature's facts while its indexes build
+function Trace.Detail(s, tab, shown, total, narrowed, partial)
+    if not on() then return end
+    if not s then
+        return NS.DebugChanged("detail", "SEARCH", "detail: nothing picked (ForeverDB %s)", NS.ItemSearch.PeekState())
+    end
+    if not tab then
+        return NS.DebugChanged("detail", "SEARCH", "detail: %s %d, nothing known (ForeverDB %s%s)", s.kind, s.id,
+            NS.ItemSearch.PeekState(), partial and ", the creature indexes are building" or "")
+    end
+    NS.DebugChanged("detail", "SEARCH", "detail: %s %d, tab %s, %d of %d rows, filters %s%s", s.kind, s.id, tab, shown,
+        total, narrowed and "narrowed" or "open", partial and ", the creature indexes are building" or "")
+end
+
+-- ── work combat holds (DC-8) ────────────────────────────────────────────────────────────────
+
+local held = {}   -- what a "held" line was written for, in order, until combat ends or a stand-down
+
+--- `what` waits for combat's end: one line a hold.
+--- @param what string
+function Trace.Held(what)
+    if not on() then return end
+    for _, w in ipairs(held) do if w == what then return end end
+    held[#held + 1] = what
+    NS.Debug("SEARCH", "held for combat: %s", what)
+end
+
+--- Combat ended: one line for each hold, before the work goes on.
+function Trace.CombatOver()
+    if #held == 0 then return end
+    for _, what in ipairs(held) do NS.Debug("SEARCH", "combat over: %s goes on", what) end
+    held = {}
+end
+
+-- A stand-down drops the held work: a hold line with nothing after it says so (debug-logging-§8).
+NS.STAND_DOWN = NS.STAND_DOWN or {}
+NS.STAND_DOWN[#NS.STAND_DOWN + 1] = function() held = {} end

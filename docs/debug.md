@@ -6,7 +6,7 @@ LibKa0s-DebugLog-1.0's console (`core/DebugLogSetup.lua`). `/sm debug` toggles t
 `/sm debug on` and `/sm debug off` turn logging on and off. The flag is session-only
 (`NS.State.debug`, off at every login and `/reload`, never saved) and independent of the window, so a
 bug can be reproduced with the console closed and read afterwards. Lines are tag-first:
-`[Set]` (the write seam), `[Test]` (test mode), `[SEARCH]` (ForeverDB's load and ForeverDB_Full's, the window's typed search step by step: typed, searched, the matches painted or kept,
+`[Set]` (the write seam), `[Test]` (test mode), `[SEARCH]` (ForeverDB's load and ForeverDB_Full's, the window's typed search step by step: typed, searched, the matches painted, once per change of the line,
 the item facts' counts, the default key, the profession window's learner), `[TIP]` (the creature tooltip's icon room,
 once per new font: `tip icon room: asked <W>, drawn <w>, now asking <W'> (font <face> <size>)`, FU-IS-GAP2: the
 spacer escape asked W units drawn w units wide on the tooltip's probe, so W' is asked; see
@@ -24,6 +24,17 @@ that ended in nothing. Each is gated on debug logging and written on change, so 
   off, ForeverDB not loaded yet, not installed or failed, comparison tooltips off, Shift only on with no
   Shift held, creature blocks off, the chosen modifier not held. A comparison tooltip keeps a line of its
   own. A player, a pet or a tooltip with no item is no refusal.
+- **A refusal chat alone carried:** `[SEARCH] <who> refused: <why>` for the two keys, the window's show and
+  toggle, `/sm search`, `/sm npc` and a Wowhead link: the window switched off, the addon disabled, a
+  performance capture running, or test data. The slash gate's own refusals are the library's `[Cmd]` lines.
+- **What the window's right pane shows:** `[SEARCH] detail: item 990101, tab drops, 12 of 40 rows, filters
+  narrowed`, or why it is empty: `detail: item 990102, nothing known (ForeverDB loaded)`, `detail: nothing
+  picked (ForeverDB loading)`. `the creature indexes are building` ends a creature's line until they are in.
+- **Work combat holds:** `[SEARCH] held for combat: <what>`, once a hold, and `[SEARCH] combat over: <what>
+  goes on` at its end, for the ForeverDB load, the ForeverDB_Full load, the item-name index, the creature
+  index and the default keys. A hold with no second line was dropped (the addon was disabled meanwhile).
+- **Learned recipes removed:** `[SEARCH] learned recipes: 3 dropped, now in the shipped table`, at most once
+  a session, held until logging is turned on. Nothing when none goes.
 
 ## Timing lines
 

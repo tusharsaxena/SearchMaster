@@ -235,6 +235,7 @@ function SP.SlashNPC(rest)
     local W = NS.ItemSearchWindow
     if not W.Available() then
         NS.Print(L["Search Master's window is switched off."])
+        NS.Trace.WindowOff("/sm npc")
         return false
     end
     local t = (tostring(rest or ""):gsub("^%s+", ""):gsub("%s+$", ""))

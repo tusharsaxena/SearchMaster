@@ -228,6 +228,7 @@ function WH.Show(kind, id)
     local canned = WH.Canned(kind, id)
     if canned then
         NS.Print(L["%s is test data and has no Wowhead page"]:format(canned))
+        NS.Trace.Refused("wowhead link", "the subject is test data")
         return false
     end
     local f = WH.Frame()
@@ -343,6 +344,7 @@ function WH.Press()
     local line = NS.StoodDownRefusal()
     if line then
         NS.Print(line)
+        NS.Trace.Refused("Wowhead key")
         return "refused"
     end
     local t = NS.Timing.Start("wowhead key")

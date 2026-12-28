@@ -191,7 +191,7 @@
       "blocks_release": true,
       "answer": "yes",
       "date": "2026-12-28",
-      "applied": false
+      "applied": true
     },
     {
       "id": "DEBUG:missing:modules/ItemSearchWindow.lua:paintTab",
@@ -207,7 +207,7 @@
       "blocks_release": true,
       "answer": "yes",
       "date": "2026-12-28",
-      "applied": false
+      "applied": true
     },
     {
       "id": "DEBUG:missing:modules/ItemSearch.lua:Learned",
@@ -223,7 +223,7 @@
       "blocks_release": true,
       "answer": "yes",
       "date": "2026-12-28",
-      "applied": false
+      "applied": true
     },
     {
       "id": "DEBUG:missing:settings/Schema.lua:SchemaRuntime:tooltip.order",
@@ -271,7 +271,7 @@
       "blocks_release": false,
       "answer": "yes",
       "date": "2026-12-28",
-      "applied": false
+      "applied": true
     },
     {
       "id": "DEBUG:missing:modules/ItemSearchVerdict.lua:PeekJudge",
@@ -383,7 +383,7 @@
       "blocks_release": false,
       "answer": "yes",
       "date": "2026-12-28",
-      "applied": false
+      "applied": true
     },
     {
       "id": "DEBUG:unsafe:LibKa0s/Verdict.lua:Debug",

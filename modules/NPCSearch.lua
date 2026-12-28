@@ -131,12 +131,18 @@ local function loadFrame(IS)
     return IS.LoadPending() or IS.FullPending() or IS.JustLoaded()
 end
 
+-- The run waits for combat's end (PLAYER_REGEN_ENABLED goes on with it).
+local function waitForCombat()
+    step.waitCombat = true
+    NS.Trace.Held("creature index")
+end
+
 -- ForeverDB not loaded yet: the stepper waits a frame for the base's next-frame load, or for combat's
 -- end when the load waits for it; else it stops (the next ask arms it again).
 local function beforeLoad(IS)
     local deferred, waitCombat = IS.LoadPending()
     if deferred then return arm() end
-    if waitCombat then step.waitCombat = true end
+    if waitCombat then waitForCombat() end
 end
 
 -- The factor past which a step is logged as over its budget: LibKa0s-Stepper-1.0's OVER_FACTOR (2).
@@ -174,7 +180,7 @@ local function afterStep(reason)
     local WS = NS.ItemSearchWindowSearch
     if WS and WS.IndexStep then WS.IndexStep() end
     if reason == "pending" then step.dirty = true; return arm() end
-    if reason == "combat" then step.waitCombat = true; return end
+    if reason == "combat" then return waitForCombat() end
     step.fresh = true
     NS.Debug("SEARCH", "creature indexes: stepping stopped (%s)", reason)
 end
@@ -188,7 +194,7 @@ tick = function()
     if not db then return end
     if IS.State() ~= "loaded" then return beforeLoad(IS) end
     if loadFrame(IS) then return arm() end
-    if NS.Compat.InCombatLockdown() then step.waitCombat = true; return end
+    if NS.Compat.InCombatLockdown() then return waitForCombat() end
     local runStart = step.fresh
     if step.fresh then
         local _, overall = db.IndexStatus()

@@ -27,7 +27,7 @@ free number in its theme, and a retired number is never reused.
 | PROFILE-1 | Profile | A profile switch re-applies the window |
 | STATE-1 | State | Disable and enable |
 | COMBAT-1..2 | Combat | Combat ends test mode; the panel refuses in combat; Reset all settings refused in combat |
-| DIAG-1..9 | Diagnostics | The report, the perf workflow, feature verbs during a capture, the capture's client line, the debug console's fold, the debug console's fade, the load-time indexing lines in chat, the hitch watch stopped while disabled, the debug trace's hover lines |
+| DIAG-1..11 | Diagnostics | The report, the perf workflow, feature verbs during a capture, the capture's client line, the debug console's fold, the debug console's fade, the load-time indexing lines in chat, the hitch watch stopped while disabled, the debug trace's hover lines, the debug trace's window and refusal lines, the debug trace in combat |
 | DEGRADED-1 | Degraded | A library-absent install |
 | LOC-1 | Non-English client | What the addon reads that a translation could break |
 | SMR-1..10 | Rename to Search Master | The rename from Ka0s Item Search (ItemSearch#11): the AddOns list and icon, `/sm` and `/searchmaster` with `/is` and `/itemsearch` gone, the launcher logo, the settings pages and landing logo, the key bindings and their defaults, fresh saved data, the names in the window, tooltip, chat, debug console and perf window, the old keys carried over |
@@ -1854,6 +1854,16 @@ window titled "Wowhead Link" (a line, a one-line box holding the address, a Clos
   badge's verdict, plus one more only for a refill of 16 ms or more. The same on a creature in combat →
   one `creature hover` line with its worth per kill. Failure: a line every refill, no reason for a missing
   block, or a Lua error. Result:
+- **DIAG-10. The trace explains the window (DC-3, DC-4, DC-15).** `/sm debug on`, show an item, click
+  another tab, turn a filter on, then show an item ForeverDB knows nothing of → one `detail:` line for each,
+  the last with `nothing known`. Leave the window open for a minute → no new `detail:` or `matches painted`
+  line. Switch the window off in the settings and press the Search Master key → one `Search Master key
+  refused:` line naming the switch. Failure: a missing line, lines while nothing changes, or a Lua error.
+  Result:
+- **DIAG-11. The trace in combat (DC-7, DC-8).** `/reload` with no other ForeverDB addon enabled, `/sm debug
+  on`, enter combat before ForeverDB loads and open the window → one `held for combat: ForeverDB load` line.
+  Leave combat → `combat over: ForeverDB load goes on`, then the load's own line. Failure: no line for the
+  wait, a line that repeats while you fight, or a Lua error. Result:
 
 ## Degraded
 
@@ -1875,6 +1885,8 @@ window titled "Wowhead Link" (a line, a one-line box holding the address, a Clos
 
 | ID | Origin | Why it is owed |
 |---|---|---|
+| DIAG-11 | DC-7 and DC-8, the debug coverage check of 2026-12-28 (docs/debug-coverage/2026-12-28): work held for combat | new and not yet run in the client |
+| DIAG-10 | DC-3, DC-4 and DC-15, the debug coverage check of 2026-12-28 (docs/debug-coverage/2026-12-28): the window and refusal lines | new and not yet run in the client |
 | DIAG-9 | DC-1, DC-2, DC-10 and DC-14, the debug coverage check of 2026-12-28 (docs/debug-coverage/2026-12-28): the hover lines | new and not yet run in the client |
 | NS-TIP-37 | TS-6, the test-sim re-look of 2026-12-28 (docs/test-sim/2026-12-28): a single spawn's word on the creature tooltip | new and not yet run in the client |
 | IS-75 | IS-52, the standards audit of 2026-12-28 (docs/audits/2026-12-28): the Show section icons tooltip names its default | new and not yet run in the client |

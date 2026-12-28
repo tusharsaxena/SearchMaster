@@ -40,10 +40,11 @@ function W.IsShown() return ISW().IsShown() end
 --- @return boolean
 function W.Show()
     local refusal = NS.StoodDownRefusal()
-    if refusal then NS.Print(refusal) return false end
+    if refusal then NS.Print(refusal) NS.Trace.Refused("window show") return false end
     if ISW().IsShown() then return true end
     if not ISW().Available() then
         NS.Print(L["Search Master's window is switched off."])
+        NS.Trace.WindowOff("window show")
         return false
     end
     return ISW().Open()
@@ -55,7 +56,7 @@ function W.Hide() ISW().Close() end
 --- @return boolean shown
 function W.Toggle()
     local refusal = NS.StoodDownRefusal()
-    if refusal then NS.Print(refusal) return false end
+    if refusal then NS.Print(refusal) NS.Trace.Refused("window toggle") return false end
     return ISW().Toggle()
 end
 

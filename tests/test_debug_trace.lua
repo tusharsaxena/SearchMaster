@@ -227,3 +227,143 @@ test("debug trace: a held hover writes one line, a slow refill or a new answer o
     c.tdp.show(tip, IDS.blade)
     c.one("item hover " .. IDS.blade, "after a clear")
 end)
+
+test("debug trace: a refused window, key or link names the guard, once a press (DC-3)", function()
+    local c = up()
+    local NS = c.NS
+    NS.SetByPath("window.enabled", false)
+    c.mark()
+    -- red under: a refusal that only chat carries
+    NS.ItemSearchKey.Press()
+    c.one("Search Master key refused: the window is switched off (window.enabled)")
+    NS.Window.Show()
+    c.one("window show refused: the window is switched off (window.enabled)")
+    NS.Window.Toggle()
+    c.one("window toggle refused: the window is switched off (window.enabled)")
+    NS.ItemSearchWindow.SlashSearch("blade")
+    c.one("/sm search refused: the window is switched off")
+    NS.ItemSearchSubject.SlashNPC("gnoll")
+    c.one("/sm npc refused: the window is switched off")
+    NS.SetByPath("window.enabled", true)
+    NS.SetByPath("enabled", false)
+    c.mark()
+    NS.ItemSearchKey.Press()
+    c.one("Search Master key refused: the addon is disabled")
+    NS.Wowhead.Press()
+    c.one("Wowhead key refused: the addon is disabled")
+    NS.Window.Show()
+    c.one("window show refused: the addon is disabled")
+    NS.Window.Toggle()
+    c.one("window toggle refused: the addon is disabled")
+    NS.SetByPath("enabled", true)
+    NS.Lifecycle:Hold(NS.HOLD_PERF)
+    c.mark()
+    NS.ItemSearchKey.Press()
+    c.one("Search Master key refused: a performance capture is running")
+    NS.Lifecycle:Release(NS.HOLD_PERF)
+    NS.ToggleTestMode()
+    local canned = NS.TestMode.Reader.SearchNPCs("", 1)[1]
+    c.mark()
+    NS.Wowhead.Show("npc", canned.id)
+    c.one("wowhead link refused: the subject is test data")
+end)
+
+test("debug trace: the window's right pane says its subject, tab, rows and filters, or why it is empty (DC-4)", function()
+    local c = up()
+    local W = c.NS.ItemSearchWindow
+    W.ShowItem(IDS.blade)
+    -- red under: an empty window that logs the same timing line as a full one
+    local line = c.one(("detail: item %d, tab "):format(IDS.blade))
+    assertTrue(line:find("tab %S+, %d+ of %d+ rows, filters %l+") ~= nil, line)
+    W.ShowItem(987654)
+    c.one("detail: item 987654, nothing known (ForeverDB loaded)")
+    W.ShowItem(IDS.blade)
+    c.mark()
+    for _ = 1, 100 do W.Refresh() end
+    assertEqual(#c.said("detail:"), 0, "an unchanged pane adds no line")
+    local tab
+    for _, key in ipairs(c.NS.ItemSearchTabs.ORDER) do
+        if key ~= W.ShownTab() then
+            local n = #c.buf
+            W.SelectTab(key)
+            if W.ShownTab() == key then tab = key; assertTrue(#c.buf > n, "a tab click writes a line") break end
+        end
+    end
+    assertTrue(tab ~= nil, "precondition: the blade has two tabs")
+    c.one("tab " .. tab .. ", ")
+    W.ShowCreature(IDS.gnoll)
+    c.one(("detail: npc %d, tab "):format(IDS.gnoll))
+    W.ShowQuest(IDS.errand)
+    c.one(("detail: quest %d, tab "):format(IDS.errand))
+    local cold = up{ cold = true }
+    cold.NS.ItemSearchWindow.Open()
+    cold.one("detail: nothing picked (ForeverDB loading)")
+    cold.NS.ItemSearchWindow.ShowItem(IDS.blade)
+    cold.one(("detail: item %d, nothing known (ForeverDB loading)"):format(IDS.blade))
+end)
+
+test("debug trace: the search list's line comes once per change of its own text (DC-15)", function()
+    local c = up()
+    local W = c.NS.ItemSearchWindow
+    W.ShowItem(IDS.blade)
+    c.one("matches painted:")
+    c.mark()
+    -- red under: a line per repaint, and "matches list kept" for each one that painted nothing
+    for _ = 1, 100 do W.Refresh() end
+    W.SortBy(W.ShownTab(), "best")
+    assertEqual(#c.said("matches"), 0, "unchanged")
+    W.SetQuery("blade")
+    W.SearchNow()
+    c.one("matches painted:", "a new search")
+end)
+
+test("debug trace: learned recipes the shipped table now covers are counted when they go (DC-5)", function()
+    local c = up{ cold = true, off = true }
+    local NS = c.NS
+    local spell
+    for id = 1, 60000 do if NS.Recipes.Get(id) then spell = id break end end
+    local store = NS.db.global
+    assertTrue(spell ~= nil, "precondition: a shipped recipe")
+    store.learnedRecipes = { [spell] = {}, [99999999] = {} }
+    NS.ItemSearch.Learned()
+    assertEqual(#c.buf, 0, "nothing written while logging is off")
+    NS.DebugLog:SetEnabled(true)
+    -- red under: the one deletion of saved data with no line, or one written before anybody could read it
+    c.one("learned recipes: 1 dropped, now in the shipped table")
+    local none = up{ cold = true, off = true }
+    none.NS.db.global.learnedRecipes = { [99999999] = {} }
+    none.NS.ItemSearch.Learned()
+    none.NS.DebugLog:SetEnabled(true)
+    assertEqual(#none.said("learned recipes"), 0, "none dropped, no line")
+end)
+
+test("debug trace: work combat holds says so once, and says when it goes on (DC-8)", function()
+    local c = up{ cold = true }
+    local NS, m = c.NS, c.m
+    m.inCombat = true
+    m.fireEvent("PLAYER_REGEN_DISABLED")
+    for _ = 1, 5 do NS.ItemSearch.Ask(); NS.NPCSearch.PrepareSoon(); m.__fireTimers() end
+    NS.db.char = NS.db.char or {}
+    NS.db.char.keyDefaulted = nil
+    NS.ItemSearchKey.OnWorld()
+    -- red under: a wait only the diagnostics report shows
+    c.one("held for combat: ForeverDB load")
+    c.one("held for combat: creature index")
+    c.one("held for combat: default keys")
+    c.mark()
+    m.inCombat = false
+    m.fireEvent("PLAYER_REGEN_ENABLED")
+    c.one("combat over: ForeverDB load goes on")
+    c.one("combat over: creature index goes on")
+    c.one("combat over: default keys goes on")
+    m.fireEvent("PLAYER_REGEN_ENABLED")
+    assertEqual(#c.said("combat over"), 3, "once a hold")
+    m.inCombat = true
+    NS.ItemSearch.WarmNames()
+    m.__fireTimers()
+    c.mark()
+    NS.SetByPath("enabled", false)
+    m.inCombat = false
+    m.fireEvent("PLAYER_REGEN_ENABLED")
+    assertEqual(#c.said("goes on"), 0, "a stand-down drops the held work")
+end)

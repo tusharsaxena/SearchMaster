@@ -323,7 +323,10 @@ function IS.WarmNames()
     warmWait = false
     nextFrame("warm", function()
         if named or not (load.done and load.ok) then return end
-        if NS.Compat.InCombatLockdown() then warmWait = true; return end   -- combat's end arms it again
+        if NS.Compat.InCombatLockdown() then   -- combat's end arms it again
+            warmWait = true
+            return NS.Trace.Held("item-name index")
+        end
         -- never in a load's frame or under a load the scheduler holds armed, nor beside a creature
         -- index step (its own frame: the stepper first, then this)
         local NPC = NS.NPCSearch
@@ -470,6 +473,7 @@ function IS.TryFull()
         return false
     end
     full.requested, full.waitCombat = true, how == "combat"
+    if full.waitCombat then NS.Trace.Held("ForeverDB_Full load") end
     return false
 end
 
@@ -537,6 +541,7 @@ function IS.Ask()
     end
     if how == "loaded" then return IS.Ask() end
     load.deferred, load.waitCombat = how == "pending", how == "combat"
+    if load.waitCombat then NS.Trace.Held("ForeverDB load") end
     return false
 end
 
@@ -577,7 +582,9 @@ function IS.Learned()
     if type(store.learnedRecipes) ~= "table" then store.learnedRecipes = {} end
     if not pruned then
         pruned = true
-        IS.PruneLearned(store.learnedRecipes, shippedRecipes())
+        local n = IS.PruneLearned(store.learnedRecipes, shippedRecipes())
+        -- held until logging is turned on: the session's first read comes before a player can (as [Migrate])
+        if n > 0 then NS.DebugAtEnable("SEARCH", "learned recipes: %d dropped, now in the shipped table", n) end
     end
     return store.learnedRecipes
 end
@@ -760,6 +767,7 @@ end
 -- Combat's end: the key's and the price recorder's own waits. No load here: the scheduler waits for
 -- the combat's end itself and loads on a later frame (never the regen frame).
 function NS.addon.OnItemSearchRegen()
+    NS.Trace.CombatOver()
     if warmWait then IS.WarmNames() end   -- arms the warm for a later frame; nothing runs in this one
     if NS.ItemSearchKey then NS.ItemSearchKey.OnRegen() end
     if NS.ItemSearchPrices then NS.ItemSearchPrices.OnRegen() end

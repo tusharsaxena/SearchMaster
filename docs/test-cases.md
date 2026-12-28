@@ -682,7 +682,7 @@ Total.
 - debug timing: the idle recipe build says when it finished, its steps and its largest step
 - debug timing: with debug logging off an item hover and the first blocks write nothing
 
-### test_debug_trace.lua (6)
+### test_debug_trace.lua (11)
 
 - debug trace: with logging off, hovers, a window show, a search and both keys build no text (DC-1)
 - debug trace: an item hover that writes no block says why, once per reason (DC-2)
@@ -690,6 +690,11 @@ Total.
 - debug trace: a creature hover that writes no block says why; a player's says nothing (DC-2)
 - debug trace: the hover lines carry the verdict and the worth per kill (DC-10)
 - debug trace: a held hover writes one line, a slow refill or a new answer one more (DC-14)
+- debug trace: a refused window, key or link names the guard, once a press (DC-3)
+- debug trace: the window's right pane says its subject, tab, rows and filters, or why it is empty (DC-4)
+- debug trace: the search list's line comes once per change of its own text (DC-15)
+- debug trace: learned recipes the shipped table now covers are counted when they go (DC-5)
+- debug trace: work combat holds says so once, and says when it goes on (DC-8)
 
 ### test_npc_search_step.lua (11)
 
@@ -1267,7 +1272,7 @@ Total.
 | test_item_search_browse.lua | 19 |
 | test_npc_search_pane.lua | 14 |
 | test_debug_timing.lua | 12 |
-| test_debug_trace.lua | 6 |
+| test_debug_trace.lua | 11 |
 | test_npc_search_step.lua | 11 |
 | test_npc_search_badges.lua | 14 |
 | test_npc_search_view.lua | 14 |
@@ -1310,4 +1315,4 @@ Total.
 | test_toc_paths.lua | 2 |
 | test_foreverdb_loads.lua | 3 |
 | Skipped | 1 |
-| **Total** | **1000** |
+| **Total** | **1005** |
