@@ -40,7 +40,8 @@ SearchMasterDB
       fade = true,               -- Fade windows and displays
       fadeIn = 0.2,              -- Fade-in duration (s), 0 .. 1, 0 = no fade
       fadeOut = 0.2,             -- Fade-out duration (s), 0 .. 1, 0 = no fade
-    }
+      toolScale = 1,             -- Tool window scale (0.5 .. 2): the library's own windows (LibKa0s#167); a new
+    }                            -- key with a default, so no schema step
     window = {
       enabled = true,            -- Enable the Search Master window
       barClassColor = false,     -- DROPS FROM's bars: the class color, else the skin's accent,

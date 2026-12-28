@@ -37,7 +37,8 @@ NS.defaults = {
         -- The General > Window tab (FF-2, LibKa0s#98): windows fade in on show and out on hide, the
         -- durations in seconds (0 = no fade). LibKa0s-Widgets-1.0's fader reads this table at every
         -- show and hide (W.RegisterFade, core/WidgetsSetup.lua); the library's own windows follow it.
-        general = { fade = true, fadeIn = 0.2, fadeOut = 0.2 },
+        -- `toolScale` (LibKa0s#167): the scale of the library's own windows (Tool window scale).
+        general = { fade = true, fadeIn = 0.2, fadeOut = 0.2, toolScale = 1 },
         -- The window (modules/ItemSearchWindow.lua): its switch, its bar color (the player's class
         -- color, the skin's accent, or the custom one; IS-18) and the waypoint pins. Its drop point, size and last tab are drag-,
         -- resize- and pick-only state no control sets (`point`, `size`, `tab`), written by

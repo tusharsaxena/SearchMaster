@@ -1,6 +1,7 @@
 -- tests/test_item_search_fade.lua — the window fade (FF-2; LibKa0s#98, Ka0sAddonsCommonTasks
--- docs/2026-12-15-FADE_AND_FOLDED_MARKER calls C1-C5, C8): the General page's Window tab (three rows,
--- `general.fade`, `general.fadeIn`, `general.fadeOut`), the owner's config the library reads at every
+-- docs/2026-12-15-FADE_AND_FOLDED_MARKER calls C1-C5, C8): the General page's Window tab (the fade's
+-- three rows, `general.fade`, `general.fadeIn`, `general.fadeOut`, and Tool window scale's
+-- `general.toolScale`, LibKa0s#167), the owner's config the library reads at every
 -- show and hide, and the Search Master window's open and close through LibKa0s-Widgets-1.0's fader, its
 -- opacity setting the resting alpha a fade-in ends at. The kit runs fades instant; the ramp cases set
 -- the library's live mode, step it with FadeStep and put the mode back.
@@ -65,6 +66,43 @@ test("fade: the General page's Window tab carries the three rows, after Master c
     assertEqual(g.fadeIn, 0.2)
     assertEqual(g.fadeOut, 0.2)
     assertEqual(NS.ValidateSchema(), 0, "the rows resolve against the defaults tree")
+end)
+
+test("window tab: Tool window scale is the fourth row, 0.5 to 2, default 1", function()
+    -- red under: FadeRows without `toolScale = true`, or a profile default without the key
+    local NS = enabled()
+    local rows = {}
+    for _, row in ipairs(NS.Schema) do
+        if row.page == "general" and row.group == "Window" then rows[#rows + 1] = row end
+    end
+    assertEqual(#rows, 4)
+    local row = rows[4]
+    assertEqual(row.path, "general.toolScale")
+    assertEqual(row.type, "number")
+    assertEqual(row.label, "Tool window scale")
+    assertTrue(row.min == 0.5 and row.max == 2 and near(row.step, 0.05) and row.default == 1)
+    assertTrue(row.disabledIf == nil, "the fade switch does not dim it")
+    assertEqual(NS.db.profile.general.toolScale, 1, "the profile default")
+    NS.SetByPath("general.toolScale", 1.5)
+    assertEqual(NS.Widgets.ToolScale(OWNER), 1.5, "the fade source answers it")
+end)
+
+test("window tab: a new Tool window scale reaches the open debug console at once, and not the Search Master window", function()
+    -- red under: a host onChange in place of the library's
+    local NS = enabled()
+    NS.DebugLog:Show()
+    local f = NS.DebugLog._frameForTest
+    assertTrue(f ~= nil and f:IsShown(), "the console is open")
+    NS.ItemSearchWindow.Open()
+    local got, own = {}, 0
+    f.SetScale = function(_, s) got[#got + 1] = s end
+    f.GetScale = function() return got[#got] or 1 end
+    NS.ItemSearchWindow.Frame().SetScale = function() own = own + 1 end
+    NS.SetByPath("general.toolScale", 1.5)
+    assertTrue(#got == 1 and near(got[1], 1.5), "resized while open")
+    NS.SetByPath("general.toolScale", 1)
+    assertTrue(#got == 2 and near(got[2], 1), "and back")
+    assertEqual(own, 0, "Master scale alone sizes the Search Master window")
 end)
 
 test("fade: the owner's config is the profile's Window tab, read at every show and hide", function()

@@ -917,9 +917,11 @@ Total.
 - item search grip lock: a window first built locked has no grip
 - item search grip lock: test mode turned on over a folded, locked window expands it with no grip
 
-### test_item_search_fade.lua (7)
+### test_item_search_fade.lua (9)
 
 - fade: the General page's Window tab carries the three rows, after Master controls and before the skin
+- window tab: Tool window scale is the fourth row, 0.5 to 2, default 1
+- window tab: a new Tool window scale reaches the open debug console at once, and not the Search Master window
 - fade: the owner's config is the profile's Window tab, read at every show and hide
 - fade: the window fades in to its opacity and out to hidden; a second press reverses a fade-out
 - fade: 0 s and the setting off show and hide the window at once
@@ -1199,12 +1201,13 @@ Total.
 - layoutcap self-test: a census that states nothing is told apart from one that states none
 - layoutcap self-test: the exempt set takes folders as well as paths
 
-### test_lizard_sighted.lua (8)
+### test_lizard_sighted.lua (9)
 
 - lizard sighted: every hazard lizard loses a function over is neutralized
 - lizard sighted: fields, strings, comments and look-alike names come through unchanged
 - lizard sighted: a method definition is rewritten to its dot form with self
 - lizard sighted: no line is added or removed, CRLF included
+- lizard sighted: a multi-line loop header keeps its line count
 - lizard sighted: countFunctions counts the keyword, not strings, comments or longer names
 - lizard sighted: listedCounts reads the per-file table, once per file
 - lizard sighted: parity names every file whose counts differ, and only those
@@ -1297,7 +1300,7 @@ Total.
 | test_item_search_header_marks.lua | 6 |
 | test_item_search_fold.lua | 10 |
 | test_item_search_grip_lock.lua | 8 |
-| test_item_search_fade.lua | 7 |
+| test_item_search_fade.lua | 9 |
 | test_item_search_head_icons.lua | 7 |
 | test_item_search_panel.lua | 17 |
 | test_item_search_round7.lua | 5 |
@@ -1318,11 +1321,11 @@ Total.
 | test_eol.lua | 2 |
 | test_prose.lua | 16 |
 | test_layout_cap.lua | 13 |
-| test_lizard_sighted.lua | 8 |
+| test_lizard_sighted.lua | 9 |
 | test_skin_values.lua | 3 |
 | test_skin_switch.lua | 10 |
 | test_client_globals.lua | 3 |
 | test_toc_paths.lua | 2 |
 | test_foreverdb_loads.lua | 3 |
 | Skipped | 1 |
-| **Total** | **1015** |
+| **Total** | **1018** |

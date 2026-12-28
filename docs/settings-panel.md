@@ -46,7 +46,7 @@ and no Sim mode row (Search Master ships no simulator):
 
 ### Window
 
-The library's three fade rows (`H.FadeRows{ base = "general" }`, LibKa0s#98), declared after the
+The library's rows (`H.FadeRows{ base = "general", toolScale = true }`, LibKa0s#98 and #167), declared after the
 Master controls so the tab sits between them and Skin:
 
 | Row | Schema path | Default |
@@ -54,11 +54,16 @@ Master controls so the tab sits between them and Skin:
 | Fade windows and displays | `general.fade` | on |
 | Fade-in duration (s) | `general.fadeIn` | 0.2 (0 to 1, step 0.05; 0 = no fade) |
 | Fade-out duration (s) | `general.fadeOut` | 0.2 (0 to 1, step 0.05; 0 = no fade) |
+| Tool window scale | `general.toolScale` | 1 (0.5 to 2, step 0.05) |
 
-Both sliders are disabled while the fade is off. LibKa0s-Widgets-1.0's fader reads the three keys at
+Both fade sliders are disabled while the fade is off. LibKa0s-Widgets-1.0's fader reads the three keys at
 every show and hide (`NS.RegisterFadeConfig`, `core/WidgetsSetup.lua`), so a write or a profile switch
 takes at once. They drive the Search Master window and the library's own windows (the debug console, the
 copy window, the perf panel, the waypoint arrow; the icon browser and the skin picker fade in only).
+
+Tool window scale sizes the library's own windows (the debug console, the copy window, the perf panel, the
+icon browser and the skin picker), each around its own center, open ones at once. It is separate from Master
+scale, which sizes the Search Master window alone; the Wowhead link window takes neither.
 
 ### Skin
 

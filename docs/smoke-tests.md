@@ -23,7 +23,7 @@ free number in its theme, and a retired number is never reused.
 | NS-SN-1..9 | NPC Search Still need | Still need on the creature tooltip (ItemSearch#16): world-drop recipes left out by default and back with Include world-drop recipes in Still need, recipes, pets and mounts only, an uncached recipe filled in without a second hover, no item flood, combat and no loop; toys (IS-TOY-2): a toy you lack listed, one you have not, and whether the verdict engine recognizes a toy on WoW Forever |
 | NS-CT-1..8 | NPC Search common turn-ins | The common turn-in quests left out of the creature tooltip's Quests (ItemSearch#15): the rule over a cloth dropper, its switch, a quest in your log, the Always hide and Never hide lists and their precedence, the window's Common turn-ins filter, a creature's own turn-ins kept, Top drops and Worth per kill unchanged, ForeverDB_Full coming in |
 | WH-1..10 | Wowhead link | The Wowhead key (Ctrl-Alt-W) over a bag item, a creature and a quest, the window's Wowhead button, `/sm wowhead`, Ctrl+C and a paste into a browser, Escape and Close, a rebind, the window's look, no link for test mode's canned creatures and quests |
-| PANEL-1..4 | Panel | The landing page, General's tabs, the Minimap button row, Reset all settings ending test mode, General's Window tab |
+| PANEL-1..6 | Panel | The landing page, General's tabs, the Minimap button row, Reset all settings ending test mode, General's Window tab; Tool window scale (PANEL-5); a composed row's tooltip says its default (PANEL-6) |
 | PROFILE-1 | Profile | A profile switch re-applies the window |
 | STATE-1 | State | Disable and enable |
 | COMBAT-1..2 | Combat | Combat ends test mode; the panel refuses in combat; Reset all settings refused in combat |
@@ -1796,6 +1796,16 @@ window titled "Wowhead Link" (a line, a one-line box holding the address, a Clos
   displays (ticked), Fade-in duration (s) and Fade-out duration (s) (sliders 0 to 1 in 0.05 steps, both at
   0.2). Untick the fade → both sliders dim; tick it → they come back. General's Defaults puts all three
   back. Switch to another profile → its own values show. Result: pass (owner-marked 2026-12-16)
+- **PANEL-5. Tool window scale (RV-SM, LibKa0s#167).** General → Window has a fourth row, **Tool window
+  scale**, 0.5 to 2, at 1. Set it to 1.5 with the debug console open (`/sm debug`) → the console grows around
+  its own center. Open the copy window (the console's **Copy**), the perf panel (`/sm perf`), the skin picker
+  and the icon browser (Item Search → Contents → Section icons) → all are larger, and each opens where it did
+  before. The Search Master window does not change size. Fold the console → its title bar stays put. Set the
+  row back to 1 → every open one returns to its size. **Fail:** a window that jumps or opens somewhere else,
+  or a Lua error. Result:
+- **PANEL-6. A composed row's tooltip says its default (RV-SM, LibKa0s#168).** Hover General → Master scale,
+  General → Window → Fade-in duration and Tool window scale → each tooltip gives the default once, and before
+  any "Needs ..." line. **Fail:** no default, the default twice, or a Lua error. Result:
 
 ## Profile
 
@@ -1899,6 +1909,7 @@ window titled "Wowhead Link" (a line, a one-line box holding the address, a Clos
 
 | ID | Origin | Why it is owed |
 |---|---|---|
+| PANEL-5, PANEL-6 | RV-SM (2026-12-28, LibKa0s v1.148.0; `docs/revendor/2026-12-28-v1.148.0/`, Ka0sAddonsCommonTasks `docs/2026-12-28-ISSUE_BATCH/`): Tool window scale and the default a composed row's tooltip says | new and not yet run in the client |
 | DIAG-12, DIAG-13 | DC-6, DC-9, DC-11, DC-12 and DC-13, the debug coverage check of 2026-12-28 (docs/debug-coverage/2026-12-28): clicks, settings and the report | new and not yet run in the client |
 | DIAG-11 | DC-7 and DC-8, the debug coverage check of 2026-12-28 (docs/debug-coverage/2026-12-28): work held for combat | new and not yet run in the client |
 | DIAG-10 | DC-3, DC-4 and DC-15, the debug coverage check of 2026-12-28 (docs/debug-coverage/2026-12-28): the window and refusal lines | new and not yet run in the client |
