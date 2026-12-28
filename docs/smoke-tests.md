@@ -1500,7 +1500,7 @@ build may move them a little.
   uncheck it → back to `Drops 11` and the note; check it and press Reset → hidden again. Open another
   creature with it checked → its world drops show too (the filter is the session's, as the others).
   Failure: the count or note not following, a hitch much longer than a normal open when it turns on, a
-  Lua error. Result: owner reported pass (2026-12-25)
+  Lua error. Result:
 - **NS-WD-3. Show world drops sets the default.** Settings → Creatures → Contents → Drops: Show world
   drops, hover it → its tooltip names the 0.1% floor and the quest exception. Turn it on with the window
   open over 7448 → the Drops tab reads `Drops 505` at once and the funnel's World drops is checked;
@@ -1535,7 +1535,7 @@ build may move them a little.
   `?` chance or one under 0.1%; turn Show world drops on and hover again → Still need lists the same. Hover
   again with `/sm debug` on → the warm `creature hover` line's `collect(Judge)` part is absent or small.
   Failure: no world recipe under Still need with the setting off, a world drop in Top drops, or a Lua
-  error. Result: owner reported pass (2026-12-25)
+  error. Result:
 - **NS-WD-9. The Related tab fills in when selected (IS13-8).** With `/sm debug` on, open 7458 (`/sm npc
   7458`) on its Drops tab, close it and open it again → the tab strip reads `Related 2209` (about that on a
   newer build) before Related is ever selected, and the reopen's `window show npc` line reads a much
@@ -1963,7 +1963,7 @@ window titled "Wowhead Link" (a line, a one-line box holding the address, a Clos
 
 | ID | Origin | Why it is owed |
 |---|---|---|
-| IS-77, NS-WD-7 | SM-144 (LibKa0s#144, 2026-12-28; Ka0sAddonsCommonTasks `docs/2026-12-28-ISSUE_BATCH/`): an item's source rows, the gathering kinds and the chance text from LibKa0s | IS-77 is new; NS-WD-7's shard reads `0.05%` where it read `<0.1%`, so its Result is cleared; not yet run in the client |
+| IS-77, NS-WD-2, NS-WD-7, NS-WD-8 | SM-144 (LibKa0s#144, 2026-12-28; Ka0sAddonsCommonTasks `docs/2026-12-28-ISSUE_BATCH/`): an item's source rows, the gathering kinds and the chance text from LibKa0s | IS-77 is new; NS-WD-2, NS-WD-7 and NS-WD-8 show chances such as `0.05%` where they showed `<0.1%`, so their Results are cleared; not yet run in the client |
 | NS-TIP-38, NS-WIN-29, NS-TM-9 | SM-21B (SearchMaster#21, 2026-12-28; Ka0sAddonsCommonTasks `docs/2026-12-28-ISSUE_BATCH/`): a thinly recorded drop as "1 of 1", and a worth that rests on one marked rough | new and not yet run in the client |
 | NS-PERF-23, NS-SET-10 | SM-19B (SearchMaster#19, 2026-12-28; Ka0sAddonsCommonTasks `docs/2026-12-28-ISSUE_BATCH/`): the ForeverDB indexes saved between sessions, and the setting that keeps or empties them | new and not yet run in the client; the client's cost is not yet measured |
 | IS-52, IS-59, DIAG-14 | SM-19A (SearchMaster#19, 2026-12-28; Ka0sAddonsCommonTasks `docs/2026-12-28-ISSUE_BATCH/`): the item names are built by the steps alone, and the report says how each index was made | IS-52 and IS-59 are reworded, so their Results are cleared; DIAG-14 is new; not yet run in the client |
