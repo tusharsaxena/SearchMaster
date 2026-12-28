@@ -817,6 +817,10 @@ twice a session in game. Tool window scale is one more settings row: `reportList
 lines, 137 API calls and 328,236 bytes (51, 133 and 322,398). Each ceiling moved to its measured figure (plus 24 bytes,
 or about 2% where the check had such room before). Every timing stayed inside its budget.
 
+**Thin drops (SearchMaster#21, SM-21A, 2026-12-28).** A thin source or drop row keeps `seen` and `looted`, and a
+creature's also its counted `rate`; no other row holds a field more. The fixture blade's thin rows outgrow their table's
+8 slots: `itemSearchTipCold` 32,209.8 bytes (31,889.7), its ceiling 32,234. The creature hovers' figures did not move.
+
 ### The saved indexes (SearchMaster#19, SM-19B, 2026-12-28)
 
 `core/IndexStore.lua` hands the library the saved table `SearchMasterIndexDB` at login, so the stepped build reads the

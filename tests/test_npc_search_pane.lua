@@ -334,7 +334,8 @@ test("npc pane: a creature's tabs, each only with rows; the Drops tab in chance 
     assertEqual(NP.ShownTab(), "npcDrops")
     local names = {}
     for i, r in ipairs(NP.TableRows()) do names[i] = r._row.cells.item.text end
-    assertEqual(table.concat(names, ","), "Invented Fang,Fixture Blade,Invented Ore", "most likely first")
+    -- the blade's 25% is 1 of 4 corpses, so it sorts under the ore's well-recorded 10% (SearchMaster#21)
+    assertEqual(table.concat(names, ","), "Invented Fang,Invented Ore,Fixture Blade", "most likely first, a thin one last")
     assertEqual(p.section.note:GetText(), "sorted: Chance")
     NP.SortBy("npcDrops", "quality")
     assertEqual(NP.TableRows()[1]._row.cells.item.text, "Fixture Blade", "Quality: the best quality first")

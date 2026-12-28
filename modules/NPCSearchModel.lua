@@ -75,6 +75,7 @@ local _, NS = ...
 
 NS.NPCSearch = NS.NPCSearch or {}
 local NPC = NS.NPCSearch
+local IS = NS.ItemSearch
 local L = NS.L
 local C = NS.Constants
 
@@ -164,38 +165,81 @@ function NPC.SpawnCount(spots)
     return total, zones
 end
 
+-- What drop row `d` is worth a kill at the vendor's price: the rate it counts at (a thin drop's pulled one,
+-- SearchMaster#21, else its chance) x its vendor price, in that order (as `perKill` is worked out, so the
+-- two are the same number when the vendor's price counted).
+local function atVendor(d)
+    return (num(d.rate) or num(d.chance) or 0) * (num(d.sell) or 0)
+end
+
 --- Whether drop row `d` counted at its auction net (the verdict's rule said Auction, FU-IS-WORTH):
---- its per kill is over chance x its vendor price. The rule says Auction only for a net over the
+--- its per kill is over its rate x its vendor price. The rule says Auction only for a net over the
 --- vendor price (by the margin), and the model then counts the net, so no field more is kept for it.
---- @param d table a static or live drop row (`perKill`, `chance`, `sell`, `auction`)
+--- @param d table a static or live drop row (`perKill`, `chance`, `rate`, `sell`, `auction`)
 --- @return boolean
 function NPC.AtAuction(d)
     local perKill = num(d.perKill)
     if not (perKill and num(d.auction)) then return false end
-    return perKill > (num(d.chance) or 0) * (num(d.sell) or 0)
+    return perKill > atVendor(d)
 end
 
---- The worth of one kill: Σ each drop's per kill (chance x its vendor price, or its auction net when
+-- The thin drops' part of a worth, kept in `t` (made on the first one, so a creature with none makes no
+-- table): their sums in the total and at the vendor's price, and the drop that adds most to each.
+local function addThin(t, d, perKill, vendor)
+    t = t or { sum = 0, vendor = 0, most = 0, vendorMost = 0 }
+    t.sum, t.vendor = t.sum + perKill, t.vendor + vendor
+    if perKill > t.most then t.top, t.most = d, perKill end
+    if vendor > t.vendorMost then t.vendorTop, t.vendorMost = d, vendor end
+    return t
+end
+
+-- The share `part` is of `whole` when it is over half, else nil.
+local function overHalf(part, whole)
+    if whole <= 0 or part / whole <= 0.5 then return nil end
+    return part / whole
+end
+
+-- NPC.Worth's rough marks onto `out` from the thin part `t`, over the unrounded totals `all` and `vendor`.
+local function markRough(out, t, all, vendor)
+    out.rough, out.roughVendor = overHalf(t.sum, all), overHalf(t.vendor, vendor)
+    local d, share
+    if out.rough then
+        d, share = t.top, t.most / all
+    elseif out.roughVendor then
+        d, share = t.vendorTop, t.vendorMost / vendor
+    end
+    if not d then return end
+    out.thinTop = { id = d.id, name = d.name, quality = d.quality, seen = d.seen, looted = d.looted, rate = d.rate,
+        share = share }
+end
+
+--- The worth of one kill: Σ each drop's per kill (its rate, IS.CountedRate, x its vendor price, or its auction net when
 --- the verdict's rule says Auction, FU-IS-WORTH; a quest item, a drop with no known chance or no
 --- price counts 0) plus `money`'s average copper. A new `{ drops, money, total }`, each sum whole
 --- copper (rounded), with `best` true and `vendor` (the counted drops at the vendor's price alone,
---- chance x `sell`) only when at least one counted drop counted at its auction net (NPC.AtAuction),
+--- rate x `sell`) only when at least one counted drop counted at its auction net (NPC.AtAuction),
 --- so the words can say the sum takes auction prices in (with none, `drops` is the vendor's sum).
 --- `priced` is true when an auction price was compared for a counted drop, whichever won: without it
 --- there is no auction figure to give.
+--- When over half of a figure, the coins counted in, rests on thin drops (SearchMaster#21), `rough` (the
+--- total) and `roughVendor` (the vendor's figure) hold that share, 0 to 1, and `thinTop` the thin drop that
+--- adds most, `{ id, name, quality, seen, looted, rate, share }`, its share of the total, or of the
+--- vendor's figure when that alone is rough.
 --- Only `auction` (the net, when a price was compared) is on the row: a field more on every drop
 --- row, or on this table, grows every creature's static and live copies (tests/perf_budgets.lua's
 --- npcHoverColdAuction: a `via` field measured some 113 KB more a cold hover over 200 drops).
---- @param drops table the static drop rows (`perKill`, `chance`, `sell`, `auction`)
+--- @param drops table the static drop rows (`perKill`, `chance`, `rate`, `sell`, `auction`)
 --- @param money table|nil the reader's Money answer
 --- @return table
 function NPC.Worth(drops, money)
-    local sum, vendor, best, priced = 0, 0, false, nil
+    local sum, vendor, best, priced, thin = 0, 0, false, nil, nil
     for _, d in ipairs(list(drops)) do
         local perKill = num(d.perKill)
         if perKill then
+            local sold = atVendor(d)
             sum = sum + perKill
-            vendor = vendor + (num(d.chance) or 0) * (num(d.sell) or 0)
+            vendor = vendor + sold
+            if num(d.rate) then thin = addThin(thin, d, perKill, sold) end
             best = best or NPC.AtAuction(d)
             if num(d.auction) then priced = true end
         end
@@ -204,6 +248,7 @@ function NPC.Worth(drops, money)
     local fromDrops = floor(sum + 0.5)
     local out = { drops = fromDrops, money = avg, total = fromDrops + avg, priced = priced }
     if best then out.best, out.vendor = true, floor(vendor + 0.5) end
+    if thin then markRough(out, thin, sum + avg, vendor + avg) end
     return out
 end
 
@@ -291,12 +336,17 @@ local function dropRows(db, id, ctx, quests)
             local toy = not byClass(classID, subclassID) and call(db, "IsToy", d.id) == true or nil
             local value, auction = sell, nil
             if counted then value, auction = valueOf(ctx, d.id, sell, info) end
-            out[#out + 1] = {
+            local thin = IS.IsThin(d)
+            local rate = thin and IS.CountedRate(d, classID) or chance
+            local row = {
                 id = d.id, chance = chance, name = str(d.name), quality = num(d.quality), classID = classID,
                 subclassID = subclassID, requiredLevel = requiredLevel, sell = sell, sellOrigin = sellOrigin,
-                auction = auction, perKill = counted and value and chance * value or nil, quests = byItem[d.id] or {},
+                auction = auction, perKill = counted and value and rate * value or nil, quests = byItem[d.id] or {},
                 toy = toy,
             }
+            -- on a thin row alone (SearchMaster#21): a field on every row grows every creature's copies
+            if thin then row.seen, row.looted, row.rate = d.seen, d.looted, rate end
+            out[#out + 1] = row
         end
     end
     return out, origin
@@ -403,7 +453,6 @@ function NPC.QuestExcluded(q, me)
     local flags = type(q.flags) == "table" and q.flags or {}
     if flags.gone then return "gone" end
     if flags.unobtainable then return "unobtainable" end
-    local IS = NS.ItemSearch
     local other = not (IS.RaceAllows(q.races, me.race) and IS.MaskAllows(q.classes, me.class))
         or (flags.allianceOnly and me.faction == "H") or (flags.hordeOnly and me.faction == "A")
     if other and not questInLog(q, me) then return "other" end
@@ -667,8 +716,6 @@ end
 
 -- ── drops, live ─────────────────────────────────────────────────────────────────────────────
 
-local function chanceKey(c) return num(c) or -1 end
-
 -- A Still need candidate (ItemSearch#16, IS16-1, the owner's ruling of 2026-12-24): a recipe, a
 -- companion pet, a mount or a toy, the drops the verdict's collection part can call new. Lockboxes, junk
 -- and items of unknown class are not judged, so the scan's asks reach further. A toy (IS-TOY-2, the
@@ -693,11 +740,12 @@ function NPC.IsWorldDrop(d)
     return not (chance and chance >= C.ITEM_SEARCH.DROP_FLOOR)
 end
 
+-- By chance is known, then thin, then unknown (IS.ChanceKey, SearchMaster#21).
 local ORDER_KEY = {
-    chance  = function(d) return chanceKey(d.chance), 0 end,
-    quality = function(d) return num(d.quality) or -1, chanceKey(d.chance) end,
-    value   = function(d) return num(d.perKill) or -1, chanceKey(d.chance) end,
-    quests  = function(d) return d.questDrop and 1 or 0, chanceKey(d.chance) end,
+    chance  = function(d) return IS.ChanceKey(d), 0 end,
+    quality = function(d) return num(d.quality) or -1, IS.ChanceKey(d) end,
+    value   = function(d) return num(d.perKill) or -1, IS.ChanceKey(d) end,
+    quests  = function(d) return d.questDrop and 1 or 0, IS.ChanceKey(d) end,
 }
 
 --- The drops' orders, the setting's values.

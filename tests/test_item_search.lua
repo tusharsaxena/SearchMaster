@@ -74,6 +74,63 @@ test("item search: SF-DW-01's percent and source merge moved here, and the retir
     assertEqual(#S.MergeSources(nil), 0); assertEqual(#S.MergeSources("reshaped"), 0)
 end)
 
+local function close(got, want, msg)
+    assertTrue(type(got) == "number" and math.abs(got - want) < 0.00001,
+        (msg or "close") .. ": " .. tostring(got) .. ", wanted " .. tostring(want))
+end
+
+test("item search: a drop is thin under 20 corpses, and only when its chance is that sample (SearchMaster#21)", function()
+    local S = T.newAddon().ItemSearch
+    assertTrue(S.IsThin({ chance = 1, seen = 1, looted = 1 }))
+    assertTrue(S.IsThin({ chance = 0.6316, seen = 12, looted = 19 }))
+    assertFalse(S.IsThin({ chance = 0.5, seen = 10, looted = 20 }), "20 corpses are enough")
+    -- red under: any small sample thin, though the chance came from a larger one
+    assertFalse(S.IsThin({ chance = 0.4, seen = 1, looted = 1 }), "the chance is not this sample's")
+    assertFalse(S.IsThin({ chance = 1 })); assertFalse(S.IsThin({ seen = 1, looted = 1 }))
+    assertFalse(S.IsThin({ chance = 0, seen = 0, looted = 0 }), "no corpse at all is no sample")
+    close(S.CountedRate({ chance = 1, seen = 1, looted = 1 }, 4), 0.066667, "armor")
+    close(S.CountedRate({ chance = 1, seen = 1, looted = 1 }, 2), 0.066667, "a weapon")
+    close(S.CountedRate({ chance = 1, seen = 1, looted = 1 }, 7), 0.095238, "a trade good")
+    close(S.CountedRate({ chance = 1, seen = 1, looted = 1 }, nil), 0.095238, "an unknown class")
+    close(S.CountedRate({ chance = 0.6316, seen = 12, looted = 19 }, 4), 0.317949)
+    assertEqual(S.CountedRate({ chance = 0.34 }, 4), 0.34)
+    assertNil(S.CountedRate({}, 4), "an unknown chance stays unknown")
+    -- known, then thin, then unknown, whatever the figures
+    assertEqual(S.ChanceKey({ chance = 0.002 }), 0.002)
+    assertEqual(S.ChanceKey({ chance = 1, seen = 1, looted = 1 }), 0)
+    assertEqual(S.ChanceKey({}), -1)
+end)
+
+test("item search: a thin source keeps its sample, and a merged row the sample of the part whose chance won (SearchMaster#21)", function()
+    local S = T.newAddon().ItemSearch
+    local merged = S.MergeSources({ creatures = { { id = 5, chance = 1, seen = 2, looted = 2 },
+        { id = 6, chance = 0.5, seen = 50, looted = 100 }, { id = 7, chance = 0.4, seen = 1, looted = 1 } } })
+    assertEqual(merged[1].seen, 2); assertEqual(merged[1].looted, 2)
+    assertNil(merged[2].seen, "well recorded: no sample kept"); assertNil(merged[2].looted)
+    assertNil(merged[3].seen, "a chance from elsewhere: no sample kept")
+    local function chests(a, b)
+        a.kind, a.id, a.name, b.kind, b.id, b.name = "object", 31, "Invented Chest", "object", 32, "Invented Chest"
+        return S.MergeNamedObjects({ a, b })[1]
+    end
+    -- red under: the first part's sample left beside the second's chance
+    local r = chests({ chance = 0.25, seen = 1, looted = 4 }, { chance = 0.6 })
+    assertEqual(r.chance, 0.6); assertNil(r.seen); assertNil(r.looted)
+    r = chests({ chance = 0.1 }, { chance = 0.5, seen = 1, looted = 2 })
+    assertEqual(r.chance, 0.5); assertEqual(r.seen, 1); assertEqual(r.looted, 2)
+end)
+
+test("item search: Drops from lists a thin source below a known chance in its tier, above an unknown one (SearchMaster#21)", function()
+    local S = T.newAddon().ItemSearch
+    local me = { level = 20, mapID = 1, spots = function() return nil end }
+    local rows = S.Rank.drops({ { kind = "npc", id = 1, name = "A", chance = 1, seen = 1, looted = 1, minLevel = 20, maxLevel = 20 },
+        { kind = "npc", id = 2, name = "B", chance = 0.01, minLevel = 20, maxLevel = 20 },
+        { kind = "npc", id = 3, name = "C", minLevel = 20, maxLevel = 20 },
+        { kind = "npc", id = 4, name = "D", chance = 0.9, minLevel = 60, maxLevel = 60 } }, me)
+    local ids = {}
+    for i, r in ipairs(rows) do ids[i] = r.id end
+    assertEqual(table.concat(ids, ","), "2,1,3,4", "the level tier still comes first")
+end)
+
 -- An invented recipe reader in LibKa0s-Recipes-1.0's shape (Get, ByReagent in ascending spell
 -- order): two recipes use reagent 900001.
 local function recipes()

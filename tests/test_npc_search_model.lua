@@ -72,6 +72,47 @@ test("npc model: worth per kill keeps the vendor-only sum and says when a drop c
     assertNil(NPC.Worth({ { perKill = 4.8, chance = 0.6, sell = 8 } }, nil).priced, "no price compared")
 end)
 
+local function close(got, want, msg)
+    assertTrue(type(got) == "number" and math.abs(got - want) < 0.00001,
+        (msg or "close") .. ": " .. tostring(got) .. ", wanted " .. tostring(want))
+end
+
+test("npc model: worth counts a thin drop at its pulled rate and says how much rests on it (SearchMaster#21)", function()
+    local NPC = model()
+    local thin = { id = 1, name = "Invented Staff", quality = 3, chance = 1, seen = 1, looted = 1, rate = 2 / 21, sell = 1000,
+        perKill = (2 / 21) * 1000 }
+    local w = NPC.Worth({ thin, { id = 2, chance = 0.5, sell = 20, perKill = 10 } }, nil)
+    -- red under: the 1 of 1 counted at 100% (1010)
+    assertEqual(w.drops, 105); close(w.rough, 0.90498); close(w.roughVendor, 0.90498)
+    assertEqual(w.thinTop.id, 1); assertEqual(w.thinTop.name, "Invented Staff"); assertEqual(w.thinTop.quality, 3)
+    assertEqual(w.thinTop.seen, 1); assertEqual(w.thinTop.looted, 1); assertEqual(w.thinTop.rate, 2 / 21)
+    close(w.thinTop.share, 0.90498)
+    w = NPC.Worth({ thin }, { average = 200 })
+    assertEqual(w.total, 295); assertNil(w.rough, "coins carry most of it"); assertNil(w.roughVendor); assertNil(w.thinTop)
+    assertNil(NPC.Worth({ { chance = 0.5, sell = 20, perKill = 10 } }, nil).rough)
+    -- red under: chance x sell the bar, so a thin drop never reads as counted at auction, or one always does
+    assertFalse(NPC.AtAuction({ perKill = (2 / 21) * 1000, chance = 1, rate = 2 / 21, sell = 1000, auction = 900 }))
+    assertTrue(NPC.AtAuction({ perKill = (2 / 21) * 2000, chance = 1, rate = 2 / 21, sell = 1000, auction = 2000 }))
+end)
+
+test("npc model: the vendor figure and the figure with auction are rough each by its own share (SearchMaster#21)", function()
+    local NPC = model()
+    local thin = { id = 1, chance = 1, seen = 1, looted = 1, rate = 2 / 21, sell = 1000, perKill = (2 / 21) * 1000 }
+    -- a well-recorded drop counted at auction carries the total, not the vendor figure
+    local w = NPC.Worth({ thin, { id = 2, chance = 0.5, sell = 10, auction = 4000, perKill = 2000 } }, nil)
+    assertEqual(w.vendor, 100); assertNil(w.rough); close(w.roughVendor, 95.238095 / 100.238095)
+    assertEqual(w.thinTop.id, 1); close(w.thinTop.share, w.roughVendor, "a share of the vendor figure")
+    -- the thin drop is the one at auction: the total alone is rough, its top drop named
+    w = NPC.Worth({ { id = 1, chance = 1, seen = 1, looted = 1, rate = 2 / 21, sell = 1, auction = 9000, perKill = (2 / 21) * 9000 },
+        { id = 2, chance = 0.5, sell = 100, perKill = 50 } }, nil)
+    assertNil(w.roughVendor); assertTrue(w.rough > 0.9); assertEqual(w.thinTop.id, 1)
+    -- several thin drops: the shares add up, the largest is the one named
+    w = NPC.Worth({ { id = 1, chance = 0.5, seen = 1, looted = 2, rate = 0.1, sell = 300, perKill = 30 },
+        { id = 2, chance = 0.5, seen = 1, looted = 2, rate = 0.1, sell = 320, perKill = 32 },
+        { id = 3, chance = 0.5, sell = 90, perKill = 45 } }, nil)
+    close(w.rough, 62 / 107); assertEqual(w.thinTop.id, 2); close(w.thinTop.share, 32 / 107)
+end)
+
 -- ── the static half on the kit's fake ───────────────────────────────────────────────────────
 
 -- The live reader with ForeverDB loaded (the kit's fake), its indexes built.
@@ -112,6 +153,44 @@ test("npc model: a rare's static facts: header, rank word, spawns from rarenpc, 
     assertEqual(s.worth.drops, 5); assertEqual(s.worth.total, 905)
     assertEqual(ids(s.skins), tostring(IDS.pelt))
     assertFalse(s.partial)
+end)
+
+test("npc model: a thin drop's row carries its sample and its counted rate, and is priced at it (SearchMaster#21)", function()
+    local NS, _, m = T.enableAddon{ mock = function(mm)
+        local data = FDB.fixture()
+        -- invented: the tonic dropped once, from the one corpse looted
+        data.drop[IDS.tonic] = { IDS.stalker, 10000 }
+        data.seen["c" .. IDS.stalker] = { [IDS.fang] = { 3, 5 }, [IDS.tonic] = { 1, 1 } }
+        data.seenq = {}
+        FDB.install(mm, { preset = "present", data = data })
+    end }
+    m.fireEvent("PLAYER_ENTERING_WORLD", true, false)
+    NS.ForeverDB.Available()
+    assertTrue(NS.NPCSearch.Prepare(), "the indexes build")
+    local s = NS.NPCSearch.StaticFacts(IDS.stalker, ctxOf(NS))
+    local by = {}
+    for _, d in ipairs(s.drops) do by[d.id] = d end
+    local tonic, fang = by[IDS.tonic], by[IDS.fang]
+    assertEqual(tonic.chance, 1); assertEqual(tonic.seen, 1); assertEqual(tonic.looted, 1)
+    close(tonic.rate, 2 / 21); close(tonic.perKill, 2 / 21 * 8)
+    -- the fang: 3 of 5 is its 60%, thin too, and a quest item, so it still counts 0
+    close(fang.rate, 4 / 25); assertNil(fang.perKill, "a quest item counts 0")
+    s = NS.NPCSearch.StaticFacts(IDS.gnoll, ctxOf(NS))
+    for _, d in ipairs(s.drops) do by[d.id] = d end
+    -- red under: the sample kept on every row (the perf budgets' bytes)
+    assertNil(by[IDS.ore].seen); assertNil(by[IDS.ore].looted); assertNil(by[IDS.ore].rate, "no sample")
+end)
+
+test("npc model: the drop order: known, then thin, then unknown; a quest in your log still leads (SearchMaster#21)", function()
+    local NPC = model()
+    local drops = { { id = 1, chance = 1, seen = 1, looted = 1, rate = 2 / 21, perKill = 5, quality = 1, quests = {} },
+        { id = 2, chance = 0.01, perKill = 9, quality = 1, quests = {} }, { id = 3, quality = 1, quests = {} },
+        { id = 4, chance = 1, seen = 1, looted = 1, rate = 2 / 21, quality = 1, quests = { 70 } } }
+    local quests = { { id = 70, title = "Invented", status = "log", inLog = true } }
+    local function order(by) return ids((NPC.LiveDrops(drops, quests, { order = by, worldDrops = true, rows = 0 }))) end
+    assertEqual(order("chance"), "4,2,1,3")
+    assertEqual(order("quality"), "4,2,1,3"); assertEqual(order("quests"), "4,2,1,3")
+    assertEqual(order("value"), "4,2,1,3", "the pulled per kill, 5 under 9")
 end)
 
 test("npc model: the client's sell price comes before iprice's", function()

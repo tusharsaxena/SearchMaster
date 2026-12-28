@@ -77,6 +77,7 @@ local _, NS = ...
 
 NS.ItemSearch = NS.ItemSearch or {}
 local IS = NS.ItemSearch
+local C = NS.Constants
 local L = NS.L
 
 local floor = math.floor
@@ -194,6 +195,45 @@ function IS.Percent(chance)
     return "<0.1%"
 end
 
+-- How far a chance may sit from its sample's own ratio and still be that sample's: ForeverDB keeps a
+-- chance to 1 part in 10,000.
+local SAMPLE_SLACK = 0.0001
+-- The item classes that count as gear: weapons and armor.
+local GEAR_CLASS = { [2] = true, [4] = true }
+
+--- Whether a drop row is thin (SearchMaster#21): ForeverDB says how often it dropped (`seen`) over how
+--- many corpses or opens (`looted`), those are under C.ITEM_SEARCH.THIN_CORPSES, and the row's chance is
+--- that sample's ratio. A chance from another source, or a row with no sample, is never thin.
+--- @param row table `{ chance, seen, looted }`
+--- @return boolean
+function IS.IsThin(row)
+    local seen, looted = num(row.seen), num(row.looted)
+    if not (seen and looted) or looted < 1 or looted >= C.ITEM_SEARCH.THIN_CORPSES then return false end
+    local chance = num(row.chance)
+    return chance ~= nil and math.abs(chance - seen / looted) <= SAMPLE_SLACK
+end
+
+--- The rate a drop counts at toward a creature's worth: a thin one's pulled toward the typical rate for
+--- its class (C.ITEM_SEARCH.THIN_RATE), as if THIN_CORPSES more corpses had shown it; else its chance.
+--- @param row table `{ chance, seen, looted }`
+--- @param classID number|nil the item's class
+--- @return number|nil nil for an unknown chance
+function IS.CountedRate(row, classID)
+    if not IS.IsThin(row) then return num(row.chance) end
+    local n, rate = C.ITEM_SEARCH.THIN_CORPSES, C.ITEM_SEARCH.THIN_RATE
+    return (row.seen + n * (GEAR_CLASS[classID] and rate.GEAR or rate.OTHER)) / (row.looted + n)
+end
+
+--- A drop's sort key by chance, the higher first: a known chance (0 to 1), then a thin one (its chance
+--- less 1), then an unknown one (-1).
+--- @param row table `{ chance, seen, looted }`
+--- @return number
+function IS.ChanceKey(row)
+    local chance = num(row.chance)
+    if not chance then return -1 end
+    return IS.IsThin(row) and chance - 1 or chance
+end
+
 local function before(a, b)
     if a.chance ~= b.chance then
         if a.chance == nil then return false end
@@ -205,7 +245,8 @@ local function before(a, b)
 end
 
 --- Every drop source of an ItemSources answer, merged over its three lists, most likely first:
---- new rows `{ kind = "npc"|"object"|"item", id, chance }`.
+--- new rows `{ kind = "npc"|"object"|"item", id, chance }`, a thin one (IS.IsThin) with its `seen` and
+--- `looted` too.
 --- @param src table|nil LibKa0s-ForeverDB-1.0's ItemSources answer
 --- @return table
 function IS.MergeSources(src)
@@ -214,7 +255,9 @@ function IS.MergeSources(src)
     for kind, rows in pairs({ npc = src.creatures, object = src.objects, item = src.items }) do
         for _, s in ipairs(list(rows)) do
             if type(s) == "table" and num(s.id) then
-                out[#out + 1] = { kind = kind, id = s.id, chance = num(s.chance) }
+                local row = { kind = kind, id = s.id, chance = num(s.chance) }
+                if IS.IsThin(s) then row.seen, row.looted = s.seen, s.looted end
+                out[#out + 1] = row
             end
         end
     end
@@ -255,7 +298,7 @@ end
 
 --- Same-named objects of a described drop list merged into one row (spec §2): the first one in the
 --- list's order stands for them, with the highest chance of its parts (an unknown rate only when
---- every part's is) and `ids`, every object id in list order. An object no other shares a name
+--- every part's is), that part's sample (`seen`, `looted`) when it is thin, and `ids`, every object id in list order. An object no other shares a name
 --- with carries no `ids` (its own `id` stands for it; the static facts are built once per item, and
 --- a table per object would be spent for nothing). Creatures and containers pass untouched. A new
 --- list, sorted as IS.MergeSources sorts.
@@ -272,7 +315,9 @@ function IS.MergeNamedObjects(drops)
             else
                 first.ids[#first.ids + 1] = s.id
             end
-            if s.chance and (not first.chance or s.chance > first.chance) then first.chance = s.chance end
+            if s.chance and (not first.chance or s.chance > first.chance) then
+                first.chance, first.seen, first.looted = s.chance, s.seen, s.looted
+            end
         else
             if s.kind == "object" and s.name then byName[s.name] = s end
             out[#out + 1] = s
@@ -1049,11 +1094,12 @@ local function dropTier(row, me)
 end
 
 local function dropKey(row, me)
-    return dropTier(row, me), chanceKey(row.chance)
+    return dropTier(row, me), -IS.ChanceKey(row)
 end
 
 --- DROPS FROM: a spot in your zone; then a creature in your band, or an object or container (no
---- level); then a creature outside the band. Within a tier, the higher chance first.
+--- level); then a creature outside the band. Within a tier, the higher chance first, a thin one
+--- (IS.IsThin) after every known one.
 --- @param rows table facts.drops
 --- @param me table
 --- @return table

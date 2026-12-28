@@ -219,3 +219,11 @@ look stays on the Items page.
 ## Profiles
 
 AceDBOptions drawn by AceConfigDialog into the page ([profiles.md](profiles.md)).
+
+## Fixed by design
+
+What Search Master decides that a player cannot change, on purpose (options-ui-§27).
+
+| Element | Where | Fixed value | Why | Re-open when | Ruled |
+|---|---|---|---|---|---|
+| When a drop is thin, and the rate it counts at toward Worth per kill | `core/Constants.lua`, `C.ITEM_SEARCH.THIN_CORPSES` and `THIN_RATE` | fewer than 20 corpses; pulled toward 2% for weapons and armor, 5% for the rest | They follow the data's quality, not a player's taste. | ForeverDB's samples or typical rates change enough that the figures mislead | Owner, 2026-12-28 (SearchMaster#21) |

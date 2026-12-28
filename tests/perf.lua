@@ -705,9 +705,12 @@ end
 -- its sample (`seen`, `looted`), and the creature indexes are built through LibKa0s-Stepper-1.0's Index, whose
 -- coroutines the unbroken build (npcIndexBuild) now runs too:
 --   itemSearchTipCold  31914 = 31889.7 + 24
+-- RAISED (SM-21A, SearchMaster#21): a thin source row keeps its sample (`seen`, `looted`), so the fixture
+-- blade's thin rows outgrow their table's 8 slots. A row that is not thin costs nothing more.
+--   itemSearchTipCold  32234 = 32209.8 + 24
 --   npcIndexBuild      38167 = 38142.9 + 24
 --   npcIndexStep       39572 = 39547.6 + 24
-local CEILINGS = { itemSearchTipCold = 31914, itemSearchTipWarm = 11041, itemSearchTipAsk = 24,
+local CEILINGS = { itemSearchTipCold = 32234, itemSearchTipWarm = 11041, itemSearchTipAsk = 24,
     npcTipCold = 13140, npcTipWarm = 10409, npcIndexBuild = 38167, npcIndexStep = 39572,
     npcWindowShowMany = 1150000, npcWindowShowWorld = 225000, npcWindowShowRelated = 78100 }
 

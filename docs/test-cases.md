@@ -90,12 +90,15 @@ Total.
 - window: test mode refuses to start in combat
 - window: Master scale and opacity reach the window
 
-### test_item_search.lua (46)
+### test_item_search.lua (49)
 
 - item search: the skill-up color is orange, yellow, green, gray at the classic breakpoints
 - item search: a race or class mask lets in its bits, and nil or 0 means any
 - item search: a race mask reads Skyborne's own bits, 32 and 33, past 2^32 exactly (FU-IS-RACEBIT)
 - item search: SF-DW-01's percent and source merge moved here, and the retired chip's module is gone
+- item search: a drop is thin under 20 corpses, and only when its chance is that sample (SearchMaster#21)
+- item search: a thin source keeps its sample, and a merged row the sample of the part whose chance won (SearchMaster#21)
+- item search: Drops from lists a thin source below a known chance in its tier, above an unknown one (SearchMaster#21)
 - item search: crafting rows are the table's recipes in ascending spell order, then the learned ones it lacks
 - item search: the static facts read ForeverDB's drops, vendors, quests and also-rows when loaded
 - item search: before the load (or without ForeverDB) the reader is never asked; crafting still answers
@@ -189,14 +192,18 @@ Total.
 - item search rank: the cap is clamped to a whole 1 to 20
 - item search rank: the defaults: rows 3, only the professions you know on, no dropsShown
 
-### test_npc_search_model.lua (38)
+### test_npc_search_model.lua (42)
 
 - npc model: the rank word, a rare's rank over the npc row's
 - npc model: the classic skinning rule, floored at 1
 - npc model: spawn counts per map, bad entries skipped
 - npc model: worth per kill sums chance x sell price plus the money average
 - npc model: worth per kill keeps the vendor-only sum and says when a drop counted at Auction (FU-IS-WORTH)
+- npc model: worth counts a thin drop at its pulled rate and says how much rests on it (SearchMaster#21)
+- npc model: the vendor figure and the figure with auction are rough each by its own share (SearchMaster#21)
 - npc model: a rare's static facts: header, rank word, spawns from rarenpc, money, drops, skins
+- npc model: a thin drop's row carries its sample and its counted rate, and is priced at it (SearchMaster#21)
+- npc model: the drop order: known, then thin, then unknown; a quest in your log still leads (SearchMaster#21)
 - npc model: the client's sell price comes before iprice's
 - npc model: a drop counts at its auction net only when the verdict's rule says Auction (FU-IS-WORTH, C4)
 - npc glue: the kept static facts price drops at their auction net, worked out again once the house closes (R5, IR-IS-T4)
@@ -1284,12 +1291,12 @@ Total.
 | test_bus.lua | 3 |
 | test_slash.lua | 6 |
 | test_window.lua | 11 |
-| test_item_search.lua | 46 |
+| test_item_search.lua | 49 |
 | test_recipes_seam.lua | 6 |
 | test_recipe_idle.lua | 7 |
 | test_announce.lua | 11 |
 | test_item_search_rank.lua | 14 |
-| test_npc_search_model.lua | 38 |
+| test_npc_search_model.lua | 42 |
 | test_item_search_sources.lua | 21 |
 | test_item_search_source_quest.lua | 7 |
 | test_item_search_prices.lua | 21 |
@@ -1352,4 +1359,4 @@ Total.
 | test_toc_paths.lua | 2 |
 | test_foreverdb_loads.lua | 3 |
 | Skipped | 1 |
-| **Total** | **1038** |
+| **Total** | **1045** |

@@ -232,6 +232,17 @@ Worth per kill joined its header's one facts line (`NP.WorthText`, `B.CreatureLi
 hover button laid over that line. Crafting has no pin: neither ForeverDB nor LibKa0s maps a recipe to
 the trainers who teach it.
 
+**Thin drops (SearchMaster#21).** ForeverDB's `seen` and `looted` say how often a drop was seen over how
+many corpses or opens. A row is thin (`IS.IsThin`) when that is under 20 corpses and its chance is that
+sample's own ratio; a chance from another source is never judged by the sample. A thin drop counts toward
+a creature's worth at `(seen + 20 x p) / (looted + 20)`, p being 2% for weapons and armor and 5% for the
+rest (`IS.CountedRate`), so one lucky drop no longer carries the figure, and it sorts after every known
+chance and before an unknown one (`IS.ChanceKey`), in the creature's drops and in an item's Drops from; a
+drop for a quest in your log still leads. `NPC.StaticFacts` keeps `seen`, `looted` and `rate` on thin rows
+alone. `NPC.Worth` answers `rough` (the total) and `roughVendor` (the vendor figure), the share of each
+that rests on thin drops, coins counted in, once it is over half, and `thinTop`, the thin drop that adds
+most.
+
 **The window's creature badges (NS-FIX-8, NS-FIX-9).** The owner's `[TIMING]` log of 2026-12-19
 measured Ctrl-Alt-S over a creature with 540 drops at 11.7 s in one frame, 11.2 s of it the verdict
 badge of every drop. NS-FIX-8 stepped them: 20 in the show's frame, then 8 ms or 40 badges a frame,
