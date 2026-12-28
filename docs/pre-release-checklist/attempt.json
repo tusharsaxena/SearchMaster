@@ -576,6 +576,22 @@
       "answer": "yes",
       "date": "2026-12-28",
       "applied": false
+    },
+    {
+      "id": "SIM:2026-12-28:TS-6:followup",
+      "asked_by": "fixes",
+      "apply_in": "fixes",
+      "kind": "code",
+      "question": "Should the Search Master window's creature line also read \"1 spawn\" for a creature with a single spawn?",
+      "evidence": "modules/ItemSearchBrowse.lua:224",
+      "before": "TS-6 fixed the creature tooltip only, as its row said. The window's facts line still reads \"... · 1 spawns · id 990001\".",
+      "after": "The window reads \"1 spawn\" too, from the string TS-6 added; every other count is unchanged.",
+      "recommendation": "Yes. The same small wording fix in the second place it is drawn, with one test.",
+      "changes_files": true,
+      "blocks_release": false,
+      "answer": null,
+      "date": null,
+      "applied": false
     }
   ],
   "version": null,
