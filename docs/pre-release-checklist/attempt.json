@@ -544,6 +544,22 @@
       "answer": null,
       "date": null,
       "applied": false
+    },
+    {
+      "id": "BLIND:tests/test_item_search_head_icons.lua",
+      "asked_by": "tests",
+      "apply_in": "fixes",
+      "kind": "code",
+      "question": "Should the loop at line 60 of tests/test_item_search_head_icons.lua be rewritten so the complexity check sees every function in the file? (The same fix as IS-48: one yes covers both.)",
+      "evidence": "tests/test_item_search_head_icons.lua:60",
+      "before": "The release gate fails on this one point: the check lists 12 of the file's 13 functions, because a table is written inside the loop's header. The function it misses is the test case at line 44.",
+      "after": "The list is put in a local variable before the loop, and all 13 functions are listed. The test checks the same things.",
+      "recommendation": "Yes. It is the only thing failing the release's test gate, and no addon code changes.",
+      "changes_files": true,
+      "blocks_release": true,
+      "answer": null,
+      "date": null,
+      "applied": false
     }
   ],
   "version": null,
