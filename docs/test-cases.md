@@ -628,12 +628,13 @@ Total.
 - item search window: a view-only change leaves the matches list unpainted; the sorted groups are kept
 - item search window: the header's and the matches' item icons are cropped by the library's ICON_CROP (skinning-§11, IR-IS-ADOPT)
 
-### test_item_search_browse.lua (19)
+### test_item_search_browse.lua (20)
 
 - browse history: a push drops the forward, a repeat is not pushed, back and forward walk it
 - browse history: it keeps 50 subjects, the oldest dropped first
 - browse search: creatures and quests are searched only once ForeverDB is loaded, and each can be off
 - browse words: the creature and quest panes' lines
+- browse words: the creature pane's line counts one spawn as "1 spawn", and more or none as before (TS-6)
 - browse tabs: which tab a new query opens, each tab's label and note, and Indexing
 - browse window: tabs under the box count each group; the list shows the open tab's matches alone
 - browse window: a new query keeps the open tab while it has rows, else the first with rows; an empty tab is dimmed and still opens
@@ -1278,7 +1279,7 @@ Total.
 | test_row_tooltip.lua | 18 |
 | test_tooltip_placement.lua | 4 |
 | test_item_search_window.lua | 58 |
-| test_item_search_browse.lua | 19 |
+| test_item_search_browse.lua | 20 |
 | test_npc_search_pane.lua | 14 |
 | test_debug_timing.lua | 12 |
 | test_debug_trace.lua | 19 |
@@ -1324,4 +1325,4 @@ Total.
 | test_toc_paths.lua | 2 |
 | test_foreverdb_loads.lua | 3 |
 | Skipped | 1 |
-| **Total** | **1014** |
+| **Total** | **1015** |

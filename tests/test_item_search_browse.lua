@@ -118,6 +118,14 @@ test("browse words: the creature and quest panes' lines", function()
     assertEqual(B.QuestLine(q), "Level 12 · Requires level 8 · In your log · id 8")
 end)
 
+test("browse words: the creature pane's line counts one spawn as \"1 spawn\", and more or none as before (TS-6)", function()
+    local B = T.newAddon().ItemSearchBrowse
+    -- red under: "%d spawns" for every count
+    assertEqual(B.CreatureLine({ id = 7, spawns = 1 }), "1 spawn · id 7")
+    assertEqual(B.CreatureLine({ id = 7, spawns = 2 }), "2 spawns · id 7")
+    assertEqual(B.CreatureLine({ id = 7, spawns = 0 }), "id 7")
+end)
+
 test("browse tabs: which tab a new query opens, each tab's label and note, and Indexing", function()
     local NS = T.newAddon()
     local B = NS.ItemSearchBrowse
