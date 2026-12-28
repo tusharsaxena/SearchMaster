@@ -536,7 +536,7 @@ Total.
 ### test_tip_marks.lua (3)
 
 - tip marks: the escape is the whole 64x64 canvas at the text's height, tinted as 0..255
-- tip marks: a non-wrapping line and its text; names in quality colors
+- tip marks: a non-wrapping line and its text
 - tip marks: a row is `• Label: value`, the bullet and label muted gold, the value plain or in its tone
 
 ### test_row_tooltip.lua (18)

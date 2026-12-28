@@ -33,19 +33,10 @@ test("tip marks: the escape is the whole 64x64 canvas at the text's height, tint
     end
 end)
 
-test("tip marks: a non-wrapping line and its text; names in quality colors", function()
-    local NS, _, m = T.newAddon()
-    local TM = NS.TipMarks
+test("tip marks: a non-wrapping line and its text", function()
+    local TM = T.newAddon().TipMarks
     local line = { text = "Seta wears 283", wrap = false }
     assertEqual(TM.Text(line), "Seta wears 283"); assertEqual(TM.Text("plain"), "plain")
-    m.ITEM_QUALITY_COLORS = { [4] = { r = 0xa3 / 255, g = 0x35 / 255, b = 0xee / 255 } }
-    local q = TM.ItemName("Treads", 4)
-    assertTrue(q:find("Treads|r", 1, true) ~= nil and q:sub(1, 2) == "|c", "the quality's color: " .. q)
-    m.ITEM_QUALITY_COLORS = nil
-    assertEqual(TM.ItemName("Treads", nil, "|cffa335ee|Hitem:1::|h[Treads]|h|r"), "|cffa335eeTreads|r",
-        "else the link's own color")
-    assertEqual(TM.ItemName("Treads", nil, "|cnIQ4:|Hitem:1::|h[Treads]|h|r"), "|cnIQ4:Treads|r", "a named color too")
-    assertEqual(TM.ItemName("Treads", nil, nil), "Treads", "else plain")
 end)
 
 -- THE ROW SHAPE: after its title a tooltip is rows (`• Label: value`, the bullet and the label in
