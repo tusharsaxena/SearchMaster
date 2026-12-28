@@ -276,7 +276,7 @@ ForeverDB, whose loads and indexes set most of the limits. Some client behavior 
 |---|---|---|
 | `slash-dispatch.md` | Present | Eight verbs or more in `NS.COMMANDS` (23 as measured on 2026-12-25) |
 | `forever-quirks.md` | Present | Clients is `Forever` (forever-quirks-§1); holds the vendored Forever catalog |
-| `forever-probes.md` | Present | Clients is `Forever` and Search Master carries unanswered Forever probes (the auction deposit, the gathering nodes on a localized client) |
+| `forever-probes.md` | Present | Clients is `Forever` and Search Master carries unanswered Forever probes (the auction deposit, which call reads a quest's objectives, the gathering nodes on a localized client) |
 | `debug.md` | Present | The diagnostics dump is a debug surface beyond the default console (debug-logging-§14) |
 | `profiles.md` | Present | The Profiles page ships in the options UI |
 | `perf-analysis/README.md` | Present | The performance harness is wired (`core/PerfSetup.lua`) |
@@ -312,9 +312,9 @@ Frozen and generated material is out of the map and named once per directory (do
 `/dev-copilot:wow-test-sim-mode-data`), `docs/settings-rework/<date>/` (the settings-panel reworks, an
 old store: `/dev-copilot:wow-settings` now writes `docs/settings/<date>/`), `docs/debug-coverage/<date>/` (the debug
 trace checks, `/dev-copilot:wow-debug-coverage`), `docs/pre-release-checklist/<date>/` (the pre-release check's record,
-frozen once a release tag carries it), `docs/superpowers/`, `docs/investigations/` and
+frozen once a release tag carries it), `docs/superpowers/` and
 `docs/seed-research/<date>-<flavor>/` (the seed bundles, frozen; historical since ItemSearch#8 moved the table into LibKa0s). `docs/automated-tests/<run>/`,
-`docs/perf-analysis/<run>/`, `docs/seed-research/`, `docs/audits/`, `docs/reviews/`, `docs/revendor/`, `docs/test-sim/`, `docs/settings-rework/` and `docs/superpowers/` exist today; the split's design, plan and research live in Drop Watcher's
+`docs/perf-analysis/<run>/`, `docs/seed-research/`, `docs/audits/`, `docs/reviews/`, `docs/revendor/`, `docs/test-sim/`, `docs/settings-rework/`, `docs/debug-coverage/`, `docs/pre-release-checklist/` and `docs/superpowers/` exist today; the split's design, plan and research live in Drop Watcher's
 `docs/superpowers/`.
 
 ## Documented deviations
