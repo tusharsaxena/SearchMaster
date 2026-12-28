@@ -66,6 +66,10 @@ chances, gathering nodes with the skill each needs, your faction's vendors, ques
 Reward from), the recipes it goes into with their skill levels, and what it's skinned from. The last
 line names the key that opens the item in the window, `Ctrl-Alt-S: open in Search Master`.
 
+Once Search Master's data is ready, a chat line starting `Indexing done:` says how long that took. With
+several Ka0s addons installed, only one of them prints it for the data they share. To turn it off,
+untick Announce load-time indexing in chat on Settings → General → Master controls.
+
 ### The keep-or-sell badge
 
 The badge carries a score out of 100 for how sure it is (`Auction 100` is a clear call, `Hold 15` a
@@ -98,7 +102,8 @@ quest the search results take the whole column.
 
 The map pin on a row sets a waypoint: TomTom's arrow when TomTom is installed, Search Master's own
 arrow when it isn't, or only a chat line naming the place if you pick Chat only. Settings → Items →
-Waypoints holds that choice and the look of Search Master's arrow.
+Waypoints holds that choice and the look of Search Master's arrow. Drag that arrow to move it.
+Right-click it to clear the waypoint, share it in chat, show it on the map, or lock the arrow in place.
 
 Drag the window by its title and resize it from the corner. The lock mark at its top right (or `/sm
 lock` and `/sm unlock`) holds it in place and hides the corner grip, and the minimize mark beside it
