@@ -838,6 +838,15 @@ local function scorePending(me)
     return false
 end
 
+-- One of the engine's reads of `arg` under pcall: its table and second answer, or nil when it answered none
+-- or raised, which the console then says once (core/DebugTrace.lua). `link` names the item.
+local function engineRead(fn, arg, link)
+    local ok, out, second = pcall(fn, NS.VerdictEngine, arg)
+    if not ok then NS.Trace.JudgeRaised(link, out) end
+    if not ok or type(out) ~= "table" then return nil end
+    return out, second
+end
+
 --- The verdict engine's judge of `link` read without its side effects (NS-FIX-8): the client's facts
 --- read now (the engine's ReadFacts, uncached) and judged (JudgeFacts), so a creature's hundreds of
 --- drops never fill the engine's item-facts cache (its least recently used 512) nor its score retry.
@@ -849,22 +858,18 @@ function IVD.PeekJudge(link)
     local v = NS.VerdictEngine
     if not (link and v) then return nil, false end
     if not (type(v.ReadFacts) == "function" and type(v.JudgeFacts) == "function") then
-        local ok, me, pending = pcall(v.Judge, v, link)
-        if not ok then NS.Trace.JudgeRaised(link, me) end
-        if not ok or type(me) ~= "table" then return nil, false end
-        return me, pending == true
+        local me, pending = engineRead(v.Judge, link, link)
+        return me, me ~= nil and pending == true
     end
     local sink = partsSink
     local t0 = sink and debugprofilestop()
-    local ok, facts = pcall(v.ReadFacts, v, link)
+    local facts = engineRead(v.ReadFacts, link, link)
     local t1 = sink and debugprofilestop()
     if sink then sink.read = sink.read + (t1 - t0) end
-    if not ok then NS.Trace.JudgeRaised(link, facts) end
-    if not ok or type(facts) ~= "table" then return nil, false end
-    local judged, me = pcall(v.JudgeFacts, v, facts)
+    if not facts then return nil, false end
+    local me = engineRead(v.JudgeFacts, facts, link)
     if sink then sink.judge = sink.judge + (debugprofilestop() - t1) end
-    if not judged then NS.Trace.JudgeRaised(link, me) end
-    if not judged or type(me) ~= "table" then return nil, false end
+    if not me then return nil, false end
     return me, scorePending(me)
 end
 
@@ -880,15 +885,9 @@ end
 local function judgeOf(link)
     local v = NS.VerdictEngine
     if not (link and v) then return nil, nil end
-    local ok, me, pending
-    if peeking then
-        me, pending = IVD.PeekJudge(link)
-        ok = true
-    else
-        ok, me, pending = pcall(v.Judge, v, link)
-        if not ok then NS.Trace.JudgeRaised(link, me) end
-    end
-    if not ok or type(me) ~= "table" then return nil, nil end
+    local me, pending
+    if peeking then me, pending = IVD.PeekJudge(link) else me, pending = engineRead(v.Judge, link, link) end
+    if type(me) ~= "table" then return nil, nil end
     if me.collect then return nil, me.verdict == "newCollect" end
     if pending or me.verdict == "unknown" then return nil, false end
     return me.verdict, false
