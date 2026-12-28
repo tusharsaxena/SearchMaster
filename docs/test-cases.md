@@ -65,9 +65,10 @@ Total.
 - slash: the stub's one library string is pinned to the live major
 - slash: on a library-absent load, /sm enable still lands through writeThrough
 
-### test_window.lua (10)
+### test_window.lua (11)
 
 - window: Show builds a toplevel, clamped window in the layers table's strata, Escape-closable
+- window: every strata and frame level this addon sets reads the layers table (frame-layering-§5, IS-49)
 - window: the title-bar marks are lock, minimize, settings, close, left to right (standalone-windows)
 - window: the lock mark writes `locked` through the seam, and the lock holds the drag
 - window: the lock mark shows the padlock of the lock's state, through the mark's SetArt
@@ -1230,7 +1231,7 @@ Total.
 | test_database.lua | 10 |
 | test_bus.lua | 3 |
 | test_slash.lua | 6 |
-| test_window.lua | 10 |
+| test_window.lua | 11 |
 | test_item_search.lua | 46 |
 | test_recipes_seam.lua | 6 |
 | test_recipe_idle.lua | 7 |
@@ -1298,4 +1299,4 @@ Total.
 | test_toc_paths.lua | 2 |
 | test_foreverdb_loads.lua | 3 |
 | Skipped | 1 |
-| **Total** | **992** |
+| **Total** | **993** |

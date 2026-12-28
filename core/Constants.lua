@@ -31,13 +31,16 @@ C.MINIMAP_PATH = "global.minimap.shown"
 -- The layers table (frame-layering-§5). Every SetFrameStrata / SetFrameLevel in this addon reads it.
 -- This addon's stack, bottom to top (frame-layering-§1 tiers):
 --   T4 window  the Search Master window (modules/Window.lua), MEDIUM, toplevel, clamped; its title-bar
---              marks + CHROME and its test strip + OVERLAY over the window's own level
+--              marks + CHROME and its test strip + OVERLAY over the window's own level, its header's
+--              Wowhead button + CONTENT over the subject pane
+--   T7 child   the Wowhead Link window (modules/Wowhead.lua), CHILD, toplevel, clamped: it opens over
+--              the Search Master window and the settings panel's dialogs
 -- Library- and Blizzard-owned tiers this addon relies on (frame-layering-§6): the debug console
 -- and perf panel DIALOG, toplevel; the icon browser DIALOG (the Section icons rows' lease, its
 -- popup tier FULLSCREEN, IS-7); the copy window FULLSCREEN; the skin picker and menus
 -- FULLSCREEN_DIALOG; the Settings panel HIGH; GameTooltip TOOLTIP.
 C.LAYERS = {
-    STRATA = { WINDOW = "MEDIUM" },
+    STRATA = { WINDOW = "MEDIUM", CHILD = "FULLSCREEN" },
     LEVEL  = { CONTENT = 2, OVERLAY = 4, CHROME = 10 },
 }
 

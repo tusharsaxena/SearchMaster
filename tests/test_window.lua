@@ -21,6 +21,25 @@ test("window: Show builds a toplevel, clamped window in the layers table's strat
     assertFalse(NS.Window.IsShown(), "hidden")
 end)
 
+test("window: every strata and frame level this addon sets reads the layers table (frame-layering-§5, IS-49)", function()
+    local seen = 0
+    for _, path in ipairs(T.loadedAddonFiles) do
+        local n = 0
+        for line in io.lines(path) do
+            n = n + 1
+            local arg = line:match("^%s*[^%-].-:SetFrameStrata(%b())") or line:match("^%s*[^%-].-:SetFrameLevel(%b())")
+            if arg then
+                seen = seen + 1
+                -- red under: modules/Wowhead.lua's literal "FULLSCREEN", or its header button's bare + 2
+                assertFalse(arg:find('"', 1, true) ~= nil or arg:find("%+%s*%d") ~= nil,
+                    ("%s:%d sets a layer the table does not name: %s"):format(path, n, arg))
+            end
+        end
+    end
+    assertTrue(seen >= 4, "the scan found the addon's layer calls")
+    assertEqual(NS.Constants.LAYERS.STRATA.CHILD, "FULLSCREEN", "the Wowhead Link window's tier")
+end)
+
 test("window: the title-bar marks are lock, minimize, settings, close, left to right (standalone-windows)", function()
     fresh()
     NS.Window.Show()
