@@ -1,0 +1,637 @@
+{
+  "repo": "/mnt/d/Profile/Users/Tushar/Documents/GIT/SearchMaster",
+  "addon": "SearchMaster",
+  "head": "b3924fd8ece24e88de5c6d35cee80ff2ff721b5d",
+  "roster": {
+    "roster": "/mnt/d/Profile/Users/Tushar/Documents/GIT/WowAddonStandards/standards/ADDONS.md",
+    "clients": "forever",
+    "slug": "tusharsaxena/SearchMaster"
+  },
+  "branch": {
+    "current": "feat/2026-12-28-pre-release",
+    "default": "master",
+    "dirty": [],
+    "record": [],
+    "upstream": null,
+    "ahead": null,
+    "behind": null,
+    "note": "ahead/behind are as of the last fetch; the command fetches first"
+  },
+  "tag": {
+    "name": "2.2.0-release",
+    "version": "2.2.0",
+    "commit": "36bb52df6b570f59b3038a9f6f3fe21882828101",
+    "date": "2026-12-26",
+    "ancestor_of_head": true
+  },
+  "commits_since_tag": 18,
+  "smoke": {
+    "file": "docs/smoke-tests.md",
+    "checks": 287,
+    "since_tag": [
+      {
+        "id": "WINDOW-17",
+        "line": 148,
+        "state": "blank",
+        "results": [
+          {
+            "label": null,
+            "value": "",
+            "state": "blank",
+            "date": null
+          }
+        ],
+        "why": "id line changed since tag"
+      },
+      {
+        "id": "WINDOW-26",
+        "line": 194,
+        "state": "blank",
+        "results": [
+          {
+            "label": null,
+            "value": "",
+            "state": "blank",
+            "date": null
+          }
+        ],
+        "why": "new since tag"
+      },
+      {
+        "id": "IS-46",
+        "line": 465,
+        "state": "cleared",
+        "results": [
+          {
+            "label": null,
+            "value": "pass (owner-marked 2026-12-16)",
+            "state": "cleared",
+            "date": "2026-12-16"
+          }
+        ],
+        "why": "id line changed since tag"
+      },
+      {
+        "id": "IS-74",
+        "line": 658,
+        "state": "cleared",
+        "results": [
+          {
+            "label": null,
+            "value": "owner reported pass (2026-12-27)",
+            "state": "cleared",
+            "date": "2026-12-27"
+          }
+        ],
+        "why": "new since tag"
+      },
+      {
+        "id": "NS-TIP-34",
+        "line": 902,
+        "state": "blank",
+        "results": [
+          {
+            "label": null,
+            "value": "",
+            "state": "blank",
+            "date": null
+          }
+        ],
+        "why": "new since tag"
+      },
+      {
+        "id": "NS-TIP-35",
+        "line": 914,
+        "state": "cleared",
+        "results": [
+          {
+            "label": null,
+            "value": "owner reported pass (2026-12-27)",
+            "state": "cleared",
+            "date": "2026-12-27"
+          }
+        ],
+        "why": "new since tag"
+      },
+      {
+        "id": "NS-TIP-36",
+        "line": 922,
+        "state": "cleared",
+        "results": [
+          {
+            "label": null,
+            "value": "owner reported pass (2026-12-28)",
+            "state": "cleared",
+            "date": "2026-12-28"
+          }
+        ],
+        "why": "new since tag"
+      },
+      {
+        "id": "NS-TM-8",
+        "line": 1225,
+        "state": "blank",
+        "results": [
+          {
+            "label": null,
+            "value": "",
+            "state": "blank",
+            "date": null
+          }
+        ],
+        "why": "new since tag"
+      }
+    ],
+    "blocking": [
+      "WINDOW-17",
+      "WINDOW-26",
+      "NS-TIP-34",
+      "NS-TM-8"
+    ],
+    "older_open": [
+      "WINDOW-5",
+      "IS-21",
+      "IS-25",
+      "IS-29",
+      "IS-30",
+      "IS-31",
+      "IS-32",
+      "IS-33",
+      "IS-34",
+      "IS-35",
+      "IS-36",
+      "IS-37",
+      "IS-38"
+    ],
+    "note": "States are releasing-§2's (cleared, failed, retired, blank) read from each Result line's opening words. B8 blocks on blocking (every Result line cleared or retired); W1 lists older_open. A check with no Result line is no-result-line; retired_mark says its id line marks it retired, which counts only once a `Result: retired` line records it."
+  },
+  "libka0s": {
+    "vendored": "1.147.0",
+    "line": "CLAUDE.md:51",
+    "newest": "1.147.0",
+    "current": true
+  },
+  "standard": {
+    "places": {
+      "toc_x_standard": true,
+      "readme_badge": true,
+      "claude_md": true
+    },
+    "quirks": [
+      {
+        "file": "docs/midnight-quirks.md",
+        "present": false,
+        "expected": false,
+        "stamp": null
+      },
+      {
+        "file": "docs/forever-quirks.md",
+        "present": true,
+        "expected": true,
+        "stamp": "2.151.0"
+      }
+    ],
+    "current": "2.151.0",
+    "stamps_current": true
+  },
+  "interface": {
+    "tocs": [
+      {
+        "file": "SearchMaster.toc",
+        "numbers": [
+          16001
+        ],
+        "clients": [
+          "forever"
+        ]
+      }
+    ],
+    "readme_badges": [
+      {
+        "label": "Forever",
+        "version": "1.60.1",
+        "client": "forever"
+      }
+    ],
+    "badges_match": true,
+    "note": "whether each number is the current Live one is judged by the command (wow-bump-interface, clients-§1)"
+  },
+  "version": {
+    "toc": "2.2.0",
+    "at_tag": "2.2.0",
+    "readme_top": "2.2.0",
+    "readme_top_date": "2026-12-26"
+  },
+  "proposal": {
+    "base": "2.2.0",
+    "level": "minor",
+    "version": "2.3.0",
+    "set_by": [
+      {
+        "sha": "a742331db1",
+        "subject": "Creature tooltip: Worth per kill is a section with Vendor worth and Auction worth; section heading icons off by default",
+        "level": "minor",
+        "why": "adds default key(s) sectionIcons"
+      }
+    ],
+    "commits": [
+      {
+        "sha": "b3924fd8ec",
+        "subject": "Ask about the frame-budget count in docs/performance.md: 83 written, 82 measured",
+        "level": "none",
+        "why": "touches only paths .pkgmeta ignores"
+      },
+      {
+        "sha": "d7e7aacc34",
+        "subject": "Release battery trial for 2.3.0: one gate fails, a test file lizard cannot fully read",
+        "level": "none",
+        "why": "touches only paths .pkgmeta ignores"
+      },
+      {
+        "sha": "874cc052ea",
+        "subject": "README check 2026-12-28: every rule passes, two unmentioned features asked",
+        "level": "none",
+        "why": "touches only paths .pkgmeta ignores"
+      },
+      {
+        "sha": "d4e7e32329",
+        "subject": "Docs sync: the badge pass, the stepped item-name index and the panel as built",
+        "level": "none",
+        "why": "touches only paths .pkgmeta ignores"
+      },
+      {
+        "sha": "810f97a97b",
+        "subject": "TS4-1 + TS4-2 + TS4-3 + TS4-4 + TS4-5: test mode draws Worth per kill's three states, a losing auction price and the rares' spawns",
+        "level": "patch",
+        "why": "player files changed, nothing new named"
+      },
+      {
+        "sha": "60da390598",
+        "subject": "Debug coverage check 2026-12-28: 15 findings, 5 blocking, 1 for LibKa0s",
+        "level": "none",
+        "why": "touches only paths .pkgmeta ignores"
+      },
+      {
+        "sha": "dbdba2da3a",
+        "subject": "Standards audit 2026-12-28 against v2.151.0: 11 root deviations, 1 Medium",
+        "level": "none",
+        "why": "touches only paths .pkgmeta ignores"
+      },
+      {
+        "sha": "0bf6490d83",
+        "subject": "Link the README's License, Standard and Tests badges (LibKa0s#174)",
+        "level": "patch",
+        "why": "player files changed, nothing new named"
+      },
+      {
+        "sha": "d89466939c",
+        "subject": "Smoke: the owner's pass of 2026-12-28 for the tooltip gaps",
+        "level": "none",
+        "why": "touches only paths .pkgmeta ignores"
+      },
+      {
+        "sha": "d8ea6a7ed0",
+        "subject": "Tooltip block: the small gap under the title and over the key hint, through LibKa0s v1.147.0",
+        "level": "patch",
+        "why": "player files changed, nothing new named"
+      },
+      {
+        "sha": "ab56c854c3",
+        "subject": "Perf budget: /sm list prints one row more (Show section icons), reportList's ceiling follows",
+        "level": "none",
+        "why": "touches only paths .pkgmeta ignores"
+      },
+      {
+        "sha": "a742331db1",
+        "subject": "Creature tooltip: Worth per kill is a section with Vendor worth and Auction worth; section heading icons off by default",
+        "level": "minor",
+        "why": "adds default key(s) sectionIcons"
+      },
+      {
+        "sha": "3c19604b39",
+        "subject": "Tooltip blocks: one header through LibKa0s v1.146.0's block:Header, the title in the title gold",
+        "level": "patch",
+        "why": "player files changed, nothing new named"
+      },
+      {
+        "sha": "e0df089b8b",
+        "subject": "Re-vendor LibKa0s v1.145.0: no change in game",
+        "level": "patch",
+        "why": "reads as a fix, re-vendor or wording change"
+      },
+      {
+        "sha": "d2eb6623b8",
+        "subject": "Re-vendor LibKa0s v1.144.0: WebP is binary, no change in game",
+        "level": "none",
+        "why": "touches only paths .pkgmeta ignores"
+      },
+      {
+        "sha": "6f3f98adec",
+        "subject": "Showcase: publish to CurseForge",
+        "level": "patch",
+        "why": "player files changed, nothing new named"
+      },
+      {
+        "sha": "2d065ecbd9",
+        "subject": "Showcase: render the deck",
+        "level": "none",
+        "why": "touches only paths .pkgmeta ignores"
+      },
+      {
+        "sha": "188a353026",
+        "subject": "Re-vendor LibKa0s v1.143.0: no visible change",
+        "level": "patch",
+        "why": "reads as a fix, re-vendor or wording change"
+      }
+    ],
+    "flags": [],
+    "note": "a heuristic over commit words and defaults diffs; the command reads the diffs and may raise or lower it with a reason (releasing-§3)"
+  },
+  "hot_paths": {
+    "newest_bundle": {
+      "path": "docs/perf-analysis/20261210-122253",
+      "commit": "c5456d74561e12974e2e9e56702738be598f3916",
+      "date": "2026-12-10"
+    },
+    "base": {
+      "kind": "tag",
+      "ref": "2.2.0-release"
+    },
+    "files": [
+      {
+        "path": "core/Constants.lua",
+        "vendored": false,
+        "debug_named": false,
+        "markers_in_diff": [],
+        "markers_in_file": []
+      },
+      {
+        "path": "defaults/Profile.lua",
+        "vendored": false,
+        "debug_named": false,
+        "markers_in_diff": [],
+        "markers_in_file": []
+      },
+      {
+        "path": "libs/LibKa0s/Charts.lua",
+        "vendored": true,
+        "debug_named": false,
+        "markers_in_diff": [],
+        "markers_in_file": []
+      },
+      {
+        "path": "libs/LibKa0s/ChartsRender.lua",
+        "vendored": true,
+        "debug_named": false,
+        "markers_in_diff": [],
+        "markers_in_file": []
+      },
+      {
+        "path": "libs/LibKa0s/TooltipBlockRoles.lua",
+        "vendored": true,
+        "debug_named": false,
+        "markers_in_diff": [],
+        "markers_in_file": []
+      },
+      {
+        "path": "locales/enUS.lua",
+        "vendored": false,
+        "debug_named": false,
+        "markers_in_diff": [],
+        "markers_in_file": []
+      },
+      {
+        "path": "modules/ItemSearchHeadIcons.lua",
+        "vendored": false,
+        "debug_named": false,
+        "markers_in_diff": [],
+        "markers_in_file": []
+      },
+      {
+        "path": "modules/ItemSearchTip.lua",
+        "vendored": false,
+        "debug_named": false,
+        "markers_in_diff": [],
+        "markers_in_file": [
+          "tooltip fill"
+        ]
+      },
+      {
+        "path": "modules/ItemSearchTipCache.lua",
+        "vendored": false,
+        "debug_named": false,
+        "markers_in_diff": [],
+        "markers_in_file": []
+      },
+      {
+        "path": "modules/ItemSearchTipFonts.lua",
+        "vendored": false,
+        "debug_named": false,
+        "markers_in_diff": [],
+        "markers_in_file": []
+      },
+      {
+        "path": "modules/ItemSearchWindow.lua",
+        "vendored": false,
+        "debug_named": false,
+        "markers_in_diff": [],
+        "markers_in_file": []
+      },
+      {
+        "path": "modules/NPCSearchModel.lua",
+        "vendored": false,
+        "debug_named": false,
+        "markers_in_diff": [],
+        "markers_in_file": []
+      },
+      {
+        "path": "modules/NPCSearchTip.lua",
+        "vendored": false,
+        "debug_named": false,
+        "markers_in_diff": [],
+        "markers_in_file": []
+      },
+      {
+        "path": "modules/NPCSearchTipCache.lua",
+        "vendored": false,
+        "debug_named": false,
+        "markers_in_diff": [],
+        "markers_in_file": []
+      },
+      {
+        "path": "modules/TestMode.lua",
+        "vendored": false,
+        "debug_named": false,
+        "markers_in_diff": [],
+        "markers_in_file": []
+      },
+      {
+        "path": "modules/TestModeCreatures.lua",
+        "vendored": false,
+        "debug_named": false,
+        "markers_in_diff": [],
+        "markers_in_file": []
+      },
+      {
+        "path": "settings/CreatureRows.lua",
+        "vendored": false,
+        "debug_named": false,
+        "markers_in_diff": [],
+        "markers_in_file": []
+      },
+      {
+        "path": "settings/ItemSearchPage.lua",
+        "vendored": false,
+        "debug_named": false,
+        "markers_in_diff": [],
+        "markers_in_file": []
+      },
+      {
+        "path": "settings/ItemSearchRows.lua",
+        "vendored": false,
+        "debug_named": false,
+        "markers_in_diff": [],
+        "markers_in_file": []
+      }
+    ],
+    "note": "files changed since base, vendored libraries (libs/, shipped in the package) flagged vendored, files named for a debug or diagnostic mode flagged debug_named; whether a change touches a hot path is judged from the diff, and a handler that runs only while a debug or diagnostic mode is on is not one (releasing-§2.B11)"
+  },
+  "schema": {
+    "changed": false,
+    "head": {
+      "value": "6",
+      "at": "core/Database.lua:6",
+      "file": "core/Database.lua"
+    },
+    "at_tag": {
+      "value": "6",
+      "at": "core/Database.lua:6",
+      "file": "core/Database.lua"
+    },
+    "files_changed": [],
+    "evidence": [],
+    "note": "changed=null means migration or database files changed with no clear step; the command reads the diff (releasing-§2.B10)"
+  },
+  "screenshots": {
+    "last_commit_date": "2026-12-27",
+    "visual_candidates": [
+      {
+        "sha": "810f97a97b",
+        "date": "2026-12-28",
+        "subject": "TS4-1 + TS4-2 + TS4-3 + TS4-4 + TS4-5: test mode draws Worth per kill's three states, a losing auction price and the rares' spawns"
+      },
+      {
+        "sha": "0bf6490d83",
+        "date": "2026-12-28",
+        "subject": "Link the README's License, Standard and Tests badges (LibKa0s#174)"
+      },
+      {
+        "sha": "d8ea6a7ed0",
+        "date": "2026-12-28",
+        "subject": "Tooltip block: the small gap under the title and over the key hint, through LibKa0s v1.147.0"
+      }
+    ],
+    "note": "player-file commits newer than the newest screenshot commit; which change what a player sees is judged by the command (releasing-§2.W3)"
+  },
+  "pkgmeta": {
+    "ignore": [
+      ".luacheckrc",
+      ".pkgmeta",
+      ".gitignore",
+      ".gitattributes",
+      "CLAUDE.md",
+      "DEPENDENCIES.md",
+      "docs",
+      "tests",
+      "media/logos/*.png",
+      "media/logos/*.jpg",
+      "media/screenshots",
+      "_dev",
+      "*.bak"
+    ],
+    "player_files_changed": [
+      "README.md",
+      "core/Constants.lua",
+      "defaults/Profile.lua",
+      "libs/LibKa0s/Charts.lua",
+      "libs/LibKa0s/ChartsRender.lua",
+      "libs/LibKa0s/TooltipBlockRoles.lua",
+      "locales/enUS.lua",
+      "modules/ItemSearchHeadIcons.lua",
+      "modules/ItemSearchTip.lua",
+      "modules/ItemSearchTipCache.lua",
+      "modules/ItemSearchTipFonts.lua",
+      "modules/ItemSearchWindow.lua",
+      "modules/NPCSearchModel.lua",
+      "modules/NPCSearchTip.lua",
+      "modules/NPCSearchTipCache.lua",
+      "modules/TestMode.lua",
+      "modules/TestModeCreatures.lua",
+      "settings/CreatureRows.lua",
+      "settings/ItemSearchPage.lua",
+      "settings/ItemSearchRows.lua"
+    ],
+    "nothing_for_players": false
+  },
+  "curseforge": {
+    "project_ids": {
+      "SearchMaster.toc": "1864875"
+    },
+    "comments": {
+      "SearchMaster.toc": null
+    },
+    "published": true,
+    "note": "published = a TOC carries ## X-Curse-Project-ID (toc-file-§1); not published: releasing-§2.B14 is n/a, citing the TOC's comment"
+  },
+  "audit": {
+    "bundle": "docs/audits/2026-12-28",
+    "commit": "dbdba2da3a9822548a0bbcf110cf43fd460bcd49",
+    "standard_version": "2.151.0",
+    "claimed": [],
+    "note": "claimed = a commit after the audit starts with the id. That alone never closes a deviation: read its cited lines at HEAD and find the rule met (releasing-§2.B17)"
+  },
+  "attempt": {
+    "file": "docs/pre-release-checklist/attempt.json",
+    "version": null,
+    "interface": null,
+    "waivers": [],
+    "open_questions": [
+      "IS-47",
+      "IS-48",
+      "IS-49",
+      "IS-50",
+      "IS-51",
+      "IS-52",
+      "IS-53",
+      "IS-54",
+      "IS-55",
+      "DEBUG:unsafe:modules/ItemSearchTip.lua:onTooltip",
+      "DEBUG:missing:modules/ItemSearchTip.lua:onTooltip",
+      "DEBUG:missing:modules/Window.lua:Show",
+      "DEBUG:missing:modules/ItemSearchWindow.lua:paintTab",
+      "DEBUG:missing:modules/ItemSearch.lua:Learned",
+      "DEBUG:missing:settings/Schema.lua:SchemaRuntime:tooltip.order",
+      "DEBUG:missing:modules/ItemSearchPrices.lua:Visit",
+      "DEBUG:missing:modules/ItemSearch.lua:Ask",
+      "DEBUG:missing:modules/ItemSearchVerdict.lua:PeekJudge",
+      "DEBUG:missing:modules/ItemSearchTip.lua:onTooltip:answer",
+      "DEBUG:missing:modules/ItemSearchWaypoint.lua:Set",
+      "DEBUG:missing:core/SearchMaster.lua:OnEnable",
+      "DEBUG:missing:diagnostics:state",
+      "DEBUG:noise:modules/ItemSearchTip.lua:onTooltip",
+      "DEBUG:noise:modules/ItemSearchWindow.lua:paintLeft",
+      "DEBUG:unsafe:LibKa0s/Verdict.lua:Debug",
+      "SIM:2026-12-28:TS-6",
+      "SIM:2026-12-09:TS-8",
+      "DEAD:modules/ItemSearchGrid.lua:ISG.PaintLabel",
+      "DEAD:settings/Schema.lua:NS.ResolvePath",
+      "DEAD:modules/ItemSearchModel.lua:IS.Cap",
+      "DEAD:modules/TipMarks.lua:TM.ItemName",
+      "DOCS:comments:stale-statements",
+      "README:the Indexing done chat line",
+      "README:the waypoint arrow's drag and right-click menu",
+      "BLIND:tests/test_item_search_head_icons.lua",
+      "DOCS:docs/performance.md:budget-check-count"
+    ]
+  }
+}
