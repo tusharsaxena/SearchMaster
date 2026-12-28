@@ -27,7 +27,7 @@ free number in its theme, and a retired number is never reused.
 | PROFILE-1 | Profile | A profile switch re-applies the window |
 | STATE-1 | State | Disable and enable |
 | COMBAT-1..2 | Combat | Combat ends test mode; the panel refuses in combat; Reset all settings refused in combat |
-| DIAG-1..11 | Diagnostics | The report, the perf workflow, feature verbs during a capture, the capture's client line, the debug console's fold, the debug console's fade, the load-time indexing lines in chat, the hitch watch stopped while disabled, the debug trace's hover lines, the debug trace's window and refusal lines, the debug trace in combat |
+| DIAG-1..13 | Diagnostics | The report, the perf workflow, feature verbs during a capture, the capture's client line, the debug console's fold, the debug console's fade, the load-time indexing lines in chat, the hitch watch stopped while disabled, the debug trace's hover lines, the debug trace's window and refusal lines, the debug trace in combat, the debug trace of a click and a setting, the report's window line |
 | DEGRADED-1 | Degraded | A library-absent install |
 | LOC-1 | Non-English client | What the addon reads that a translation could break |
 | SMR-1..10 | Rename to Search Master | The rename from Ka0s Item Search (ItemSearch#11): the AddOns list and icon, `/sm` and `/searchmaster` with `/is` and `/itemsearch` gone, the launcher logo, the settings pages and landing logo, the key bindings and their defaults, fresh saved data, the names in the window, tooltip, chat, debug console and perf window, the old keys carried over |
@@ -1864,6 +1864,15 @@ window titled "Wowhead Link" (a line, a one-line box holding the address, a Clos
   on`, enter combat before ForeverDB loads and open the window → one `held for combat: ForeverDB load` line.
   Leave combat → `combat over: ForeverDB load goes on`, then the load's own line. Failure: no line for the
   wait, a line that repeats while you fight, or a Lua error. Result:
+- **DIAG-12. The trace of a click and a setting (DC-6, DC-9, DC-11, DC-12).** `/reload`, then `/sm debug on` →
+  one `optional addons:` line, right for the addons you run. Move a section up in the settings, change the
+  arrow's text color, then click a waypoint pin → a `[Set]` line with the section names, one with a hex
+  color, and one `waypoint:` line naming who shows it. Failure: `table: 0x`, no waypoint line, a wrong yes or
+  no, or a Lua error. Result:
+- **DIAG-13. The report names what is on screen (DC-13).** Show a creature, open its second tab and turn a
+  filter on, then `/sm diagnostics` → the `state` section's `window subject=` line names that creature, tab,
+  search and filter, and the `optional:` line names Pawn. Failure: a wrong subject or tab, or a section that
+  says it raised. Result:
 
 ## Degraded
 
@@ -1885,6 +1894,7 @@ window titled "Wowhead Link" (a line, a one-line box holding the address, a Clos
 
 | ID | Origin | Why it is owed |
 |---|---|---|
+| DIAG-12, DIAG-13 | DC-6, DC-9, DC-11, DC-12 and DC-13, the debug coverage check of 2026-12-28 (docs/debug-coverage/2026-12-28): clicks, settings and the report | new and not yet run in the client |
 | DIAG-11 | DC-7 and DC-8, the debug coverage check of 2026-12-28 (docs/debug-coverage/2026-12-28): work held for combat | new and not yet run in the client |
 | DIAG-10 | DC-3, DC-4 and DC-15, the debug coverage check of 2026-12-28 (docs/debug-coverage/2026-12-28): the window and refusal lines | new and not yet run in the client |
 | DIAG-9 | DC-1, DC-2, DC-10 and DC-14, the debug coverage check of 2026-12-28 (docs/debug-coverage/2026-12-28): the hover lines | new and not yet run in the client |

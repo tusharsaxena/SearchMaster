@@ -850,6 +850,7 @@ function IVD.PeekJudge(link)
     if not (link and v) then return nil, false end
     if not (type(v.ReadFacts) == "function" and type(v.JudgeFacts) == "function") then
         local ok, me, pending = pcall(v.Judge, v, link)
+        if not ok then NS.Trace.JudgeRaised(link, me) end
         if not ok or type(me) ~= "table" then return nil, false end
         return me, pending == true
     end
@@ -858,9 +859,11 @@ function IVD.PeekJudge(link)
     local ok, facts = pcall(v.ReadFacts, v, link)
     local t1 = sink and debugprofilestop()
     if sink then sink.read = sink.read + (t1 - t0) end
+    if not ok then NS.Trace.JudgeRaised(link, facts) end
     if not ok or type(facts) ~= "table" then return nil, false end
     local judged, me = pcall(v.JudgeFacts, v, facts)
     if sink then sink.judge = sink.judge + (debugprofilestop() - t1) end
+    if not judged then NS.Trace.JudgeRaised(link, me) end
     if not judged or type(me) ~= "table" then return nil, false end
     return me, scorePending(me)
 end
@@ -883,6 +886,7 @@ local function judgeOf(link)
         ok = true
     else
         ok, me, pending = pcall(v.Judge, v, link)
+        if not ok then NS.Trace.JudgeRaised(link, me) end
     end
     if not ok or type(me) ~= "table" then return nil, nil end
     if me.collect then return nil, me.verdict == "newCollect" end

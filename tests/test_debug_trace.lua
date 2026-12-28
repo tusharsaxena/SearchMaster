@@ -367,3 +367,172 @@ test("debug trace: work combat holds says so once, and says when it goes on (DC-
     m.fireEvent("PLAYER_REGEN_ENABLED")
     assertEqual(#c.said("goes on"), 0, "a stand-down drops the held work")
 end)
+
+test("debug trace: a [Set] line carries a table's contents, never its address (DC-6)", function()
+    local c = up()
+    local NS = c.NS
+    NS.SetByPath("tooltip.order", { "vendors", "drops", "gathered", "quests", "crafting", "skinned" })
+    -- red under: "tooltip.order = table: 0x..."
+    c.one("tooltip.order = vendors, drops, gathered, quests, crafting, skinned")
+    NS.SetByPath("arrow.fontColor", { r = 1, g = 0.5, b = 0, a = 0.5 })
+    c.one("arrow.fontColor = #ff8000 alpha 0.50")
+    assertEqual(#c.said("table: "), 0, "no address")
+    local V = NS.Trace.Setting
+    assertEqual(V({}), "empty")
+    assertEqual(V({ b = 2, a = true }), "a=true, b=2", "a small map, sorted")
+    assertEqual(V({ a = 1, b = 1, c = 1, d = 1, e = 1, f = 1, g = 1 }), "7 entries", "a long map")
+    local long = {}
+    for i = 1, 20 do long[i] = i end
+    assertTrue(V(long):find("... 20 in all", 1, true) ~= nil, "a long list")
+    assertEqual(V("x"), nil, "any other value is the library's")
+    assertEqual(V(false), nil)
+end)
+
+-- A merchant window that sells the blade; `ctx.m.inCombat` holds a visit.
+local function merchant()
+    return up{ mock = function(mm)
+        mm.UnitGUID = function(unit) return unit == "npc" and guid(IDS.vendor) or nil end
+        mm.GetMerchantNumItems = function() return 1 end
+        mm.GetMerchantItemID = function() return IDS.blade end
+        mm.C_MerchantFrame = { GetItemInfo = function() return { price = 900, stackCount = 1 } end }
+    end }
+end
+
+test("debug trace: a merchant visit that records nothing says why; an unchanged visit says nothing (DC-7)", function()
+    local c = merchant()
+    local NS, m = c.NS, c.m
+    m.fireEvent("MERCHANT_SHOW")
+    c.one("1 price(s) recorded")
+    c.mark()
+    for _ = 1, 100 do m.fireEvent("MERCHANT_SHOW") end
+    assertEqual(#c.said("SEARCH"), 0, "nothing changed, no line")
+    m.inCombat = true
+    -- red under: a visit combat held that nothing shows
+    for _ = 1, 5 do m.fireEvent("MERCHANT_SHOW") end
+    c.one("vendor prices: held for combat")
+    m.inCombat = false
+    m.fireEvent("PLAYER_REGEN_ENABLED")
+    c.one("vendor prices: combat over, the held visit runs")
+    m.inCombat = true
+    m.fireEvent("MERCHANT_SHOW")
+    m.fireEvent("MERCHANT_CLOSED")
+    c.one("vendor prices: the held visit was dropped")
+    m.inCombat = false
+    NS.SetByPath("recordPrices", false)
+    c.mark()
+    for _ = 1, 5 do m.fireEvent("MERCHANT_SHOW") end
+    c.one("vendor prices: not read (recording is off)")
+    NS.SetByPath("recordPrices", true)
+    m.UnitGUID = function() return nil end
+    m.fireEvent("MERCHANT_SHOW")
+    c.one("vendor prices: not read (the vendor has no id)")
+end)
+
+test("debug trace: a profession window not read says why, and says when the held read runs (DC-7)", function()
+    local c = up()
+    local NS, m = c.NS, c.m
+    m.inCombat = true
+    NS.ItemSearch.Learn.Scan()
+    NS.ItemSearch.Learn.Scan()
+    c.one("profession window: held for combat")
+    m.inCombat = false
+    m.fireEvent("PLAYER_REGEN_ENABLED")
+    c.one("profession window: combat over, the held read runs")
+    NS.SetByPath("tooltip.enabled", false)
+    NS.SetByPath("window.enabled", false)
+    for _ = 1, 5 do m.fireEvent("TRADE_SKILL_LIST_UPDATE") end
+    c.one("profession window: not read (the tooltip and the window are off)")
+end)
+
+test("debug trace: an error the verdict engine raises is written once, with the item (DC-9)", function()
+    local c = up()
+    local NS = c.NS
+    local V = NS.VerdictEngine
+    local link = "|cffffffff|Hitem:990101::::::::60:::::|h[Blade]|h|r"
+    V.ReadFacts = function() error("boom") end
+    c.mark()
+    -- red under: a badge that is simply missing
+    for _ = 1, 100 do NS.ItemSearchVerdict.PeekJudge(link) end
+    local line = c.one("verdict: the judge raised for item 990101: ")
+    assertTrue(line:find("boom", 1, true) ~= nil, line)
+    V.ReadFacts = function() return {} end
+    V.JudgeFacts = function() error("bang") end
+    NS.ItemSearchVerdict.PeekJudge(link)
+    assertTrue(c.said("the judge raised")[2]:find("bang", 1, true) ~= nil, "another error, another line")
+    V.JudgeFacts, V.Judge = false, function() error("crash") end
+    NS.ItemSearchVerdict.PeekJudge(link)
+    assertEqual(#c.said("the judge raised"), 3, "the engine without the two reads")
+end)
+
+test("debug trace: a waypoint click writes one line, where it went or why nowhere (DC-11)", function()
+    local c = up()
+    local NS = c.NS
+    local WP = NS.ItemSearchWaypoint
+    local spot = { map = IDS.mapA, x = 0.5, y = 0.5 }
+    local function click(s)
+        c.mark()
+        NS.ItemSearchWindow.SetPin(s, "Spot")
+        assertEqual(#c.said("waypoint"), 1, "one line a click")
+        return c.said("waypoint")[1]
+    end
+    local function ends(line, want) assertTrue(line:find(want, 1, true) ~= nil, line .. " wants " .. want) end
+    local real = WP.Method
+    WP.Method = function() return "chat" end
+    -- red under: a chat or TomTom waypoint, or a refusal, with no line
+    ends(click(spot), ("waypoint: Spot at map %d, shown by chat only"):format(IDS.mapA))
+    WP.Method = function() return "arrow" end
+    local arrow = WP.Instance()
+    assertTrue(arrow ~= nil, "precondition: the arrow")
+    arrow.SetTarget = function() return true end
+    ends(click(spot), "shown by Search Master's arrow")
+    arrow.SetTarget = function() return false end
+    ends(click(spot), "waypoint not set: the arrow takes no such map")
+    WP.Method = function() return nil end
+    ends(click(spot), "waypoint not set: no arrow available")
+    ends(click({ map = IDS.mapA }), "waypoint not set: the place has no coordinates")
+    ends(click({}), "waypoint not set: the place has no coordinates")
+    local Arrow = c.m.LibStub("LibKa0s-WaypointArrow-1.0")
+    local add = Arrow.AddTomTomWaypoint
+    WP.Method = function() return "tomtom" end
+    Arrow.AddTomTomWaypoint = function() return true end
+    ends(click(spot), "shown by TomTom")
+    arrow.SetTarget = function() return true end
+    Arrow.AddTomTomWaypoint = function() return nil end
+    ends(click(spot), "shown by Search Master's arrow (TomTom took no such point)")
+    Arrow.AddTomTomWaypoint, WP.Method = add, real
+end)
+
+test("debug trace: turning logging on names the optional addons found, once (DC-12)", function()
+    local c = up()
+    c.from = 0
+    -- red under: a log that cannot tell "Auctionator is absent" from "Auctionator has no price"
+    c.one("optional addons: ForeverDB yes, ForeverDB_Full no, Auctionator no, TomTom no, Pawn no")
+    c.NS.DebugLog:SetEnabled(false)
+    c.NS.DebugLog:SetEnabled(true)
+    c.one("optional addons:")
+    local pawn = up{ preset = "missing", cold = true, mock = function(mm) mm.PawnGetItemData = function() end end }
+    pawn.from = 0
+    pawn.one("optional addons: ForeverDB no, ForeverDB_Full no, Auctionator no, TomTom no, Pawn yes")
+end)
+
+test("diagnostics: the state section says what the window shows, and Pawn is an optional addon (DC-13)", function()
+    local c = up()
+    local NS = c.NS
+    local function report()
+        local out = {}
+        for i, l in ipairs(NS.DebugLog:BuildDiagnostics().lines) do out[i] = tostring(l[1]) .. " " .. tostring(l[2]) end
+        return table.concat(out, "\n")
+    end
+    local function has(want) local r = report() assertTrue(r:find(want, 1, true) ~= nil, want .. "\n" .. r) end
+    -- red under: a report that cannot say which subject was on screen
+    has('window subject=none tab=none search="" searchTab=items filters=')
+    has("optional: Auctionator=false TomTom=false Pawn=false")
+    local W = NS.ItemSearchWindow
+    W.ShowItem(IDS.blade)
+    W.SetQuery("blade")
+    has(("window subject=item %d tab=%s search=\"blade\" searchTab=items filters="):format(IDS.blade, W.ShownTab()))
+    W.ShowCreature(IDS.stalker)
+    has(("window subject=npc %d tab=%s "):format(IDS.stalker, NS.NPCSearchPane.ShownTab()))
+    NS.SetByPath("enabled", false)
+    assertTrue(not report():find("window subject=", 1, true), "a stood-down addon shows no window")
+end)

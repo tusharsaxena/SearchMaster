@@ -82,6 +82,10 @@ end
 --- @param t string|nil
 function WS.SetText(t) query = type(t) == "string" and t or "" end
 
+--- The query searched, as typed (the diagnostics report's `state` section).
+--- @return string
+function WS.Text() return query end
+
 --- The items' note ("loading", "none", "indexing", ...), or nil.
 --- @return string|nil
 function WS.Note() return matches.note end

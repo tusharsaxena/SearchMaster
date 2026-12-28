@@ -1287,7 +1287,10 @@ end
 --- @param title string|nil
 --- @return string|nil
 function ISW.SetPin(spot, title)
-    if type(spot) ~= "table" or type(spot.map) ~= "number" then return nil end
+    if type(spot) ~= "table" or type(spot.map) ~= "number" then
+        NS.Trace.Waypoint(nil, "the place has no coordinates")
+        return nil
+    end
     local zone = Compat.MapName(spot.map) or L["Map %d"]:format(spot.map)
     local how = WP().Set(spot, title, zone)
     local line = how and WP().SetLine(spot, title, zone, how)

@@ -130,6 +130,10 @@
 -- creature's Nearest spawn, and one a dimming read on the Waypoints tab's arrow rows:
 --   searchTabSwitch, searchClearMark, itemTab_vendors, npcTab_npcQuests, npcTab_npcWhere,
 --   npcTab_npcSells, settingsWaypointsTab                                       API calls
+-- Moved by the debug coverage check (DC-13, 2026-12-28; three runs, the same figures each time; reason in
+-- docs/performance.md):
+--   reportDiagnostics                one more line (the window's subject, tab, search and filters) and
+--                                     Pawn's presence: 322,398 bytes, 133 API calls, 51 lines
 -- Moved by the pooled section order list (IR-IS-ADOPT, LibKa0s#161, 2026-12-22; three runs, the same
 -- figures each time; reason in docs/performance.md): the list is built once with its host, so the
 -- Contents tab's first visit makes its own frame too and every later render makes none:
@@ -283,7 +287,7 @@ local CEIL = {
     historyBack              = { bytes = 924500, api = 219, frames = 0, rows = 28, fdbLoads = 0 },
     historyForward           = { bytes = 921300, api = 222, frames = 0, rows = 28, fdbLoads = 0 },
     wowheadFirstOpen         = { bytes = 131900, api = 34, frames = 11, rows = 0, fdbLoads = 0 },
-    reportDiagnostics        = { bytes = 325000, api = 132, frames = 18, lines = 50 },
+    reportDiagnostics        = { bytes = 329000, api = 134, frames = 18, lines = 51 },
     reportList               = { bytes = 79300, api = 0, frames = 0, lines = 125 },
     testModeStart            = { bytes = 3897900, api = 1007, frames = 43, rows = 73, fdbLoads = 0 },
     testModeEnd              = { bytes = 2600, api = 2, frames = 0, rows = 0, fdbLoads = 0 },
@@ -636,6 +640,8 @@ return function()
         NS.Slash:OnSlash("list")
         lines = lines + #m.prints - n
     end, spec("reportList", { counters = kr }))
+    -- the report turned debug logging on: off again, so what follows measures the addon, not the console's buffer
+    NS.DebugLog:SetEnabled(false)
 
     -- test mode, from a closed window (it opens it)
     W.Close(); m.__fireTimers()

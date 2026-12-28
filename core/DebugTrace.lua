@@ -1,7 +1,8 @@
 local _, NS = ...
 -- core/DebugTrace.lua — the debug console's lines about why nothing happened (the debug coverage check of
 -- 2026-12-28, docs/debug-coverage/2026-12-28/): a hover that wrote no block and the answer of one that did,
--- a window or a key refused, and what the window's right pane shows, and work combat holds.
+-- a window or a key refused, and what the window's right pane shows, work combat holds, a visit not read, an error
+-- caught, where a waypoint went, a setting's table value and the optional addons found.
 --
 -- Every function is gated on debug logging first: off, nothing is read, built or remembered
 -- (debug-logging-§4). A line that a repeating path would repeat goes through the console's own gate
@@ -219,3 +220,109 @@ end
 -- A stand-down drops the held work: a hold line with nothing after it says so (debug-logging-§8).
 NS.STAND_DOWN = NS.STAND_DOWN or {}
 NS.STAND_DOWN[#NS.STAND_DOWN + 1] = function() held = {} end
+
+-- ── a merchant or profession window not read (DC-7) ─────────────────────────────────────────
+
+--- The state of the vendor prices' or the profession window's read, on change; `what` nil: it ran, so the
+--- next reason writes again.
+--- @param who string "vendor prices" | "profession window"
+--- @param what string|nil
+function Trace.Read(who, what)
+    if not on() then return end
+    if not what then return NS.DebugLog.DebugForget(who) end
+    NS.DebugChanged(who, "SEARCH", "%s: %s", who, what)
+end
+
+-- ── an error caught (DC-9) ──────────────────────────────────────────────────────────────────
+
+--- The verdict engine raised for `link`'s item, which then shows no badge: once per distinct error.
+--- @param link string
+--- @param err any
+function Trace.JudgeRaised(link, err)
+    if not on() then return end
+    local text = NS.SafeToString(err)
+    local id = type(link) == "string" and link:match("item:(%d+)") or link
+    NS.DebugOnce("verdict raised " .. text, "SEARCH", "verdict: the judge raised for item %s: %s", id, text)
+end
+
+-- ── a waypoint click (DC-11) ────────────────────────────────────────────────────────────────
+
+local SHOWN_BY = { tomtom = "TomTom", arrow = "Search Master's arrow", chat = "chat only" }
+
+--- Where a waypoint went, one line a click: `how` as NS.ItemSearchWaypoint.Set answers, or nil and `why`.
+--- @param how string|nil
+--- @param why string|nil
+--- @param spot table|nil
+--- @param title any
+--- @param refused boolean|nil TomTom was asked first and took no such point
+function Trace.Waypoint(how, why, spot, title, refused)
+    if not on() then return end
+    local tail = refused and " (TomTom took no such point)" or ""
+    if not how then return NS.Debug("SEARCH", "waypoint not set: %s%s", why, tail) end
+    NS.Debug("SEARCH", "waypoint: %s at map %s, shown by %s%s", title, spot.map, SHOWN_BY[how] or how, tail)
+end
+
+-- ── a setting's table value (DC-6) ──────────────────────────────────────────────────────────
+
+local MAX_LIST, MAX_MAP = 12, 6   -- entries named before a count takes over
+
+local function byte(v) return math.floor((tonumber(v) or 0) * 255 + 0.5) end
+
+local function sortedKeys(value)
+    local keys = {}
+    for k in pairs(value) do keys[#keys + 1] = k end
+    table.sort(keys, function(a, b) return tostring(a) < tostring(b) end)
+    return keys
+end
+
+local function joined(list, n, max)
+    local out = {}
+    for i = 1, math.min(n, max) do out[i] = tostring(list[i]) end
+    if n > max then out[#out + 1] = ("... %d in all"):format(n) end
+    return table.concat(out, ", ")
+end
+
+--- A table value for the `[Set]` line (LibKa0s-Schema-1.0's `format`, asked only while logging is on): a
+--- color as "#rrggbb" and its alpha, a list joined, a small map as key=value, a long one as its count.
+--- Nil for any other value, which the library writes itself.
+--- @param value any
+--- @return string|nil
+function Trace.Setting(value)
+    if type(value) ~= "table" then return nil end
+    if type(value.r) == "number" and type(value.g) == "number" and type(value.b) == "number" then
+        return ("#%02x%02x%02x alpha %.2f"):format(byte(value.r), byte(value.g), byte(value.b), tonumber(value.a) or 1)
+    end
+    local keys = sortedKeys(value)
+    if #keys == 0 then return "empty" end
+    if #value == #keys then return joined(value, #value, MAX_LIST) end
+    if #keys > MAX_MAP then return ("%d entries"):format(#keys) end
+    local pairsOut = {}
+    for i, k in ipairs(keys) do pairsOut[i] = ("%s=%s"):format(tostring(k), tostring(value[k])) end
+    return table.concat(pairsOut, ", ")
+end
+
+-- ── the optional addons (DC-12) ─────────────────────────────────────────────────────────────
+
+local function read(fn)
+    if type(fn) ~= "function" then return false end
+    local ok, v = pcall(fn)
+    return ok and v or false
+end
+
+--- Pawn's presence, told by the global the verdict engine reads.
+--- @return boolean
+function Trace.PawnLoaded() return type(_G.PawnGetItemData) == "function" end
+
+local function present() return NS.ForeverDB.Status().present == true end
+local function fullPresent() return NS.ForeverDB.FullStatus() ~= "missing" end
+
+local named = false
+
+--- One line naming each optional addon as found, held until logging is on (DebugAtEnable); once a session.
+function Trace.OptionalAddons()
+    if named then return end
+    named = true
+    NS.DebugAtEnable("Init", "optional addons: ForeverDB %s, ForeverDB_Full %s, Auctionator %s, TomTom %s, Pawn %s",
+        yes(read(present)), yes(read(fullPresent)), yes(read(NS.Compat.AuctionatorLoaded)),
+        yes(read(NS.ItemSearchWaypoint.TomTomLoaded)), yes(Trace.PawnLoaded()))
+end

@@ -136,20 +136,33 @@ function IP.Seen(npcID, itemID)
     return type(e) == "table" and e or nil
 end
 
+-- The console's word for a visit that recorded nothing, on change (core/DebugTrace.lua, DC-7).
+local WHO = "vendor prices"
+local function skipped(why)
+    NS.Trace.Read(WHO, why)
+    return 0
+end
+
+local function notRecording()
+    return IS.Wanted() and "not read (recording is off)" or "not read (the tooltip and the window are off)"
+end
+
 --- Record what the open merchant sells, now (MERCHANT_SHOW, and the debounced MERCHANT_UPDATE).
 --- Answers how many entries were new or changed (0 when nothing was recorded).
 --- @return number
 function IP.Visit()
     pending = nil
-    if not open or not IP.Recording() then return 0 end
+    if not open then return 0 end
+    if not IP.Recording() then return skipped(notRecording()) end
     if NS.Compat.InCombatLockdown() then
         waitCombat = true
-        return 0
+        return skipped("held for combat")
     end
     waitCombat = false
     local npc = NS.Compat.MerchantNpcID()
     local store = npc and IP.Store()
-    if not store then return 0 end
+    if not store then return skipped(npc and "not read (no saved data)" or "not read (the vendor has no id)") end
+    NS.Trace.Read(WHO)   -- a visit that ran: the next reason writes again
     local changed = IP.Record(store, npc, NS.Compat.MerchantItems(), time())
     local pruned = IP.Prune(store, C.ITEM_SEARCH.PRICE_CAP)
     if changed > 0 then
@@ -165,7 +178,10 @@ end
 function IP.OnRegen()
     if not waitCombat then return end
     waitCombat = false
-    if open then IP.Visit() end
+    if open then
+        NS.Trace.Read(WHO, "combat over, the held visit runs")
+        IP.Visit()
+    end
 end
 
 -- ── events ──────────────────────────────────────────────────────────────────────────────────
@@ -186,6 +202,7 @@ function NS.addon.OnItemSearchMerchantUpdate()
 end
 
 function NS.addon.OnItemSearchMerchantClosed()
+    if waitCombat then NS.Trace.Read(WHO, "the held visit was dropped (the merchant closed in combat)") end
     open, waitCombat = false, false
     if pending then pending:Cancel(); pending = nil end
 end

@@ -230,5 +230,6 @@ function addon:OnEnable()
     if NS.NPCSearchTip then NS.NPCSearchTip.Install() end
     NS.Window.ApplySettings()
     NS.MaybeShowSkinPicker()
+    NS.Trace.OptionalAddons()
     if stepError ~= nil then error(stepError, 0) end
 end

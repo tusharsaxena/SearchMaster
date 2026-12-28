@@ -593,6 +593,15 @@ No Search Master code changed; every figure below is the library's, the same ove
 - **The header title is bounded** (LibKa0s#140: WidgetsHeader 8, SkinPaintTitle 1). `foldDown` moves to
   2410 bytes and `unfoldPendingSearch` to 4078; ceilings 2500 and 4200.
 
+### The diagnostics report names what the window shows (DC-13, 2026-12-28)
+
+`reportDiagnostics` writes 51 lines, one more: the `state` section says the window's subject, tab, search
+and filters, and the `optional:` line names Pawn. It took 319,031 bytes, 131 API calls and 50 lines, and
+takes 322,398, 133 and 51 (three runs, the same figures each time), so its ceilings move from 325,000, 132
+and 50 to 329,000, 134 and 51. The longer report pushed the console's buffer past 64 lines inside `testModeEnd`,
+because the report turns debug logging on and it stayed on for every later scenario. The harness now turns it
+off after the reports, so those scenarios measure the addon and not the console. No other ceiling moved.
+
 ### The LibKa0s v1.139.0 re-vendor (FU-RV-ItemSearch, 2026-12-22)
 
 No Search Master code on a measured path changed. `reportDiagnostics` writes 318,605 bytes, over its 317,300
@@ -961,7 +970,7 @@ and search figure the other checks hold), and one that 150 of them drop and the 
 | Quest, history | `questShow`, `questTab_<tab>` for the three tabs; `historyBack`, `historyForward` |
 | Wowhead | `wowheadFirstOpen` |
 | Settings | the Items page (`settingsItemSearchFirst`, then `settingsContentsTab`, which holds the host-built section order list and icon choosers, `settingsSectionOrderRepaint` (a render of that tab: the pooled list's `built` 0 and `binds` 6, IR-IS-ADOPT) and `settingsWaypointsTab`) and the Creatures page (`settingsCreaturesFirst`, `settingsCreaturesTab`, `settingsCreatureSectionsRepaint`: a render of its Contents tab, the pooled Sections list's `built` 0 and `binds` 8, FU-IS-SECTLIST) |
-| Reports, test mode | `reportDiagnostics` (`/sm diagnostics`, 50 lines), `reportList` (`/sm list`, 125 chat lines); `testModeStart`, `testModeEnd` (there is no simulator) |
+| Reports, test mode | `reportDiagnostics` (`/sm diagnostics`, 51 lines), `reportList` (`/sm list`, 125 chat lines); `testModeStart`, `testModeEnd` (there is no simulator) |
 | Stepped | `npcIndexStep`, `npcBadgesInView`, `npcBadgeFill`, on a clock that reads 0.05 ms more at every `debugprofilestop`, so the step count is the same on every run; `recipeIndexStep` (the idle recipe index build, FU-IS-STUT1) on the real clock |
 | Tooltip | `tipHoverLoadFrame` (the frame after the first item hover: the scheduler's base load, `fdbLoads` 1), `npcHoverCold` and `npcHoverWarm` (a creature hover over the 200-drop creature, cold and warm; PL-IS-14), `npcHoverIconsFirst`, `npcHoverIconsCold` and `npcHoverIconsWarm` (3 Top drops and 3 Still need rows with their item icons; IR-IS-T3), `npcHoverColdAuction` (the cold creature hover with Auctionator loaded, every drop priced; IR-IS-REV), `itemHoverFirst` (the first item hover before the idle recipe build: the sync fallback), `itemHoverFirstIdle` and `npcHoverIconsFirstIdle` (the first item hover and badge-on creature hover after it; FU-IS-STUT1) |
 

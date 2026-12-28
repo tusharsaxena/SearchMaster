@@ -6,7 +6,7 @@ LibKa0s-DebugLog-1.0's console (`core/DebugLogSetup.lua`). `/sm debug` toggles t
 `/sm debug on` and `/sm debug off` turn logging on and off. The flag is session-only
 (`NS.State.debug`, off at every login and `/reload`, never saved) and independent of the window, so a
 bug can be reproduced with the console closed and read afterwards. Lines are tag-first:
-`[Set]` (the write seam), `[Test]` (test mode), `[SEARCH]` (ForeverDB's load and ForeverDB_Full's, the window's typed search step by step: typed, searched, the matches painted, once per change of the line,
+`[Set]` (the write seam; a color as its hex and alpha, a list joined, a long map as its count, DC-6), `[Init]` (the optional addons found, below), `[Test]` (test mode), `[SEARCH]` (ForeverDB's load and ForeverDB_Full's, the window's typed search step by step: typed, searched, the matches painted, once per change of the line,
 the item facts' counts, the default key, the profession window's learner), `[TIP]` (the creature tooltip's icon room,
 once per new font: `tip icon room: asked <W>, drawn <w>, now asking <W'> (font <face> <size>)`, FU-IS-GAP2: the
 spacer escape asked W units drawn w units wide on the tooltip's probe, so W' is asked; see
@@ -35,6 +35,15 @@ that ended in nothing. Each is gated on debug logging and written on change, so 
   index and the default keys. A hold with no second line was dropped (the addon was disabled meanwhile).
 - **Learned recipes removed:** `[SEARCH] learned recipes: 3 dropped, now in the shipped table`, at most once
   a session, held until logging is turned on. Nothing when none goes.
+- **A merchant or profession window not read:** `[SEARCH] vendor prices: held for combat`, `combat over, the
+  held visit runs`, `the held visit was dropped (the merchant closed in combat)`, `not read (recording is
+  off)`, and the same for `profession window:`. On change only: an unchanged visit writes nothing.
+- **An error the verdict engine raised:** `[SEARCH] verdict: the judge raised for item 990101: <error>`, once
+  per distinct error; the item shows no badge.
+- **A waypoint click:** one line, `[SEARCH] waypoint: <place> at map 9901, shown by TomTom` (or `Search
+  Master's arrow`, or `chat only`), or `waypoint not set: <why>`. A point TomTom refused says so.
+- **The optional addons:** `[Init] optional addons: ForeverDB yes, ForeverDB_Full no, Auctionator yes, TomTom
+  no, Pawn no`, once a session, when logging is first turned on.
 
 ## Timing lines
 
@@ -152,10 +161,10 @@ section. This addon writes the sections, in `modules/Diagnostics.lua`:
 |---|---|
 | `identity` | stored and code schema version, the profile, `enabled` and stood-down, the latch's holds |
 | `settings` | every setting that differs from its default, plus `enabled`, `skin.source`, `skin.skin` always |
-| `state` | whether the window is shown, test mode is on, the window is locked and it is folded to its title bar (`window.minimized`); or "stood down: runtime state released" |
+| `state` | whether the window is shown, test mode is on, the window is locked and it is folded to its title bar (`window.minimized`); what it shows (DC-13): its subject, the tab, the search box's words and tab, and the filters in force; or "stood down: runtime state released" |
 | `search` | ForeverDB's state for Search Master (never a load), its fail reason, a first-use ask waiting for the next frame and the combat wait; ForeverDB_Full's state, the policy and what its load cost; the recipe table's build; the price store's entries against its cap (`PRICE_CAP`) and the learned-recipe count, each read as stored (no store created or pruned); the Search Master key and the Wowhead key (as the hint writes them) and whether each one-time default was tried here |
 | `creatures` | NPC Search (ItemSearch#10): whether an index build ended this session (`prepared`), how many creatures, related groups and quest views NPC Search keeps; the stepper (NS-FIX-3: `creature stepper: armed waitingForCombat steps runs pending`, `pending` the library's word that some index is not built for the tables read now); then one line per reverse index the library builds (`creature index <name>: built ms kb rows origin steps`, from LibKa0s-ForeverDB-1.0's `IndexStatus`, which builds nothing; a stepped build's `ms` and `kb` are the sums of its steps), or one line saying the payload has no `IndexStatus` |
-| `integrations` | the launcher; the verdict engine (LibKa0s-Verdict-1.0 or absent), the scorer configured and in use; Auctionator by presence and TomTom by its folder name (LibKa0s-WaypointArrow-1.0's `TomTomLoaded`) |
+| `integrations` | the launcher; the verdict engine (LibKa0s-Verdict-1.0 or absent), the scorer configured and in use; Auctionator by presence and TomTom by its folder name (LibKa0s-WaypointArrow-1.0's `TomTomLoaded`) and Pawn by the global the engine reads |
 | `skin` | the skin engine's minor, the stored and the applied choice |
 | `rejected` | the events `SafeRegisterEvent` refused this session |
 

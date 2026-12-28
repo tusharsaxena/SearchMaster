@@ -682,7 +682,7 @@ Total.
 - debug timing: the idle recipe build says when it finished, its steps and its largest step
 - debug timing: with debug logging off an item hover and the first blocks write nothing
 
-### test_debug_trace.lua (11)
+### test_debug_trace.lua (18)
 
 - debug trace: with logging off, hovers, a window show, a search and both keys build no text (DC-1)
 - debug trace: an item hover that writes no block says why, once per reason (DC-2)
@@ -695,6 +695,13 @@ Total.
 - debug trace: the search list's line comes once per change of its own text (DC-15)
 - debug trace: learned recipes the shipped table now covers are counted when they go (DC-5)
 - debug trace: work combat holds says so once, and says when it goes on (DC-8)
+- debug trace: a [Set] line carries a table's contents, never its address (DC-6)
+- debug trace: a merchant visit that records nothing says why; an unchanged visit says nothing (DC-7)
+- debug trace: a profession window not read says why, and says when the held read runs (DC-7)
+- debug trace: an error the verdict engine raises is written once, with the item (DC-9)
+- debug trace: a waypoint click writes one line, where it went or why nowhere (DC-11)
+- debug trace: turning logging on names the optional addons found, once (DC-12)
+- diagnostics: the state section says what the window shows, and Pawn is an optional addon (DC-13)
 
 ### test_npc_search_step.lua (11)
 
@@ -1272,7 +1279,7 @@ Total.
 | test_item_search_browse.lua | 19 |
 | test_npc_search_pane.lua | 14 |
 | test_debug_timing.lua | 12 |
-| test_debug_trace.lua | 11 |
+| test_debug_trace.lua | 18 |
 | test_npc_search_step.lua | 11 |
 | test_npc_search_badges.lua | 14 |
 | test_npc_search_view.lua | 14 |
@@ -1315,4 +1322,4 @@ Total.
 | test_toc_paths.lua | 2 |
 | test_foreverdb_loads.lua | 3 |
 | Skipped | 1 |
-| **Total** | **1005** |
+| **Total** | **1012** |

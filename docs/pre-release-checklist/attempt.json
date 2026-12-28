@@ -239,7 +239,7 @@
       "blocks_release": false,
       "answer": "yes",
       "date": "2026-12-28",
-      "applied": false
+      "applied": true
     },
     {
       "id": "DEBUG:missing:modules/ItemSearchPrices.lua:Visit",
@@ -255,7 +255,7 @@
       "blocks_release": false,
       "answer": "yes",
       "date": "2026-12-28",
-      "applied": false
+      "applied": true
     },
     {
       "id": "DEBUG:missing:modules/ItemSearch.lua:Ask",
@@ -287,7 +287,7 @@
       "blocks_release": false,
       "answer": "yes",
       "date": "2026-12-28",
-      "applied": false
+      "applied": true
     },
     {
       "id": "DEBUG:missing:modules/ItemSearchTip.lua:onTooltip:answer",
@@ -319,7 +319,7 @@
       "blocks_release": false,
       "answer": "yes",
       "date": "2026-12-28",
-      "applied": false
+      "applied": true
     },
     {
       "id": "DEBUG:missing:core/SearchMaster.lua:OnEnable",
@@ -335,7 +335,7 @@
       "blocks_release": false,
       "answer": "yes",
       "date": "2026-12-28",
-      "applied": false
+      "applied": true
     },
     {
       "id": "DEBUG:missing:diagnostics:state",
@@ -351,7 +351,7 @@
       "blocks_release": false,
       "answer": "yes",
       "date": "2026-12-28",
-      "applied": false
+      "applied": true
     },
     {
       "id": "DEBUG:noise:modules/ItemSearchTip.lua:onTooltip",

@@ -231,33 +231,47 @@ end
 
 local function plain(v) return type(v) == "number" and v == v and not NS.Compat.IsSecret(v) end
 
+-- Search Master's own arrow at `spot`: "arrow", or nil and why not.
+local function drawArrow(spot, title, zone)
+    local a = WP.Instance()
+    if not a then return nil, "no arrow available" end
+    a:ConfigureFrom(get, WP.PATHS)
+    target = { title = tostring(title or L["Waypoint"]), zone = zone }
+    if a:SetTarget({ mapID = spot.map, x = spot.x, y = spot.y, label = target.title }) == false then
+        target = nil
+        return nil, "the arrow takes no such map"
+    end
+    return "arrow"
+end
+
+-- WP.Set's work: the method used, or nil and why; then whether TomTom was asked first and refused.
+local function place(spot, title, zone)
+    if type(spot) ~= "table" or not (plain(spot.map) and plain(spot.x) and plain(spot.y)) then
+        return nil, "the place has no coordinates"
+    end
+    local how, refused = WP.Method(), nil
+    if how == "tomtom" then
+        local spec = { mapID = spot.map, x = spot.x, y = spot.y, title = title }
+        if Arrow.AddTomTomWaypoint(spec, NS.Constants.BRAND) then return how end
+        how, refused = WP.ArrowAvailable() and "arrow" or "chat", true
+    end
+    if how == "chat" then return how, nil, refused end
+    if how ~= "arrow" then return nil, "no arrow available", refused end
+    local drawn, why = drawArrow(spot, title, zone)
+    return drawn, why, refused
+end
+
 --- Set a waypoint at `spot` ({ map, x, y }, x and y 0..1), named `title`, through Method(). Answers
 --- the method used ("tomtom" | "arrow" | "chat"), or nil when nothing could take it (no library, a
 --- spot the arrow cannot place). TomTom refusing the point falls to the arrow when it can draw, else
---- to chat, as the library's Resolve orders them.
+--- to chat, as the library's Resolve orders them. One console line says where it went, or why nowhere.
 --- @param spot table|nil
 --- @param title string|nil
 --- @param zone string|nil the zone's name, for the arrow's tooltip
 --- @return string|nil
 function WP.Set(spot, title, zone)
-    if type(spot) ~= "table" or not (plain(spot.map) and plain(spot.x) and plain(spot.y)) then return nil end
-    local how = WP.Method()
-    if how == "tomtom" then
-        local spec = { mapID = spot.map, x = spot.x, y = spot.y, title = title }
-        if Arrow.AddTomTomWaypoint(spec, NS.Constants.BRAND) then return how end
-        how = WP.ArrowAvailable() and "arrow" or "chat"
-    end
-    if how == "chat" then return how end
-    if how ~= "arrow" then return nil end
-    local a = WP.Instance()
-    if not a then return nil end
-    a:ConfigureFrom(get, WP.PATHS)
-    target = { title = tostring(title or L["Waypoint"]), zone = zone }
-    if a:SetTarget({ mapID = spot.map, x = spot.x, y = spot.y, label = target.title }) == false then
-        target = nil
-        return nil
-    end
-    NS.Debug("SEARCH", "waypoint arrow: %s at map %d", target.title, spot.map)
+    local how, why, refused = place(spot, title, zone)
+    NS.Trace.Waypoint(how, why, spot, title, refused)
     return how
 end
 
