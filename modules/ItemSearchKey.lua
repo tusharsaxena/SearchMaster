@@ -11,6 +11,9 @@ local _, NS = ...
 --   * an item is hovered (GameTooltip or a comparison tooltip, the first that is shown and holds an
 --     item): the window shows that item, opening if it is closed. Over the item it already shows,
 --     the window stays open with its tab and nothing is repainted;
+--   * else the mouse is on a quest in the map's quest list or in a quest tracker, Blizzard's or
+--     EllesmereUI's (SearchMaster#20; IK.Hovered holds the whole order): the window shows that quest,
+--     opening if it is closed; over the quest it already shows, nothing is repainted;
 --   * else a creature is hovered (GameTooltip shown on a unit whose GUID is a creature's; NPC Search,
 --     ItemSearch#10): the window shows that creature, opening if it is closed; over the creature it
 --     already shows, nothing is repainted;
@@ -91,38 +94,47 @@ function IK.Hovered(focus)
     return nil
 end
 
---- What a press does, from the window's state and the hovered item or creature (pure): "show" (the
---- hovered item, whatever the window shows), else "creature" (the hovered creature), else a toggle:
---- "close" or "open" (empty, search focused). `shown` no longer decides anything (round 3 spec
+--- What a press does, from the window's state and what is hovered (pure): "show" (the hovered item,
+--- whatever the window shows), else "quest" (the hovered quest), else "creature" (the hovered creature),
+--- else a toggle: "close" or "open" (empty, search focused). `shown` no longer decides anything (round 3 spec
 --- §4.7); it stays in the signature for callers.
 --- @param open boolean the window is shown
 --- @param shown number|nil the item it shows
 --- @param hovered number|nil the hovered item tooltip's item
 --- @param creature number|nil the hovered creature
+--- @param quest number|nil the hovered quest
 --- @return string
-function IK.Decide(open, shown, hovered, creature) -- luacheck: no unused args
+function IK.Decide(open, shown, hovered, creature, quest) -- luacheck: no unused args
     if hovered then return "show" end
+    if quest then return "quest" end
     if creature then return "creature" end
     return open and "close" or "open"
 end
 
--- What the press decided, done on window `W`.
-local function doAct(W, act, hovered, creature)
+-- Whether the open window already shows creature or quest `id`: nothing new to paint.
+local function showing(W, kind, id)
+    local s = W.Subject()
+    return W.IsShown() and s ~= nil and s.kind == kind and s.id == id
+end
+
+-- What the press decided, done on window `W`; `id` is the hovered item, creature or quest.
+local function doAct(W, act, id)
     if act == "close" then
         W.Close()
     elseif act == "show" then
         -- Over the item already shown in the open window: nothing new to paint (round 3 spec §4.7).
-        if not (W.IsShown() and W.ShownItem() == hovered) then W.ShowItem(hovered) end
+        if not (W.IsShown() and W.ShownItem() == id) then W.ShowItem(id) end
     elseif act == "creature" then
-        local s = W.Subject()
-        if not (W.IsShown() and s and s.kind == "npc" and s.id == creature) then W.ShowCreature(creature) end
+        if not showing(W, "npc", id) then W.ShowCreature(id) end
+    elseif act == "quest" then
+        if not showing(W, "quest", id) then W.ShowQuest(id) end
     else
         W.Open()
     end
 end
 
 --- The key's press (the binding button's click). Answers what it did: "refused", "off" (the window
---- is switched off), "close", "show", "creature" or "open".
+--- is switched off), "close", "show", "quest", "creature" or "open".
 --- @return string
 function IK.Press()
     local line = NS.StoodDownRefusal()
@@ -138,15 +150,13 @@ function IK.Press()
         return "off"
     end
     local t = NS.Timing.Start("key press")
-    local hovered = IK.HoveredItem()
-    local creature = not hovered and IK.HoveredCreature() or nil
-    local act = IK.Decide(W.IsShown(), W.ShownItem(), hovered, creature)
+    local kind, id = IK.Hovered(Compat.MouseFocus())
+    local act = IK.Decide(W.IsShown(), W.ShownItem(), kind == "item" and id or nil, kind == "npc" and id or nil,
+        kind == "quest" and id or nil)
     NS.Timing.Mark(t, "decide")
-    doAct(W, act, hovered, creature)
-    if creature then
-        NS.Timing.Done(t, "act=%s creature=%d", act, creature)
-    elseif hovered then
-        NS.Timing.Done(t, "act=%s item=%d", act, hovered)
+    doAct(W, act, id)
+    if kind then
+        NS.Timing.Done(t, "act=%s %s=%d", act, kind == "npc" and "creature" or kind, id)
     else
         NS.Timing.Done(t, "act=%s", act)
     end

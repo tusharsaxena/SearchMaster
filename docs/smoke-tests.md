@@ -13,7 +13,7 @@ free number in its theme, and a retired number is never reused.
 | INSTALL-1..3 | Install | Load on Forever, absent on Retail, the first-run skin picker |
 | SLASH-1..2 | Slash | `/sm` and `/searchmaster`, help, the bare command |
 | WINDOW-1..26 | Window | Toggle, drag and lock, test mode, the key binding, the title-bar marks' tooltips, the lock mark's face, test mode's badge words, test mode's tabs and kinds, test mode never naming the player, the fold to the title bar, the folded window's test-mode word, test mode's unknown-quest item, completed quest and six-section item, the window's fade in and out, its reversal, 0 s and the fade off, the folded marker on the library fold, the locked window's hidden grip, test mode through the fade, test mode expanding a folded locked window |
-| IS-1..75 | Item Search | The tooltip block and badge, the Search Master key, the window's search, tabs, pins, bars and verdict panel, ForeverDB and ForeverDB_Full, recorded prices, Auctionator, the profession window, the gathering nodes, the Keep or Sell page; the shared waypoint list and Chat only, the withdrawn load and a failed Full, the pooled section order list, kept settings bodies, the 0.08 icon crop; a Skyborne character's race-limited quests (FU-IS-RACEBIT) |
+| IS-1..76 | Item Search | The tooltip block and badge, the Search Master key, the window's search, tabs, pins, bars and verdict panel, ForeverDB and ForeverDB_Full, recorded prices, Auctionator, the profession window, the gathering nodes, the Keep or Sell page; the shared waypoint list and Chat only, the withdrawn load and a failed Full, the pooled section order list, kept settings bodies, the 0.08 icon crop; a Skyborne character's race-limited quests (FU-IS-RACEBIT); the Search Master key on a quest (IS-76) |
 | NS-TIP-1..37 | NPC Search tooltip | The creature block on unit tooltips (ItemSearch#10): its label facts and sections, the in-log quests and drops, the badge glyphs, the first-hover load and index build, the gates and modifier, never on players or pets, the refill, combat and the stand-down; the game's quest marks (R1): ready to turn in, too low, completed; the verbs and progress (R2, R3); item icons (R4), their edge neutral and the name in its quality color (FU-IS-EDGE); worth per kill at the vendor price or the auction net the verdict picks (R5, C4); a gap after each item icon (F1), measured (FU-IS-GAP2); no dot before Quests or Worth per kill rows (FU-IS-NODOT) nor any "and N more" (FU-IS-MOREBULLET); the same small gap above and below every section heading (FU-IS-HEADGAP, FU-IS-HEADGAP2); the creature block spaced like the item block, no line between its sections (FU-IS-HEADGAP3); no stutter on the first tooltips (FU-IS-STUT1); a Skyborne character's race-limited quests (FU-IS-RACEBIT); the shared Ka0s header on both blocks (LibKa0s v1.146.0) |
 | NS-WIN-1..28 | NPC Search window | The window as one browser (ItemSearch#10): the grouped search (Items, Creatures, Quests), the group folds and sorts, the creature and quest panes, back and forward, the cross-links from an item's creature sources, the Search Master key over a creature; the creature's header (con color, worth, Nearest spawn) and its tabs, their sorts and filters, the Drops tab's columns and its Value hover (R8), the one column grammar of every creature and quest tab (R9), the quest view, row clicks through the history; the worth and per kill at the vendor price or the auction net the verdict picks (R5, C4); the worth kept in view at the 900 px minimum, the Drops Item header's words, a search the index finished while the window was closed (IR-IS-REV); one spawn's word on the facts line (TS-6) |
 | NS-SET-1..9 | NPC Search settings and slash | The Creatures page (ItemSearch#10): its tabs and rows, the switches, Show it and dimming, the top drops order and the sections, the quest switches, what the search finds, the Drops table's start order, `/sm npc`; the Sections drag list with a checkbox a row and its order (FU-IS-SECTLIST) |
@@ -665,6 +665,14 @@ free number in its theme, and a retired number is never reused.
 - **IS-75. Show section icons says its default (audit IS-52).** Settings → Items → Contents → Section
   icons → hover Show section icons → its tooltip ends with "Default: off." Failure: no default, or a cut line.
   Result: owner reported pass (2026-12-28)
+- **IS-76. Ctrl-Alt-S on a quest (SearchMaster#20).** Press Ctrl-Alt-S over a tracked quest's title and over an
+  objective line, in EllesmereUI's tracker and in Blizzard's, in and out of combat → the window opens on that
+  quest. Press again without moving → it stays open and nothing flickers. Open the map in its window and then
+  maximized, and press it over a quest in the list → write down whether the key works while the map has focus,
+  and whether the window opens in front of the map or behind it. Press over a zone header and a tracked recipe
+  → the window only opens or closes. Press over an item in a bag → the item. Afterwards open the map, click a
+  tracked quest and use an action bar. Failure: the wrong quest, a window that closes over a quest, a "blocked
+  action" message, or a Lua error. Result:
 
 ## NPC Search tooltip
 
@@ -1915,6 +1923,7 @@ window titled "Wowhead Link" (a line, a one-line box holding the address, a Clos
 
 | ID | Origin | Why it is owed |
 |---|---|---|
+| IS-76 | SM-20B (SearchMaster#20, 2026-12-28; Ka0sAddonsCommonTasks `docs/2026-12-28-ISSUE_BATCH/`): the Search Master key opens the quest under the pointer | new and not yet run in the client |
 | WH-11 | SM-20A (SearchMaster#20, 2026-12-28; Ka0sAddonsCommonTasks `docs/2026-12-28-ISSUE_BATCH/`): one quest read for both keys, over the map's quest list and both trackers | new and not yet run in the client |
 | PANEL-5, PANEL-6 | RV-SM (2026-12-28, LibKa0s v1.148.0; `docs/revendor/2026-12-28-v1.148.0/`, Ka0sAddonsCommonTasks `docs/2026-12-28-ISSUE_BATCH/`): Tool window scale and the default a composed row's tooltip says | new and not yet run in the client |
 | DIAG-12, DIAG-13 | DC-6, DC-9, DC-11, DC-12 and DC-13, the debug coverage check of 2026-12-28 (docs/debug-coverage/2026-12-28): clicks, settings and the report | new and not yet run in the client |

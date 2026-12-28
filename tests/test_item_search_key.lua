@@ -53,6 +53,12 @@ test("item search key: the press's decision follows the owner's table", function
     assertEqual(D(true, 7, nil), "close", "open, no hover: toggle closed")
     assertEqual(D(true, nil, nil), "close", "open empty, no hover: toggle closed")
     assertEqual(D(true, 7, 8), "show", "open, over another item: switch")
+    -- a quest (SearchMaster#20). red under: no quest argument (the key toggled the window over one)
+    assertEqual(D(false, nil, nil, nil, 9001), "quest")
+    assertEqual(D(true, nil, nil, nil, 9001), "quest")
+    assertEqual(D(true, 7, nil, nil, 9001), "quest", "open on an item: switch, never close")
+    assertEqual(D(false, nil, 7, nil, 9001), "show", "an item tooltip wins")
+    assertEqual(D(false, nil, nil, 5), "creature", "the calls without a quest hold")
 end)
 
 test("item search key: a pinned chat link's tooltip is not a hover; only GameTooltip and its comparisons are read", function()
@@ -194,6 +200,66 @@ test("item search key: stood down, a press refuses with the one line and opens n
     assertFalse(NS.ItemSearchWindow.IsShown())
     assertEqual(#m.prints, 1)
     assertTrue(m.prints[1]:find("disabled", 1, true) ~= nil, m.prints[1])
+end)
+
+-- `fn` run with `W[name]` counted, and put back: how many calls it made.
+local function counted(W, name, fn)
+    local n, real = 0, W[name]
+    W[name] = function(...) n = n + 1; return real(...) end
+    fn()
+    W[name] = real
+    return n
+end
+
+test("item search key: over a tracked quest the press opens it; the same quest twice repaints nothing", function()
+    local NS, m, tdp = enabled({ world = true })
+    local W, IK = NS.ItemSearchWindow, NS.ItemSearchKey
+    -- EllesmereUI's tracker, a title row (tests/test_wowhead.lua holds every tracker's frames)
+    local tracker = m.CreateFrame("Frame", nil, m.UIParent)
+    m.EUI_CustomQuestTracker = tracker
+    local row = m.CreateFrame("Button", nil, tracker)
+    rawset(row, "kind", "quest")
+    rawset(row, "id", IDS.fangs)
+    local focus = row
+    m.GetMouseFoci = function() return { focus } end
+    local act
+    -- red under: a press over a quest that toggles the window (SearchMaster#20)
+    assertEqual(counted(W, "ShowQuest", function() act = IK.Press() end), 1)
+    assertEqual(act, "quest")
+    assertTrue(W.IsShown())
+    assertEqual(kindOf(W.Subject().kind, W.Subject().id), "quest " .. IDS.fangs)
+    -- red under: the same quest painted again
+    assertEqual(counted(W, "ShowQuest", function() press(m); act = IK.Press() end), 0, "nothing new to paint")
+    assertEqual(act, "quest")
+    assertTrue(W.IsShown(), "stays open")
+    -- closed on that quest: the press opens it again
+    W.Close()
+    assertEqual(counted(W, "ShowQuest", function() IK.Press() end), 1)
+    assertTrue(W.IsShown())
+    -- open on an item: the press switches to the quest
+    W.ShowItem(IDS.blade)
+    assertEqual(IK.Press(), "quest")
+    assertEqual(W.Subject().kind, "quest")
+    -- an item tooltip up (a quest item's button) wins
+    local tip = tdp.tooltip("GameTooltip")
+    tdp.show(tip, IDS.leather)
+    assertEqual(IK.Press(), "show")
+    assertEqual(W.ShownItem(), IDS.leather)
+    tdp.hide(tip)
+    -- a zone header is no quest: the press toggles
+    rawset(row, "kind", "zone")
+    assertEqual(IK.Press(), "close")
+end)
+
+test("item search key: a creature tooltip left up loses to the quest under the mouse", function()
+    local NS, m, tdp = enabled({ world = true })
+    local W = NS.ItemSearchWindow
+    showCreature(m, tdp, IDS.stalker)
+    local entry = frameOf(m, IDS.fangs)
+    m.GetMouseFoci = function() return { entry } end
+    -- red under: the creature read before the quest's frame
+    assertEqual(counted(W, "ShowCreature", function() assertEqual(NS.ItemSearchKey.Press(), "quest") end), 0)
+    assertEqual(kindOf(W.Subject().kind, W.Subject().id), "quest " .. IDS.fangs)
 end)
 
 -- ── the default key ─────────────────────────────────────────────────────────────────────────

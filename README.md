@@ -5,7 +5,7 @@
 <br>
 [![License](https://img.shields.io/badge/License-MIT-orange)](LICENSE)
 [![Standard](https://img.shields.io/badge/Ka0s-WoW_Addon_Standard-yellow)](https://github.com/tusharsaxena/WowAddonStandards)
-[![Tests](https://img.shields.io/badge/Tests-1025%2F1025_passing-green)](docs/automated-tests/RESULTS.md)
+[![Tests](https://img.shields.io/badge/Tests-1028%2F1028_passing-green)](docs/automated-tests/RESULTS.md)
 
 ![Search Master: Every item and creature, where it comes from and what it's worth](https://media.forgecdn.net/attachments/2505/16/searchmaster-showcase-webp.webp)
 
@@ -82,8 +82,9 @@ uses Pawn when you have it and your own stat weights when you don't.
 
 ### The Search Master window
 
-Hover an item and press **Ctrl-Alt-S** to open the Search Master window on it; with nothing under the
-pointer the key opens or closes the window. Search Master sets Ctrl-Alt-S once, and only if that key
+Point at an item, a creature or a quest (in the map's quest list or the quest tracker) and press
+**Ctrl-Alt-S** to open the Search Master window on it; with nothing under the pointer the key opens or
+closes the window. Search Master sets Ctrl-Alt-S once, and only if that key
 isn't already bound. If it's taken, pick your own on Settings → General → Keybindings, where a second
 binding, Toggle Search Master window, starts unbound. `/sm toggle` and the minimap button's
 right-click menu open the window too (`/sm show` and `/sm hide` only open or only close it), and `/sm

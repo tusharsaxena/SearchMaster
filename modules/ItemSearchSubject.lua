@@ -59,6 +59,11 @@ local function navButton(bar, icon, onClick, tip)
     return b
 end
 
+-- Quest `id`'s name: ForeverDB's title (`q`, its facts, or nil), else the client's, else its number.
+local function questName(id, q)
+    return q and q.title or NS.Compat.QuestTitle(id) or L["Quest %d"]:format(id)
+end
+
 --- The subject's name for a tooltip line: the item's, the creature's or the quest's, else its stand-in.
 --- @param s table|nil a subject
 --- @return string|nil
@@ -70,8 +75,7 @@ function SP.SubjectName(s)
         return type(it) == "table" and it.name or L["Item %d"]:format(s.id)
     end
     if s.kind == "quest" then
-        local q = NS.NPCSearch.Quest(s.id)
-        return q and q.title or L["Quest %d"]:format(s.id)
+        return questName(s.id, NS.NPCSearch.Quest(s.id))
     end
     local facts = NS.NPCSearch.Kept(s.id)
     local n = facts and facts.npc
@@ -182,7 +186,7 @@ end
 local function quest(p, id)
     local q = NS.ItemSearch.State() == "loaded" and NS.NPCSearch.Quest(id) or nil
     q = q or { id = id }
-    p.name:SetText(q.title or L["Quest %d"]:format(id))
+    p.name:SetText(questName(id, q))
     NS.Skin.Text(p.name, q.inLog and "is.inLog" or "text.heading")
     p.line:SetText(B.QuestLine(q))
     return q

@@ -179,6 +179,20 @@ function Compat.QuestInLog(questID)
     return nil
 end
 
+--- The client's own title of a quest (C_QuestLog.GetTitleForQuestID, in pcall), for a quest ForeverDB does
+--- not know (SearchMaster#20); nil for no API, an error, an empty or a secret answer.
+--- @param questID number
+--- @return string|nil
+function Compat.QuestTitle(questID)
+    local ql = C_QuestLog
+    if not (plainId(questID) and type(ql) == "table" and type(ql.GetTitleForQuestID) == "function") then
+        return nil
+    end
+    local ok, title = pcall(ql.GetTitleForQuestID, questID)
+    title = ok and plainString(title) or nil
+    return title ~= "" and title or nil
+end
+
 --- Whether the player has completed a quest (C_QuestLog.IsQuestFlaggedCompleted); nil for no API
 --- or a secret answer.
 --- @param questID number

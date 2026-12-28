@@ -467,7 +467,7 @@ L["Open Items > Waypoints, where the arrow's look, text and position are set."] 
 L["Open the settings panel"] = true
 L["Open your profession window to rank recipes"] = true
 L["Opening and data"] = true
-L["Opens Search Master on the item under the pointer; with no item under it, shows or hides the window."] = true
+L["Opens Search Master on the item, creature or quest under the pointer; with none under it, shows or hides the window."] = true
 L["Opens the chat box with a /way line for this waypoint. Press Enter to send it to the channel the box is set to, or edit it first. Nothing is sent until you do."] = true
 L["Opens the icon browser, on this section's icon: a game icon, a marker or a glyph, which takes a color."] = true
 L["Orange: sure to skill up"] = true
@@ -641,7 +641,7 @@ L["That is not a Pawn scale string: it reads ( Pawn: v1: \"name\": Key=value, ..
 L["That item is still loading: try again in a moment."] = true
 L["That scale has no stat the verdict scores, so nothing was imported."] = true
 L["The Crafting tab lists them."] = true
-L["The Search Master key opens Search Master on the item under the pointer, or closes it. Ctrl-Alt-S is set for you once, only when that key runs nothing else."] = true
+L["The Search Master key opens Search Master on the item, creature or quest under the pointer; with none under it, it shows or hides the window. Ctrl-Alt-S is set for you once, only when that key runs nothing else."] = true
 L["The Search Master window: search an item by name or id and see every source, quest and recipe. Opened by the Search Master key, the Show window key, the minimap button's menu or /sm search. Off, it does not open, and with the tooltip block off too ForeverDB is never loaded."] = true
 L["The Ka0s skin this addon wears. Changes the window, the tool windows and the settings pages right away."] = true
 L["The LibKa0s library is missing from this installation of Ka0s Search Master (expected in libs/LibKa0s)"] = true

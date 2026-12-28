@@ -89,7 +89,8 @@ and nothing at all while it is off:
   None prints when something else built the index first (a hover, or `/sm diagnostics`' recipe count).
 - **The Wowhead key:** `wowhead key: <ms> ms (decide …) act=<item|npc|quest>=<id>`, or `act=none`
   over nothing. `decide` is the read of what is under the pointer (modules/Wowhead.lua, WH.Hovered).
-- **The Search Master key:** `key press: <ms> ms (decide …) act=<item|creature|close|open>`. The
+- **The Search Master key:** `key press: <ms> ms (decide …) act=<show|quest|creature> <item|quest|creature>=<id>`,
+  or `act=<close|open>` with nothing under the pointer. The
   window's own line follows: `window show <kind> <id>` or `window open`, with its `ForeverDB_Full`,
   `ForeverDB` and `paint` parts. The `paint` part carries its own parts in brackets (NS-DBG-2), in
   the order they ran: `panel` (the title, the verdict panel and the back and forward buttons),

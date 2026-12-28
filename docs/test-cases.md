@@ -479,7 +479,7 @@ Total.
 - badge look: a size or flags change resizes the pill and the room the tooltip keeps for it
 - badge look: a profile switch builds the badge from the new profile's look
 
-### test_item_search_key.lua (19)
+### test_item_search_key.lua (21)
 
 - item search key: the press's decision follows the owner's table
 - item search key: a pinned chat link's tooltip is not a hover; only GameTooltip and its comparisons are read
@@ -489,6 +489,8 @@ Total.
 - item search key: a comparison tooltip counts; a hidden one and a pinned chat link's do not
 - item search key: with the window open on an item and a chat link pinned, a press with no hover closes it
 - item search key: stood down, a press refuses with the one line and opens nothing
+- item search key: over a tracked quest the press opens it; the same quest twice repaints nothing
+- item search key: a creature tooltip left up loses to the quest under the mouse
 - item search key: Ctrl-Alt-S (ALT-CTRL-S) is bound at the first PLAYER_ENTERING_WORLD on a free key, saved to the set in force
 - item search key: a bound ALT-CTRL-S that is not ours is left alone, and the hint is omitted until a key is bound
 - item search key: a binding that already has a key keeps it
@@ -744,7 +746,7 @@ Total.
 - npc badges: a bump past the quest log (a skill change) empties quest-free and quest-linked badges alike
 - npc badges: with debug logging off a pass ends with its record and builds no text for a line (debug coverage DC-1)
 
-### test_npc_search_view.lua (14)
+### test_npc_search_view.lua (15)
 
 - npc view: a 620-row Drops tab paints only the rows in view and a buffer; the content keeps every row's height
 - npc view: a scroll paints the rows that came into view, and only those; their hover and click still work
@@ -760,6 +762,7 @@ Total.
 - npc view: without a clock the fill works out at most BLIND badges a frame
 - npc view: a Badge sort picked again counts its fill's seconds from the new start
 - npc view: the fill's end writes its [TIMING] line; another tab wants no badge
+- npc view: a quest ForeverDB does not know opens with the game's title and empty tabs
 
 ### test_npc_search_uncached.lua (6)
 
@@ -1283,7 +1286,7 @@ Total.
 | test_npc_search_tip.lua | 55 |
 | test_item_search_verdict.lua | 38 |
 | test_item_search_badge.lua | 5 |
-| test_item_search_key.lua | 19 |
+| test_item_search_key.lua | 21 |
 | test_wowhead.lua | 36 |
 | test_tip_marks.lua | 3 |
 | test_row_tooltip.lua | 18 |
@@ -1295,7 +1298,7 @@ Total.
 | test_debug_trace.lua | 19 |
 | test_npc_search_step.lua | 11 |
 | test_npc_search_badges.lua | 15 |
-| test_npc_search_view.lua | 14 |
+| test_npc_search_view.lua | 15 |
 | test_npc_search_uncached.lua | 6 |
 | test_npc_search_flood.lua | 5 |
 | test_npc_search_world.lua | 19 |
@@ -1335,4 +1338,4 @@ Total.
 | test_toc_paths.lua | 2 |
 | test_foreverdb_loads.lua | 3 |
 | Skipped | 1 |
-| **Total** | **1025** |
+| **Total** | **1028** |

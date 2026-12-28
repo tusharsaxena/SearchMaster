@@ -171,7 +171,7 @@ local TABS = { tabs = {
     -- The one line options-ui-§20 lets a host add under the library's intro: the Search Master key's
     -- run-time default (owner ruling R11, docs/ARCHITECTURE.md register row).
     H.KeybindingsTab({ bindings = NS.BINDINGS,
-        intro = L["The Search Master key opens Search Master on the item under the pointer, or closes it. Ctrl-Alt-S is set for you once, only when that key runs nothing else."] }),
+        intro = L["The Search Master key opens Search Master on the item, creature or quest under the pointer; with none under it, it shows or hides the window. Ctrl-Alt-S is set for you once, only when that key runs nothing else."] }),
 } }
 
 local function build(mainCategory)
