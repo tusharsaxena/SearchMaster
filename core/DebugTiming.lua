@@ -20,8 +20,9 @@
 --     Master work is small is someone else's (another addon's, or the client's). The line also says how
 --     the Lua heap moved across the frame (read at each OnUpdate, so from the frame before to this one):
 --     a drop of GC_DROP_MB or more says the collector ran in it, so a GC pause reads apart from the
---     client's own layout or render (NS-FIX-9). The OnUpdate is set only while logging is on
---     (performance: nothing per frame when off).
+--     client's own layout or render (NS-FIX-9). The OnUpdate is set only while logging is on and the
+--     addon is not stood down (performance: nothing per frame when off; slash-commands-§7, IS-47): the
+--     steps at the end of this file stop it on a stand-down and set it again on a stand-up.
 --   * THE FIRST BLOCK'S FRAMES (FU-IS-STUT2). NS.Timing.TraceFrames(label), called as the session's
 --     first item block and first creature block return, has the watch log the next TRACE_FRAMES frames
 --     whatever their length (the hitch watch logs only those past HITCH_MS), with every NS.Timing.Note
@@ -186,9 +187,11 @@ local function onUpdate(_, elapsed)
     NS.Debug("TIMING", "long frame: %.0f ms (%s%s)", ms, since, heapMove(kb, before))
 end
 
---- Start or stop the hitch watch (debug logging switched on or off).
+--- Start or stop the hitch watch (debug logging switched on or off). It never starts on a stood-down
+--- addon; the stand-up step below starts it then.
 --- @param enabled boolean
 function T.Watch(enabled)
+    enabled = enabled and not NS.IsStoodDown()
     if enabled and not watcher then
         if type(CreateFrame) ~= "function" then return end
         watcher = CreateFrame("Frame")
@@ -205,3 +208,13 @@ function T.Watcher() return watcher end
 --- The hitch threshold, for the tests.
 T.HITCH_MS = HITCH_MS
 T.TRACE_FRAMES = TRACE_FRAMES
+
+-- The stand-down stops the watch and drops a trace in progress; the stand-up starts the watch again
+-- while debug logging is on (slash-commands-§7, IS-47).
+NS.STAND_DOWN = NS.STAND_DOWN or {}
+NS.STAND_DOWN[#NS.STAND_DOWN + 1] = function()
+    trace = nil
+    T.Watch(false)
+end
+NS.STAND_UP = NS.STAND_UP or {}
+NS.STAND_UP[#NS.STAND_UP + 1] = function() T.Watch(on()) end

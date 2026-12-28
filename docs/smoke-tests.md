@@ -27,7 +27,7 @@ free number in its theme, and a retired number is never reused.
 | PROFILE-1 | Profile | A profile switch re-applies the window |
 | STATE-1 | State | Disable and enable |
 | COMBAT-1..2 | Combat | Combat ends test mode; the panel refuses in combat; Reset all settings refused in combat |
-| DIAG-1..7 | Diagnostics | The report, the perf workflow, feature verbs during a capture, the capture's client line, the debug console's fold, the debug console's fade, the load-time indexing lines in chat |
+| DIAG-1..8 | Diagnostics | The report, the perf workflow, feature verbs during a capture, the capture's client line, the debug console's fold, the debug console's fade, the load-time indexing lines in chat, the hitch watch stopped while disabled |
 | DEGRADED-1 | Degraded | A library-absent install |
 | LOC-1 | Non-English client | What the addon reads that a translation could break |
 | SMR-1..10 | Rename to Search Master | The rename from Ka0s Item Search (ItemSearch#11): the AddOns list and icon, `/sm` and `/searchmaster` with `/is` and `/itemsearch` gone, the launcher logo, the settings pages and landing logo, the key bindings and their defaults, fresh saved data, the names in the window, tooltip, chat, debug console and perf window, the old keys carried over |
@@ -1836,6 +1836,11 @@ window titled "Wowhead Link" (a line, a one-line box holding the address, a Clos
   on: one 'Indexing done: ...' line with times in chat, under this addon prefix, and no 'Indexing: ...'
   start line; setting off: no lines. (Another Ka0s addon that takes part in the same shared work may
   print the line under its own prefix instead; never both.) Result: owner reported pass (2026-12-25)
+- **DIAG-8. No long-frame lines while disabled (IS-47).** `/sm debug on`, then `/sm disable`, and make a
+  few long frames (open the world map, switch zones or your talents) → the console gets no new
+  `long frame:` line. `/sm enable` and do the same → the lines come back for frames over 100 ms.
+  Failure: a `long frame:` line while disabled, none after the enable, or a Lua error.
+  Result:
 
 ## Degraded
 
@@ -1857,6 +1862,7 @@ window titled "Wowhead Link" (a line, a one-line box holding the address, a Clos
 
 | ID | Origin | Why it is owed |
 |---|---|---|
+| DIAG-8 | IS-47, the standards audit of 2026-12-28 (docs/audits/2026-12-28): the debug hitch watch stops with the addon | new and not yet run in the client |
 | WINDOW-17, WINDOW-26, NS-TM-8 | TS-1 to TS-4, the test-sim re-look of 2026-12-28 (docs/test-sim/2026-12-28): Worth per kill's three states, a losing auction price, the rares' spawns, and the section icons behind their switch | WINDOW-17 was reworded for Show section icons, off by default (its 2026-12-16 pass cleared); WINDOW-26 and NS-TM-8 are new and not yet run in the client |
 | NS-TIP-34 | The shared tooltip header (the owner, 2026-12-27; LibKa0s v1.146.0's `block:Header`): the item and the creature block open as Loot History's Holdings does | the title gold, the facts at the game's size, the badge on the new title line and the live size change are not yet run in the client |
 | NS-TM-2, NS-TM-6, NS-TM-7, WH-10 | TS-1 to TS-6, the test-sim re-look of 2026-12-26 (docs/test-sim/2026-12-26): In your log's objective sub-lines and a ready quest, the common turn-ins, Still need and no Wowhead link on test mode's canned creatures and quests | NS-TM-2 was rewritten for In your log (its 2026-12-25 pass cleared); NS-TM-6, NS-TM-7 and WH-10 are new and not yet run in the client |

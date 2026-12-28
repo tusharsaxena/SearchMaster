@@ -99,7 +99,9 @@ and nothing at all while it is off:
   <ms> ms before the frame ended, heap <+/-MB>)`. The heap figure is the Lua heap's move from the frame
   before to this one, and a drop of 1 MB or more adds `: the collector ran`, so a garbage collection
   pause reads apart from the client's own layout or render (NS-FIX-9). A long frame whose Search Master
-  work is small belongs to another addon, to the client, or to the collector.
+  work is small belongs to another addon, to the client, or to the collector. The watch runs only while
+  debug logging is on and the addon is running: a disable or a performance capture stops it, and the
+  stand-up starts it again (IS-47).
 
 ## The diagnostics report
 

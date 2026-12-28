@@ -131,6 +131,36 @@ test("disabled 4: no timer is left armed, the addon's own one-shots included (IS
     end
 end)
 
+test("disabled 4: no OnUpdate is left running, the hitch watch's included (IS-47.1)", function()
+    bringUp()
+    local function live()
+        local w = NS.Timing.Watcher()
+        return w ~= nil and w:GetScript("OnUpdate") ~= nil
+    end
+    NS.DebugLog:SetEnabled(true)
+    assertTrue(live(), "precondition: the hitch watch runs while debug logging is on")
+    -- red under: dropping core/DebugTiming.lua's STAND_DOWN step, or a T.Watch that arms while stood
+    -- down (slash-commands-§7: every timer, ticker and OnUpdate is canceled)
+    disable()
+    assertFalse(live(), "the hitch watch outlived the disable")
+    NS.DebugLog:SetEnabled(false)
+    NS.DebugLog:SetEnabled(true)
+    assertFalse(live(), "switching debug logging on armed the watch on a disabled addon")
+    -- red under: dropping the STAND_UP step (the watch stays off until debug is switched again)
+    enable()
+    assertTrue(live(), "the watch is not back after the enable")
+    -- the `perf` hold stands it down the same way
+    NS.Lifecycle:Hold(NS.HOLD_PERF)
+    assertFalse(live(), "the hitch watch ran under the perf hold")
+    NS.Lifecycle:Release(NS.HOLD_PERF)
+    assertTrue(live(), "the watch is not back after the capture")
+    NS.DebugLog:SetEnabled(false)
+    assertFalse(live(), "debug off stops the watch")
+    disable()
+    enable()
+    assertFalse(live(), "a stand-up armed the watch with debug logging off")
+end)
+
 test("disabled 4b: a raising stand-down step still leaves nothing registered or armed (IS-40)", function()
     bringUp()
     NS.addon:ScheduleTimer(function() end, 5)

@@ -222,7 +222,8 @@ down unregisters every event and message and cancels every timer: the AceTimer o
 one-shot a module arms (the after-load work, the item-name warm, Full's repaint, the creature
 indexes' stepper, the creature pane's Related read, the window's unfold search, the window's badge pass, the window's uncached-item retry, Still need's arrivals' refresh and the verdict
 panel's retry and throttle), which are `C_Timer.NewTimer` handles
-for that reason, never `C_Timer.After` (slash-commands-§7, IS-26). The stand-up re-registers from
+for that reason, never `C_Timer.After` (slash-commands-§7, IS-26). It also stops the debug hitch watch's per-frame
+script (`core/DebugTiming.lua`, IS-47). The stand-up re-registers from
 current state.
 
 ## Taint Notes

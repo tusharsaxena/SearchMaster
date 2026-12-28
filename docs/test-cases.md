@@ -1095,11 +1095,12 @@ Total.
 - tests/_kit is the test kit that shipped with that release
 - the automated-test runner is recorded executable (100755)
 
-### test_disabled.lua (11)
+### test_disabled.lua (12)
 
 - disabled 1: the enabled addon registers something to stand down from
 - disabled 2-3: writing `enabled` through the seam leaves NOTHING registered
 - disabled 4: no timer is left armed, the addon's own one-shots included (IS-26)
+- disabled 4: no OnUpdate is left running, the hitch watch's included (IS-47.1)
 - disabled 4b: a raising stand-down step still leaves nothing registered or armed (IS-40)
 - disabled 5: every frame that was on screen is hidden, and Show refuses
 - disabled 6: firing every baseline event writes nothing, says nothing, shows nothing
@@ -1284,7 +1285,7 @@ Total.
 | test_perf.lua | 7 |
 | test_surface_parity.lua | 13 |
 | test_vendor_sync.lua | 3 |
-| test_disabled.lua | 11 |
+| test_disabled.lua | 12 |
 | test_diagnostics.lua | 8 |
 | test_diagnostics_contract.lua | 8 |
 | test_eol.lua | 2 |
@@ -1297,4 +1298,4 @@ Total.
 | test_toc_paths.lua | 2 |
 | test_foreverdb_loads.lua | 3 |
 | Skipped | 1 |
-| **Total** | **991** |
+| **Total** | **992** |
