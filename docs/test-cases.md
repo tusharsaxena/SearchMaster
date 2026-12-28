@@ -175,7 +175,7 @@ Total.
 - item search rank: skinned: your zone, then your band, then the rest; the higher chance first
 - item search rank: only the professions you know: the others counted; off, or skills unread, everything passes
 - item search rank: Ranked filters crafting before ranking it and ranks every section
-- item search rank: the cap shows the first n, counts the rest, and clamps n to a whole 1 to 20
+- item search rank: the cap is clamped to a whole 1 to 20
 - item search rank: the defaults: rows 3, only the professions you know on, no dropsShown
 
 ### test_npc_search_model.lua (38)

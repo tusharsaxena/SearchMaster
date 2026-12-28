@@ -668,8 +668,8 @@ local function hint(out, keyText)
 end
 
 -- Each section writes from `f` (the facts) and `r` (IS.Ranked's answer for them), capped at o.rows.
--- How many of `rows` show under the cap `n` (IS.Cap's count, without its new array: the block is
--- written on every hover), and how many are past them.
+-- How many of `rows` show under the cap `n`, and how many are past them ("and N more"): counts and no
+-- new array, since the block is written on every hover.
 local function capped(rows, n)
     local k = math.min(IS.ClampRows(n), #rows)
     return k, #rows - k

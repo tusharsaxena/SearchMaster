@@ -203,7 +203,7 @@ test("item search: the live half adds quest states, known marks, ranks, colors a
     assertFalse(f.crafting[1].known); assertTrue(f.crafting[2].known)
     assertNil(f.crafting[2].color, "no First Aid rank"); assertNil(f.crafting[2].rank)
     assertEqual(f.ranks[171], 80, "the ranks ride along for the ranking's context")
-    assertNil(f.dropMore, "the cap is the tooltip's (IS.Cap, feedback spec §7)")
+    assertNil(f.dropMore, "the cap is the tooltip's (feedback spec §7)")
     -- red under: the live half writing into the cached static facts
     assertNil(static.quests[1].state); assertNil(static.crafting[1].color); assertNil(static.ranks)
 end)
