@@ -308,8 +308,8 @@ ForeverDB, whose loads and indexes set most of the limits. Some client behavior 
 Frozen and generated material is out of the map and named once per directory (documentation-§3):
 `docs/audits/`, `docs/reviews/`, `docs/automated-tests/<run>/`, `docs/perf-analysis/<run>/`,
 `docs/revendor/<date>-v<tag>/`, `docs/test-sim/<date>/` (the test and sim mode re-looks,
-`/dev-copilot:wow-test-sim-mode-data`), `docs/settings-rework/<date>/` (the settings-panel reworks,
-`/dev-copilot:wow-settings-rework`), `docs/debug-coverage/<date>/` (the debug
+`/dev-copilot:wow-test-sim-mode-data`), `docs/settings-rework/<date>/` (the settings-panel reworks, an
+old store: `/dev-copilot:wow-settings` now writes `docs/settings/<date>/`), `docs/debug-coverage/<date>/` (the debug
 trace checks, `/dev-copilot:wow-debug-coverage`), `docs/pre-release-checklist/<date>/` (the pre-release check's record,
 frozen once a release tag carries it), `docs/superpowers/`, `docs/investigations/` and
 `docs/seed-research/<date>-<flavor>/` (the seed bundles, frozen; historical since ItemSearch#8 moved the table into LibKa0s). `docs/automated-tests/<run>/`,

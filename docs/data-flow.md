@@ -20,7 +20,8 @@ stand-up (OnEnable's included) ──► IS.Schedule: Search Master's wish to Li
 
 first use ──► IS.Ask ──► RequestLoad brings the load forward: it lands on a later frame, never inside
               │          the caller, out of combat (in combat it waits for PLAYER_REGEN_ENABLED); then
-              │          the two session indexes, one per frame
+              │          the session indexes, stepped (the item names first, then the
+              │          creatures' and item -> quests), at most 5 ms a step
               ├── the first item hover (no block yet)
               └── the window's first open or show (`/sm search`, the key, the launcher), which shows
                   "ForeverDB: loading…" until the load lands
@@ -70,7 +71,7 @@ QUEST_LOG_UPDATE ──► NPC Search's quest-log set marked stale; read once on
                ──► the other tabs' searches a frame each ──► their counts (Items n | NPCs n | Quests n)
                ──► "Indexing…" while the tab's index builds; the stepper searches again once it is ready
     a match ──► IS.Get ──► ItemSearchCells' rows per tab ──► the grid; the verdict panel on the Items tab, held or not (FU-IS-PANE)
-    a creature ──► NPC.Get + NPC.RelatedOf ──► NPCSearchCells' rows per tab ──► NPCSearchPane's tabs
+    a creature ──► NPC.Get (NPC.RelatedOf the frame after) ──► NPCSearchCells' rows per tab ──► NPCSearchPane's tabs
     a quest ──► NPC.Quest ──► the quest view's tabs (Start and end, Objectives, Rewards)
     every show (a match, a row's click, /sm npc, the key over a creature) ──► pushed on the session
                 history; the back and forward marks walk it (50 subjects)
@@ -288,7 +289,7 @@ in game (offline 1.2 ms), so that stepper took one badge a frame at 19 ms for se
   its retry time (`C.ITEM_SEARCH.VERDICT.RETRY`, 1 s) has passed and its row paints again (an open
   owner call).
 - *The show.* The window's creature view (`NP.CreatureFacts`) works out at most
-  `C.ITEM_SEARCH.BADGE_STEP.FIRST` (20) badges in its own frame, and none once `SHOW_BUDGET` (8) ms of
+  `C.ITEM_SEARCH.BADGE_STEP.FIRST` (20) badges in its own frame, and none once `SHOW_BUDGET` (5) ms of
   them are spent on the real clock (`NPC.Me`'s `badgeBudget`); it reads the kept ones past them and
   marks the rest `badgePending` (a muted `...` in the Verdict column, no sort key, so the Verdict sort puts
   them last).
@@ -301,17 +302,17 @@ in game (offline 1.2 ms), so that stepper took one badge a frame at 19 ms for se
   view (the fill). One chain of cancelable next-frame `C_Timer.NewTimer` handles works them out under a
   hard average cap on the real clock: a badge runs only while the credit is above zero and its real
   cost comes off it, and at most `MOST` run a frame, so a badge dearer than the credit leaves it in
-  debt and the next frames idle. The rows in view (`VIEW`) earn 6 ms of credit a frame (never more
-  than 6 banked, 10 badges a frame): at the owner's 19 ms a badge, one every third frame. The fill
+  debt and the next frames idle. The rows in view (`VIEW`) earn 5 ms of credit a frame (never more
+  than 5 banked, 10 badges a frame): at the owner's 19 ms a badge, about one every fourth frame. The fill
   (`FILL`, NS-FIX-13, the owner's ruling of 2026-12-19: the Badge sort took some 1.5 minutes over 577
   drops at 60 fps) earns a share of the real time instead of a fixed credit a frame: `SHARE` (0.5) of
   the ms since the pass's last frame, at least `FLOOR` (0.25 ms) a frame so a clock that does not move
   still goes on, never more than `BANK` (8 ms) banked, 16 badges a frame at most. Its pace so follows
   the real time, not the frame rate, and Search Master takes about half the time while it runs. Within a
   frame it starts no badge, after its first, that its last badge's cost says would carry the frame's
-  work past `SLICE` (8 ms); one badge dearer than that still runs alone, since a badge cannot be split.
+  work past `SLICE` (5 ms); one badge dearer than that still runs alone, since a badge cannot be split.
   At 4 ms a badge the fill over 577 drops takes some 4.6 s at 300 fps (about 150 fps meanwhile), and
-  two badges a frame at 60 fps: some 4.8 s where the frame has the idle time, some 7 s where the
+  one badge a frame at 60 fps: some 9.6 s where the frame has the idle time, some 12 s where the
   client already takes the whole 16.7 ms. Never in a frame where
   ForeverDB or ForeverDB_Full loaded (`IS.LoadedThisFrame`), never in combat (it waits for
   `PLAYER_REGEN_ENABLED`). Each frame's badges land in the pane's built rows in place (the cell and the
@@ -347,8 +348,9 @@ the tabs built later. Each tab's label counts without a build (`NC.CreatureCount
 raw lists' sizes the rows come one for one from (the drops, the quests, the zones that are a map and a
 count, the related groups' sizes, the stock, the spells, the skins; a quest's givers and enders, its
 objectives, and its rewards with money and experience each counted once above 0); the tests hold each
-count equal to the built tab's rows. The Related count needs the related groups, so `NPC.RelatedOf` is
-still read at the show (kept per creature for the session). The remembered tab and `TABS.Pick`'s fallback
+count equal to the built tab's rows. The Related count needs the related groups (`NPC.RelatedOf`,
+kept per creature for the session): kept ones are read at the show, and a creature's first are read on
+the frame after it (`NP.ReadRelated`), its tab reading "Related ..." meanwhile. The remembered tab and `TABS.Pick`'s fallback
 read the counts, and the badge pass reads the Drops tab's rows only while that tab is shown and built. An
 item's tabs are lazy the same way (IR-IS-W6, spec §3.6, LibKa0s#157): a show reads every tab's count
 from the cached facts with no row built (`ISC.Counts`: each tab's input list's size, the World drop row,
