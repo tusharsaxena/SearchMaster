@@ -32,7 +32,6 @@ end
 --- The left pane's groups, in order, and the subject kind each one opens.
 B.GROUPS = { "items", "creatures", "quests" }
 B.KIND = { items = "item", creatures = "npc", quests = "quest" }
-B.TITLE = { items = L["Items"], creatures = L["Creatures"], quests = L["Quests"] }
 
 --- Each group's Sort words: Best match, Name, and the group's own id.
 B.SORT_LABEL = {
