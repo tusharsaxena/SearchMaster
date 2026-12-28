@@ -62,6 +62,54 @@ test("item search key: a pinned chat link's tooltip is not a hover; only GameToo
     assertEqual(names, "GameTooltip,ShoppingTooltip1,ShoppingTooltip2")
 end)
 
+-- ── what is under the pointer (IK.Hovered; SearchMaster#20) ─────────────────────────────────
+
+local QUEST_TYPE = 23   -- this suite's Enum.TooltipDataType.Quest (the addon reads it by name)
+
+local function creatureGUID(id) return ("Creature-0-1234-0-12-%d-0000ABCDEF"):format(id) end
+
+-- GameTooltip up on creature `id`'s unit.
+local function showCreature(m, tdp, id)
+    local tip = tdp.tooltip("GameTooltip")
+    tip.__unitToken = "mouseover"
+    m.UnitGUID = function(unit) return unit == "mouseover" and creatureGUID(id) or nil end
+    tdp.showUnit(tip, creatureGUID(id))
+    return tip
+end
+
+-- A frame a quest log leaves its quest's id on, or a plain one.
+local function frameOf(m, questID)
+    local f = m.CreateFrame("Button", nil, m.UIParent)
+    if questID then rawset(f, "questID", questID) end
+    return f
+end
+
+local function kindOf(kind, id) return kind and kind .. " " .. id or "nothing" end
+
+test("item search key: the pointer reads item, frame quest, creature, tooltip quest, in that order", function()
+    local NS, m, tdp = enabled({ world = true })
+    local IK = NS.ItemSearchKey
+    local questFrame, plain = frameOf(m, 9001), frameOf(m)
+    local tip = tdp.tooltip("GameTooltip")
+    tdp.show(tip, IDS.blade)
+    assertEqual(kindOf(IK.Hovered(questFrame)), "item " .. IDS.blade, "an item tooltip wins")
+    tdp.hide(tip)
+    tip = showCreature(m, tdp, IDS.stalker)   -- the stand-in is made anew
+    -- red under: a creature tooltip that is still fading taken over the quest under the mouse
+    assertEqual(kindOf(IK.Hovered(questFrame)), "quest 9001")
+    assertEqual(kindOf(IK.Hovered(plain)), "npc " .. IDS.stalker)
+    assertEqual(kindOf(IK.Hovered(nil)), "npc " .. IDS.stalker, "no frame under the mouse")
+    -- a tooltip whose own data names a quest, and no unit
+    tip.__unitToken = nil
+    m.UnitGUID = function() return nil end
+    m.Enum.TooltipDataType.Quest = QUEST_TYPE
+    tip.GetItem = function() return nil end
+    tip.GetTooltipData = function() return { type = QUEST_TYPE, id = 9003 } end
+    assertEqual(kindOf(IK.Hovered(plain)), "quest 9003", "quest tooltip data only")
+    tip:Hide()
+    assertEqual(kindOf(IK.Hovered(plain)), "nothing")
+end)
+
 -- ── a press ─────────────────────────────────────────────────────────────────────────────────
 
 test("item search key: with no item tooltip a press opens the window empty, and the next press closes it", function()

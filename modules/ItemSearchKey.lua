@@ -32,7 +32,7 @@ local _, NS = ...
 -- THE WOWHEAD KEY (modules/Wowhead.lua, the owner's request of 2026-12-19) gets its default here too:
 -- Ctrl-Alt-W, stored `ALT-CTRL-W` (C.ITEM_SEARCH.WOWHEAD.DEFAULT_KEY), by the same rules, recorded in
 -- its own flag, db.char.wowheadKeyDefaulted. Its press is NS.Wowhead.Press, which reads the hover
--- through IK.HoveredItem and IK.HoveredCreature below.
+-- through IK.Hovered below.
 
 NS.ItemSearchKey = NS.ItemSearchKey or {}
 local IK = NS.ItemSearchKey
@@ -71,6 +71,24 @@ function IK.HoveredCreature()
     local tip = _G.GameTooltip
     if not (tip and tip.IsShown and tip:IsShown()) then return nil end
     return Compat.CreatureIDFromGUID(Compat.TooltipUnitGUID(tip))
+end
+
+--- What is under the pointer, for both keys (SearchMaster#20), the first that answers: an item tooltip, the
+--- quest of the frame under the mouse (the map's quest list, either tracker), a creature's unit tooltip, a
+--- quest tooltip's own data. The frame goes before the creature: a creature's tooltip can still be up when
+--- the mouse has reached the tracker, whose own rows show none.
+--- @param focus table|nil Compat.MouseFocus's frame
+--- @return string|nil kind "item" | "quest" | "npc", number|nil id
+function IK.Hovered(focus)
+    local id = IK.HoveredItem()
+    if id then return "item", id end
+    id = Compat.QuestOfFrame(focus)
+    if id then return "quest", id end
+    id = IK.HoveredCreature()
+    if id then return "npc", id end
+    id = Compat.TooltipQuestID(_G.GameTooltip)
+    if id then return "quest", id end
+    return nil
 end
 
 --- What a press does, from the window's state and the hovered item or creature (pure): "show" (the

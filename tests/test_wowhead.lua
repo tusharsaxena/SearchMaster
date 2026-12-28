@@ -263,6 +263,143 @@ test("wowhead key: over a quest log entry that carries its quest id it shows tha
     assertEqual(NS.Wowhead.Text(), BASE .. "quest=" .. IDS.hunt)
 end)
 
+-- ── a quest's frame (Compat.QuestOfFrame; SearchMaster#20) ──────────────────────────────────
+
+-- A frame with raw `fields`, under `parent` (UIParent unless given): what a quest log or tracker leaves on it.
+local function frame(m, fields, parent)
+    local f = m.CreateFrame("Button", nil, parent or m.UIParent)
+    for k, v in pairs(fields) do rawset(f, k, v) end
+    return f
+end
+
+local QUEST_TRACKERS = { "QuestObjectiveTracker", "CampaignQuestObjectiveTracker", "BonusObjectiveTracker",
+    "WorldQuestObjectiveTracker" }
+
+-- The addon with Blizzard's four quest tracker modules, and with EllesmereUI's tracker shown unless `bare`.
+-- Every quest id here is invented (9001 up).
+local function trackers(bare)
+    local NS, m = enabled({ world = false })
+    for _, name in ipairs(QUEST_TRACKERS) do m[name] = frame(m, {}) end
+    if not bare then m.EUI_CustomQuestTracker = frame(m, {}) end
+    return NS.Compat.QuestOfFrame, m, NS
+end
+
+test("wowhead: the map log's row, its checkbox and its text answer the row's quest", function()
+    local Q, m = trackers()
+    local row = frame(m, { questID = 9001 })
+    assertEqual(Q(row), 9001)
+    assertEqual(Q(frame(m, {}, row)), 9001, "the checkbox, whose parent has the id")
+    -- red under: the id read off a distant container
+    assertNil(Q(frame(m, {}, frame(m, {}, row))), "the id counts on the frame and its own parent alone")
+    assertNil(Q(frame(m, { questID = T.secret(9001) })), "a secret id")
+    assertNil(Q(frame(m, { questID = "9001" })), "no number")
+    assertNil(Q(nil))
+end)
+
+test("wowhead: a tracker line's quest is read from its own frame", function()
+    local Q, m = trackers()
+    for _, name in ipairs(QUEST_TRACKERS) do
+        local block = frame(m, { id = 9001, parentModule = m[name] })
+        local line = frame(m, { parentBlock = block }, block)
+        -- red under: only a `questID` field read, which a tracker's title and lines do not carry
+        assertEqual(Q(block), 9001, name)
+        assertEqual(Q(frame(m, {}, block)), 9001, name .. ": the title button, a child of the block")
+        assertEqual(Q(line), 9001, name .. ": an objective line")
+        assertEqual(Q(frame(m, {}, line)), 9001, name .. ": a child of the line")
+    end
+    assertNil(Q(frame(m, { id = 9001, parentModule = {} })), "an achievement or recipe module's block")
+    assertNil(Q(frame(m, { id = 9001 })), "an id with no module")
+    assertNil(Q(frame(m, { id = "9001", parentModule = m.QuestObjectiveTracker })), "a pop-up's text id")
+    assertNil(Q(frame(m, { id = T.secret(9001), parentModule = m.QuestObjectiveTracker })), "a secret id")
+    -- six frames up and no further
+    local f = frame(m, { id = 9001, parentModule = m.QuestObjectiveTracker })
+    for _ = 1, 5 do f = frame(m, {}, f) end
+    assertEqual(Q(f), 9001, "the sixth frame")
+    assertNil(Q(frame(m, {}, f)), "the seventh is not read")
+    -- a client without the tracker's modules
+    for _, name in ipairs(QUEST_TRACKERS) do m[name] = nil end
+    assertNil(Q(frame(m, { id = 9001 })), "no module global and no parentModule: nil is not nil's match")
+end)
+
+test("wowhead: EllesmereUI's tracker rows answer only quests", function()
+    local Q, m = trackers()
+    local T9 = m.EUI_CustomQuestTracker
+    local scroll = frame(m, {}, T9)
+    local row = frame(m, { kind = "quest", id = 9002 }, scroll)
+    -- red under: a `questID` field looked for, which EllesmereUI's rows do not carry
+    assertEqual(Q(row), 9002)
+    assertEqual(Q(frame(m, { kind = "obj", head = row }, scroll)), 9002, "an objective line")
+    assertEqual(Q(frame(m, { line = row })), 9002, "the click overlay, outside the tracker")
+    assertEqual(Q(frame(m, { line = frame(m, { kind = "obj", head = row }, scroll) })), 9002, "an overlay on a line")
+    assertEqual(Q(frame(m, {}, row)), 9002, "the focus button and the arrow")
+    assertNil(Q(frame(m, { kind = "zone", id = 9002 }, scroll)), "a zone header")
+    assertNil(Q(frame(m, { kind = "recipe", id = 9002 }, scroll)))
+    local recipe = frame(m, { kind = "recipe", id = 9002 }, scroll)
+    assertNil(Q(frame(m, { kind = "obj", head = recipe }, scroll)), "a recipe's reagent line")
+    assertNil(Q(frame(m, { kind = "obj" }, scroll)), "a line with no title row")
+    assertNil(Q(frame(m, { kind = "quest", id = 9002 })), "not under the tracker")
+    assertNil(Q(frame(m, { kind = "quest", id = T.secret(9002) }, scroll)), "a secret id")
+    assertNil(Q(frame(m, { kind = T.secret("quest"), id = 9002 }, scroll)), "a secret kind")
+    row:Hide()
+    assertNil(Q(frame(m, { line = row })), "a leftover overlay")
+    row:Show()
+    T9:Hide()
+    assertNil(Q(frame(m, { line = row })), "the tracker is hidden")
+    m.EUI_CustomQuestTracker = nil
+    assertNil(Q(row), "no EllesmereUI tracker")
+end)
+
+test("wowhead: a forbidden frame ends the read at every step, and a frame that raises raises nothing", function()
+    local Q, m = trackers()
+    local function forbid(f)
+        rawset(f, "IsForbidden", function() return true end)
+        for _, k in ipairs({ "GetParent", "GetName", "GetID", "IsVisible", "IsShown" }) do
+            rawset(f, k, function() error("attempt to access forbidden object") end)
+        end
+        return f
+    end
+    local block = frame(m, { id = 9001, parentModule = m.QuestObjectiveTracker })
+    local T9 = m.EUI_CustomQuestTracker
+    local row = frame(m, { kind = "quest", id = 9002 }, T9)
+    -- red under: any field or method of a forbidden frame read
+    assertNil(Q(forbid(frame(m, { questID = 9001 }))), "the frame itself")
+    assertNil(Q(frame(m, {}, forbid(frame(m, { questID = 9001 })))), "its parent")
+    assertNil(Q(frame(m, {}, forbid(frame(m, {}, block)))), "a frame between it and the block")
+    assertNil(Q(frame(m, { parentBlock = forbid(frame(m, { id = 9001, parentModule = m.QuestObjectiveTracker })) })),
+        "the block a line names")
+    assertNil(Q(frame(m, { line = forbid(frame(m, { kind = "quest", id = 9002 }, T9)) })), "the row an overlay names")
+    assertNil(Q(frame(m, { kind = "obj", head = forbid(frame(m, { kind = "quest", id = 9002 }, T9)) }, T9)),
+        "the title row a line names")
+    assertNil(Q(frame(m, { kind = "quest", id = 9002 }, forbid(frame(m, {}, T9)))), "a frame between the row and the tracker")
+    rawset(row, "IsVisible", function() error("boom") end)
+    assertNil(Q(row), "a row whose read raises")
+end)
+
+test("wowhead key: over a tracked quest it shows that quest's address, over a zone header nothing", function()
+    local _, m, NS = trackers()
+    local focus = frame(m, { kind = "quest", id = 9002 }, m.EUI_CustomQuestTracker)
+    m.GetMouseFoci = function() return { focus } end
+    assertEqual(NS.Wowhead.Press(), "quest")
+    assertEqual(NS.Wowhead.Text(), BASE .. "quest=9002")
+    NS.Wowhead.Hide()
+    focus = frame(m, { kind = "zone", id = 9002 }, m.EUI_CustomQuestTracker)
+    assertEqual(NS.Wowhead.Press(), "none")
+    assertFalse(NS.Wowhead.IsShown())
+end)
+
+test("wowhead key: a creature tooltip left up loses to the quest under the mouse", function()
+    local NS, m, tdp = enabled()
+    local tip = tdp.tooltip("GameTooltip")
+    tip.__unitToken = "mouseover"
+    m.UnitGUID = function(unit) return unit == "mouseover" and creatureGUID(IDS.stalker) or nil end
+    tdp.showUnit(tip, creatureGUID(IDS.stalker))
+    local entry = frame(m, { questID = IDS.hunt })
+    m.GetMouseFoci = function() return { entry } end
+    -- red under: the creature read before the quest's frame
+    assertEqual(NS.Wowhead.Press(), "quest")
+    assertEqual(NS.Wowhead.Text(), BASE .. "quest=" .. IDS.hunt)
+end)
+
 test("wowhead key: over the window's rows it shows the row's item, creature or quest", function()
     local NS, m = enabled()
     local W, NP, WH = NS.ItemSearchWindow, NS.NPCSearchPane, NS.Wowhead

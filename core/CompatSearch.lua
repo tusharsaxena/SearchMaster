@@ -386,7 +386,7 @@ function Compat.QuestObjectives(questID)
     return nil, nil
 end
 
--- ── what is under the pointer (the Wowhead key, modules/Wowhead.lua) ────────────────────────
+-- ── what is under the pointer (the two keys, modules/ItemSearchKey.lua) ────────────────────────
 
 --- The frame under the mouse: GetMouseFoci's first (the topmost; both clients' API sets list it, and
 --- not the retired GetMouseFocus), or nil when it answers no plain table. The call in pcall.
@@ -448,20 +448,82 @@ local function logTitleQuest(f)
     return plainId(questID)
 end
 
---- The quest a quest-log entry under the mouse stands for (`f`, Compat.MouseFocus's): a `questID`
---- the entry or its parent carries (Retail's quest log buttons), else the 1.12-style title button's
---- quest; nil for anything else, a forbidden frame among them.
+-- `f` as a frame that may be read: a plain table that is not forbidden, or nil.
+local function readable(f)
+    f = plainTable(f)
+    return f and not Compat.IsForbiddenFrame(f) and f or nil
+end
+
+-- `f`'s parent, asked in pcall, or nil when it has none or may not be read.
+local function parentFrame(f) return readable(ask(f, "GetParent")) end
+
+local TRACKER_DEPTH = 6   -- the frames a tracker read climbs, the one under the mouse counted
+
+-- `read`'s first answer over `f` and the frames above it.
+local function climb(f, read)
+    for _ = 1, TRACKER_DEPTH do
+        if not f then return nil end
+        local found = read(f)
+        if found then return found end
+        f = parentFrame(f)
+    end
+    return nil
+end
+
+-- 1. The map's quest log: a `questID` on the entry or on its own parent (its checkbox's), no further up, so
+-- a distant container's id never counts. The trackers' POI, pop-up and quest item buttons carry one too.
+local function fieldQuest(f)
+    local id = plainId(rawget(f, "questID"))
+    if id then return id end
+    local parent = parentFrame(f)
+    return parent and plainId(rawget(parent, "questID")) or nil
+end
+
+-- 2. Blizzard's quest tracker (Blizzard_ObjectiveTracker, read in the WoW Forever 1.60.1 (71619) source): a
+-- block holds its quest in `id` and its module in `parentModule`, a line its block in `parentBlock`.
+-- Achievement and recipe blocks keep other ids in the same field, so only these modules' count.
+local QUEST_MODULES = { "QuestObjectiveTracker", "CampaignQuestObjectiveTracker", "BonusObjectiveTracker",
+    "WorldQuestObjectiveTracker" }
+
+local function isQuestModule(module)
+    if not module then return false end
+    for _, name in ipairs(QUEST_MODULES) do
+        if rawequal(_G[name], module) then return true end
+    end
+    return false
+end
+
+local function blockQuest(f)
+    local block = readable(rawget(f, "parentBlock")) or f
+    return isQuestModule(plainTable(rawget(block, "parentModule"))) and plainId(rawget(block, "id")) or nil
+end
+
+-- 3. EllesmereUI's quest tracker (read in EllesmereUI 10.2.5): a row holds its `kind` and `id`, an objective
+-- line ("obj") its title row in `head`, and the click overlay, which hangs outside the tracker, its row in
+-- `line`. Zone headers and recipes are rows too, so the kind must be "quest". These fields are private: an
+-- update that renames them ends in no quest here, never in an error.
+local function ellesmereQuest(f)
+    local tracker = readable(_G.EUI_CustomQuestTracker)
+    if not (tracker and ask(tracker, "IsShown") == true) then return nil end
+    local row = readable(rawget(f, "line")) or f
+    if plainString(rawget(row, "kind")) == "obj" then row = readable(rawget(row, "head")) end
+    if not row or plainString(rawget(row, "kind")) ~= "quest" then return nil end
+    -- a leftover overlay can outlive its row, and the names are common: the row must be on screen, in the tracker
+    if ask(row, "IsVisible") ~= true then return nil end
+    if not climb(row, function(up) return rawequal(up, tracker) end) then return nil end
+    return plainId(rawget(row, "id"))
+end
+
+--- The quest the frame under the mouse stands for (`f`, Compat.MouseFocus's), the first of four rules that
+--- answers: the map log's `questID`, Blizzard's tracker, EllesmereUI's tracker, the 1.12-style title button.
+--- Nil for anything else, a forbidden frame among them. Fields are only read, never written, and no handler
+--- of either tracker is called.
 --- @param f table|nil
 --- @return number|nil
 function Compat.QuestOfFrame(f)
-    f = plainTable(f)
-    if not f or Compat.IsForbiddenFrame(f) then return nil end
-    local id = plainId(rawget(f, "questID"))
-    if id then return id end
-    local ok, parent = false, nil
-    if type(f.GetParent) == "function" then ok, parent = pcall(f.GetParent, f) end
-    id = ok and plainTable(parent) and plainId(rawget(parent, "questID")) or nil
-    return id or logTitleQuest(f)
+    f = readable(f)
+    if not f then return nil end
+    return fieldQuest(f) or climb(f, blockQuest) or climb(f, ellesmereQuest) or logTitleQuest(f)
 end
 
 -- ── spells and professions ──────────────────────────────────────────────────────────────────

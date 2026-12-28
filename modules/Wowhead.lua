@@ -40,12 +40,10 @@ local addonName, NS = ...
 --      marked `tipRow`, which must sit inside the window): a table row's item, creature or quest
 --      (`_item`, `_npc`, `_quest`), an item overlay's item, a match row's item, a group row's creature
 --      or quest;
---   2. an item tooltip (NS.ItemSearchKey.HoveredItem: GameTooltip and its comparisons, never a pinned
---      chat link);
---   3. a creature's unit tooltip (NS.ItemSearchKey.HoveredCreature);
---   4. a quest: GameTooltip's own data when the client names it a Quest (Compat.TooltipQuestID), else
---      a quest log entry under the mouse (Compat.QuestOfFrame: a `questID` on the entry, or the
---      1.12-style QuestLogTitle button's log index).
+--   2. what both keys read (NS.ItemSearchKey.Hovered, SearchMaster#20): an item tooltip (GameTooltip and its
+--      comparisons, never a pinned chat link), else the quest of the frame under the mouse (the map's quest
+--      list, Blizzard's or EllesmereUI's tracker: Compat.QuestOfFrame), else a creature's unit tooltip, else
+--      GameTooltip's own data when the client names it a Quest (Compat.TooltipQuestID).
 -- A forbidden frame (Compat.IsForbiddenFrame) is never read: the row walk stops at one, and
 -- Compat.QuestOfFrame answers nil for one.
 --
@@ -328,12 +326,8 @@ function WH.Hovered()
     local focus = Compat.MouseFocus()
     local kind, id = WH.RowSubject(focus)
     if kind then return kind, id end
-    id = idOf(IK().HoveredItem())
-    if id then return "item", id end
-    id = idOf(IK().HoveredCreature())
-    if id then return "npc", id end
-    id = idOf(Compat.TooltipQuestID(_G.GameTooltip) or Compat.QuestOfFrame(focus))
-    if id then return "quest", id end
+    kind, id = IK().Hovered(focus)
+    if kind and idOf(id) then return kind, id end
     return nil
 end
 

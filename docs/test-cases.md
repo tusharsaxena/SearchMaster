@@ -479,10 +479,11 @@ Total.
 - badge look: a size or flags change resizes the pill and the room the tooltip keeps for it
 - badge look: a profile switch builds the badge from the new profile's look
 
-### test_item_search_key.lua (18)
+### test_item_search_key.lua (19)
 
 - item search key: the press's decision follows the owner's table
 - item search key: a pinned chat link's tooltip is not a hover; only GameTooltip and its comparisons are read
+- item search key: the pointer reads item, frame quest, creature, tooltip quest, in that order
 - item search key: with no item tooltip a press opens the window empty, and the next press closes it
 - item search key: over an item tooltip it opens that item; over another it switches, over the same one it stays
 - item search key: a comparison tooltip counts; a hidden one and a pinned chat link's do not
@@ -500,7 +501,7 @@ Total.
 - item search key: the bound key's text reads Ctrl, Alt, Shift order, and the window's footer carries no key hint (W2)
 - item search key: every key constant the addon binds is in the client's canonical modifier order
 
-### test_wowhead.lua (30)
+### test_wowhead.lua (36)
 
 - wowhead: the address for an item, a creature and a quest, on WoW Forever's Wowhead
 - wowhead: the window shows the address selected and focused, with its line and a Close button
@@ -514,6 +515,12 @@ Total.
 - wowhead key: over a quest tooltip it shows the quest's address
 - wowhead key: over a 1.12-style quest log title it shows that quest's address
 - wowhead key: over a quest log entry that carries its quest id it shows that quest's address
+- wowhead: the map log's row, its checkbox and its text answer the row's quest
+- wowhead: a tracker line's quest is read from its own frame
+- wowhead: EllesmereUI's tracker rows answer only quests
+- wowhead: a forbidden frame ends the read at every step, and a frame that raises raises nothing
+- wowhead key: over a tracked quest it shows that quest's address, over a zone header nothing
+- wowhead key: a creature tooltip left up loses to the quest under the mouse
 - wowhead key: over the window's rows it shows the row's item, creature or quest
 - wowhead key: over a forbidden frame, or one whose name or id cannot be read, it does nothing and raises nothing
 - wowhead key: over a row of an item's Quests tab it shows that quest's address, and the row stays unclickable
@@ -1276,8 +1283,8 @@ Total.
 | test_npc_search_tip.lua | 55 |
 | test_item_search_verdict.lua | 38 |
 | test_item_search_badge.lua | 5 |
-| test_item_search_key.lua | 18 |
-| test_wowhead.lua | 30 |
+| test_item_search_key.lua | 19 |
+| test_wowhead.lua | 36 |
 | test_tip_marks.lua | 3 |
 | test_row_tooltip.lua | 18 |
 | test_tooltip_placement.lua | 4 |
@@ -1328,4 +1335,4 @@ Total.
 | test_toc_paths.lua | 2 |
 | test_foreverdb_loads.lua | 3 |
 | Skipped | 1 |
-| **Total** | **1018** |
+| **Total** | **1025** |

@@ -22,7 +22,7 @@ free number in its theme, and a retired number is never reused.
 | NS-PERF-1..22 | NPC Search hitches | The stepped creature index build (NS-FIX-3): the Search Master key over a creature right after `/reload`, the first creature hover after `/reload`, the Drops tab gaining ForeverDB_Full's rows; the window's creature badges (NS-FIX-8): no freeze over a creature with hundreds of drops, an instant reopen, no hitches once a second after, a light creature hover; the virtual rows and the badges in view (NS-FIX-9): no frame-rate drop after the open, a fast scroll, the Badge sort's fill, every tab's rows, no stray index step and the long frame's heap figure; the uncached badges (NS-FIX-10): no Hold the tooltip contradicts over 7431 and 7444 without a hover, nothing asked once the window is closed; no item load per drop on a first creature hover (FU-IS-FLOOD) |
 | NS-SN-1..9 | NPC Search Still need | Still need on the creature tooltip (ItemSearch#16): world-drop recipes left out by default and back with Include world-drop recipes in Still need, recipes, pets and mounts only, an uncached recipe filled in without a second hover, no item flood, combat and no loop; toys (IS-TOY-2): a toy you lack listed, one you have not, and whether the verdict engine recognizes a toy on WoW Forever |
 | NS-CT-1..8 | NPC Search common turn-ins | The common turn-in quests left out of the creature tooltip's Quests (ItemSearch#15): the rule over a cloth dropper, its switch, a quest in your log, the Always hide and Never hide lists and their precedence, the window's Common turn-ins filter, a creature's own turn-ins kept, Top drops and Worth per kill unchanged, ForeverDB_Full coming in |
-| WH-1..10 | Wowhead link | The Wowhead key (Ctrl-Alt-W) over a bag item, a creature and a quest, the window's Wowhead button, `/sm wowhead`, Ctrl+C and a paste into a browser, Escape and Close, a rebind, the window's look, no link for test mode's canned creatures and quests |
+| WH-1..11 | Wowhead link | The Wowhead key (Ctrl-Alt-W) over a bag item, a creature and a quest, the window's Wowhead button, `/sm wowhead`, Ctrl+C and a paste into a browser, Escape and Close, a rebind, the window's look, no link for test mode's canned creatures and quests, a tracked quest and the map's quest list |
 | PANEL-1..6 | Panel | The landing page, General's tabs, the Minimap button row, Reset all settings ending test mode, General's Window tab; Tool window scale (PANEL-5); a composed row's tooltip says its default (PANEL-6) |
 | PROFILE-1 | Profile | A profile switch re-applies the window |
 | STATE-1 | State | Disable and enable |
@@ -1765,6 +1765,12 @@ window titled "Wowhead Link" (a line, a one-line box holding the address, a Clos
   line; click Gnoll Scouting Report → no button either. Click Linen Cloth → its Wowhead button shows and
   opens `.../forever/item=2589`. `/sm test` again (test mode off). Failure: a button or a window on a
   canned creature or quest, no line, a canned item with no button, or a Lua error. Result: ruled passed (owner, 2026-12-26)
+- **WH-11. A tracked quest and the map's quest list (SearchMaster#20).** Track two quests. Press Ctrl-Alt-W
+  over a quest's title and over one of its objective lines, in EllesmereUI's tracker, then in Blizzard's (turn
+  EllesmereUI's off and `/reload`). Open the map and press it over a quest's title, its objective text and its
+  checkbox → each shows that quest's Wowhead link. Move quickly from a creature onto a tracked quest and
+  press → the quest, not the creature. Over a zone header, a tracked recipe and an empty part of the tracker
+  nothing happens. Failure: another quest's link, a creature's link, or a Lua error. Result:
 
 ## Panel
 
@@ -1909,6 +1915,7 @@ window titled "Wowhead Link" (a line, a one-line box holding the address, a Clos
 
 | ID | Origin | Why it is owed |
 |---|---|---|
+| WH-11 | SM-20A (SearchMaster#20, 2026-12-28; Ka0sAddonsCommonTasks `docs/2026-12-28-ISSUE_BATCH/`): one quest read for both keys, over the map's quest list and both trackers | new and not yet run in the client |
 | PANEL-5, PANEL-6 | RV-SM (2026-12-28, LibKa0s v1.148.0; `docs/revendor/2026-12-28-v1.148.0/`, Ka0sAddonsCommonTasks `docs/2026-12-28-ISSUE_BATCH/`): Tool window scale and the default a composed row's tooltip says | new and not yet run in the client |
 | DIAG-12, DIAG-13 | DC-6, DC-9, DC-11, DC-12 and DC-13, the debug coverage check of 2026-12-28 (docs/debug-coverage/2026-12-28): clicks, settings and the report | new and not yet run in the client |
 | DIAG-11 | DC-7 and DC-8, the debug coverage check of 2026-12-28 (docs/debug-coverage/2026-12-28): work held for combat | new and not yet run in the client |

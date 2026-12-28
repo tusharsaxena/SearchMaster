@@ -20,10 +20,12 @@ What Search Master does not do, or does only in part. Moved out of ARCHITECTURE.
   library's sync fallback), and so does any other first lookup (`/sm diagnostics`' recipe count).
 - The gathering nodes' skills are typed in from the classic values and keyed by the English node
   names: a localized client reads "?" for a node's skill (smoke IS-16, LOC-1; probe P-LOC1).
-- The Wowhead key reads a quest from GameTooltip's own data (`Enum.TooltipDataType.Quest`) or from a
-  quest log entry under the mouse (a `questID` on the entry, or the 1.12-style `QuestLogTitle<n>`
-  button). Which of these WoW Forever's quest log and quest tooltips give is not measured (smoke
-  WH-3); the window's own quest rows always count. A chat link's pinned tooltip is never a hover.
+- Both keys read a quest from the frame under the mouse (the map's quest list, Blizzard's quest tracker,
+  EllesmereUI's quest tracker), else from GameTooltip's own data (`Enum.TooltipDataType.Quest`). A tracker's
+  zone header, recipe or achievement line answers nothing. EllesmereUI's row fields are private (read in
+  10.2.5): an update that renames them leaves its rows with no quest until Search Master follows. Whether
+  the objective lines of Blizzard's tracker take the mouse on WoW Forever is not measured (smoke WH-11). A
+  chat link's pinned tooltip is never a hover.
 - WoW Forever's auction deposits (5%, 20%, 60% by length) are assumed from the Classic house's rule,
   never measured: the client's GetAuctionDeposit needs an item in the sell slot (probe P-AH1,
   `docs/forever-probes.md`).
