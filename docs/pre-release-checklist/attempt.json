@@ -669,8 +669,8 @@
       "recommendation": "Yes: a small change with one test, debug output only. It does not block, so it can also wait.",
       "changes_files": true,
       "blocks_release": false,
-      "answer": null,
-      "date": null,
+      "answer": "leave",
+      "date": "2026-12-28",
       "applied": false
     },
     {
@@ -685,8 +685,8 @@
       "recommendation": "Yes. No player sees a change. It is harmless, so leaving it for a later release is fine too.",
       "changes_files": true,
       "blocks_release": false,
-      "answer": null,
-      "date": null,
+      "answer": "leave",
+      "date": "2026-12-28",
       "applied": false
     },
     {
@@ -701,8 +701,8 @@
       "recommendation": "Yes. A small removal, no player sees a change. It is harmless, so leaving it for a later release is fine too.",
       "changes_files": true,
       "blocks_release": false,
-      "answer": null,
-      "date": null,
+      "answer": "leave",
+      "date": "2026-12-28",
       "applied": false
     }
   ],
