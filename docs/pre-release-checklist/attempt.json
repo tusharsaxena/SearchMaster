@@ -605,8 +605,8 @@
       "recommendation": "Yes. Comments only, and they would then agree with the ones just corrected.",
       "changes_files": true,
       "blocks_release": false,
-      "answer": null,
-      "date": null,
+      "answer": "yes",
+      "date": "2026-12-28",
       "applied": false
     },
     {
@@ -621,8 +621,8 @@
       "recommendation": "Yes. One line, no player sees a change.",
       "changes_files": true,
       "blocks_release": false,
-      "answer": null,
-      "date": null,
+      "answer": "yes",
+      "date": "2026-12-28",
       "applied": false
     },
     {
@@ -637,8 +637,8 @@
       "recommendation": "Yes. One line, no player sees a change.",
       "changes_files": true,
       "blocks_release": false,
-      "answer": null,
-      "date": null,
+      "answer": "yes",
+      "date": "2026-12-28",
       "applied": false
     },
     {
@@ -653,12 +653,19 @@
       "recommendation": "Yes. One line, no player sees a change.",
       "changes_files": true,
       "blocks_release": false,
-      "answer": null,
-      "date": null,
+      "answer": "yes",
+      "date": "2026-12-28",
       "applied": false
     }
   ],
   "version": null,
-  "waivers": [],
+  "waivers": [
+    {
+      "id": "B11",
+      "by": "owner",
+      "date": "2026-12-28",
+      "reason": "Owner, 2026-12-28: \"skip perf capture for now\". No further reason given; the capture is still to be taken."
+    }
+  ],
   "interface": null
 }
