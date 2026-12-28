@@ -14,10 +14,10 @@ free number in its theme, and a retired number is never reused.
 | SLASH-1..2 | Slash | `/sm` and `/searchmaster`, help, the bare command |
 | WINDOW-1..26 | Window | Toggle, drag and lock, test mode, the key binding, the title-bar marks' tooltips, the lock mark's face, test mode's badge words, test mode's tabs and kinds, test mode never naming the player, the fold to the title bar, the folded window's test-mode word, test mode's unknown-quest item, completed quest and six-section item, the window's fade in and out, its reversal, 0 s and the fade off, the folded marker on the library fold, the locked window's hidden grip, test mode through the fade, test mode expanding a folded locked window |
 | IS-1..76 | Item Search | The tooltip block and badge, the Search Master key, the window's search, tabs, pins, bars and verdict panel, ForeverDB and ForeverDB_Full, recorded prices, Auctionator, the profession window, the gathering nodes, the Keep or Sell page; the shared waypoint list and Chat only, the withdrawn load and a failed Full, the pooled section order list, kept settings bodies, the 0.08 icon crop; a Skyborne character's race-limited quests (FU-IS-RACEBIT); the Search Master key on a quest (IS-76) |
-| NS-TIP-1..37 | NPC Search tooltip | The creature block on unit tooltips (ItemSearch#10): its label facts and sections, the in-log quests and drops, the badge glyphs, the first-hover load and index build, the gates and modifier, never on players or pets, the refill, combat and the stand-down; the game's quest marks (R1): ready to turn in, too low, completed; the verbs and progress (R2, R3); item icons (R4), their edge neutral and the name in its quality color (FU-IS-EDGE); worth per kill at the vendor price or the auction net the verdict picks (R5, C4); a gap after each item icon (F1), measured (FU-IS-GAP2); no dot before Quests or Worth per kill rows (FU-IS-NODOT) nor any "and N more" (FU-IS-MOREBULLET); the same small gap above and below every section heading (FU-IS-HEADGAP, FU-IS-HEADGAP2); the creature block spaced like the item block, no line between its sections (FU-IS-HEADGAP3); no stutter on the first tooltips (FU-IS-STUT1); a Skyborne character's race-limited quests (FU-IS-RACEBIT); the shared Ka0s header on both blocks (LibKa0s v1.146.0) |
-| NS-WIN-1..28 | NPC Search window | The window as one browser (ItemSearch#10): the grouped search (Items, Creatures, Quests), the group folds and sorts, the creature and quest panes, back and forward, the cross-links from an item's creature sources, the Search Master key over a creature; the creature's header (con color, worth, Nearest spawn) and its tabs, their sorts and filters, the Drops tab's columns and its Value hover (R8), the one column grammar of every creature and quest tab (R9), the quest view, row clicks through the history; the worth and per kill at the vendor price or the auction net the verdict picks (R5, C4); the worth kept in view at the 900 px minimum, the Drops Item header's words, a search the index finished while the window was closed (IR-IS-REV); one spawn's word on the facts line (TS-6) |
+| NS-TIP-1..38 | NPC Search tooltip | The creature block on unit tooltips (ItemSearch#10): its label facts and sections, the in-log quests and drops, the badge glyphs, the first-hover load and index build, the gates and modifier, never on players or pets, the refill, combat and the stand-down; the game's quest marks (R1): ready to turn in, too low, completed; the verbs and progress (R2, R3); item icons (R4), their edge neutral and the name in its quality color (FU-IS-EDGE); worth per kill at the vendor price or the auction net the verdict picks (R5, C4); a gap after each item icon (F1), measured (FU-IS-GAP2); no dot before Quests or Worth per kill rows (FU-IS-NODOT) nor any "and N more" (FU-IS-MOREBULLET); the same small gap above and below every section heading (FU-IS-HEADGAP, FU-IS-HEADGAP2); the creature block spaced like the item block, no line between its sections (FU-IS-HEADGAP3); no stutter on the first tooltips (FU-IS-STUT1); a Skyborne character's race-limited quests (FU-IS-RACEBIT); the shared Ka0s header on both blocks (LibKa0s v1.146.0) |
+| NS-WIN-1..29 | NPC Search window | The window as one browser (ItemSearch#10): the grouped search (Items, Creatures, Quests), the group folds and sorts, the creature and quest panes, back and forward, the cross-links from an item's creature sources, the Search Master key over a creature; the creature's header (con color, worth, Nearest spawn) and its tabs, their sorts and filters, the Drops tab's columns and its Value hover (R8), the one column grammar of every creature and quest tab (R9), the quest view, row clicks through the history; the worth and per kill at the vendor price or the auction net the verdict picks (R5, C4); the worth kept in view at the 900 px minimum, the Drops Item header's words, a search the index finished while the window was closed (IR-IS-REV); one spawn's word on the facts line (TS-6); a rough worth and a thin drop's cell (SearchMaster#21) |
 | NS-SET-1..10 | NPC Search settings and slash | The Creatures page (ItemSearch#10): its tabs and rows, the switches, Show it and dimming, the top drops order and the sections, the quest switches, what the search finds, the Drops table's start order, `/sm npc`; the Sections drag list with a checkbox a row and its order (FU-IS-SECTLIST); Keep the search indexes (NS-SET-10) |
-| NS-TM-1..8 | NPC Search test mode | Test mode's canned creatures and quests (ItemSearch#10): the canned groups, the creature sample tooltip, every state, the quest view, the sample's end, the common turn-ins, Still need, Worth per kill's three states |
+| NS-TM-1..9 | NPC Search test mode | Test mode's canned creatures and quests (ItemSearch#10): the canned groups, the creature sample tooltip, every state, the quest view, the sample's end, the common turn-ins, Still need, Worth per kill's three states, a thin drop |
 | NS-DIAG-1..2 | NPC Search diagnostics and perf | The report's creatures section and the creature index builds' cost (ItemSearch#10); a creature hover's cost in a perf capture |
 | NS-PERF-1..23 | NPC Search hitches | The stepped creature index build (NS-FIX-3): the Search Master key over a creature right after `/reload`, the first creature hover after `/reload`, the Drops tab gaining ForeverDB_Full's rows; the window's creature badges (NS-FIX-8): no freeze over a creature with hundreds of drops, an instant reopen, no hitches once a second after, a light creature hover; the virtual rows and the badges in view (NS-FIX-9): no frame-rate drop after the open, a fast scroll, the Badge sort's fill, every tab's rows, no stray index step and the long frame's heap figure; the uncached badges (NS-FIX-10): no Hold the tooltip contradicts over 7431 and 7444 without a hover, nothing asked once the window is closed; no item load per drop on a first creature hover (FU-IS-FLOOD); what the saved indexes cost and save (NS-PERF-23) |
 | NS-SN-1..9 | NPC Search Still need | Still need on the creature tooltip (ItemSearch#16): world-drop recipes left out by default and back with Include world-drop recipes in Still need, recipes, pets and mounts only, an uncached recipe filled in without a second hover, no item flood, combat and no loop; toys (IS-TOY-2): a toy you lack listed, one you have not, and whether the verdict engine recognizes a toy on WoW Forever |
@@ -102,6 +102,8 @@ free number in its theme, and a retired number is never reused.
   Shard (at `<0.1%`) and Greater Shadow Protection Potion (no chance), its two world drops, so the shard's
   Drops from tab now lists Sample Gnoll Scout too, beside the lockbox and the crate, and the potion's
   lists it with a `?` chance. The result above was recorded before that change.
+  *Note 2026-12-28 (SearchMaster#21):* the shard's Drops from tab now lists Sample Quarry Overseer too, as
+  "1 of 1" (NS-TM-9).
   *Note 2026-12-22 (IR-IS-W5, R9):* Light Leather's Quests tab now reads Quest (its mark before the
   title), Role, Level, Giver, For you and the pin; under level 60 its For you cell says *from level 60*
   where it said *Requires level 60*, and the Min column is gone. The result above was recorded before
@@ -941,6 +943,14 @@ creature a quest in your log names.
   Gnoll Scout → its tooltip's label line ends "1 spawn"; Sample Ridge Prowler → "3 spawns". `/sm test`
   again (test mode off). Failure: "1 spawns", a missing count, or a Lua error.
   Result: owner reported pass (2026-12-28)
+- **NS-TIP-38. A thin drop and a rough worth (SearchMaster#21).** With ForeverDB_Full installed, open the
+  window once and wait for it to load (it knows the vendor prices the base lacks). Hover a Cobalt Mageweaver
+  → a drop recorded on a few corpses reads "1 of 1" in gray, below the drops with a percent; Vendor worth
+  says "about", near 37s 66c instead of about 5g; a gray line under the two worth rows says why. Ravasaur
+  Matriarch → "about", near 51s 42c. Ashen Acolyte (its drops were seen over 36 corpses) → near 10s 19c with
+  no "about". Skeletal Warrior → near 1s 22c, 29c of it coins, with no "about". Hover the 1-of-1 item itself
+  → Drops from says "1 of 1" too. Failure: 100% on such a drop, "about" on a well-recorded creature, or a Lua
+  error. Result:
 
 ## NPC Search window
 
@@ -1058,6 +1068,12 @@ one-line summaries.
   Sample Ridge Prowler → "3 spawns". `/sm test` again (test mode off). Failure: "1 spawns", a missing
   count, or a Lua error.
   Result: owner reported pass (2026-12-28)
+- **NS-WIN-29. The rough worth in the window (SearchMaster#21).** Open a Cobalt Mageweaver → the header
+  says "Worth per kill: about …"; hover it → "rough" at the title's right, the drop it mostly comes from,
+  "Seen: 1 of 1 corpse" and "Counted as: 6.7%, not 100%". In the Drops tab the thin row says "1 of 1" with
+  no bar, the text fits its column (try a "12 of 19" row too), and the other rows' bars fill as before; its
+  Value hover has "Counted as" too. Sort by chance both ways. Failure: a cut-off text, a bar on the thin
+  row, or a Lua error. Result:
 - **NS-WIN-3. The creature pane.** Click a creature row → the right pane shows a paw icon, the
   creature's name, "Level a-b · <rank> · Hostile|Friendly · <zone> · N spawns · id N" and the
   creature's tabs (NS-WIN-9); the item header and its tabs are gone, no verdict panel shows
@@ -1140,6 +1156,8 @@ one-line summaries.
   tooltip names the same rule. Without Auctionator, or with the comparison off, the hover shows "Drops
   (vendor)" and Money only. Failure: Value at the vendor's price for an Auction drop, Value at the
   auction figure for a Vendor drop, or "Drops (with auction)" with no auction net counted. Result: owner reported pass (2026-12-25)
+  *Note 2026-12-28 (SearchMaster#21):* a drop whose chance reads "1 of 1" counts at a lower rate than its
+  chance, which its Value hover names; NS-WIN-29 checks that one.
 
 ## NPC Search settings and slash
 
@@ -1252,6 +1270,9 @@ its own invented creatures and quests, every one named "Sample ...".
   spawns and its Where tab counts 3; Sample Quarry Overseer → 2 and 2. Failure: a missing row, a dash as Sample
   Gnoll Scout's or Sample Den Mother's Auction worth, a count of 1 on either rare, or a Lua error.
   Result: owner reported pass (2026-12-28)
+- **NS-TM-9. Test mode's thin drop (SearchMaster#21).** `/sm test`, click Sample Quarry Overseer → its
+  tooltip shows Small Glimmering Shard as "1 of 1" and a worth with "about", 27 copper, and "Rough: 70% is
+  one drop seen on 1 corpse". Failure: a plain percent, no rough line, or a Lua error. Result:
 
 ## NPC Search diagnostics and perf
 
@@ -1938,6 +1959,7 @@ window titled "Wowhead Link" (a line, a one-line box holding the address, a Clos
 
 | ID | Origin | Why it is owed |
 |---|---|---|
+| NS-TIP-38, NS-WIN-29, NS-TM-9 | SM-21B (SearchMaster#21, 2026-12-28; Ka0sAddonsCommonTasks `docs/2026-12-28-ISSUE_BATCH/`): a thinly recorded drop as "1 of 1", and a worth that rests on one marked rough | new and not yet run in the client |
 | NS-PERF-23, NS-SET-10 | SM-19B (SearchMaster#19, 2026-12-28; Ka0sAddonsCommonTasks `docs/2026-12-28-ISSUE_BATCH/`): the ForeverDB indexes saved between sessions, and the setting that keeps or empties them | new and not yet run in the client; the client's cost is not yet measured |
 | IS-52, IS-59, DIAG-14 | SM-19A (SearchMaster#19, 2026-12-28; Ka0sAddonsCommonTasks `docs/2026-12-28-ISSUE_BATCH/`): the item names are built by the steps alone, and the report says how each index was made | IS-52 and IS-59 are reworded, so their Results are cleared; DIAG-14 is new; not yet run in the client |
 | IS-76 | SM-20B (SearchMaster#20, 2026-12-28; Ka0sAddonsCommonTasks `docs/2026-12-28-ISSUE_BATCH/`): the Search Master key opens the quest under the pointer | new and not yet run in the client |

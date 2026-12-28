@@ -336,6 +336,21 @@ test("item search sources: an unknown rate's Chance cell is a muted ?, its hover
     assertEqual(drops[1].cells.chance.pct, "50%", "a known rate as before")
 end)
 
+test("item search sources: a thin drop in the Drops tab says \"1 of 1\" with no bar, below a known chance in its tier (SearchMaster#21)", function()
+    local C = T.newAddon().ItemSearchCells
+    local rows = C.Drops({ drops = { { kind = "npc", id = 1, name = "Invented Bat", chance = 1, seen = 1, looted = 1 },
+        { kind = "npc", id = 2, name = "Invented Wolf", chance = 0.1 }, { kind = "npc", id = 3, name = "Invented Hawk" } } }, {}, {})
+    -- red under: the thin 100% first, its bar full and the wolf's a tenth
+    assertEqual(rows[1].id, 2); assertEqual(rows[2].id, 1); assertEqual(rows[3].id, 3)
+    assertEqual(rows[1].cells.chance.fraction, 1)
+    assertEqual(rows[2].cells.chance.pct, "1 of 1"); assertEqual(rows[2].cells.chance.fraction, 0)
+    assertFalse(rows[2].cells.chance.known, "muted, no bar")
+    assertTrue(rows[1].sort.chance > rows[2].sort.chance, "the Chance sort too")
+    local said
+    for _, r in ipairs(rows[2].tip.rows) do if r[1] == "Chance" then said = r[2] end end
+    assertEqual(said, "1 of 1", "the row's hover")
+end)
+
 -- ── the profession colors (round 4, R4-DW-04) ───────────────────────────────────────────────
 
 -- How far apart two { r, g, b } colors are (RGB distance, 0..sqrt(3)).

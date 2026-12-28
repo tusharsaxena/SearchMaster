@@ -29,6 +29,7 @@ local _, NS = ...
 -- world-drop recipes, TS-4).
 -- docs/test-sim/2026-12-28: Worth per kill's three states (TS-1): Sample Murk Elder has no auction price (a dash),
 -- Sample Gnoll Scout one the vendor beats (two equal figures) and Sample Den Mother one that wins, over her coins.
+-- SearchMaster#21: Sample Quarry Overseer's worth is rough, since most of it is a drop seen on 1 corpse of 1.
 --
 -- THE SAMPLE TOOLTIP. Test mode's sample tooltip is an item's (modules/TestMode.lua). A canned creature
 -- has no unit to hover, so while test mode is on, the window showing a canned creature (a click on a
@@ -140,7 +141,8 @@ local function readBack(it)
     local src = R.ItemSources(it.id) or {}
     for _, c in ipairs(src.creatures or {}) do
         DROPS[c.id] = DROPS[c.id] or {}
-        table.insert(DROPS[c.id], { id = it.id, chance = c.chance, name = it.name, quality = it.quality })
+        table.insert(DROPS[c.id], { id = it.id, chance = c.chance, name = it.name, quality = it.quality,
+            seen = c.seen, looted = c.looted })
     end
     for _, v in ipairs(src.vendors or {}) do
         STOCK[v] = STOCK[v] or {}

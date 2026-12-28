@@ -363,6 +363,19 @@ test("npc test mode: Worth per kill draws its three states: no auction price, on
     assertEqual(auction, "2919c", "Sample Den Mother: the potion counts at its auction net")
 end)
 
+test("npc test mode: Sample Quarry Overseer's worth is rough: a shard seen on 1 corpse of 1 (SearchMaster#21)", function()
+    local NS, m, tdp = testMode()
+    local w = NS.NPCSearch.Static(990005).worth
+    -- 200c at 2/21 and Tigerseye's 100c at 8%; the shard at 100% would read 208
+    assertEqual(w.total, 27); assertEqual(math.floor(w.rough * 100 + 0.5), 70); assertEqual(w.thinTop.id, 10978)
+    NS.ItemSearchWindow.ShowCreature(990005)
+    local tip = m.GameTooltip
+    local shard = keptLine(NS, tip, "Small Glimmering Shard")
+    assertEqual(plain(shard.right), "1 of 1"); assertEqual(shard.rightTone, "muted")
+    assertEqual(plain(keptLine(NS, tip, "Vendor worth").right), "about 27c")
+    assertTrue(has(texts(tdp, tip), "Rough: 70% is one drop seen on 1 corpse"), texts(tdp, tip))
+end)
+
 test("npc test mode: the canned rares stand at as many spots as their rare row says, on the label line and the Where tab (2026-12-28 TS-3)", function()
     local NS, m, tdp = testMode()
     local R = NS.TestMode.Reader

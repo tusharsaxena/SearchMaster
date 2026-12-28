@@ -5,7 +5,7 @@
 <br>
 [![License](https://img.shields.io/badge/License-MIT-orange)](LICENSE)
 [![Standard](https://img.shields.io/badge/Ka0s-WoW_Addon_Standard-yellow)](https://github.com/tusharsaxena/WowAddonStandards)
-[![Tests](https://img.shields.io/badge/Tests-1038%2F1038_passing-green)](docs/automated-tests/RESULTS.md)
+[![Tests](https://img.shields.io/badge/Tests-1055%2F1055_passing-green)](docs/automated-tests/RESULTS.md)
 
 ![Search Master: Every item and creature, where it comes from and what it's worth](https://media.forgecdn.net/attachments/2505/16/searchmaster-showcase-webp.webp)
 
@@ -118,7 +118,9 @@ Creatures get the same treatment. Hover one and its tooltip gains a **Search Mas
 level, rank and spawn count, the quests in your log first (each with your progress on what this
 creature gives, such as "3/10 Okra (48%)" with its drop chance), its other quests, its top drops with
 their badges (a drop one of your quests needs comes first), the recipes, pets, mounts and toys you
-still lack from it, what a kill is worth on average at the vendor and at auction, and what it sells, trains or skins into. Press
+still lack from it, what a kill is worth on average at the vendor and at auction, and what it sells, trains or skins into.
+A drop seen on only a few corpses shows its count, such as 1 of 1, and counts for less until more kills
+are recorded. Press
 the Search Master key over a creature, or type `/sm npc` and a name or id, and the window opens on it
 with Drops, Quests, Where, Related, Sells, Trains and Skinned into tabs and a Nearest spawn button
 that sets a waypoint. Settings → Creatures turns the block or any of its sections off, or shows it

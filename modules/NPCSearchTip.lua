@@ -329,9 +329,10 @@ end
 
 -- An item row (Top drops, Still need): the item's icon first (IR-IS-T3, R4), hung by IST.Paint with no
 -- border (NS.ItemSearchTipIcons, FU-IS-NOEDGE), then the name; the chance on the right. `tone` nil: the
--- row role's colors (IR-IS-T5); an unknown chance dim.
+-- row role's colors (IR-IS-T5); an unknown chance dim, and a thin one's "1 of 1" (SearchMaster#21).
 local function itemRow(out, d, name, tone)
-    add(out, name, tone, IS.Percent(d.chance) or P.unknownRate, not d.chance and "muted" or tone)
+    local chance, chanceTone = IS.ChanceWord(d, P.unknownRate)
+    add(out, name, tone, chance, chanceTone == "muted" and "muted" or tone)
     out[#out].icon = NS.ItemSearchTipIcons.Icon(d.id)
 end
 
@@ -373,15 +374,23 @@ local function stillNeedLines(f, o, _, out)
     P.more(out, rest)   -- no dot, as Quests' (FU-IS-MOREBULLET)
 end
 
+-- A worth figure, with a muted "about" before it when over half of it rests on thin drops (SearchMaster#21).
+local function worthRight(copper, rough)
+    local text = Compat.CoinText(copper)
+    return rough and P.colored(L["about"], "muted") .. " " .. text or text
+end
+
 local function worthLines(f, o, _, out)
     local w = f.worth
     if type(w) ~= "table" or (w.total or 0) <= 0 then return end
     heading(out, L["Worth per kill"], "worth", o)
     -- the counted drops at the vendor's price alone (`vendor` only when an auction net was counted)
     local vendor = (w.vendor or w.drops or 0) + (w.money or 0)
-    add(out, P.indent .. L["Vendor worth"], nil, Compat.CoinText(vendor))
-    add(out, P.indent .. L["Auction worth"], nil, w.priced and Compat.CoinText(w.total) or DASH,
+    add(out, P.indent .. L["Vendor worth"], nil, worthRight(vendor, w.roughVendor))
+    add(out, P.indent .. L["Auction worth"], nil, w.priced and worthRight(w.total, w.rough) or DASH,
         not w.priced and "muted" or nil)
+    local why = NS.NPCSearchCells.RoughText(w)   -- read at call time: it loads after this file
+    if why then add(out, P.indent .. why, "muted") end
 end
 
 local function vendorRight(v)

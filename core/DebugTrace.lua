@@ -102,14 +102,18 @@ local function verdictText(itemID, v)
     return ("verdict=%s (%s)"):format(WORDS[look] or look, why)
 end
 
--- "worth=192c per kill, 40 priced drops".
+-- "worth=192c per kill, 40 priced drops", and ", rough: 89% on thin drops" when over half of it (or of the
+-- vendor's figure alone) rests on them (SearchMaster#21).
 local function worthText(static)
     if static.partial then return "worth not known yet (the creature indexes are building)" end
     local w, priced = static.worth or {}, 0
     for _, d in ipairs(static.drops or {}) do
         if d.perKill then priced = priced + 1 end
     end
-    return ("worth=%dc per kill, %d priced drops"):format(w.total or 0, priced)
+    local text = ("worth=%dc per kill, %d priced drops"):format(w.total or 0, priced)
+    local share = w.rough or w.roughVendor
+    if not share then return text end
+    return ("%s, %s: %d%% on thin drops"):format(text, w.rough and "rough" or "vendor worth rough", math.floor(share * 100 + 0.5))
 end
 
 local function yes(b) return b and "yes" or "no" end

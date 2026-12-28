@@ -682,7 +682,7 @@ local function dropsLines(f, r, o, out)
     for i = 1, shown do
         local s = r.drops[i]
         add(out, bullet() .. s.name .. levelRange(s), s.named and "plain" or "muted",
-            IS.Percent(s.chance) or UNKNOWN_RATE, s.chance and "plain" or "muted")
+            IS.ChanceWord(s, UNKNOWN_RATE))   -- a thin one as "1 of 1" (SearchMaster#21)
     end
     if f.worldMinLevel then
         add(out, bullet() .. L["World drop"], "plain", L["level %d+"]:format(f.worldMinLevel), "muted")

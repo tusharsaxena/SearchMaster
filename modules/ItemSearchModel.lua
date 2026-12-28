@@ -234,6 +234,18 @@ function IS.ChanceKey(row)
     return IS.IsThin(row) and chance - 1 or chance
 end
 
+--- A drop's chance as its row says it, and the row's tone: "1 of 1" in muted for a thin one (how often it
+--- dropped, of how many corpses or opens), the percent in plain for a known one, else `unknown` in muted.
+--- @param row table `{ chance, seen, looted }`
+--- @param unknown string
+--- @return string text, string tone a C.TONE key
+function IS.ChanceWord(row, unknown)
+    if IS.IsThin(row) then return L["%d of %d"]:format(row.seen, row.looted), "muted" end
+    local percent = IS.Percent(row.chance)
+    if percent then return percent, "plain" end
+    return unknown, "muted"
+end
+
 local function before(a, b)
     if a.chance ~= b.chance then
         if a.chance == nil then return false end

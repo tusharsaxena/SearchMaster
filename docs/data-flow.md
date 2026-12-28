@@ -241,7 +241,9 @@ chance and before an unknown one (`IS.ChanceKey`), in the creature's drops and i
 drop for a quest in your log still leads. `NPC.StaticFacts` keeps `seen`, `looted` and `rate` on thin rows
 alone. `NPC.Worth` answers `rough` (the total) and `roughVendor` (the vendor figure), the share of each
 that rests on thin drops, coins counted in, once it is over half, and `thinTop`, the thin drop that adds
-most.
+most. On screen a thin chance reads "1 of 1", muted (`IS.ChanceWord`), with no bar (`ISC.DropChance`), in
+both tooltip blocks and both Drops tabs; a rough figure takes "about" before it, and `NC.RoughText` says why
+in the creature block, `NC.WorthRows` in the window's hover on the figure.
 
 **The window's creature badges (NS-FIX-8, NS-FIX-9).** The owner's `[TIMING]` log of 2026-12-19
 measured Ctrl-Alt-S over a creature with 540 drops at 11.7 s in one frame, 11.2 s of it the verdict

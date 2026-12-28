@@ -89,6 +89,12 @@ What Search Master does not do, or does only in part. Moved out of ARCHITECTURE.
   Auctionator has no database-update callback), so a scan's new prices reach it then, and at once when
   a Prices tab setting changes (`IAU.Restamp`). It is an average over the recorded kills, not a forecast; the window's hover
   on the figure shows the smallest-to-largest range and the kill count.
+- A thinly recorded drop is an estimate (SearchMaster#21). When fewer than 20 corpses gave its chance, it
+  reads "1 of 1" in place of a percent and counts toward Worth per kill pulled toward a typical rate, 2%
+  for weapons and armor and 5% for anything else: `(seen + 20 x rate) / (corpses + 20)`. The worth says
+  "about", with why, while more than half of it rests on such drops. A sample can come from an older game
+  version, and a drop whose chance came from another source than the sample keeps its percent. In your log,
+  Skinned into, Gathered from, Related and a quest's Objectives keep the percent for every drop.
 - The Related tab's "Same family" is a heuristic: creatures that share the first word of the name and
   a spawn zone. It can pair unrelated creatures that share a first word.
 - A creature hover before the idle load (above) shows nothing for about half a second: ForeverDB loads

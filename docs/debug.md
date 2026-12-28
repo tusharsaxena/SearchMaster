@@ -68,7 +68,9 @@ and nothing at all while it is off:
   the tooltip had never carried an item or creature block, so the client made its first lines' fonts.
 - **The answer on the hover lines (DC-10):** the item line ends with the badge's verdict and why,
   `verdict=Auction (1200c after cut, vendor 300c)`, `verdict=Keep (<its reasons>)` or `verdict=none (the
-  badge is off)`; the creature line carries `worth=192c per kill, 40 priced drops` after its drops.
+  badge is off)`; the creature line carries `worth=192c per kill, 40 priced drops` after its drops,
+  then `, rough: 89% on thin drops` when over half of it rests on drops seen on few corpses (`vendor worth
+  rough` when that is the vendor's figure alone).
 - **A held hover writes one line (DC-14):** the client refills a tooltip many times a second, so after a
   subject's first line on a tooltip a refill writes only when it took 16 ms or more, or when its answer
   (the lines written, the verdict, the drops, the worth) changed. Clearing the console lets the next
