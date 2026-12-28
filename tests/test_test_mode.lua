@@ -638,3 +638,24 @@ test("test mode: Tough Jerky drops for and is the reward of one quest: one line,
     assertEqual(rows[1]._row.role, "drop")
     NS.ToggleTestMode()
 end)
+
+-- docs/test-sim/2026-12-28 TS-2: an auction price that loses to the vendor's. Ruined Pelt keeps its Vendor word
+-- and reads both prices, and the money line says by how much the auction falls short.
+test("test mode: Ruined Pelt has an auction price the vendor beats: both price lines, and the word stays Vendor", function()
+    local NS = enabled()
+    NS.ToggleTestMode()
+    local IS, IVD, IAU = NS.ItemSearch, NS.ItemSearchVerdict, NS.ItemSearchAuction
+    local facts = IS.Get(4865)
+    local item = IVD.ClientFacts(4865, facts)
+    local via, net = IAU.Via(item, IAU.Rule())
+    assertEqual(via, "vendor")
+    -- red under: no canned item with a losing auction price (the potion's wins, every other has none)
+    assertTrue(net ~= nil and net > 0 and net < item.sellPrice, "a net under the vendor's price: " .. tostring(net))
+    local v = IVD.For(4865, facts, IS.Me())
+    assertEqual(IAU.Look(v), "vendor")
+    local reasons = table.concat(v.reasons, " / ")
+    assertTrue(reasons:find("Vendor:", 1, true) ~= nil and reasons:find("Auction:", 1, true) ~= nil, "both prices: " .. reasons)
+    local _, key, ratio = IAU.Money("vendor", item, net)
+    assertEqual(IAU.MoneyLine(key, ratio, IAU.Rule().margin, via), "Auction trails vendor by 34% (needs to beat it by 10%)")
+    NS.ToggleTestMode()
+end)

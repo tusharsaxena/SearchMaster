@@ -994,7 +994,7 @@ Total.
 - no foreverdb: loading late, the first hover shows no block and loads nothing in its post call; after the load, the block
 - no foreverdb: a reshaped or failing ForeverDB says it did not load, and the tooltip stays quiet
 
-### test_test_mode.lua (25)
+### test_test_mode.lua (26)
 
 - test mode: without ForeverDB the window shows the canned set and the strip
 - test mode: the sample tooltip is the first canned item's, beside the window, with the canned block
@@ -1021,8 +1021,9 @@ Total.
 - test mode: a completed Reward from line hides under Hide completed quests and shows with it off; the Quests tab reads Completed (IS-9)
 - test mode: one canned item ties to all six sections: its block draws six headings, each with its icon (IS-7)
 - test mode: Tough Jerky drops for and is the reward of one quest: one line, Drop for quest (IS-9)
+- test mode: Ruined Pelt has an auction price the vendor beats: both price lines, and the word stays Vendor
 
-### test_npc_test_mode.lua (13)
+### test_npc_test_mode.lua (15)
 
 - npc test mode: the canned reader answers the creature lookups in the library's shapes, invented ids only
 - npc test mode: the window lists the canned creatures and quests and draws a canned creature's tabs
@@ -1037,6 +1038,8 @@ Total.
 - npc test mode: [TS-2] a ready canned quest draws its green mark and its turn in line, first in In your log
 - npc test mode: [TS-3] the canned donations are common turn-ins: hidden from the tooltip, behind the window's filter, and Never hide brings one back
 - npc test mode: [TS-4] Sample Shore Brigand's Still need lists the pet and the toy, and the world-drop recipe only with Include world-drop recipes
+- npc test mode: Worth per kill draws its three states: no auction price, one the vendor beats, and one that wins (2026-12-28 TS-1)
+- npc test mode: the canned rares stand at as many spots as their rare row says, on the label line and the Where tab (2026-12-28 TS-3)
 
 ### test_launcher.lua (4)
 
@@ -1273,8 +1276,8 @@ Total.
 | test_item_search_settings.lua | 28 |
 | test_npc_search_settings.lua | 14 |
 | test_no_foreverdb.lua | 4 |
-| test_test_mode.lua | 25 |
-| test_npc_test_mode.lua | 13 |
+| test_test_mode.lua | 26 |
+| test_npc_test_mode.lua | 15 |
 | test_launcher.lua | 4 |
 | test_keybinds.lua | 4 |
 | test_skinsetup.lua | 5 |
@@ -1294,4 +1297,4 @@ Total.
 | test_toc_paths.lua | 2 |
 | test_foreverdb_loads.lua | 3 |
 | Skipped | 1 |
-| **Total** | **988** |
+| **Total** | **991** |

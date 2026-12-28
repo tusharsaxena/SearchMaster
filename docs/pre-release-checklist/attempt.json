@@ -400,6 +400,38 @@
       "answer": null,
       "date": null,
       "applied": false
+    },
+    {
+      "id": "SIM:2026-12-28:TS-6",
+      "asked_by": "sim",
+      "apply_in": "fixes",
+      "kind": "code",
+      "question": "Should a creature with a single spawn read \"1 spawn\" instead of \"1 spawns\"? (TS-6)",
+      "evidence": "docs/test-sim/2026-12-28/03_FIX_LIST.md:29",
+      "before": "The creature tooltip's label line reads \"Level 7-8 · Normal · 1 spawns\" (modules/NPCSearchTip.lua:453), for a real creature with one spawn too.",
+      "after": "It reads \"1 spawn\"; every other count is unchanged.",
+      "recommendation": "Yes. One new string and one test; nothing else moves.",
+      "changes_files": true,
+      "blocks_release": false,
+      "answer": null,
+      "date": null,
+      "applied": false
+    },
+    {
+      "id": "SIM:2026-12-09:TS-8",
+      "asked_by": "sim",
+      "apply_in": "sim",
+      "kind": "sim",
+      "question": "Should test mode also show the verdict on a piece of gear and on a new collectible, using a stand-in for the library's gear judge? (TS-7, carried since 2026-12-09)",
+      "evidence": "docs/test-sim/2026-12-28/03_FIX_LIST.md:30",
+      "before": "No sample item is gear or a collectible, so those verdict parts show only on real items; suite cases and smoke IS-13 cover them.",
+      "after": "Sample gear and a sample collectible would show them, with a made-up answer in place of the library's judge.",
+      "recommendation": "Leave. A made-up judge would hide the library's real answer, and the comparison tooltip is the game's own.",
+      "changes_files": true,
+      "blocks_release": false,
+      "answer": null,
+      "date": null,
+      "applied": false
     }
   ],
   "version": null,

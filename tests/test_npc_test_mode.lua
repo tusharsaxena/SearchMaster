@@ -337,3 +337,43 @@ test("npc test mode: [TS-4] Sample Shore Brigand's Still need lists the pet and 
     NS.ToggleTestMode()
     assertEqual(TM.Collect(8485), nil, "outside test mode the client decides")
 end)
+
+-- ── the states of Worth per kill as a section, and the spawns (docs/test-sim/2026-12-28) ─────
+
+test("npc test mode: Worth per kill draws its three states: no auction price, one the vendor beats, and one that wins (2026-12-28 TS-1)", function()
+    local NS, m, tdp = testMode()
+    local W, tip = NS.ItemSearchWindow, m.GameTooltip
+    local function worth(npcID)
+        W.ShowCreature(npcID)
+        local vendor, auction = keptLine(NS, tip, "Vendor worth"), keptLine(NS, tip, "Auction worth")
+        assertTrue(vendor ~= nil and auction ~= nil, "both rows: " .. texts(tdp, tip))
+        return plain(vendor.right), plain(auction.right), auction
+    end
+    local vendor, auction, line = worth(990003)
+    assertEqual(vendor, "8c")
+    assertEqual(auction, "–", "Sample Murk Elder: no drop has an auction price")
+    assertEqual(line.rightTone, "muted")
+    vendor, auction = worth(NS.TestMode.FIRST_NPC)
+    -- red under: no canned item whose auction price loses, so this creature reads a dash
+    assertEqual(vendor, "44c")
+    assertEqual(auction, "44c", "Sample Gnoll Scout: a price is known and the vendor's is the better one")
+    vendor, auction = worth(990006)
+    -- red under: Sample Den Mother with no money, so its Vendor worth reads nothing
+    assertEqual(vendor, "640c")
+    assertEqual(auction, "2919c", "Sample Den Mother: the potion counts at its auction net")
+end)
+
+test("npc test mode: the canned rares stand at as many spots as their rare row says, on the label line and the Where tab (2026-12-28 TS-3)", function()
+    local NS, m, tdp = testMode()
+    local R = NS.TestMode.Reader
+    for id, want in pairs({ [990004] = 3, [990005] = 2 }) do
+        assertEqual(R.Rare(id).spawns, want)
+        -- red under: one canned spot for every creature, so no label line counts past one
+        assertEqual(#R.Spots("npc", id)[1429], want, "creature " .. id .. "'s spots")
+        NS.ItemSearchWindow.ShowCreature(id)
+        assertTrue(has(texts(tdp, m.GameTooltip), want .. " spawns"), texts(tdp, m.GameTooltip))
+        local rows = NS.NPCSearchCells.Creature(NS.NPCSearchPane.CreatureFacts(id), { level = 10 }, {}).npcWhere
+        assertEqual(rows[1].cells.spawns.text, tostring(want), "the Where tab's count")
+    end
+    assertEqual(#R.Spots("npc", NS.TestMode.FIRST_NPC)[1429], 1, "the others keep one")
+end)

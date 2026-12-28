@@ -23,8 +23,8 @@ I keep it?
   items, creatures and quests, with back and forward and the creature's Drops, Quests, Where,
   Related, Sells, Trains and Skinned into tabs, configured on the Creatures page;
 - test mode, which shows a canned item set, and canned creatures and quests, without ForeverDB: In your
-  log's objectives and a ready quest, the common turn-ins and Still need among them (docs/test-sim/2026-12-26),
-  and no Wowhead link for a canned creature or quest, whose ids are invented.
+  log's objectives and a ready quest, the common turn-ins and Still need among them (docs/test-sim/2026-12-26), Worth per
+  kill with and without an auction price (docs/test-sim/2026-12-28), and no Wowhead link for a canned creature or quest, whose ids are invented.
 
 Everything Drop Watcher's Item Search did at the split (DropWatcher#19) is here; Drop Watcher keeps
 none of it.
