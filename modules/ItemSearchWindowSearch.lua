@@ -82,6 +82,10 @@ end
 --- @param t string|nil
 function WS.SetText(t) query = type(t) == "string" and t or "" end
 
+--- The query searched, as typed (the diagnostics report's `state` section).
+--- @return string
+function WS.Text() return query end
+
 --- The items' note ("loading", "none", "indexing", ...), or nil.
 --- @return string|nil
 function WS.Note() return matches.note end
@@ -221,10 +225,11 @@ end
 
 -- runSearch's console line: the query, which tabs ran, the open tab's rows and note, the window's state.
 local function logSearch(all)
+    if not NS.State.debug then return end   -- the reads below are the line's alone
     local open = GR.OpenTab()
     local frame = ISW.Frame()
     NS.Debug("SEARCH", "search %q (%s): open tab %s, %d row(s), note %s; window %s", query,
-        all and "every tab" or "open tab", tostring(open), #(rowsOf(open) or {}), tostring(WS.NoteOf(open)),
+        all and "every tab" or "open tab", open, #(rowsOf(open) or {}), WS.NoteOf(open),
         not frame and "not built" or frame._folded and "folded" or frame:IsShown() and "shown" or "hidden")
 end
 

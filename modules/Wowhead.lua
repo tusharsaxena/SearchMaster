@@ -183,7 +183,7 @@ local function build()
     f:SetSize(WH.WIDTH, WH.HEIGHT)
     f:SetPoint("CENTER", UIParent, "CENTER", 0, 0)
     -- over the Search Master window (and the settings panel's dialogs), as the copy window was
-    f:SetFrameStrata("FULLSCREEN")
+    f:SetFrameStrata(C.LAYERS.STRATA.CHILD)
     f:SetToplevel(true)
     f:EnableMouse(true)
     f:SetMovable(true)
@@ -228,6 +228,7 @@ function WH.Show(kind, id)
     local canned = WH.Canned(kind, id)
     if canned then
         NS.Print(L["%s is test data and has no Wowhead page"]:format(canned))
+        NS.Trace.Refused("wowhead link", "the subject is test data")
         return false
     end
     local f = WH.Frame()
@@ -343,13 +344,14 @@ function WH.Press()
     local line = NS.StoodDownRefusal()
     if line then
         NS.Print(line)
+        NS.Trace.Refused("Wowhead key")
         return "refused"
     end
     local t = NS.Timing.Start("wowhead key")
     local kind, id = WH.Hovered()
     NS.Timing.Mark(t, "decide")
     local act = kind and WH.Show(kind, id) and kind or "none"
-    NS.Timing.Done(t, kind and ("act=%s=%d"):format(kind, id) or "act=none")
+    if kind then NS.Timing.Done(t, "act=%s=%d", kind, id) else NS.Timing.Done(t, "act=none") end
     return act
 end
 
@@ -371,7 +373,7 @@ function WH.BuildButton(f, p)
         local s = ISW().Subject()
         if s then WH.Show(s.kind, s.id) end
     end)
-    b:SetFrameLevel(p:GetFrameLevel() + 2)
+    b:SetFrameLevel(p:GetFrameLevel() + C.LAYERS.LEVEL.CONTENT)
     NS.Chrome.AttachTooltip(b, buttonTip, "chrome")
     b:SetPoint("TOPRIGHT", p, "TOPRIGHT", 0, 0)
     b:Hide()

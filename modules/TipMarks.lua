@@ -14,8 +14,7 @@ local _, NS = ...
 -- is the one free text a tooltip keeps: TM.Hint, unbulleted and in the tooltip's muted gray
 -- (`is.tipHint`). The bullet is TM.BULLET, the `•` character, which the tooltip face draws.
 --
--- TM.ItemName puts a name in its quality color (the skin's q.*, else the client's, else the link's
--- own color code); plain when none is known. Nothing here reads a module's state or a saved
+-- Nothing here reads a module's state or a saved
 -- variable, so test_tip_marks pins every escape string.
 
 NS.TipMarks = NS.TipMarks or {}
@@ -48,21 +47,6 @@ end
 function TM.Text(line)
     if type(line) == "table" then return tostring(line.text) end
     return tostring(line)
-end
-
---- `name` in its quality's color (NS.QualityColor), else the link's own color code, else plain.
---- @param name string
---- @param quality number|nil
---- @param link string|nil
---- @return string
-function TM.ItemName(name, quality, link)
-    local r, g, b
-    if quality ~= nil then r, g, b = NS.QualityColor(quality) end
-    if type(r) == "number" then return NS.Colored(name, r, g, b) end
-    if type(link) ~= "string" then return name end
-    local code = link:match("^(|c%x%x%x%x%x%x%x%x)") or link:match("^(|cn[^|:]+:)")
-    if code then return code .. name .. "|r" end
-    return name
 end
 
 -- ── rows ────────────────────────────────────────────────────────────────────────────────────

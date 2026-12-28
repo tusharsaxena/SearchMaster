@@ -202,6 +202,8 @@ local S = SchemaLib:New({
     end,
     debug        = function(tag, fmt, ...) NS.Debug(tag, fmt, ...) end,
     debugEnabled = function() return NS.State.debug == true end,
+    -- A table's contents on the [Set] line, never its address (core/DebugTrace.lua).
+    format       = function(_, value) return NS.Trace.Setting(value) end,
     print        = function(line) NS.Print(line) end,
     -- The minimap row survives every reset (launcher-§3, anti-pattern #83).
     resetExempt  = { [MINIMAP_PATH] = true },
@@ -211,7 +213,6 @@ NS.RegisterSchemaRows = S.AddRows
 NS.FindSchemaRow      = S.FindRow
 NS.SetByPath          = S.Set          -- THE single write seam (architecture-§5)
 NS.ApplyDefault       = S.ApplyDefault
-NS.ResolvePath        = SchemaLib.Read
 
 --- A setting's current value, falling back to the defaults tree before the store exists.
 function NS.GetSetting(path)

@@ -110,11 +110,13 @@ function IK.Press()
     local line = NS.StoodDownRefusal()
     if line then
         NS.Print(line)
+        NS.Trace.Refused("Search Master key")
         return "refused"
     end
     local W = NS.ItemSearchWindow
     if not W.Available() then
         NS.Print(NS.L["Search Master's window is switched off."])
+        NS.Trace.WindowOff("Search Master key")
         return "off"
     end
     local t = NS.Timing.Start("key press")
@@ -123,8 +125,13 @@ function IK.Press()
     local act = IK.Decide(W.IsShown(), W.ShownItem(), hovered, creature)
     NS.Timing.Mark(t, "decide")
     doAct(W, act, hovered, creature)
-    NS.Timing.Done(t, ("act=%s%s"):format(tostring(act),
-        creature and (" creature=" .. creature) or hovered and (" item=" .. hovered) or ""))
+    if creature then
+        NS.Timing.Done(t, "act=%s creature=%d", act, creature)
+    elseif hovered then
+        NS.Timing.Done(t, "act=%s item=%d", act, hovered)
+    else
+        NS.Timing.Done(t, "act=%s", act)
+    end
     return act
 end
 
@@ -144,6 +151,7 @@ local function tryDefault(d)
     if store[d.flag] == true then return "done" end
     if Compat.InCombatLockdown() then
         waitCombat = true
+        NS.Trace.Held("default keys")
         return "combat"
     end
     local has, action = Compat.HasBinding(d.command), Compat.BindingAction(d.key)
@@ -201,6 +209,7 @@ IK.RENAMED_BINDINGS = {
 function IK.MoveOldBindings()
     if Compat.InCombatLockdown() then
         waitCombat = true
+        NS.Trace.Held("default keys")
         return "combat"
     end
     local moved = 0

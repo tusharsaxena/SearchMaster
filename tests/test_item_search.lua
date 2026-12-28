@@ -203,7 +203,7 @@ test("item search: the live half adds quest states, known marks, ranks, colors a
     assertFalse(f.crafting[1].known); assertTrue(f.crafting[2].known)
     assertNil(f.crafting[2].color, "no First Aid rank"); assertNil(f.crafting[2].rank)
     assertEqual(f.ranks[171], 80, "the ranks ride along for the ranking's context")
-    assertNil(f.dropMore, "the cap is the tooltip's (IS.Cap, feedback spec §7)")
+    assertNil(f.dropMore, "the cap is the tooltip's (feedback spec §7)")
     -- red under: the live half writing into the cached static facts
     assertNil(static.quests[1].state); assertNil(static.crafting[1].color); assertNil(static.ranks)
 end)
@@ -630,8 +630,9 @@ end)
 
 -- Audit §5 item 2 (STEP, the audit's row 6): the indexes over the load are never built in the load's
 -- frame nor beside each other. The item -> quests index is part of the library's stepped order (the
--- creature stepper's PrepareIndexesStep); the item-name index (no stepped form in the library) is
--- warmed once, in a frame of its own after the stepper is done, so a first search pays for neither.
+-- creature stepper's PrepareIndexesStep); the item-name index (the library steps it too since
+-- LibKa0s v1.138.0) is warmed once, in a frame of its own after the stepper is done, so a first search
+-- pays for neither.
 test("item search: after the load the creature steps run first, then the item-name warm alone in a later frame, once", function()
     local NS, m, fake = enabled()
     local F = NS.ForeverDB

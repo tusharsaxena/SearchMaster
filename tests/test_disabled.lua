@@ -37,13 +37,21 @@ local function newShows(before, after)
     end
     return out
 end
---- Every addon surface that can be on screen while enabled: the Search Master window.
+--- Every addon surface that can be on screen while enabled: the Search Master window, the Wowhead Link
+--- window and the waypoint arrow (IS-54).
+local SPOT = { map = 1429, x = 0.5, y = 0.5 }
 local function showEverything()
     NS.Window.Show()
+    NS.Wowhead.Show("item", 2589)
+    NS.ItemSearchWaypoint.Set(SPOT, "Fixture spot")
 end
 local function hideEverything()
     NS.Window.Hide()
+    NS.Wowhead.Hide()
+    NS.ItemSearchWaypoint.Clear()
 end
+--- The waypoint arrow's frame (its library builds it on the first waypoint).
+local function arrowFrame() return NS.ItemSearchWaypoint.Instance():Frame() end
 local function disable() NS.SetByPath("enabled", false) end
 local function enable() NS.SetByPath("enabled", true) end
 
@@ -81,7 +89,7 @@ test("disabled 1: the enabled addon registers something to stand down from", fun
     showEverything()
     local T_on, F_on = #M.__timers(), shownTop()
     assertTrue(T_on > 0, "the baseline armed-timer set is empty")
-    assertTrue(count(F_on) >= 1, "the baseline shown-frame set misses an addon surface")
+    assertTrue(count(F_on) >= 3, "the baseline shown-frame set misses an addon surface")
     for i = #M.__timers, 1, -1 do M.__timers[i] = nil end
     hideEverything()
 end)
@@ -131,6 +139,36 @@ test("disabled 4: no timer is left armed, the addon's own one-shots included (IS
     end
 end)
 
+test("disabled 4: no OnUpdate is left running, the hitch watch's included (IS-47.1)", function()
+    bringUp()
+    local function live()
+        local w = NS.Timing.Watcher()
+        return w ~= nil and w:GetScript("OnUpdate") ~= nil
+    end
+    NS.DebugLog:SetEnabled(true)
+    assertTrue(live(), "precondition: the hitch watch runs while debug logging is on")
+    -- red under: dropping core/DebugTiming.lua's STAND_DOWN step, or a T.Watch that arms while stood
+    -- down (slash-commands-§7: every timer, ticker and OnUpdate is canceled)
+    disable()
+    assertFalse(live(), "the hitch watch outlived the disable")
+    NS.DebugLog:SetEnabled(false)
+    NS.DebugLog:SetEnabled(true)
+    assertFalse(live(), "switching debug logging on armed the watch on a disabled addon")
+    -- red under: dropping the STAND_UP step (the watch stays off until debug is switched again)
+    enable()
+    assertTrue(live(), "the watch is not back after the enable")
+    -- the `perf` hold stands it down the same way
+    NS.Lifecycle:Hold(NS.HOLD_PERF)
+    assertFalse(live(), "the hitch watch ran under the perf hold")
+    NS.Lifecycle:Release(NS.HOLD_PERF)
+    assertTrue(live(), "the watch is not back after the capture")
+    NS.DebugLog:SetEnabled(false)
+    assertFalse(live(), "debug off stops the watch")
+    disable()
+    enable()
+    assertFalse(live(), "a stand-up armed the watch with debug logging off")
+end)
+
 test("disabled 4b: a raising stand-down step still leaves nothing registered or armed (IS-40)", function()
     bringUp()
     NS.addon:ScheduleTimer(function() end, 5)
@@ -157,7 +195,10 @@ test("disabled 5: every frame that was on screen is hidden, and Show refuses", f
     local F_on = {}
     for f in pairs(shownTop()) do if not before[f] then F_on[f] = true end end
     assertTrue(NS.Window.IsShown(), "precondition: the window is up")
-    assertTrue(count(F_on) >= 1, "precondition: every addon surface is up")
+    -- red under: showEverything without the Wowhead Link window or the arrow (IS-54)
+    assertTrue(F_on[NS.Window.Frame()] and F_on[NS.Wowhead.Frame()] and F_on[arrowFrame()] and true or false,
+        "precondition: every addon surface is up")
+    -- red under: no STAND_DOWN step in modules/Wowhead.lua or modules/ItemSearchWaypoint.lua
     disable()
     for f in pairs(F_on) do
         assertFalse(f.__shown, tostring(f.GetName and f:GetName() or f) .. " survived the stand-down")
@@ -342,13 +383,18 @@ test("disabled 8: the launcher's clicks and the key bindings while disabled", fu
     assertEqual(checks, 4, "the menu lists Enabled, Locked, Test mode and Show window")
     assertEqual(#M.__svWrites(), 0, "opening the menu wrote SavedVariables")
     assertEqual(joined(newShows(shown, shownTop())), "", "opening the menu showed a frame")
-    -- Each binding (Show window, and the Search Master key) refuses on one line, toggles nothing,
-    -- writes nothing (audit IS-07).
+    -- Each binding (Show window, the Search Master key and the Wowhead key) refuses on one line,
+    -- toggles nothing, writes nothing (audit IS-07, IS-54).
     assertTrue(NS.Window.__keyButton ~= nil, "the Search Master key's button is built at load")
-    for _, button in ipairs({ NS.Window.__toggleButton, NS.Window.__keyButton }) do
+    assertTrue(NS.Window.__wowheadButton ~= nil, "the Wowhead key's button is built at load")
+    local buttons = { NS.Window.__toggleButton, NS.Window.__keyButton, NS.Window.__wowheadButton }
+    -- An item under the pointer, so the Wowhead key has something it would show.
+    local realHovered = NS.ItemSearchKey.HoveredItem
+    NS.ItemSearchKey.HoveredItem = function() return 2589 end
+    for _, button in ipairs(buttons) do
         M.__resetPrinted()
         button:GetScript("OnClick")(button, "LeftButton")
-        assertFalse(NS.Window.IsShown(), "a binding showed the window while disabled")
+        assertFalse(NS.Window.IsShown() or NS.Wowhead.IsShown(), "a binding showed a window while disabled")
         assertEqual(#M.__printed(), 1, "the binding refuses on one line")
         assertTrue(M.__printed()[1]:find(NS.Slash:DisabledLine(), 1, true) ~= nil, M.__printed()[1])
     end
@@ -357,16 +403,22 @@ test("disabled 8: the launcher's clicks and the key bindings while disabled", fu
     -- Enabled, under the perf hold alone: no toggle, the capture line, never the disabled one.
     enable()
     NS.Lifecycle:Hold(NS.HOLD_PERF)
-    for _, button in ipairs({ NS.Window.__toggleButton, NS.Window.__keyButton }) do
+    -- red under: a WH.Press that skips NS.StoodDownRefusal
+    for _, button in ipairs(buttons) do
         M.__resetPrinted()
         button:GetScript("OnClick")(button, "LeftButton")
         local out = M.__printed()
-        assertFalse(NS.Window.IsShown(), "a binding toggled under the perf hold")
+        assertFalse(NS.Window.IsShown() or NS.Wowhead.IsShown(), "a binding opened a window under the perf hold")
         assertEqual(#out, 1, "one line under the perf hold: " .. joined(out))
         assertTrue(out[1]:find("Not available during a performance capture.", 1, true) ~= nil, out[1])
         assertFalse(out[1]:find(NS.Slash:DisabledLine(), 1, true) ~= nil, "the perf hold answered the disabled line")
     end
     NS.Lifecycle:Release(NS.HOLD_PERF)
+    -- standing up, the same press shows the link: the refusals above were the hold's, not an empty pointer
+    NS.Window.__wowheadButton:GetScript("OnClick")(NS.Window.__wowheadButton, "LeftButton")
+    assertTrue(NS.Wowhead.IsShown(), "the Wowhead key shows the link once standing up")
+    NS.Wowhead.Hide()
+    NS.ItemSearchKey.HoveredItem = realHovered
 end)
 
 test("disabled 9: re-enabling restores the registration set from current state", function()

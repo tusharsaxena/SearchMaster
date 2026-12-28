@@ -657,9 +657,11 @@ local function paintTable(p, key, rows, m)
     local view = TABS.View(key, rows, st)
     NS.Timing.Sub("sort")
     local def = TABS.DEF[key]
+    local narrowed = TABS.Narrowed(key, st, worldLeft(key))
+    NS.Trace.Detail(built, key, #view, #rows, narrowed, built.facts and built.facts.partial)
     ISG.PaintHeader(p.section, {
         title = def.title, count = TABS.CountText(key, #view, #rows), note = noteText(key),
-        marks = { filter = { shown = #def.filters > 0, badge = TABS.Narrowed(key, st, worldLeft(key)) }, sort = { shown = true },
+        marks = { filter = { shown = #def.filters > 0, badge = narrowed }, sort = { shown = true },
             reset = { shown = not atStart(key, st) } },
     })
     NS.Timing.Sub("section")
@@ -717,7 +719,7 @@ function NP.Paint(p, subject, facts, m, reuse)
     NS.Timing.Sub("header")
     shownTab = tab
     NP.ShowTabs(p, tab ~= nil)
-    if not tab then return end
+    if not tab then return NS.Trace.Detail(subject, nil, nil, nil, nil, facts.partial) end
     paintTabs(p, tabs, tab)
     NS.Timing.Sub("tabs")
     paintTable(p, tab, rows, m)

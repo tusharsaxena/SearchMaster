@@ -236,7 +236,7 @@ local function notice()
     -- The frame it is first seen in counts as the load's (it may be: the scheduler's load frame runs
     -- every host's timers after it), so no stepper steps in it; seen later, that costs one frame.
     loadMark = loadMark or now()
-    NS.Debug("SEARCH", "ForeverDB load: %s (%s)", tostring(ok == true), tostring(reason))
+    NS.Debug("SEARCH", "ForeverDB load: %s (%s)", ok == true, reason)
     IS.TimeLoad("base", "ForeverDB load")
     return true
 end
@@ -295,7 +295,7 @@ local function landed(ok, reason)
     load.deferred, load.waitCombat = false, false
     if not notice() and ok == false and reason ~= "combat" then
         load.done, load.ok, load.reason = true, false, reason
-        NS.Debug("SEARCH", "ForeverDB load: false (%s)", tostring(reason))
+        NS.Debug("SEARCH", "ForeverDB load: false (%s)", reason)
     end
     IS.State()
     afterLoad()
@@ -314,16 +314,18 @@ end
 --- The item-name index (SearchItems'), built once a session in idle time after the load, so no search
 --- pays for it: a frame of its own once the creature indexes' stepper is done, out of combat (it waits
 --- for the combat's end), never in a load's frame. The item -> quests index is not warmed here: the
---- creature indexes' stepper builds it, stepped (LibKa0s PrepareIndexesStep's order, PL-LK-R). The name
---- index is one library pass with no stepped form (docs/performance.md, "Large loads": a deviation
---- until LibKa0s steps it).
+--- creature indexes' stepper builds it, stepped (LibKa0s PrepareIndexesStep's order, PL-LK-R). The library
+--- steps the name index too since LibKa0s v1.138.0 (docs/performance.md, "The LibKa0s v1.138.0 re-vendor").
 local named, warmWait = false, false
 function IS.WarmNames()
     if named then return end
     warmWait = false
     nextFrame("warm", function()
         if named or not (load.done and load.ok) then return end
-        if NS.Compat.InCombatLockdown() then warmWait = true; return end   -- combat's end arms it again
+        if NS.Compat.InCombatLockdown() then   -- combat's end arms it again
+            warmWait = true
+            return NS.Trace.Held("item-name index")
+        end
         -- never in a load's frame or under a load the scheduler holds armed, nor beside a creature
         -- index step (its own frame: the stepper first, then this)
         local NPC = NS.NPCSearch
@@ -412,7 +414,7 @@ local function onFull(measured)
     local cost = measured and NS.ForeverDB.FullCost() or nil
     if type(cost) == "table" and type(cost.kb) == "number" then
         NS.Debug("SEARCH", "ForeverDB_Full loaded: %.1f MB, %s ms", cost.kb / 1024,
-            type(cost.ms) == "number" and ("%d"):format(math.floor(cost.ms + 0.5)) or "?")
+            type(cost.ms) == "number" and math.floor(cost.ms + 0.5) or "?")
     else
         NS.Debug("SEARCH", "ForeverDB_Full already loaded by another addon")
     end
@@ -439,7 +441,7 @@ local function fullLanded(ok, reason)
         return onFull(true)
     end
     full.done, full.reason = reason ~= "combat", reason
-    NS.Debug("SEARCH", "ForeverDB_Full load refused: %s", tostring(reason))
+    NS.Debug("SEARCH", "ForeverDB_Full load refused: %s", reason)
 end
 
 --- Ask the scheduler for ForeverDB_Full if the window asked for it this session, the setting allows
@@ -466,10 +468,11 @@ function IS.TryFull()
     if ok and how == "loaded" then onFull(false); return true end
     if not ok then
         full.done, full.reason = how ~= "timer", how
-        NS.Debug("SEARCH", "ForeverDB_Full load refused: %s", tostring(how))
+        NS.Debug("SEARCH", "ForeverDB_Full load refused: %s", how)
         return false
     end
     full.requested, full.waitCombat = true, how == "combat"
+    if full.waitCombat then NS.Trace.Held("ForeverDB_Full load") end
     return false
 end
 
@@ -530,13 +533,14 @@ function IS.Ask()
     if not ok then
         if how ~= "timer" and how ~= "never" then
             load.done, load.ok, load.reason = true, false, how
-            NS.Debug("SEARCH", "ForeverDB load: false (%s)", tostring(how))
+            NS.Debug("SEARCH", "ForeverDB load: false (%s)", how)
             IS.State()
         end
         return false
     end
     if how == "loaded" then return IS.Ask() end
     load.deferred, load.waitCombat = how == "pending", how == "combat"
+    if load.waitCombat then NS.Trace.Held("ForeverDB load") end
     return false
 end
 
@@ -577,7 +581,9 @@ function IS.Learned()
     if type(store.learnedRecipes) ~= "table" then store.learnedRecipes = {} end
     if not pruned then
         pruned = true
-        IS.PruneLearned(store.learnedRecipes, shippedRecipes())
+        local n = IS.PruneLearned(store.learnedRecipes, shippedRecipes())
+        -- held until logging is turned on: the session's first read comes before a player can (as [Migrate])
+        if n > 0 then NS.DebugAtEnable("SEARCH", "learned recipes: %d dropped, now in the shipped table", n) end
     end
     return store.learnedRecipes
 end
@@ -760,6 +766,7 @@ end
 -- Combat's end: the key's and the price recorder's own waits. No load here: the scheduler waits for
 -- the combat's end itself and loads on a later frame (never the regen frame).
 function NS.addon.OnItemSearchRegen()
+    NS.Trace.CombatOver()
     if warmWait then IS.WarmNames() end   -- arms the warm for a later frame; nothing runs in this one
     if NS.ItemSearchKey then NS.ItemSearchKey.OnRegen() end
     if NS.ItemSearchPrices then NS.ItemSearchPrices.OnRegen() end

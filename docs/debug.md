@@ -6,13 +6,44 @@ LibKa0s-DebugLog-1.0's console (`core/DebugLogSetup.lua`). `/sm debug` toggles t
 `/sm debug on` and `/sm debug off` turn logging on and off. The flag is session-only
 (`NS.State.debug`, off at every login and `/reload`, never saved) and independent of the window, so a
 bug can be reproduced with the console closed and read afterwards. Lines are tag-first:
-`[Set]` (the write seam), `[Test]` (test mode), `[SEARCH]` (ForeverDB's load and ForeverDB_Full's, the window's typed search step by step: typed, searched, the matches painted or kept,
+`[Set]` (the write seam; a color as its hex and alpha, a list joined, a long map as its count, DC-6), `[Init]` (the optional addons found, below), `[Test]` (test mode), `[SEARCH]` (ForeverDB's load and ForeverDB_Full's, the window's typed search step by step: typed, searched, the matches painted, once per change of the line,
 the item facts' counts, the default key, the profession window's learner), `[TIP]` (the creature tooltip's icon room,
 once per new font: `tip icon room: asked <W>, drawn <w>, now asking <W'> (font <face> <size>)`, FU-IS-GAP2: the
 spacer escape asked W units drawn w units wide on the tooltip's probe, so W' is asked; see
-`modules/ItemSearchTipIcons.lua`), `[Init]` (a dispatcher
+`modules/ItemSearchTipIcons.lua`; and the hovers that wrote no block, below), `[Init]` (a dispatcher
 handler that raised), `[Migrate]`, `[Bus]`, the verdict engine's own lines (through `host.debug`),
 plus the library's own `[Cmd]`, `[Cfg]`, `[Launcher]` and `[Lifecycle]` lines.
+
+## Why nothing happened
+
+`core/DebugTrace.lua` (`NS.Trace`, the debug coverage check of 2026-12-28) writes the lines that explain a flow
+that ended in nothing. Each is gated on debug logging and written on change, so a held hover adds none.
+
+- **A hover with no block:** `[TIP] item block not written: <why>` and `[TIP] creature block not written:
+  <why>`, one line when the reason changes; a written block resets it. The reasons: the tooltip switched
+  off, ForeverDB not loaded yet, not installed or failed, comparison tooltips off, Shift only on with no
+  Shift held, creature blocks off, the chosen modifier not held. A comparison tooltip keeps a line of its
+  own. A player, a pet or a tooltip with no item is no refusal.
+- **A refusal chat alone carried:** `[SEARCH] <who> refused: <why>` for the two keys, the window's show and
+  toggle, `/sm search`, `/sm npc` and a Wowhead link: the window switched off, the addon disabled, a
+  performance capture running, or test data. The slash gate's own refusals are the library's `[Cmd]` lines.
+- **What the window's right pane shows:** `[SEARCH] detail: item 990101, tab drops, 12 of 40 rows, filters
+  narrowed`, or why it is empty: `detail: item 990102, nothing known (ForeverDB loaded)`, `detail: nothing
+  picked (ForeverDB loading)`. `the creature indexes are building` ends a creature's line until they are in.
+- **Work combat holds:** `[SEARCH] held for combat: <what>`, once a hold, and `[SEARCH] combat over: <what>
+  goes on` at its end, for the ForeverDB load, the ForeverDB_Full load, the item-name index, the creature
+  index and the default keys. A hold with no second line was dropped (the addon was disabled meanwhile).
+- **Learned recipes removed:** `[SEARCH] learned recipes: 3 dropped, now in the shipped table`, at most once
+  a session, held until logging is turned on. Nothing when none goes.
+- **A merchant or profession window not read:** `[SEARCH] vendor prices: held for combat`, `combat over, the
+  held visit runs`, `the held visit was dropped (the merchant closed in combat)`, `not read (recording is
+  off)`, and the same for `profession window:`. On change only: an unchanged visit writes nothing.
+- **An error the verdict engine raised:** `[SEARCH] verdict: the judge raised for item 990101: <error>`, once
+  per distinct error; the item shows no badge.
+- **A waypoint click:** one line, `[SEARCH] waypoint: <place> at map 9901, shown by TomTom` (or `Search
+  Master's arrow`, or `chat only`), or `waypoint not set: <why>`. A point TomTom refused says so.
+- **The optional addons:** `[Init] optional addons: ForeverDB yes, ForeverDB_Full no, Auctionator yes, TomTom
+  no, Pawn no`, once a session, when logging is first turned on.
 
 ## Timing lines
 
@@ -35,6 +66,13 @@ and nothing at all while it is off:
   index in its frame, the library's sync fallback; `gear snapshot taken here yes` that the verdict's lazy
   gear read ran in it (the first gear item judged, LibKa0s#108); `first block on this tooltip yes` that
   the tooltip had never carried an item or creature block, so the client made its first lines' fonts.
+- **The answer on the hover lines (DC-10):** the item line ends with the badge's verdict and why,
+  `verdict=Auction (1200c after cut, vendor 300c)`, `verdict=Keep (<its reasons>)` or `verdict=none (the
+  badge is off)`; the creature line carries `worth=192c per kill, 40 priced drops` after its drops.
+- **A held hover writes one line (DC-14):** the client refills a tooltip many times a second, so after a
+  subject's first line on a tooltip a refill writes only when it took 16 ms or more, or when its answer
+  (the lines written, the verdict, the drops, the worth) changed. Clearing the console lets the next
+  refill write again.
 - **The first blocks' next frames (FU-IS-STUT2):** after the session's first item block and first
   creature block, `first item block: the next frames <ms>, <ms> ms (Search Master work meanwhile: <what>,
   …; heap <+/-MB>)` and the same with `first creature block`, whatever the frames' length (the long-frame
@@ -57,7 +95,7 @@ and nothing at all while it is off:
   the order they ran: `panel` (the title, the verdict panel and the back and forward buttons),
   `matches` (the left pane's lists), then for a creature or a quest `facts` (the creature's facts,
   `NP.CreatureFacts`, with the show's first badges in it, which the `badge Nx` counter also gives
-  alone), `subject` (its name and line), `rows` (the related groups' read, kept per creature for the session, and the shown tab's rows built: IS13-8 builds the other tabs' on their selection), `header` (Worth per kill,
+  alone), `subject` (its name and line), `rows` (the shown tab's rows built: IS13-8 builds the other tabs' on their selection; the related groups are read on the next frame, kept per creature for the session), `header` (Worth per kill,
   Nearest spawn), `tabs`, `sort` (the tab's view sorted and filtered), `section` (its header) and
   `table` (`ISG.PaintTable`, the rows in view), or for an item `rows` (its facts and rows) and `table` (its header and table); then
   `footer`, and `rest` for what none of them covers. A creature's reopen without badge work places
@@ -65,7 +103,7 @@ and nothing at all while it is off:
 - **The loads:** `ForeverDB load: <ms> ms, heap <+MB>`; `ForeverDB_Full load: <ms> ms, heap <+MB>`;
   then `after Full: caches emptied + repaint <ms> ms`.
 - **The window's creature badges (NS-FIX-8, NS-FIX-9):** the `window show npc <id>` line's `badge Nx`
-  counts only the badges its own frame worked out (at most 20, and none past 8 ms of them). After the
+  counts only the badges its own frame worked out (at most 20, and none past 5 ms of them). After the
   show only the rows on screen get theirs (the rows painted just off screen wait until they scroll on),
   and each pass over them ends with `badges in view: creature
   <id>: <n> badges in <f> frames, <ms> ms (facts …, read …, judge …, rest …), largest frame <ms> ms`.
@@ -99,7 +137,9 @@ and nothing at all while it is off:
   <ms> ms before the frame ended, heap <+/-MB>)`. The heap figure is the Lua heap's move from the frame
   before to this one, and a drop of 1 MB or more adds `: the collector ran`, so a garbage collection
   pause reads apart from the client's own layout or render (NS-FIX-9). A long frame whose Search Master
-  work is small belongs to another addon, to the client, or to the collector.
+  work is small belongs to another addon, to the client, or to the collector. The watch runs only while
+  debug logging is on and the addon is running: a disable or a performance capture stops it, and the
+  stand-up starts it again (IS-47).
 
 ## The diagnostics report
 
@@ -121,10 +161,10 @@ section. This addon writes the sections, in `modules/Diagnostics.lua`:
 |---|---|
 | `identity` | stored and code schema version, the profile, `enabled` and stood-down, the latch's holds |
 | `settings` | every setting that differs from its default, plus `enabled`, `skin.source`, `skin.skin` always |
-| `state` | whether the window is shown, test mode is on, the window is locked and it is folded to its title bar (`window.minimized`); or "stood down: runtime state released" |
+| `state` | whether the window is shown, test mode is on, the window is locked and it is folded to its title bar (`window.minimized`); what it shows (DC-13): its subject, the tab, the search box's words and tab, and the filters in force; or "stood down: runtime state released" |
 | `search` | ForeverDB's state for Search Master (never a load), its fail reason, a first-use ask waiting for the next frame and the combat wait; ForeverDB_Full's state, the policy and what its load cost; the recipe table's build; the price store's entries against its cap (`PRICE_CAP`) and the learned-recipe count, each read as stored (no store created or pruned); the Search Master key and the Wowhead key (as the hint writes them) and whether each one-time default was tried here |
 | `creatures` | NPC Search (ItemSearch#10): whether an index build ended this session (`prepared`), how many creatures, related groups and quest views NPC Search keeps; the stepper (NS-FIX-3: `creature stepper: armed waitingForCombat steps runs pending`, `pending` the library's word that some index is not built for the tables read now); then one line per reverse index the library builds (`creature index <name>: built ms kb rows origin steps`, from LibKa0s-ForeverDB-1.0's `IndexStatus`, which builds nothing; a stepped build's `ms` and `kb` are the sums of its steps), or one line saying the payload has no `IndexStatus` |
-| `integrations` | the launcher; the verdict engine (LibKa0s-Verdict-1.0 or absent), the scorer configured and in use; Auctionator by presence and TomTom by its folder name (LibKa0s-WaypointArrow-1.0's `TomTomLoaded`) |
+| `integrations` | the launcher; the verdict engine (LibKa0s-Verdict-1.0 or absent), the scorer configured and in use; Auctionator by presence and TomTom by its folder name (LibKa0s-WaypointArrow-1.0's `TomTomLoaded`) and Pawn by the global the engine reads |
 | `skin` | the skin engine's minor, the stored and the applied choice |
 | `rejected` | the events `SafeRegisterEvent` refused this session |
 

@@ -43,13 +43,13 @@ local _, NS = ...
 --   * Top drops, in creatures.order (chance by default; the order word on the heading's right), the
 --     creature's own drops unless creatures.worldDrops is on (ItemSearch#13: a drop with no chance or one
 --     under 0.1% that no quest wants is a world drop, left out of Top drops): the
---     item's own icon (IR-IS-T3, R4; NS.ItemSearchTipIcons), its 1 px edge always neutral (FU-IS-EDGE:
---     a verdict-toned edge read as a wrong quality color, the owner 2026-12-23), no quest mark (a drop for a quest in your log is orange, with
+--     item's own icon (IR-IS-T3, R4; NS.ItemSearchTipIcons), with no border (FU-IS-NOEDGE,
+--     the owner 2026-12-23), no quest mark (a drop for a quest in your log is orange, with
 --     "for <quest> (in your log)" under it, starting where the name does: FU-IS-GAP, in the progress tone of
 --     that quest's objective for the item, ItemSearch#17), the name in its quality color,
 --     C.ITEM_SEARCH.TIP_ICON.GAP past the icon;
 --   * Still need: the recipes, companion pets, mounts and toys you lack past the shown drops
---     (NS.NPCSearch.StillNeed, ItemSearch#16, IS-TOY-2), the item's icon edge neutral, the name in its quality
+--     (NS.NPCSearch.StillNeed, ItemSearch#16, IS-TOY-2), the item's icon with no border, the name in its quality
 --     color, no check mark (it read as a completed quest's); the world drops' finds stay in it whatever
 --     creatures.worldDrops says (IS13-7, the owner's ruling), but a world-drop recipe (20 or more
 --     creatures drop it) only with creatures.stillNeedWorld on (IS16-2), within the same scan of at most
@@ -437,7 +437,8 @@ local SECTION = { inLog = inLogLines, quests = questLines, drops = dropsLines, s
 
 -- ── the lines ───────────────────────────────────────────────────────────────────────────────
 
---- The label line's facts: "Level a-b · <rank> · N spawns", the spawns only with `co.sections.rare`.
+--- The label line's facts: "Level a-b · <rank> · N spawns" ("1 spawn" for one), the spawns only with
+--- `co.sections.rare`.
 --- @param f table NS.NPCSearch.Live's facts
 --- @param co table NT.Options' answer
 --- @return string
@@ -450,7 +451,12 @@ function NT.Facts(f, co)
         parts[1] = L["Level %d"]:format(n.minLevel)
     end
     parts[#parts + 1] = f.rankWord or L["Normal"]
-    if co.sections.rare and (f.spawns or 0) > 0 then parts[#parts + 1] = L["%d spawns"]:format(f.spawns) end
+    local spawns = co.sections.rare and f.spawns or 0
+    if spawns == 1 then
+        parts[#parts + 1] = L["1 spawn"]
+    elseif spawns > 0 then
+        parts[#parts + 1] = L["%d spawns"]:format(spawns)
+    end
     return table.concat(parts, " · ")
 end
 
@@ -688,20 +694,6 @@ local function readLines(tip, npcID, static, o, count)
     return NS.NPCSearchTipCache.Lines(tip, npcID, static, IST.Options(), o), nil
 end
 
--- The timed hover's closing note: the drops, a cold read's item reads, the first block's reads and paint.
-local function hoverNote(static, factReads, reads, p0)
-    local extra = ("drops=%d"):format(#(static.drops or {}))
-    if factReads then
-        extra = extra .. (" cold facts: item info %d reads (%d not loaded), %d skipped"):format(factReads.info,
-            factReads.unloaded, factReads.skipped)
-    end
-    if reads then
-        extra = extra .. (" first block: item info %d reads %d asks, Show and layout %.1f ms"):format(reads.info,
-            reads.ask, (NS.Timing.Clock() or p0) - p0)
-    end
-    return extra
-end
-
 -- After a block: the session's first one (timed) traces the next frame's start and the frames; a cold
 -- read arms the kept facts' trim.
 local function afterHover(first, cached)
@@ -722,35 +714,38 @@ local function creatureFor(tip, data, o)
     if not TipBlock.Writable(tip) then return nil end
     local npcID = NT.CreatureOf(tip, data)
     if not npcID or block:Marked(tip, -npcID) then return nil end
-    if not Compat.ModifierDown(o.modifier) then return nil end
+    if not Compat.ModifierDown(o.modifier) then NS.Trace.CreatureRefused(tip, data); return nil end
     return npcID
 end
 
 local function onUnit(tip, data)
     local o = NT.Options()
-    if not (o.enabled and IST.Active()) then return askOnHover(tip, data, o) end
+    if not (o.enabled and IST.Active()) then
+        NS.Trace.CreatureRefused(tip, data)
+        return askOnHover(tip, data, o)
+    end
     local npcID = creatureFor(tip, data, o)
     if not npcID then return false end
-    local t = NS.Timing.Start(("creature hover %d"):format(npcID))
+    local t = NS.Timing.Start("creature hover %d", npcID)
     if not indexesReady() then
         NPC.PrepareSoon()
-        NS.Timing.Done(t, "(indexes not built yet: no block, stepper asked)")
+        NS.Timing.DoneHover(t, tip, "(no indexes)", "(indexes not built yet: no block, stepper asked)")
         return false
     end
     local cached = NPC.Kept(npcID) ~= nil
     local static, factReads = readStatic(npcID, not cached and t ~= nil)
     NS.Timing.Mark(t, cached and "facts(cached)" or "facts(cold)")
-    if not static then NS.Timing.Done(t, "(no facts)"); return false end
+    if not static then NS.Timing.DoneHover(t, tip, "(no facts)", "(no facts)"); return false end
     local first = firstBlock and t ~= nil
     local lines, reads = readLines(tip, npcID, static, o, first)
     NS.Timing.Mark(t, "lines")
-    if #lines == 0 then NS.Timing.Done(t, "(no rows: no block)"); return false end
+    if #lines == 0 then NS.Timing.DoneHover(t, tip, "(no rows)", "(no rows: no block)"); return false end
     block:Mark(tip, -npcID)
     open.tip, open.npc = tip, npcID
     local p0 = first and NS.Timing.Clock()
     IST.Paint(tip, lines, true, -npcID)
     NS.Timing.Mark(t, "paint")
-    NS.Timing.Done(t, hoverNote(static, factReads, first and reads, p0))
+    NS.Trace.CreatureBlock(t, tip, static, factReads, first and reads, p0)
     afterHover(first, cached)
     return true
 end

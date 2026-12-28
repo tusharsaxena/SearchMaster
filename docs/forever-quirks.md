@@ -322,12 +322,15 @@ is its own spell id"; two repos, with RangeMaster `docs/forever-quirks.md` (harv
 Search Master's own client calls go through `core/Compat.lua` and `core/CompatSearch.lua`
 (`docs/compat-layer.md`). The readings they rest on that no one has measured yet are probes, not
 findings, and live on the probe sheet, [forever-probes.md](forever-probes.md): the auction deposit by
-length (P-AH1) and the gathering nodes on a localized client (P-LOC1).
+length (P-AH1), which call reads a quest's objectives (P-Q1) and the gathering nodes on a localized
+client (P-LOC1).
 
 - **ForeverDB's first-use load raises no `ADDON_ACTION_BLOCKED`** (clients-§11, audit IS-01).
-  The load runs from a next-frame `C_Timer.NewTimer(0)` callback the first item hover schedules, or
-  from the window's open, and the library's `LoadAddOn` of some 12 MB there was assumed safe from
-  the Retail behavior of an out-of-combat `LoadAddOn`. *Measured:* smoke IS-4, Result: pass (owner
+  LibKa0s-ForeverDB-1.0's load scheduler loads it at an idle moment some 5 s after login, out of
+  combat, on a frame of its own; a first item hover or the window's open only brings that load forward
+  to a later frame (`IS.Ask`, `RequestLoad`). When this was measured, Search Master still ran the load
+  itself, from a next-frame timer the first hover armed, and the `LoadAddOn` of some 12 MB there was
+  assumed safe from the Retail behavior of an out-of-combat `LoadAddOn`. *Measured:* smoke IS-4, Result: pass (owner
   sign-off 2026-11-28, ItemSearch#5; client build not recorded): no Lua error and no
   `ADDON_ACTION_BLOCKED` on the first hover, and a first use in combat waits for the combat to end.
   How long the one frame of the load takes is not measured; it is not carried as a probe.

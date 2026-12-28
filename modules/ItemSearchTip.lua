@@ -668,8 +668,8 @@ local function hint(out, keyText)
 end
 
 -- Each section writes from `f` (the facts) and `r` (IS.Ranked's answer for them), capped at o.rows.
--- How many of `rows` show under the cap `n` (IS.Cap's count, without its new array: the block is
--- written on every hover), and how many are past them.
+-- How many of `rows` show under the cap `n`, and how many are past them ("and N more"): counts and no
+-- new array, since the block is written on every hover.
 local function capped(rows, n)
     local k = math.min(IS.ClampRows(n), #rows)
     return k, #rows - k
@@ -1397,14 +1397,9 @@ end
 
 -- THE ITEM HOVER'S TIMING LINE (FU-IS-STUT2), with debug logging on (one nil test a hover when off):
 -- "[TIMING] item hover <id>: <ms> ms (facts, verdict, lines, paint) heap <+MB> recipes ready before the
--- hover yes|no, gear snapshot taken here yes|no, lines=<n>, first block on this tooltip yes|no", and
--- after the session's first item block the next frames' lengths (NS.Timing.TraceFrames).
+-- hover yes|no, gear snapshot taken here yes|no, lines=<n>, first block on this tooltip yes|no,
+-- verdict=<word> (<why>)", held while a refill answers the same (NS.Trace.ItemBlock, DC-10, DC-14), and after the session's first item block the next frames' lengths (NS.Timing.TraceFrames).
 local firstItemBlock = true
-
-local function yes(b) return b and "yes" or "no" end
-
--- How many tooltip lines IST.Paint writes for `lines`: the header's spacer is no line of the list.
-local function written(lines) return #lines + (lines[1].rule and 2 or 1) end
 
 -- Whether the options leave this tooltip alone: a comparison tooltip with comparison off, or no Shift
 -- held with Shift only on.
@@ -1414,32 +1409,30 @@ local function optionsSkip(tip, o)
 end
 
 local function onTooltip(tip, data)
-    if not IST.Active() then return askOnHover(tip, data) end
+    if not IST.Active() then NS.Trace.ItemRefused(tip, data); return askOnHover(tip, data) end
     if not TipBlock.Writable(tip) then return false end
     local itemID = TipBlock.ItemID(data)
     if not itemID or block:Marked(tip, itemID) then return false end
     local o = IST.Options()
-    if optionsSkip(tip, o) then return false end
-    local t = NS.Timing.Start(("item hover %d"):format(itemID))
+    if optionsSkip(tip, o) then NS.Trace.ItemRefused(tip, data); return false end
+    local t = NS.Timing.Start("item hover %d", itemID)
     local ready, reads = t and NS.Recipes.IndexReady(), NS.VerdictGearReads
     local facts = IS.Get(itemID)
     NS.Timing.Mark(t, "facts")
-    if not facts then NS.Timing.Done(t, "(no facts)"); return false end
+    if not facts then NS.Timing.DoneHover(t, tip, "(no facts)", "(no facts)"); return false end
     local me = IS.Me(facts.ranks, tipMe)
     -- the badge judges the hovered variant (its item level, suffix), not the base item (IS-39)
     local verdict = o.badge and NS.ItemSearchVerdict.For(itemID, facts, me, Compat.PlainLink(data)) or nil
     NS.Timing.Mark(t, "verdict")
     local lines = NS.ItemSearchTipCache.Lines(tip, itemID, facts, o, me, verdict)
     NS.Timing.Mark(t, "lines")
-    if #lines == 0 then NS.Timing.Done(t, "(no rows: no block)"); return false end
+    if #lines == 0 then NS.Timing.DoneHover(t, tip, "(no rows)", "(no rows: no block)"); return false end
     block:Mark(tip, itemID)
     local firstOnTip = not blockedTips[tip]
     IST.Paint(tip, lines, true, itemID)
     if t then
         NS.Timing.Mark(t, "paint")
-        NS.Timing.Done(t, ("recipes ready before the hover %s, gear snapshot taken here %s, lines=%d,"
-            .. " first block on this tooltip %s"):format(yes(ready), yes(NS.VerdictGearReads ~= reads), written(lines),
-            yes(firstOnTip)))
+        NS.Trace.ItemBlock(t, tip, itemID, ready, NS.VerdictGearReads ~= reads, firstOnTip, lines, verdict)
         if firstItemBlock then NS.Timing.TraceFrames("first item block") end
     end
     firstItemBlock = false

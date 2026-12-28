@@ -32,7 +32,6 @@ end
 --- The left pane's groups, in order, and the subject kind each one opens.
 B.GROUPS = { "items", "creatures", "quests" }
 B.KIND = { items = "item", creatures = "npc", quests = "quest" }
-B.TITLE = { items = L["Items"], creatures = L["Creatures"], quests = L["Quests"] }
 
 --- Each group's Sort words: Best match, Name, and the group's own id.
 B.SORT_LABEL = {
@@ -202,8 +201,8 @@ end
 
 -- ── the creature and quest panes' words ─────────────────────────────────────────────────────
 
---- The creature pane's line: `Level a–b · rank · Hostile · Worth per kill: X · zone · N spawns · id N`,
---- each part where known (`extra`: `{ reaction, zone, worth }`, the frame edge's reads: NS.NPCSearchCells'
+--- The creature pane's line: `Level a–b · rank · Hostile · Worth per kill: X · zone · N spawns · id N`
+--- ("1 spawn" for one), each part where known (`extra`: `{ reaction, zone, worth }`, the frame edge's reads: NS.NPCSearchCells'
 --- Reaction and MainZone, and NS.NPCSearchPane.WorthText's words: the header's one facts line carries
 --- the worth since IR-IS-W5, spec §3.5). The worth comes before the zone (IR-IS-REV): the line never
 --- wraps, and at the window's 900 px minimum a long zone name ellipsises its tail.
@@ -221,7 +220,11 @@ function B.CreatureLine(facts, extra)
     if extra.worth then parts[#parts + 1] = extra.worth end
     if extra.zone then parts[#parts + 1] = extra.zone end
     local spawns = num(facts.spawns) or 0
-    if spawns > 0 then parts[#parts + 1] = L["%d spawns"]:format(spawns) end
+    if spawns == 1 then
+        parts[#parts + 1] = L["1 spawn"]
+    elseif spawns > 0 then
+        parts[#parts + 1] = L["%d spawns"]:format(spawns)
+    end
     parts[#parts + 1] = L["id %d"]:format(facts.id)
     return table.concat(parts, " · ")
 end

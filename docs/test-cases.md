@@ -65,9 +65,10 @@ Total.
 - slash: the stub's one library string is pinned to the live major
 - slash: on a library-absent load, /sm enable still lands through writeThrough
 
-### test_window.lua (10)
+### test_window.lua (11)
 
 - window: Show builds a toplevel, clamped window in the layers table's strata, Escape-closable
+- window: every strata and frame level this addon sets reads the layers table (frame-layering-§5, IS-49)
 - window: the title-bar marks are lock, minimize, settings, close, left to right (standalone-windows)
 - window: the lock mark writes `locked` through the seam, and the lock holds the drag
 - window: the lock mark shows the padlock of the lock's state, through the mark's SetArt
@@ -174,7 +175,7 @@ Total.
 - item search rank: skinned: your zone, then your band, then the rest; the higher chance first
 - item search rank: only the professions you know: the others counted; off, or skills unread, everything passes
 - item search rank: Ranked filters crafting before ranking it and ranks every section
-- item search rank: the cap shows the first n, counts the rest, and clamps n to a whole 1 to 20
+- item search rank: the cap is clamped to a whole 1 to 20
 - item search rank: the defaults: rows 3, only the professions you know on, no dropsShown
 
 ### test_npc_search_model.lua (38)
@@ -371,11 +372,12 @@ Total.
 - tip block header: with no plain line count the block is written bare: no rule, no badge, no font
 - tip block: a paint after a clear hangs exactly what it draws (no region of the last item counted)
 
-### test_npc_search_tip.lua (54)
+### test_npc_search_tip.lua (55)
 
 - npc tip compat: a creature's or vehicle's id from its GUID; players, pets, secrets and junk none
 - npc tip compat: the unit tooltip's GUID from the post call's data, else GetUnit and UnitGUID
 - npc tip compat: the modifier setting's key: always, Shift, Ctrl, Alt
+- npc tip: the label line counts one spawn as "1 spawn", and more or none as before (TS-6)
 - npc tip: a rare's hover draws the label with its facts and its sections in the spec's order
 - npc tip: worth per kill counts a drop at its auction net when the verdict's rule says Auction (FU-IS-WORTH, C4)
 - npc tip: no block for a player, a pet, a secret GUID or a creature with nothing to show
@@ -534,7 +536,7 @@ Total.
 ### test_tip_marks.lua (3)
 
 - tip marks: the escape is the whole 64x64 canvas at the text's height, tinted as 0..255
-- tip marks: a non-wrapping line and its text; names in quality colors
+- tip marks: a non-wrapping line and its text
 - tip marks: a row is `• Label: value`, the bullet and label muted gold, the value plain or in its tone
 
 ### test_row_tooltip.lua (18)
@@ -626,12 +628,13 @@ Total.
 - item search window: a view-only change leaves the matches list unpainted; the sorted groups are kept
 - item search window: the header's and the matches' item icons are cropped by the library's ICON_CROP (skinning-§11, IR-IS-ADOPT)
 
-### test_item_search_browse.lua (19)
+### test_item_search_browse.lua (20)
 
 - browse history: a push drops the forward, a repeat is not pushed, back and forward walk it
 - browse history: it keeps 50 subjects, the oldest dropped first
 - browse search: creatures and quests are searched only once ForeverDB is loaded, and each can be off
 - browse words: the creature and quest panes' lines
+- browse words: the creature pane's line counts one spawn as "1 spawn", and more or none as before (TS-6)
 - browse tabs: which tab a new query opens, each tab's label and note, and Indexing
 - browse window: tabs under the box count each group; the list shows the open tab's matches alone
 - browse window: a new query keeps the open tab while it has rows, else the first with rows; an empty tab is dimmed and still opens
@@ -680,6 +683,28 @@ Total.
 - debug timing: the idle recipe build says when it finished, its steps and its largest step
 - debug timing: with debug logging off an item hover and the first blocks write nothing
 
+### test_debug_trace.lua (19)
+
+- debug trace: with logging off, hovers, a window show, a search and both keys build no text (DC-1)
+- debug trace: an item hover that writes no block says why, once per reason (DC-2)
+- debug trace: a hover before ForeverDB loads, or without it, says so (DC-2)
+- debug trace: a creature hover that writes no block says why; a player's says nothing (DC-2)
+- debug trace: the hover lines carry the verdict and the worth per kill (DC-10)
+- debug trace: a held hover writes one line, a slow refill or a new answer one more (DC-14)
+- debug trace: a refused window, key or link names the guard, once a press (DC-3)
+- debug trace: the window's right pane says its subject, tab, rows and filters, or why it is empty (DC-4)
+- debug trace: the search list's line comes once per change of its own text (DC-15)
+- debug trace: learned recipes the shipped table now covers are counted when they go (DC-5)
+- debug trace: work combat holds says so once, and says when it goes on (DC-8)
+- debug trace: a [Set] line carries a table's contents, never its address (DC-6)
+- debug trace: a merchant visit that records nothing says why; an unchanged visit says nothing (DC-7)
+- debug trace: a profession window not read says why, and says when the held read runs (DC-7)
+- debug trace: an error the verdict engine raises is written once, with the item (DC-9)
+- debug trace: a waypoint click writes one line, where it went or why nowhere (DC-11)
+- debug trace: turning logging on names the optional addons found, once (DC-12)
+- diagnostics: the state section says what the window shows, and Pawn is an optional addon (DC-13)
+- debug trace: with logging off, the prewarm and Full's load build no text (DC-1)
+
 ### test_npc_search_step.lua (11)
 
 - npc step: a creature hover after /reload: the load the next frame, one step a frame from the frame after, never in the load's
@@ -694,7 +719,7 @@ Total.
 - npc step: every stepped pass is held to the owner's 5 ms a step; an index step is logged only past 2x the budget
 - npc step: the first build queues an idle pre-warm that keeps the target creature's facts
 
-### test_npc_search_badges.lua (14)
+### test_npc_search_badges.lua (15)
 
 - npc badges: the window's show works out a fixed few badges in its own frame, the rest marked pending
 - npc badges: after the show, the pass works out the rows in view only, a few a frame, lands them in place and stops
@@ -710,6 +735,7 @@ Total.
 - npc badges: a quest-free drop's badge is not worked out again after a quest log update; a reopen reads it
 - npc badges: a quest-linked badge is worked out again after a quest log update; a quest-free one is kept
 - npc badges: a bump past the quest log (a skill change) empties quest-free and quest-linked badges alike
+- npc badges: with debug logging off a pass ends with its record and builds no text for a line (debug coverage DC-1)
 
 ### test_npc_search_view.lua (14)
 
@@ -994,7 +1020,7 @@ Total.
 - no foreverdb: loading late, the first hover shows no block and loads nothing in its post call; after the load, the block
 - no foreverdb: a reshaped or failing ForeverDB says it did not load, and the tooltip stays quiet
 
-### test_test_mode.lua (25)
+### test_test_mode.lua (26)
 
 - test mode: without ForeverDB the window shows the canned set and the strip
 - test mode: the sample tooltip is the first canned item's, beside the window, with the canned block
@@ -1021,8 +1047,9 @@ Total.
 - test mode: a completed Reward from line hides under Hide completed quests and shows with it off; the Quests tab reads Completed (IS-9)
 - test mode: one canned item ties to all six sections: its block draws six headings, each with its icon (IS-7)
 - test mode: Tough Jerky drops for and is the reward of one quest: one line, Drop for quest (IS-9)
+- test mode: Ruined Pelt has an auction price the vendor beats: both price lines, and the word stays Vendor
 
-### test_npc_test_mode.lua (13)
+### test_npc_test_mode.lua (15)
 
 - npc test mode: the canned reader answers the creature lookups in the library's shapes, invented ids only
 - npc test mode: the window lists the canned creatures and quests and draws a canned creature's tabs
@@ -1037,6 +1064,8 @@ Total.
 - npc test mode: [TS-2] a ready canned quest draws its green mark and its turn in line, first in In your log
 - npc test mode: [TS-3] the canned donations are common turn-ins: hidden from the tooltip, behind the window's filter, and Never hide brings one back
 - npc test mode: [TS-4] Sample Shore Brigand's Still need lists the pet and the toy, and the world-drop recipe only with Include world-drop recipes
+- npc test mode: Worth per kill draws its three states: no auction price, one the vendor beats, and one that wins (2026-12-28 TS-1)
+- npc test mode: the canned rares stand at as many spots as their rare row says, on the label line and the Where tab (2026-12-28 TS-3)
 
 ### test_launcher.lua (4)
 
@@ -1092,11 +1121,12 @@ Total.
 - tests/_kit is the test kit that shipped with that release
 - the automated-test runner is recorded executable (100755)
 
-### test_disabled.lua (11)
+### test_disabled.lua (12)
 
 - disabled 1: the enabled addon registers something to stand down from
 - disabled 2-3: writing `enabled` through the seam leaves NOTHING registered
 - disabled 4: no timer is left armed, the addon's own one-shots included (IS-26)
+- disabled 4: no OnUpdate is left running, the hitch watch's included (IS-47.1)
 - disabled 4b: a raising stand-down step still leaves nothing registered or armed (IS-40)
 - disabled 5: every frame that was on screen is hidden, and Show refuses
 - disabled 6: firing every baseline event writes nothing, says nothing, shows nothing
@@ -1226,7 +1256,7 @@ Total.
 | test_database.lua | 10 |
 | test_bus.lua | 3 |
 | test_slash.lua | 6 |
-| test_window.lua | 10 |
+| test_window.lua | 11 |
 | test_item_search.lua | 46 |
 | test_recipes_seam.lua | 6 |
 | test_recipe_idle.lua | 7 |
@@ -1240,7 +1270,7 @@ Total.
 | test_item_search_tip.lua | 43 |
 | test_item_search_tip_fonts.lua | 11 |
 | test_item_search_tip_block.lua | 13 |
-| test_npc_search_tip.lua | 54 |
+| test_npc_search_tip.lua | 55 |
 | test_item_search_verdict.lua | 38 |
 | test_item_search_badge.lua | 5 |
 | test_item_search_key.lua | 18 |
@@ -1249,11 +1279,12 @@ Total.
 | test_row_tooltip.lua | 18 |
 | test_tooltip_placement.lua | 4 |
 | test_item_search_window.lua | 58 |
-| test_item_search_browse.lua | 19 |
+| test_item_search_browse.lua | 20 |
 | test_npc_search_pane.lua | 14 |
 | test_debug_timing.lua | 12 |
+| test_debug_trace.lua | 19 |
 | test_npc_search_step.lua | 11 |
-| test_npc_search_badges.lua | 14 |
+| test_npc_search_badges.lua | 15 |
 | test_npc_search_view.lua | 14 |
 | test_npc_search_uncached.lua | 6 |
 | test_npc_search_flood.lua | 5 |
@@ -1273,15 +1304,15 @@ Total.
 | test_item_search_settings.lua | 28 |
 | test_npc_search_settings.lua | 14 |
 | test_no_foreverdb.lua | 4 |
-| test_test_mode.lua | 25 |
-| test_npc_test_mode.lua | 13 |
+| test_test_mode.lua | 26 |
+| test_npc_test_mode.lua | 15 |
 | test_launcher.lua | 4 |
 | test_keybinds.lua | 4 |
 | test_skinsetup.lua | 5 |
 | test_perf.lua | 7 |
 | test_surface_parity.lua | 13 |
 | test_vendor_sync.lua | 3 |
-| test_disabled.lua | 11 |
+| test_disabled.lua | 12 |
 | test_diagnostics.lua | 8 |
 | test_diagnostics_contract.lua | 8 |
 | test_eol.lua | 2 |
@@ -1294,4 +1325,4 @@ Total.
 | test_toc_paths.lua | 2 |
 | test_foreverdb_loads.lua | 3 |
 | Skipped | 1 |
-| **Total** | **988** |
+| **Total** | **1015** |

@@ -5,9 +5,16 @@
 -- these lines time the rest: a hover's parts, the key's parts, the ForeverDB loads, the stepped
 -- index build, and every frame that runs long.
 --
---   * NS.Timing.Start(label) answers a timer, or nil while debug logging is off (so every call below
---     is one nil test when off). T.Mark(t, part) closes a part; T.Done(t, extra) writes one
---     "[TIMING] <label>: <ms> ms (<part ms>, ...) heap <+MB>" line, with the counters added meanwhile.
+--   * NS.Timing.Start(fmt, ...) answers a timer, or nil while debug logging is off (so every call below
+--     is one nil test when off). T.Mark(t, part) closes a part; T.Done(t, fmt, ...) writes one
+--     "[TIMING] <label>: <ms> ms (<part ms>, ...) heap <+MB> <note>" line, with the counters added
+--     meanwhile. The label and the note are a format and its values, built only on a live timer: a
+--     caller never builds text for a line nobody asked for (debug-logging-§4, DC-1).
+--   * T.DoneHover(t, tip, answer, fmt, ...) is Done for a tooltip the client refills many times a second
+--     (DC-14): it writes the subject's first line on that tooltip, then only when `answer` changed or
+--     the refill took SLOW_MS or more (debug-logging-§9). The console's own DebugChanged cannot hold
+--     these lines, since each carries its own times; T.Rearm (the console's Clear, logging turned on)
+--     lets the next one write.
 --   * T.Split(t) opens sub-parts in timer `t`'s next part (NS-DBG-2: the window show's paint, whose
 --     code sits in other modules): NS.Timing.Sub(part) closes one wherever it is called, a nil test
 --     while no timer is split, and the next T.Mark(t, part) writes "<part> <ms> (<sub ms>, ..., rest
@@ -20,8 +27,9 @@
 --     Master work is small is someone else's (another addon's, or the client's). The line also says how
 --     the Lua heap moved across the frame (read at each OnUpdate, so from the frame before to this one):
 --     a drop of GC_DROP_MB or more says the collector ran in it, so a GC pause reads apart from the
---     client's own layout or render (NS-FIX-9). The OnUpdate is set only while logging is on
---     (performance: nothing per frame when off).
+--     client's own layout or render (NS-FIX-9). The OnUpdate is set only while logging is on and the
+--     addon is not stood down (performance: nothing per frame when off; slash-commands-§7, IS-47): the
+--     steps at the end of this file stop it on a stand-down and set it again on a stand-up.
 --   * THE FIRST BLOCK'S FRAMES (FU-IS-STUT2). NS.Timing.TraceFrames(label), called as the session's
 --     first item block and first creature block return, has the watch log the next TRACE_FRAMES frames
 --     whatever their length (the hitch watch logs only those past HITCH_MS), with every NS.Timing.Note
@@ -35,6 +43,7 @@ local T = {}
 NS.Timing = T
 
 local HITCH_MS = 100
+local SLOW_MS = 16   -- a refill this slow is always written (T.DoneHover)
 local GC_DROP_MB = 1
 local TRACE_FRAMES = 2
 local TRACE_WORK = 8   -- at most this many notes kept in a trace
@@ -43,17 +52,25 @@ local counters, last = {}, nil
 local split   -- the timer T.Split opened sub-parts in (NS-DBG-2), until its next Mark or its Done
 local watcher
 local frameKB   -- the heap at the last OnUpdate (the hitch watch's)
+local hovers = setmetatable({}, { __mode = "k" })   -- [tooltip] = T.DoneHover's last subject and answer
 local trace     -- TraceFrames' frames to log: { label, kb, work = {}, frames = {} }, or nil
 
 local function on() return NS.State ~= nil and NS.State.debug == true end
 local function clock() return debugprofilestop() end
 local function heapKB() return collectgarbage("count") end
 
---- A timer for `label`, or nil while debug logging is off.
---- @param label string
+-- `fmt` with its values (`fmt` itself with none).
+local function text(fmt, ...)
+    if select("#", ...) == 0 then return fmt end
+    return fmt:format(...)
+end
+
+--- A timer labeled `fmt` with its values, or nil while debug logging is off (nothing is built then).
+--- @param fmt string
 --- @return table|nil
-function T.Start(label)
+function T.Start(fmt, ...)
     if not on() then return nil end
+    local label = text(fmt, ...)
     local now = clock()
     counters, split = {}, nil   -- a split an error left open ends here
     return { label = label, t0 = now, at = now, kb = heapKB(), parts = {} }
@@ -121,10 +138,11 @@ function T.Count(key, t0)
     c.n, c.ms = c.n + 1, c.ms + ms
 end
 
---- Write timer `t`'s line (nil: nothing) and remember it for the hitch watch.
+--- Write timer `t`'s line (nil: nothing) and remember it for the hitch watch. The note `fmt`, when given,
+--- ends the line with its values.
 --- @param t table|nil
---- @param extra string|nil
-function T.Done(t, extra)
+--- @param fmt string|nil
+function T.Done(t, fmt, ...)
     if not t then return end
     if split == t then split = nil end
     local ms = clock() - t.t0
@@ -137,8 +155,31 @@ function T.Done(t, extra)
     end
     counters = {}
     NS.Debug("TIMING", "%s: %.1f ms (%s) heap %+.1f MB%s", t.label, ms, table.concat(t.parts, ", "),
-        (heapKB() - t.kb) / 1024, extra and (" " .. extra) or "")
+        (heapKB() - t.kb) / 1024, fmt and (" " .. text(fmt, ...)) or "")
     T.Note(("%s (%.0f ms)"):format(t.label, ms))
+end
+
+--- T.Done for a hover on `tip`: held while the tooltip's last line was the same subject (`t`'s label) with
+--- the same `answer` and this refill was quick; the hitch watch still learns of the work.
+--- @param t table|nil
+--- @param tip table
+--- @param answer string what the hover answered, with no time in it
+--- @param fmt string|nil
+function T.DoneHover(t, tip, answer, fmt, ...)
+    if not t then return end
+    local said, ms = t.label .. ": " .. answer, clock() - t.t0
+    if hovers[tip] ~= said or ms >= SLOW_MS then
+        hovers[tip] = said
+        return T.Done(t, fmt, ...)
+    end
+    if split == t then split = nil end
+    counters = {}
+    T.Note(("%s (%.0f ms)"):format(t.label, ms))
+end
+
+--- Let each tooltip's next hover write its line again (the console cleared, or logging turned on).
+function T.Rearm()
+    for tip in pairs(hovers) do hovers[tip] = nil end
 end
 
 --- Remember `what` as the last thing Search Master did (the hitch watch names it).
@@ -186,9 +227,11 @@ local function onUpdate(_, elapsed)
     NS.Debug("TIMING", "long frame: %.0f ms (%s%s)", ms, since, heapMove(kb, before))
 end
 
---- Start or stop the hitch watch (debug logging switched on or off).
+--- Start or stop the hitch watch (debug logging switched on or off). It never starts on a stood-down
+--- addon; the stand-up step below starts it then.
 --- @param enabled boolean
 function T.Watch(enabled)
+    enabled = enabled and not NS.IsStoodDown()
     if enabled and not watcher then
         if type(CreateFrame) ~= "function" then return end
         watcher = CreateFrame("Frame")
@@ -204,4 +247,15 @@ function T.Watcher() return watcher end
 
 --- The hitch threshold, for the tests.
 T.HITCH_MS = HITCH_MS
+T.SLOW_MS = SLOW_MS
 T.TRACE_FRAMES = TRACE_FRAMES
+
+-- The stand-down stops the watch and drops a trace in progress; the stand-up starts the watch again
+-- while debug logging is on (slash-commands-§7, IS-47).
+NS.STAND_DOWN = NS.STAND_DOWN or {}
+NS.STAND_DOWN[#NS.STAND_DOWN + 1] = function()
+    trace = nil
+    T.Watch(false)
+end
+NS.STAND_UP = NS.STAND_UP or {}
+NS.STAND_UP[#NS.STAND_UP + 1] = function() T.Watch(on()) end

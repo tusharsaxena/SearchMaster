@@ -122,7 +122,6 @@ local ORDER_KEYS = {}
 for _, s in ipairs(SECTIONS) do
     if s.key ~= "rare" then ORDER_KEYS[#ORDER_KEYS + 1] = s.key end
 end
-Settings.CREATURE_ORDER_KEYS = ORDER_KEYS
 Settings.CREATURE_SECTIONS_HEADING = L["Sections"]
 Settings.CREATURE_QUESTS_HEADING = L["Quests"]
 

@@ -222,7 +222,8 @@ down unregisters every event and message and cancels every timer: the AceTimer o
 one-shot a module arms (the after-load work, the item-name warm, Full's repaint, the creature
 indexes' stepper, the creature pane's Related read, the window's unfold search, the window's badge pass, the window's uncached-item retry, Still need's arrivals' refresh and the verdict
 panel's retry and throttle), which are `C_Timer.NewTimer` handles
-for that reason, never `C_Timer.After` (slash-commands-§7, IS-26). The stand-up re-registers from
+for that reason, never `C_Timer.After` (slash-commands-§7, IS-26). It also stops the debug hitch watch's per-frame
+script (`core/DebugTiming.lua`, IS-47). The stand-up re-registers from
 current state.
 
 ## Taint Notes
@@ -275,7 +276,7 @@ ForeverDB, whose loads and indexes set most of the limits. Some client behavior 
 |---|---|---|
 | `slash-dispatch.md` | Present | Eight verbs or more in `NS.COMMANDS` (23 as measured on 2026-12-25) |
 | `forever-quirks.md` | Present | Clients is `Forever` (forever-quirks-§1); holds the vendored Forever catalog |
-| `forever-probes.md` | Present | Clients is `Forever` and Search Master carries unanswered Forever probes (the auction deposit, the gathering nodes on a localized client) |
+| `forever-probes.md` | Present | Clients is `Forever` and Search Master carries unanswered Forever probes (the auction deposit, which call reads a quest's objectives, the gathering nodes on a localized client) |
 | `debug.md` | Present | The diagnostics dump is a debug surface beyond the default console (debug-logging-§14) |
 | `profiles.md` | Present | The Profiles page ships in the options UI |
 | `perf-analysis/README.md` | Present | The performance harness is wired (`core/PerfSetup.lua`) |
@@ -308,11 +309,12 @@ ForeverDB, whose loads and indexes set most of the limits. Some client behavior 
 Frozen and generated material is out of the map and named once per directory (documentation-§3):
 `docs/audits/`, `docs/reviews/`, `docs/automated-tests/<run>/`, `docs/perf-analysis/<run>/`,
 `docs/revendor/<date>-v<tag>/`, `docs/test-sim/<date>/` (the test and sim mode re-looks,
-`/dev-copilot:wow-test-sim-mode-data`), `docs/settings-rework/<date>/` (the settings-panel reworks,
-`/dev-copilot:wow-settings-rework`), `docs/pre-release-checklist/<date>/` (the pre-release check's record,
-frozen once a release tag carries it), `docs/superpowers/`, `docs/investigations/` and
+`/dev-copilot:wow-test-sim-mode-data`), `docs/settings-rework/<date>/` (the settings-panel reworks, an
+old store: `/dev-copilot:wow-settings` now writes `docs/settings/<date>/`), `docs/debug-coverage/<date>/` (the debug
+trace checks, `/dev-copilot:wow-debug-coverage`), `docs/pre-release-checklist/<date>/` (the pre-release check's record,
+frozen once a release tag carries it), `docs/superpowers/` and
 `docs/seed-research/<date>-<flavor>/` (the seed bundles, frozen; historical since ItemSearch#8 moved the table into LibKa0s). `docs/automated-tests/<run>/`,
-`docs/perf-analysis/<run>/`, `docs/seed-research/`, `docs/audits/`, `docs/reviews/`, `docs/revendor/`, `docs/test-sim/`, `docs/settings-rework/` and `docs/superpowers/` exist today; the split's design, plan and research live in Drop Watcher's
+`docs/perf-analysis/<run>/`, `docs/seed-research/`, `docs/audits/`, `docs/reviews/`, `docs/revendor/`, `docs/test-sim/`, `docs/settings-rework/`, `docs/debug-coverage/`, `docs/pre-release-checklist/` and `docs/superpowers/` exist today; the split's design, plan and research live in Drop Watcher's
 `docs/superpowers/`.
 
 ## Documented deviations
@@ -322,6 +324,8 @@ frozen once a release tag carries it), `docs/superpowers/`, `docs/investigations
 | launcher-§6, *No default key* and *Labels* | The Search Master key's binding (`CLICK SearchMasterKey:LeftButton`, Bindings.xml's second row) gets a default key at run time: Ctrl-Alt-S (stored `ALT-CTRL-S`, the client's modifier order), set once per character by `NS.ItemSearchKey.TryDefaultKey` (`modules/ItemSearchKey.lua`, the `char.keyDefaulted` flag) only while the key runs nothing and the binding has no key, saved to the binding set in force; Bindings.xml itself carries no `default` attribute. Its label (`modules/Window.lua`) is the owner's "Search Master", a noun, not a verb phrase | Owner ruling R11 of the split (Drop Watcher `docs/superpowers/specs/2026-11-27-itemsearch-split-design.md` §2), carrying over Drop Watcher's own row for the same key (decided 2026-11-25, Ka0sAddonsCommonTasks `docs/2026-11-25-ITEM_SEARCH/03_SPEC.md` §4.6): the key is the feature's headline way in, and the never-steal check answers the rule's reason, a key that collides with an existing binding (`tests/test_item_search_key.lua`, Review Focus 3; smoke IS-2) | 2026-11-27 | A smoke report of the key taking a bound key, or the standard ruling on runtime default keys |
 | launcher-§6, *No default key* | The Wowhead key's binding (`CLICK SearchMasterWowheadKey:LeftButton`, Bindings.xml's third row, labeled "Show Wowhead link") gets a default key at run time: Ctrl-Alt-W (stored `ALT-CTRL-W`), set once per character by `NS.ItemSearchKey.TryWowheadKey` (`modules/ItemSearchKey.lua`, the `char.wowheadKeyDefaulted` flag) by the Search Master key's rules: only while the key runs nothing and the binding has no key, out of combat, saved to the binding set in force; Bindings.xml carries no `default` attribute | The owner's request of 2026-12-19 (the Wowhead link, Ka0sAddonsCommonTasks session of the NPC Search run): the key is the link's main way in, and the never-steal check answers the rule's reason as for the row above (`tests/test_wowhead.lua`; smoke WH-1, WH-8) | 2026-12-19 | A smoke report of the key taking a bound key, or the standard ruling on runtime default keys |
 | options-ui-§16 (*A size-only font row*) | The verdict badge's size-only font rows (`tooltip.badgeSize`, `tooltip.badgeFlags`) sit beside a per-verdict text color, `tooltip.badgeColors.<look>.text`, one swatch per verdict under one `tooltip.badgeColorsFromSkin` companion for all ten swatches (`settings/ItemSearchRows.lua`, `modules/ItemSearchTipBadge.lua`), while the size-only shape carries no color (the moment one is offered, the whole block binds) | Owner ruling (2026-11-28, tooltip polish, `docs/superpowers/plans/2026-11-28-tooltip-polish.md`): the owner asked for per-verdict colors, which a single composed Font block's one color cannot express. Narrowed 2026-12-08 (audit IS-32): the size-only rows themselves are compliant since v2.124.0, and the colors stay registered only until the owner rules whether they are the badge font's color or a per-verdict meaning palette (options-ui-§17), which would need no row | 2026-11-28 | The owner reading the per-verdict colors as a meaning palette (delete this row), or a request for the badge's face or shadow to be configurable |
+| standalone-windows (*Title-bar controls*: *Settings is on every window but a companion*, a waiver as *Which marks a window owes* asks) | **The Wowhead Link window has no settings gear** (`modules/Wowhead.lua`, `buildTitle`, built with `companion = true`): its title bar carries the close mark alone. It fails the companion rule's *Owned* test, because the Wowhead key opens it over anything in the game | The owner's waiver of 2026-12-28 (audit 2026-12-28, IS-50): it is a small copy box holding one address, with no settings of its own | 2026-12-28 | The window gaining a setting, or the standard ruling on copy windows a key opens |
+| standalone-windows (*Which marks a window owes*: window controls go in the header, never in a footer) | **The Wowhead Link window keeps a Close button on its bottom edge** (`modules/Wowhead.lua`, `build`, `f.closeBottom`) beside the header's close mark. The header carries the close the rule owes; the deviation is the extra one | The owner's waiver of 2026-12-28 (audit 2026-12-28, IS-51): the layout is the owner's own request of 2026-12-22 (FU-IS-WHBOX), as Ka0s WhatGroup's bottom Close, which the standard names, is | 2026-12-28 | The owner asking for the button to go, or the window being laid out again |
 
 Settled by the standard (audit 2026-12-08, IS-32): v2.124.0 added options-ui-§16's size-only font row and
 skinning-§7's size-only resize of tooltip lines, the rulings WowAddonStandards#24 and #25 asked for, so the

@@ -72,7 +72,6 @@ Settings.ITEM_SEARCH_SECTIONS = SECTIONS
 local KEYS = {}
 for i, s in ipairs(SECTIONS) do KEYS[i] = s.key end
 local validOrder = M.orderOf(KEYS)
-Settings.ValidSectionOrder = validOrder
 
 -- A switch moved: Search Master reads ForeverDB's state again (modules/ItemSearch.lua's IS.Refresh; a
 -- switch is not an ask, so it loads nothing, clients-§11), and the window closes once its switch is off.
@@ -289,7 +288,7 @@ local function contentsTab()
         onChange = repaintSearchWindow }
     local needsIcons = " " .. L["Needs Show section icons."]
     M.bool(HI.ON_PATH, T.sectionIcons, L["Show section icons"],
-        L["Put a small icon in front of each section's heading, in the item and creature tooltips and the Search Master window. Pick each section's icon below."], icons)
+        L["Put a small icon in front of each section's heading, in the item and creature tooltips and the Search Master window. Pick each section's icon below. Default: off."], icons)
     M.map(HI.ICONS_PATH, T.icons, HI.ValidIcons, L["Section icons"],
         L["The icon in front of each section's heading, in the tooltip and the Search Master window. Reset icon puts the section's own icon back."] .. needsIcons, icons)
     M.map(HI.COLORS_PATH, T.iconColors, HI.ValidColors, L["Section icon colors"],

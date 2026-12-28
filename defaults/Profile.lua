@@ -49,7 +49,7 @@ NS.defaults = {
         window = {
             enabled = true, barFromSkin = true, barClassColor = false,
             barColor = { r = 0.90, g = 0.75, b = 0.30 }, pins = true, minimized = false,
-            -- NPC Search (ItemSearch#10, the Creatures page's Window tab): what the search box finds
+            -- NPC Search (ItemSearch#10, the Creatures page's Search Master window tab): what the search box finds
             -- (items, creatures, quests) and the order a creature's Drops table starts in ("chance",
             -- "quality", "value", the Value column, or "quests"). The Auction column's switch
             -- (`auctionColumn`) retired with the column (IR-IS-W4; core/Database.lua's step 4).
@@ -122,7 +122,7 @@ NS.defaults = {
         -- auction must bring after the cut and the deposit.
         auction = { enabled = true, duration = AU.DURATION, cut = AU.CUT, margin = AU.MARGIN },
         -- Who draws the way to a pin (modules/ItemSearchWaypoint.lua): "auto" (TomTom when it is
-        -- loaded, else Search Master's arrow), "tomtom" or "arrow".
+        -- loaded, else Search Master's arrow), "tomtom", "arrow" or "chat".
         waypoints = "auto",
         -- Search Master's arrow (LibKa0s-WaypointArrow-1.0): its settings at the library's own key
         -- names, seeded from its DEFAULTS: the look, the Text block and the Position block (offsets
@@ -137,7 +137,7 @@ NS.defaults = {
             textPosition = "BELOW", showLabel = false, distanceUnits = "yards",
             x = 0, y = 200, lock = false,
         },
-        -- The verdict's six (settings/Pages.lua's Comparison page).
+        -- The verdict's six (settings/Pages.lua's Keep or Sell page).
         comparison = COMPARISON,
         skin = {
             source      = "ka0s",                     -- Ka0s skins, or EllesmereUI

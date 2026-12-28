@@ -11,8 +11,9 @@ What Search Master does not do, or does only in part. Moved out of ARCHITECTURE.
 - ForeverDB loads through the library's shared scheduler, idle some 5 s after login (performance-§14),
   so a hover after that shows the block at once. A hover or an open before it asks for the load, which
   runs on a later frame (the window paints "ForeverDB: loading…" meanwhile); the load itself is still a
-  one-time hitch of the 12 MB load, at a moment the player is idle. The item-name index (no stepped form
-  in the library) is built once in a frame of its own after the creature steps (docs/performance.md).
+  one-time hitch of the 12 MB load, at a moment the player is idle. The item-name index is the first of the
+  library's stepped build (at most 5 ms a step, since LibKa0s v1.138.0): a search typed before it is ready
+  reads "Indexing…" and runs again when it is.
 - LibKa0s-Recipes-1.0's recipe index (some 3 MB, the first item hover's crafting rows read it) is built
   at the idle moment, a step a frame (`IS.StartRecipeIndex`, the `ItemSearch-recipes` WhenIdle job queued
   at the stand-up; FU-IS-STUT1). A hover before it finishes still builds the rest in its own frame (the
@@ -54,15 +55,15 @@ What Search Master does not do, or does only in part. Moved out of ARCHITECTURE.
   World drops filter and Show world drops show them. The Related tab's "Drops your quest items" still
   lists every creature that drops a quest item, so a gem a quest asks for (Star Ruby, under 0.1%) brings
   some 1,500 creatures. Since IS13-8 their rows are built only when the Related tab is selected (some
-  10-14 ms offline, once a show), but the groups themselves are read on a creature's first show of a
-  session (`NPC.RelatedOf`, some 11-18 ms offline), because the tab's count needs them: the largest part
-  left in a creature's first open (docs/performance.md, *A tab's rows built when it is shown*).
+  10-14 ms offline, once a show), but the groups themselves are read once a session on the frame
+  after a creature's first show (`NPC.RelatedOf`, some 11-18 ms offline), because the tab's count needs
+  them: the tab reads "Related ..." until then (docs/performance.md, *A tab's rows built when it is shown*).
 - NPC Search has no pickpocket loot: ForeverDB carries no pickpocket table, so a creature's drops are
   its kill loot alone.
 - A creature's window badges past the first ones fill as their rows come into view (NS-FIX-9): a row
   scrolled into view reads a muted `...` for a few frames, more when a badge is dear (in game some 19 ms
-  each, one every third frame). The Badge sort needs every badge, so picking it fills them all at about
-  half the real time (NS-FIX-13), some 5 s over 577 drops at 4 ms a badge, longer when badges are
+  each, about one every fourth frame). The Badge sort needs every badge, so picking it fills them all at about
+  half the real time (NS-FIX-13), some 5 s over 577 drops at 4 ms a badge at 300 fps and some 10-12 s at 60 fps, longer when badges are
   dearer (at 19 ms a badge some 22 s), and the frame rate falls meanwhile (300 fps to about 150): the header reads "Reading badges: n left" meanwhile, the rows not in yet are
   listed last, and the tab sorts once when the last is in. A window badge does not wait for Pawn: it
   reads the verdict engine's judge without the engine's score retry, so a gear drop Pawn has not scored

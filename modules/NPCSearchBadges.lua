@@ -40,18 +40,18 @@ local _, NS = ...
 -- runs only while the credit is above zero, its real cost taken off it, at most MOST badges a frame.
 -- So a badge that costs more than the credit leaves it in debt and the next frames idle until it is
 -- paid. The rows in view (VIEW) earn RATE ms of credit a frame (never more than RATE banked): at the
--- owner's 19 ms a badge, one every third frame. THE FILL (NS-FIX-13, the owner's ruling of 2026-12-19:
+-- owner's 19 ms a badge, about one every fourth frame. THE FILL (NS-FIX-13, the owner's ruling of 2026-12-19:
 -- the Badge sort took some 1.5 minutes over 577 drops at 60 fps, its 2 ms a frame following the frame
 -- rate) earns a share of the real time instead: SHARE of the ms since the last frame of the pass (at
 -- least FLOOR ms a frame, so a clock that does not move still goes on), never more than BANK banked,
 -- so Search Master takes about SHARE of the time at any frame rate and a 300 fps client keeps most of its
 -- frames. Within a frame the fill starts no badge, after its first, that its last badge's cost says
 -- would carry the frame's work past SLICE ms (a single badge dearer than that still runs alone). At
--- 4 ms a badge that is some 4.6 s over 577 drops at 300 fps, and two badges a frame at 60 fps (some
--- 4.8 s where the frame has the idle time, some 7 s where the client already takes the whole 16.7 ms).
--- The pace is independent of the frame rate from about 60 fps up; below that BANK binds every frame,
--- so the fill takes BANK ms a frame and slows with the frame rate (some 10 s at 30 fps), the price of
--- keeping each frame's share bounded (NS-FIX-13 review). Without a clock (no debugprofilestop) no cost
+-- 4 ms a badge that is some 4.6 s over 577 drops at 300 fps, and one badge a frame at 60 fps (some
+-- 9.6 s where the frame has the idle time, some 12 s where the client already takes the whole 16.7 ms).
+-- At 60 fps and below a 4 ms badge goes one a frame (SLICE leaves no room for a second), so the fill
+-- slows with the frame rate there (some 19 s at 30 fps over 577 drops), the price of keeping each
+-- frame's share bounded (NS-FIX-13 review). Without a clock (no debugprofilestop) no cost
 -- is measured, and the fill works out at most BLIND badges a frame.
 -- Never in a frame where ForeverDB or ForeverDB_Full loaded (it waits a frame),
 -- never in combat (it waits for PLAYER_REGEN_ENABLED, the progress kept). Each frame's badges land in
@@ -250,24 +250,23 @@ local function addParts(st, p)
     st.parts = q
 end
 
--- A pass ended: its [TIMING] line.
+-- A pass ended: kept for NB.State, and its [TIMING] line while debug logging is on.
 local function report(kind, st)
     if st.badges == 0 and st.frames == 0 then return end
+    stats[kind == "view" and "last" or "lastFill"], stats.runs = st, stats.runs + 1
+    if not NS.State.debug then return end   -- the parts' text and the note are the lines' alone
     local p = st.parts or { facts = 0, read = 0, judge = 0, rest = 0 }
     if kind == "view" then
-        stats.last = st
         NS.Debug("TIMING", "badges in view: creature %d: %d badges in %d frames, %.1f ms (%s), largest frame %.1f ms, %d not loaded by the client",
             run.npcID, st.badges, st.frames, st.ms, partsText(p), st.largest, st.uncached or 0)
         NS.Timing.Note(("badges in view (%d)"):format(st.badges))
     else
-        stats.lastFill = st
         local now = clock()
         NS.Debug("TIMING", "badge fill: creature %d: %d badges in %d frames over %.1f s, %.1f ms in all, %.2f ms a frame (%s), largest frame %.1f ms, %d not loaded by the client",
             run.npcID, st.badges, st.frames, (now and st.start) and (now - st.start) / 1000 or 0, st.ms,
             st.ms / math.max(1, st.frames), partsText(p), st.largest, st.uncached or 0)
         NS.Timing.Note(("badge fill (%d)"):format(st.badges))
     end
-    stats.runs = stats.runs + 1
 end
 
 -- The mode this frame works in: the rows in view first, then the fill.

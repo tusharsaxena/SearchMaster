@@ -24,6 +24,10 @@ IS.Learn = LR
 
 local pending = { timer = nil, combat = false }
 
+-- The console's words for a read that did not happen, on change (core/DebugTrace.lua, DC-7).
+local WHO = "profession window"
+local OFF = "not read (the tooltip and the window are off)"
+
 -- Whether two reagent maps are the same.
 local function sameReagents(a, b)
     if type(a) ~= "table" or type(b) ~= "table" then return false end
@@ -67,12 +71,18 @@ end
 --- were added or changed; in combat it waits for the combat's end and answers 0.
 --- @return number
 function LR.Scan()
-    if not IS.Wanted() then return 0 end
-    if NS.Compat.InCombatLockdown() then
-        pending.combat = true
+    if not IS.Wanted() then
+        NS.Trace.Read(WHO, OFF)
         return 0
     end
+    if NS.Compat.InCombatLockdown() then
+        pending.combat = true
+        NS.Trace.Read(WHO, "held for combat")
+        return 0
+    end
+    if pending.combat then NS.Trace.Read(WHO, "combat over, the held read runs") end
     pending.combat = false
+    NS.Trace.Read(WHO)   -- a read that ran: the next reason writes again
     local learned = IS.Learned()
     local n = LR.Merge(learned, NS.Compat.TradeSkillRecipes(), NS.Recipes, NS.Compat.ClientBuild())
     if n > 0 then
@@ -84,7 +94,7 @@ end
 
 --- A profession window event: read it LEARN_DELAY seconds after the last of a burst.
 function LR.Changed()
-    if not IS.Wanted() then return end
+    if not IS.Wanted() then return NS.Trace.Read(WHO, OFF) end
     if pending.timer then pending.timer:Cancel() end
     pending.timer = C_Timer.NewTimer(C.ITEM_SEARCH.LEARN_DELAY, function()
         pending.timer = nil

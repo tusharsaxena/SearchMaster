@@ -899,13 +899,6 @@ local function newMatchRow()
     return ISG.MatchRow(frame.matchContent, function(id) ISW.ShowItem(id) end)
 end
 
-
--- Whether the debug console records (the SEARCH lines below read frame sizes only then: no cost off).
-local function debugOn()
-    local D = NS.DebugLog
-    return D ~= nil and type(D.IsEnabled) == "function" and D:IsEnabled() == true
-end
-
 local function paintLeft(m)
     local f = frame
     GR.PaintTabs(f, WS.Counts())
@@ -914,10 +907,10 @@ local function paintLeft(m)
     local note = total == 0 and ISV.NoteText(WS.NoteOf(GR.OpenTab())) or nil
     f.matchNote:SetText(note or "")
     f.matchNote:SetShown(note ~= nil)
-    if debugOn() then
-        NS.Debug("SEARCH", "matches painted: tab %s, %d row(s), note %s, list %dx%d, visible %s", tostring(GR.OpenTab()),
-            total, tostring(note), f.matchScroll:GetWidth() or 0, f.matchScroll:GetHeight() or 0,
-            tostring(f.matchScroll:IsVisible()))
+    if NS.State.debug then   -- the frame reads are the line's alone; one line per change of its text (DC-15)
+        NS.DebugChanged("matches", "SEARCH", "matches painted: tab %s, %d row(s), note %s, list %dx%d, visible %s",
+            GR.OpenTab(), total, note, f.matchScroll:GetWidth() or 0, f.matchScroll:GetHeight() or 0,
+            f.matchScroll:IsVisible())
     end
     ISG.PaintHeader(f.matchHead, { title = L["Matches"], count = total > 0 and tostring(total) or nil,
         note = total > 1 and sortLabel() or nil, marks = { sort = { shown = total > 1 } } })
@@ -1043,12 +1036,14 @@ local function paintTab(b, m)
     shownTab = key
     showTabs(key ~= nil)
     f.noFacts:SetShown(key == nil and fdbState() == "loaded")
-    if not key then return end
+    if not key then return NS.Trace.Detail(subject) end
     local all = builtTab(b, key)
     paintTabs(tabs, key)
     local st = stateOf(key)
     local rows = TABS.View(key, all, st)
-    paintSection(key, st, TABS.Count(rows), TABS.Count(all))
+    local shown, total = TABS.Count(rows), TABS.Count(all)
+    paintSection(key, st, shown, total)
+    NS.Trace.Detail(subject, key, shown, total, TABS.Narrowed(key, st))
     local w = width() - rightX() - K.INSET - K.SCROLL_W
     f.grid._w = math.max(1, w)
     ISG.PaintTable(f.grid, key, rows, math.max(1, w), tableOpts(key, st, m, ISW.Options()))
@@ -1067,6 +1062,7 @@ local function paintDetail(m, reuse)
         shownTab = nil
         showTabs(false)
         f.noFacts:Hide()
+        if not other then NS.Trace.Detail(nil) end
         return
     end
     if not (reuse and lastBuild.item == shownItem and lastBuild.rows) then
@@ -1122,11 +1118,7 @@ local function paint(reuse)
     paintDetail(m, reuse)
     VP().Paint(frame, ISW.VerdictItem(), m)
     NS.Timing.Sub("panel")   -- a window show's paint parts (NS-DBG-2; nothing outside a show)
-    if not (leftCurrent(m) and reuse) then
-        paintLeft(m)
-    else
-        NS.Debug("SEARCH", "matches list kept: same matches, subject, size and tab")
-    end
+    if not (leftCurrent(m) and reuse) then paintLeft(m) end
     NS.Timing.Sub("matches")
     paintFooter()
     NS.Timing.Sub("footer")
@@ -1198,7 +1190,7 @@ end
 -- Show subject `s` (opening and expanding the window), pushed on the history unless a back or forward
 -- step shows it (ONE BROWSER).
 local function show(s, push)
-    local t = NS.Timing.Start(("window show %s %s"):format(tostring(s.kind), tostring(s.id)))
+    local t = NS.Timing.Start("window show %s %s", s.kind, s.id)
     if not ISW.IsShown() then NS.FadeShow(ensureFrame()) end
     expand()
     if push then HIST.Push(history, s) end
@@ -1295,7 +1287,10 @@ end
 --- @param title string|nil
 --- @return string|nil
 function ISW.SetPin(spot, title)
-    if type(spot) ~= "table" or type(spot.map) ~= "number" then return nil end
+    if type(spot) ~= "table" or type(spot.map) ~= "number" then
+        NS.Trace.Waypoint(nil, "the place has no coordinates")
+        return nil
+    end
     local zone = Compat.MapName(spot.map) or L["Map %d"]:format(spot.map)
     local how = WP().Set(spot, title, zone)
     local line = how and WP().SetLine(spot, title, zone, how)
@@ -1367,6 +1362,7 @@ function ISW.Toggle()
     end
     if not ISW.Available() then
         NS.Print(L["Search Master's window is switched off."])
+        NS.Trace.WindowOff("window toggle")
         return false
     end
     return ISW.Open()
@@ -1379,6 +1375,7 @@ end
 function ISW.SlashSearch(rest)
     if not ISW.Available() then
         NS.Print(L["Search Master's window is switched off."])
+        NS.Trace.WindowOff("/sm search")
         return false
     end
     local t = (tostring(rest or ""):gsub("^%s+", ""):gsub("%s+$", ""))

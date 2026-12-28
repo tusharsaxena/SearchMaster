@@ -304,6 +304,7 @@ Kit.run{
         "test_item_search_browse",
         "test_npc_search_pane",
         "test_debug_timing",
+        "test_debug_trace",
         "test_npc_search_step",
         "test_npc_search_badges",
         "test_npc_search_view",

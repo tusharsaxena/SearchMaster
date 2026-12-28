@@ -20,10 +20,30 @@ local function settings(out)
         function(row) return row.default end, nil, { always = { "enabled", "skin.source", "skin.skin" } })
 end
 
+-- The filters chosen on the tab shown (ItemSearchTabs' `narrows`), "none" for none.
+local function filtersOf(tab)
+    local TABS, on = NS.ItemSearchTabs, {}
+    local st = TABS.DEF[tab] and NS.ItemSearchWindow.ViewState(tab)
+    for _, f in ipairs(st and TABS.DEF[tab].filters or {}) do
+        if (st.filters[f.key] == true) == f.narrows then on[#on + 1] = f.key end
+    end
+    return #on > 0 and table.concat(on, ",") or "none"
+end
+
+-- What the window shows: its subject, the tab, the search and its tab, and the filters in force.
+local function windowLine(out)
+    local W = NS.ItemSearchWindow
+    local s = W.Subject()
+    local tab = s and (s.kind == "item" and W.ShownTab() or s.kind ~= "item" and NS.NPCSearchPane.ShownTab()) or nil
+    out:add(TAG, "window subject=%s tab=%s search=%s searchTab=%s filters=%s", s and (s.kind .. " " .. s.id) or "none",
+        tab or "none", ("%q"):format(NS.ItemSearchWindowSearch.Text()), NS.ItemSearchGroups.OpenTab(), tab and filtersOf(tab) or "none")
+end
+
 local function state(out)
     if NS.IsStoodDown() then out:add(TAG, "stood down: runtime state released") return end
     out:add(TAG, "window shown=%s testMode=%s locked=%s minimized=%s", NS.Window.IsShown(), NS.IsTestMode(),
         NS.GetSetting("locked"), NS.GetSetting("window.minimized"))
+    windowLine(out)
 end
 
 local function skin(out)
@@ -150,7 +170,8 @@ local function integrations(out)
     local V = NS.VerdictEngine
     out:add(TAG, "verdict: engine=%s scorer=%s inUse=%s", NS.Verdict.MISSING and "absent" or "LibKa0s-Verdict-1.0",
         NS.GetSetting("comparison.scorer"), V and V.ScorerInUse and read(V.ScorerInUse, V) or "none")
-    out:add(TAG, "optional: Auctionator=%s TomTom=%s", read(NS.Compat.AuctionatorLoaded), read(NS.ItemSearchWaypoint.TomTomLoaded))
+    out:add(TAG, "optional: Auctionator=%s TomTom=%s Pawn=%s", read(NS.Compat.AuctionatorLoaded),
+        read(NS.ItemSearchWaypoint.TomTomLoaded), NS.Trace.PawnLoaded())
 end
 
 --- The sections, in report order (read at RUN time by core/DebugLogSetup.lua's descriptor).

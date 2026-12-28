@@ -22,15 +22,19 @@ local _, NS = ...
 -- creature drops, drops for one and is its reward too, so it reads one line; Tigerseye drops for one
 -- and is the reward of one you turned in, hidden under Hide completed quests; Wanted Notice, a quest
 -- item tied to no quest, reads "Quest item (quest unknown)") and the Skinned from tab. Tigerseye ties
--- to all six sections, so one hover shows every heading's icon (IS-7). Three answers stand in for the
--- client while test mode is on, for canned ids only: TMODE.Held (the count the verdict panel reads,
--- so it shows), TMODE.QuestState (each canned quest's state, read by NS.ItemSearch's quest-state
--- reader) and TMODE.ClientFacts (the sell price, bind type and auction price the verdict reads,
--- NS.ItemSearchVerdict's IVD.ClientFacts), so five items draw Keep, Hold, Auction, Vendor and Toss on every character.
+-- to all six sections, so one hover shows every heading, each with its icon while Show section icons is on
+-- (IS-7). Three answers stand in for the client while test mode is on, for canned ids only: TMODE.Held (the
+-- count the verdict panel reads, so it shows), TMODE.QuestState (each canned quest's state, read by
+-- NS.ItemSearch's quest-state reader) and TMODE.ClientFacts (the sell price, bind type and auction price
+-- the verdict reads, NS.ItemSearchVerdict's IVD.ClientFacts), so five items draw Keep, Hold, Auction,
+-- Vendor and Toss on every character.
 -- NPC Search's later states (docs/test-sim/2026-12-26): TMODE.Objectives (modules/TestModeCreatures.lua) answers
 -- the canned in-log quests' objectives and TMODE.Collect calls the three creature-only collectibles new (TS-1, TS-4),
 -- R.ItemSourceCounts makes Linen Cloth a common drop (TS-3) and R.IsToy names the toy (TS-4), and quests 990214 to
 -- 990217 add a finished objective, a ready quest and a grouped repeatable pair (TS-1 to TS-3).
+-- docs/test-sim/2026-12-28: Ruined Pelt has an auction price the vendor beats, so its block and its verdict panel
+-- show both prices, and Sample Gnoll Scout's Worth per kill two equal figures (TS-1, TS-2); the two rares stand at
+-- as many spots as their rare row says (TS-3).
 --
 -- NPC SEARCH (ItemSearch#10). The reader's creature lookups (DropsOf, QuestsOf, VendorItems, Trains,
 -- SearchNPCs, QuestInfo, ...) and the creature sample tooltip are modules/TestModeCreatures.lua's, over
@@ -99,7 +103,8 @@ local CLIENT = {
     [10978] = { sellPrice = 200, bindType = 0, stackCount = 20 },
     [117] = { sellPrice = 1, bindType = 0, stackCount = 20 },
     [13459] = { sellPrice = 0, bindType = 0, stackCount = 5, auctionPrice = 60000 },
-    [4865] = { sellPrice = 5, bindType = 0, stackCount = 10 },
+    -- 14c less the 5% cut and the 10c deposit is about 3c: under the vendor's 5c, so the word stays Vendor
+    [4865] = { sellPrice = 5, bindType = 0, stackCount = 10, auctionPrice = 14 },
     [7073] = { sellPrice = 0, bindType = 0, stackCount = 10 },
     [221314] = { sellPrice = 0, bindType = 4, stackCount = 1 },
 }
@@ -286,8 +291,14 @@ local SKINNED = {
 
 local PRICES = { ["990011:2678"] = 10, ["990012:2678"] = 10, ["990013:2678"] = 12, ["990011:818"] = 400 }
 
--- One spot per source, on Elwynn Forest (map 1429), so a row carries a waypoint pin.
+-- One spot per source, on Elwynn Forest (map 1429), so a row carries a waypoint pin; the two rares have as many
+-- as their rare row's spawns (modules/TestModeCreatures.lua's RARE), the shared one first.
 local SPOT_MAP = 1429
+local SPOT = { x = 0.42, y = 0.65 }
+local MORE_SPOTS = {
+    [990004] = { { x = 0.38, y = 0.7 }, { x = 0.47, y = 0.61 } },
+    [990005] = { { x = 0.51, y = 0.72 } },
+}
 
 -- Every canned creature's and quest's id, ascending (modules/TestModeCreatures.lua lists and searches them).
 TMODE.NPC_IDS, TMODE.QUEST_IDS = {}, {}
@@ -407,7 +418,9 @@ end
 
 function R.Spots(kind, id)
     if (kind == "npc" and CREATURES[id] and not CREATURES[id].noSpots) or (kind == "object" and OBJECTS[id]) then
-        return { [SPOT_MAP] = { { x = 0.42, y = 0.65 } } }
+        local spots = { copy(SPOT) }
+        for _, s in ipairs(kind == "npc" and MORE_SPOTS[id] or {}) do spots[#spots + 1] = copy(s) end
+        return { [SPOT_MAP] = spots }
     end
     return nil
 end

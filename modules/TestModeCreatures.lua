@@ -27,6 +27,8 @@ local _, NS = ...
 -- (Linen Cloth is a common drop, so the donations are hidden and a repeatable pair on Ruined Pelt is the grouped
 -- row, TS-3), and Sample Shore Brigand's Still need (a pet, a toy, and a world-drop recipe behind Include
 -- world-drop recipes, TS-4).
+-- docs/test-sim/2026-12-28: Worth per kill's three states (TS-1): Sample Murk Elder has no auction price (a dash),
+-- Sample Gnoll Scout one the vendor beats (two equal figures) and Sample Den Mother one that wins, over her coins.
 --
 -- THE SAMPLE TOOLTIP. Test mode's sample tooltip is an item's (modules/TestMode.lua). A canned creature
 -- has no unit to hover, so while test mode is on, the window showing a canned creature (a click on a
@@ -64,6 +66,7 @@ local MONEY = {
     [990001] = { average = 37, smallest = 12, largest = 81, kills = 64 },
     [990002] = { average = 52, smallest = 20, largest = 110, kills = 41 },
     [990004] = { average = 420, smallest = 150, largest = 900, kills = 12 },
+    [990006] = { average = 640, smallest = 250, largest = 1300, kills = 9 },
     [990021] = { average = 18, smallest = 5, largest = 40, kills = 30 },
 }
 

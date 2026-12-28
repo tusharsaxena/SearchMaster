@@ -1,6 +1,6 @@
 -- tests/test_item_search_rank.lua — what Search Master shows first (Item Search feedback spec §3), the
 -- professions you know (§4) and the per-section cap (§7): modules/ItemSearchModel.lua's IS.Rank, the
--- level band, IS.FilterProfessions and IS.Cap. Every context and
+-- level band, IS.FilterProfessions and IS.ClampRows. Every context and
 -- row here is invented: no ForeverDB value, no client data.
 
 local T = _G.IS_TEST
@@ -221,18 +221,9 @@ end)
 
 -- ── the cap ─────────────────────────────────────────────────────────────────────────────────
 
-test("item search rank: the cap shows the first n, counts the rest, and clamps n to a whole 1 to 20", function()
+test("item search rank: the cap is clamped to a whole 1 to 20", function()
     local S = IS()
-    local rows = {}
-    for i = 1, 25 do rows[i] = { id = i } end
-    local shown, more = S.Cap(rows, 5)
-    assertEqual(#shown, 5); assertEqual(more, 20); assertEqual(shown[5].id, 5)
-    shown, more = S.Cap(rows, 99)
-    assertEqual(#shown, 20); assertEqual(more, 5, "20 at most")
-    shown, more = S.Cap(rows, 0)
-    assertEqual(#shown, 1); assertEqual(more, 24, "1 at least")
-    shown, more = S.Cap({ { id = 1 } }, 5)
-    assertEqual(#shown, 1); assertEqual(more, 0)
+    assertEqual(S.ClampRows(99), 20, "20 at most"); assertEqual(S.ClampRows(0), 1, "1 at least")
     assertEqual(S.ClampRows("x"), 3); assertEqual(S.ClampRows(7.9), 7); assertEqual(S.TIP_ROWS, 3)
 end)
 

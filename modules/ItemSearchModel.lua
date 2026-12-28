@@ -1276,18 +1276,6 @@ function IS.ClampRows(v)
     return math.max(IS.TIP_ROWS_MIN, math.min(IS.TIP_ROWS_MAX, floor(v)))
 end
 
---- The first `n` of `rows` (a new array) and how many are past them ("and N more", spec §7).
---- @param rows table
---- @param n number
---- @return table shown, number more
-function IS.Cap(rows, n)
-    rows = list(rows)
-    n = IS.ClampRows(n)
-    local shown = {}
-    for i = 1, math.min(n, #rows) do shown[i] = rows[i] end
-    return shown, #rows - #shown
-end
-
 --- Every section ranked for `me` (spec §3), the crafting rows filtered first when `mine` (spec §4):
 --- `{ drops, gathered, vendors, quests, crafting, craftHidden, skinned }`, new arrays. `quests` is
 --- every quest the item ties to, each with its relation (facts.questLinks, else IS.QuestLinks; IS-9).
