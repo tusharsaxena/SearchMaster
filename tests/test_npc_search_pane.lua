@@ -191,7 +191,7 @@ test("npc cells: a rough worth's header and hover rows (SearchMaster#21)", funct
     w = { drops = 300, vendor = 105, money = 9, total = 309, best = true, priced = true, rough = 0.9, thinTop = top }
     assertEqual(said({ worth = w, money = { smallest = 1, largest = 20, kills = 30 } }),
         "Drops (vendor)=105c,Drops (with auction)=300c,Mostly from=Invented Staff,Seen=12 of 19 corpses,"
-        .. "Counted as=33%, not 63%,Money=9c,Money range=1c to 20c,Kills recorded=30")
+        .. "Counted as=33.3%, not 63.2%,Money=9c,Money range=1c to 20c,Kills recorded=30")
     top.share = 0.3
     assertEqual(said({ worth = { drops = 50, money = 0, total = 50, rough = 0.55, thinTop = top } }),
         "Drops=50c,From thin drops=55%", "no one drop is most of it")

@@ -13,7 +13,7 @@ free number in its theme, and a retired number is never reused.
 | INSTALL-1..3 | Install | Load on Forever, absent on Retail, the first-run skin picker |
 | SLASH-1..2 | Slash | `/sm` and `/searchmaster`, help, the bare command |
 | WINDOW-1..26 | Window | Toggle, drag and lock, test mode, the key binding, the title-bar marks' tooltips, the lock mark's face, test mode's badge words, test mode's tabs and kinds, test mode never naming the player, the fold to the title bar, the folded window's test-mode word, test mode's unknown-quest item, completed quest and six-section item, the window's fade in and out, its reversal, 0 s and the fade off, the folded marker on the library fold, the locked window's hidden grip, test mode through the fade, test mode expanding a folded locked window |
-| IS-1..76 | Item Search | The tooltip block and badge, the Search Master key, the window's search, tabs, pins, bars and verdict panel, ForeverDB and ForeverDB_Full, recorded prices, Auctionator, the profession window, the gathering nodes, the Keep or Sell page; the shared waypoint list and Chat only, the withdrawn load and a failed Full, the pooled section order list, kept settings bodies, the 0.08 icon crop; a Skyborne character's race-limited quests (FU-IS-RACEBIT); the Search Master key on a quest (IS-76) |
+| IS-1..77 | Item Search | The tooltip block and badge, the Search Master key, the window's search, tabs, pins, bars and verdict panel, ForeverDB and ForeverDB_Full, recorded prices, Auctionator, the profession window, the gathering nodes, the Keep or Sell page; the shared waypoint list and Chat only, the withdrawn load and a failed Full, the pooled section order list, kept settings bodies, the 0.08 icon crop; a Skyborne character's race-limited quests (FU-IS-RACEBIT); the Search Master key on a quest (IS-76) |
 | NS-TIP-1..38 | NPC Search tooltip | The creature block on unit tooltips (ItemSearch#10): its label facts and sections, the in-log quests and drops, the badge glyphs, the first-hover load and index build, the gates and modifier, never on players or pets, the refill, combat and the stand-down; the game's quest marks (R1): ready to turn in, too low, completed; the verbs and progress (R2, R3); item icons (R4), their edge neutral and the name in its quality color (FU-IS-EDGE); worth per kill at the vendor price or the auction net the verdict picks (R5, C4); a gap after each item icon (F1), measured (FU-IS-GAP2); no dot before Quests or Worth per kill rows (FU-IS-NODOT) nor any "and N more" (FU-IS-MOREBULLET); the same small gap above and below every section heading (FU-IS-HEADGAP, FU-IS-HEADGAP2); the creature block spaced like the item block, no line between its sections (FU-IS-HEADGAP3); no stutter on the first tooltips (FU-IS-STUT1); a Skyborne character's race-limited quests (FU-IS-RACEBIT); the shared Ka0s header on both blocks (LibKa0s v1.146.0) |
 | NS-WIN-1..29 | NPC Search window | The window as one browser (ItemSearch#10): the grouped search (Items, Creatures, Quests), the group folds and sorts, the creature and quest panes, back and forward, the cross-links from an item's creature sources, the Search Master key over a creature; the creature's header (con color, worth, Nearest spawn) and its tabs, their sorts and filters, the Drops tab's columns and its Value hover (R8), the one column grammar of every creature and quest tab (R9), the quest view, row clicks through the history; the worth and per kill at the vendor price or the auction net the verdict picks (R5, C4); the worth kept in view at the 900 px minimum, the Drops Item header's words, a search the index finished while the window was closed (IR-IS-REV); one spawn's word on the facts line (TS-6); a rough worth and a thin drop's cell (SearchMaster#21) |
 | NS-SET-1..10 | NPC Search settings and slash | The Creatures page (ItemSearch#10): its tabs and rows, the switches, Show it and dimming, the top drops order and the sections, the quest switches, what the search finds, the Drops table's start order, `/sm npc`; the Sections drag list with a checkbox a row and its order (FU-IS-SECTLIST); Keep the search indexes (NS-SET-10) |
@@ -99,7 +99,7 @@ free number in its theme, and a retired number is never reused.
   Bronze Lockbox (Container) and a Sample Supply Crate (Object), and Gathered from shows Floating
   Wreckage under Fishing. Broken Fang → Drops from shows a Boss. Result: pass (owner-marked 2026-12-10)
   *Note 2026-12-19 (IS13-R):* since ItemSearch#13 test mode's Sample Gnoll Scout drops Small Glimmering
-  Shard (at `<0.1%`) and Greater Shadow Protection Potion (no chance), its two world drops, so the shard's
+  Shard (at under 0.1%) and Greater Shadow Protection Potion (no chance), its two world drops, so the shard's
   Drops from tab now lists Sample Gnoll Scout too, beside the lockbox and the crate, and the potion's
   lists it with a `?` chance. The result above was recorded before that change.
   *Note 2026-12-28 (SearchMaster#21):* the shard's Drops from tab now lists Sample Quarry Overseer too, as
@@ -673,6 +673,10 @@ free number in its theme, and a retired number is never reused.
   → the window only opens or closes. Press over an item in a bag → the item. Afterwards open the map, click a
   tracked quest and use an action bar. Failure: the wrong quest, a window that closes over a quest, a "blocked
   action" message, or a Lua error. Result:
+- **IS-77. Source rows from the shared library (LibKa0s#144).** Hover an herb, an ore, a fish, a cloth and a
+  chest item, and open each in the window → the same sources, order, merged chests and gathering skills as
+  before. Chances now read 5% instead of 5.0%, 12.6% instead of 13%, and 0.02% instead of <0.1%. Failure: a
+  missing or doubled source, a node under Drops from, a wrong skill, or a Lua error. Result:
 
 ## NPC Search tooltip
 
@@ -1487,12 +1491,12 @@ build may move them a little.
   section header `· 11 items` and its note `sorted: Chance · 494 world drops hidden`; the rows are its
   own (the horns and scales, Chillwind Meat, Forked Tongue, Chillwind E'ko, the scroll, and the quest
   drops such as Star Ruby even under 0.1%), with no world epic (Destiny, Lifestone), no set green and no
-  recipe at <0.1%. The funnel is filled. Failure: `Drops 505`, a world drop listed, a quest drop
+  recipe under 0.1%. The funnel is filled. Failure: `Drops 505`, a world drop listed, a quest drop
   missing, no note, or a Lua error. Result: owner reported pass (2026-12-25)
 - **NS-WD-2. The filter shows the world drops and hides them again.** Over 7448, click the Drops tab's
   funnel → the menu has World drops, unchecked; hover the funnel → its tooltip names the 0.1% floor and
   that a quest drop always shows. Check World drops → the tab reads `Drops 505`, the note says only the
-  sort, and the world drops are listed (their chance `?` or `<0.1%`) and sort and scroll as any row;
+  sort, and the world drops are listed (their chance `?` or under 0.1%) and sort and scroll as any row;
   uncheck it → back to `Drops 11` and the note; check it and press Reset → hidden again. Open another
   creature with it checked → its world drops show too (the filter is the session's, as the others).
   Failure: the count or note not following, a hitch much longer than a normal open when it turns on, a
@@ -1521,14 +1525,14 @@ build may move them a little.
   `rows` stays the largest part: the Related tab's rows, which ItemSearch#13 leaves alone. Failure: the
   same figures as the log, or a Lua error. Result: owner reported pass (2026-12-25)
 - **NS-WD-7. Test mode has both kinds.** Test mode on (`/sm test`), open Sample Gnoll Scout → `Drops 2`
-  with `· 2 world drops hidden`; check World drops → `Drops 4`, Small Glimmering Shard at `<0.1%` and
+  with `· 2 world drops hidden`; check World drops → `Drops 4`, Small Glimmering Shard at `0.05%` and
   Greater Shadow Protection Potion at `?`; its sample tooltip's Top drops lists the two own drops only.
-  Failure: no world drop in test mode, or a Lua error. Result: owner reported pass (2026-12-25)
+  Failure: no world drop in test mode, or a Lua error. Result:
 - **NS-WD-8. Still need lists world recipes (IS13-7).** On a character with a crafting profession, Show
   world drops off, hover a creature of a level band whose world drops carry a recipe or pattern of that
   profession you do not know (Winterspring's 7448 or 7458 for a tailor or alchemist near 300) → Top drops
   lists its own drops only, and Still need lists the world recipes and patterns you lack with their
-  `<0.1%` or `?` chance; turn Show world drops on and hover again → Still need lists the same. Hover
+  `?` chance or one under 0.1%; turn Show world drops on and hover again → Still need lists the same. Hover
   again with `/sm debug` on → the warm `creature hover` line's `collect(Judge)` part is absent or small.
   Failure: no world recipe under Still need with the setting off, a world drop in Top drops, or a Lua
   error. Result: owner reported pass (2026-12-25)
@@ -1959,6 +1963,7 @@ window titled "Wowhead Link" (a line, a one-line box holding the address, a Clos
 
 | ID | Origin | Why it is owed |
 |---|---|---|
+| IS-77, NS-WD-7 | SM-144 (LibKa0s#144, 2026-12-28; Ka0sAddonsCommonTasks `docs/2026-12-28-ISSUE_BATCH/`): an item's source rows, the gathering kinds and the chance text from LibKa0s | IS-77 is new; NS-WD-7's shard reads `0.05%` where it read `<0.1%`, so its Result is cleared; not yet run in the client |
 | NS-TIP-38, NS-WIN-29, NS-TM-9 | SM-21B (SearchMaster#21, 2026-12-28; Ka0sAddonsCommonTasks `docs/2026-12-28-ISSUE_BATCH/`): a thinly recorded drop as "1 of 1", and a worth that rests on one marked rough | new and not yet run in the client |
 | NS-PERF-23, NS-SET-10 | SM-19B (SearchMaster#19, 2026-12-28; Ka0sAddonsCommonTasks `docs/2026-12-28-ISSUE_BATCH/`): the ForeverDB indexes saved between sessions, and the setting that keeps or empties them | new and not yet run in the client; the client's cost is not yet measured |
 | IS-52, IS-59, DIAG-14 | SM-19A (SearchMaster#19, 2026-12-28; Ka0sAddonsCommonTasks `docs/2026-12-28-ISSUE_BATCH/`): the item names are built by the steps alone, and the report says how each index was made | IS-52 and IS-59 are reworded, so their Results are cleared; DIAG-14 is new; not yet run in the client |

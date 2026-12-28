@@ -380,6 +380,14 @@ facts the tooltip and the verdict panel read already hold every source, describe
 library's kinds their own way (a gathering node's object is Gathered from, a test-named source and a
 nameless object are left out, named objects are merged), so only the facts give the counts the rows will.
 
+**The source rows are the library's (LibKa0s#144).** An item's drops come from LibKa0s-ForeverDB-1.0's
+`DescribeSources` (names, levels, order, the nameless and the test-named left out and counted) and
+`MergeNamedObjects`, read through the reader in force, so test mode's canned rows go through the same rules;
+`IS.IsTestSource`, `IS.Percent` and `IS.GatherKind` forward to `IsTestSource`, `ChanceText` and
+LibKa0s-Recipes-1.0's `GatherKind`. Ka0s TradeCraft reads the same ones. What stays here: the words for a source
+with no name, the split into Gathered from, and the thin-drop rule (`IS.IsThin`). A row holds its sample (`seen`,
+`looted`) whether it is thin or not, so a view asks `IS.IsThin` and never `seen` alone.
+
 **World drops (ItemSearch#13).** ForeverDB gives every creature of a level band its world drops: the
 band's recipes, ores and gems under 0.1%, and the world epics, blues and set greens with no chance at
 all. Chillwind Chimaera (7448) lists 505 drops and about a dozen are its own. A drop is the creature's

@@ -821,6 +821,11 @@ or about 2% where the check had such room before). Every timing stayed inside it
 creature's also its counted `rate`; no other row holds a field more. The fixture blade's thin rows outgrow their table's
 8 slots: `itemSearchTipCold` 32,209.8 bytes (31,889.7), its ceiling 32,234. The creature hovers' figures did not move.
 
+**Source rows from the library (LibKa0s#144, SM-144, 2026-12-28).** `DescribeSources` builds the rows Search Master built.
+Asked to merge, it copies every row, which put three checks over (`itemSearchTipCold` 34,569.8 bytes), so the merge is
+asked for only when an item has two objects or more, as before. `itemSearchTipCold` reads 32,161.9 bytes (32,209.8). No
+ceiling moved.
+
 ### The saved indexes (SearchMaster#19, SM-19B, 2026-12-28)
 
 `core/IndexStore.lua` hands the library the saved table `SearchMasterIndexDB` at login, so the stepped build reads the

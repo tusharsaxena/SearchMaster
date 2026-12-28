@@ -95,9 +95,9 @@ Total.
 - item search: the skill-up color is orange, yellow, green, gray at the classic breakpoints
 - item search: a race or class mask lets in its bits, and nil or 0 means any
 - item search: a race mask reads Skyborne's own bits, 32 and 33, past 2^32 exactly (FU-IS-RACEBIT)
-- item search: SF-DW-01's percent and source merge moved here, and the retired chip's module is gone
+- item search: a chance reads in the library's words, and the retired chip's module is gone
+- item search: without LibKa0s a chance still reads as a figure, and the source rules answer nothing
 - item search: a drop is thin under 20 corpses, and only when its chance is that sample (SearchMaster#21)
-- item search: a thin source keeps its sample, and a merged row the sample of the part whose chance won (SearchMaster#21)
 - item search: Drops from lists a thin source below a known chance in its tier, above an unknown one (SearchMaster#21)
 - item search: crafting rows are the table's recipes in ascending spell order, then the learned ones it lacks
 - item search: the static facts read ForeverDB's drops, vendors, quests and also-rows when loaded
@@ -136,7 +136,7 @@ Total.
 - item search: the profession window teaches a recipe the table lacks, out of combat, after the burst
 - item search: a profession read in combat waits for its end; switched off, nothing is read
 - item search: the first read of a session drops learned entries the shipped table covers
-- item search: same-named objects merge into one row: the highest chance, every id, creatures untouched
+- item search: every sampled source holds its sample, and only a thin one says a count (SearchMaster#21, LibKa0s#144)
 - item search: an object with no name is dropped and counted, never an Object <id> row
 - item search: the fake's strongboxes are one row at the higher chance; the husk and the scrap go
 - item search: an item's unnamed objects are logged once, when its facts are kept
@@ -237,7 +237,7 @@ Total.
 - npc search: the quest log set is read once per QUEST_LOG_UPDATE and decides in-log
 - npc search: the related groups are kept per creature
 
-### test_item_search_sources.lua (22)
+### test_item_search_sources.lua (23)
 
 - item search sources: a test or dev name is caught, and a word that only contains "test" is not
 - item search sources: a quest's giver skips a test-named one for the next
@@ -249,6 +249,7 @@ Total.
 - item search sources: GatherKind files fishing, then mining, then herbalism, else a drop
 - item search sources: the curated nodes name a herb and a vein with their skill; fishing has none
 - item search sources: the gathering nodes leave the drops, one row per name, each with its profession and skill
+- item search: the described sources of every fixture item
 - item search sources: Gathered from ranks a profession you have at your skill, then above it, then one you lack
 - item search sources: the Gathered from tab sits after Drops from with its columns and filters
 - item search sources: Gathered from's rows: the node, its profession, its skill against yours, zone and chance
@@ -1307,7 +1308,7 @@ Total.
 | test_announce.lua | 11 |
 | test_item_search_rank.lua | 14 |
 | test_npc_search_model.lua | 42 |
-| test_item_search_sources.lua | 22 |
+| test_item_search_sources.lua | 23 |
 | test_item_search_source_quest.lua | 7 |
 | test_item_search_prices.lua | 21 |
 | test_item_search_auction.lua | 16 |
@@ -1369,4 +1370,4 @@ Total.
 | test_toc_paths.lua | 2 |
 | test_foreverdb_loads.lua | 3 |
 | Skipped | 1 |
-| **Total** | **1055** |
+| **Total** | **1056** |

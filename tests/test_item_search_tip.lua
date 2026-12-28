@@ -146,7 +146,7 @@ test("item search tip: separator, label line, Drops from, Sold by and Quests, in
     -- ranked for a level-80 player standing nowhere (feedback spec §3): the object and the
     -- container (no level) before the creatures far below the band, each tier by chance, a thin
     -- one last (SearchMaster#21: the crate's 100% is 3 of 3)
-    assertEqual(b[6], "  · Fixture Coffer | 5.0%")
+    assertEqual(b[6], "  · Fixture Coffer | 5%")
     -- red under: 100% for three opens
     assertEqual(b[7], "  · Fixture Crate | 3 of 3")
     assertEqual(b[8], "  · Fixture Gnoll (10-12) | 1 of 4")
@@ -576,7 +576,7 @@ test("item search tip: the drop count setting caps the rows, the rest is \"and N
     local tip = tdp.tooltip("GameTooltip")
     tdp.show(tip, IDS.blade)
     local b = block(tdp, tip)
-    assertEqual(b[6], "  · Fixture Coffer | 5.0%"); assertEqual(b[7], "  · World drop | level 8+")
+    assertEqual(b[6], "  · Fixture Coffer | 5%"); assertEqual(b[7], "  · World drop | level 8+")
     assertEqual(b[8], "  and 3 more")
 end)
 
@@ -985,7 +985,7 @@ test("item search tip: the rows follow the player: the level band and the zone m
     local b = block(tdp, tip)
     -- red under: the gnoll left in the tier under the object and the container for a level-11 player, whose
     -- three rows then end on the Kobold; the coffer leads, the only one well recorded (SearchMaster#21)
-    assertEqual(b[5], "  · Fixture Coffer | 5.0%")
+    assertEqual(b[5], "  · Fixture Coffer | 5%")
     assertEqual(b[6], "  · Fixture Crate | 3 of 3")
     assertEqual(b[7], "  · Fixture Gnoll (10-12) | 1 of 4", "in the band [6, 14]: with the object and the container, by chance")
     m.C_Map = { GetBestMapForUnit = function() return IDS.mapA end,

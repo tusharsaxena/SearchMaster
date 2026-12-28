@@ -1,6 +1,6 @@
 -- tests/test_item_search_sources.lua — Item Search round 3's source work (spec §4.3, items 6 and 7,
 -- RECON test-rows option A): a creature's rank as its color, the test-named sources left out, and
--- Gathered from (IS.GatherKind, LibKa0s-Recipes-1.0's GatherNode, its tab, its ranking, its tooltip section and
+-- Gathered from (IS.GatherKind over LibKa0s-Recipes-1.0's, its tab, its ranking, its tooltip section and
 -- schema step 18). Every name and id here is invented, but the curated node names, which are the
 -- game's own (LibKa0s GatherNodes.lua's header); no ForeverDB row is copied.
 
@@ -233,6 +233,135 @@ test("item search sources: the gathering nodes leave the drops, one row per name
     assertNil(by["School of Invented Fish"].skill, "no fishing skill on this client")
     assertEqual(f.fishingHerbs, 2, "the School and the Pool yield this herb")
     assertEqual(#S.Static(2447, { fdb = "missing" }).gathered, 0, "no ForeverDB: no nodes")
+end)
+
+-- ── the described sources, whole (LibKa0s#144) ───────────────────────────────────────────────
+
+-- One described row as `kind:id:name:named:min-max:rank:ids:gather:skill`, a dash for what it lacks. The chance
+-- is left out: its text changed wording on purpose, its order is the rows' own.
+local function fingerprint(r)
+    local function s(v) return v == nil and "-" or tostring(v) end
+    return table.concat({ r.kind, r.id, s(r.name), s(r.named), s(r.minLevel) .. "-" .. s(r.maxLevel), s(r.rank),
+        r.ids and table.concat(r.ids, "+") or "-", s(r.gather), s(r.skill) }, ":")
+end
+
+-- Every item's drops, then its gathered rows, then the two counts, as lines.
+local function sourceLines(S, db, items)
+    local out = {}
+    for _, id in ipairs(items) do
+        local f = S.Static(id, { fdb = "loaded", db = db })
+        for _, r in ipairs(f.drops) do out[#out + 1] = id .. " drop " .. fingerprint(r) end
+        for _, r in ipairs(f.gathered) do out[#out + 1] = id .. " gathered " .. fingerprint(r) end
+        out[#out + 1] = ("%d counts %d/%d"):format(id, f.unnamedObjects, f.testSources)
+    end
+    return out
+end
+
+-- What the two kits lack: a container with a test name (kept: the test rule never read a container), a nameless
+-- one, a creature with no row, three objects of one name around a creature of the same name, and an equal chance
+-- across the kinds.
+local function oddDB()
+    local objects = { [31] = "Invented Chest", [33] = "Invented Chest", [34] = "Invented Chest", [35] = "Invented Urn" }
+    local db = fakeDB(ORE)
+    db.ItemSources = function() return {
+        creatures = { { id = 32, chance = 0.5 }, { id = 36, chance = 0.2 }, { id = 38 } },
+        objects = { { id = 34 }, { id = 35, chance = 0.5 }, { id = 31, chance = 0.4 }, { id = 33, chance = 0.6 }, { id = 37, chance = 0.9 } },
+        items = { { id = 41, chance = 0.5 }, { id = 42 }, { chance = 1 }, "junk" } } end
+    db.NPC = function(id) return id == 32 and { name = "Invented Chest", minLevel = 4, maxLevel = 6, rank = 4 } or nil end
+    db.Object = function(id) return objects[id] and { id = id, name = objects[id] } or nil end
+    db.Item = function(id) return id == 41 and { name = "TEST Invented Crate" } or nil end
+    return db
+end
+
+local PINNED = {
+    "990101 drop object:990301:Fixture Crate:true:---:-:-:-:-",
+    "990101 drop npc:990001:Fixture Gnoll:true:10-12:1:-:-:-",
+    "990101 drop item:990103:Fixture Coffer:true:---:-:-:-:-",
+    "990101 drop npc:990002:Fixture Kobold:true:5-6:0:-:-:-",
+    "990101 counts 0/0",
+    "990102 counts 0/0",
+    "990103 counts 0/0",
+    "990104 counts 0/0",
+    "990105 counts 0/0",
+    "990106 counts 0/0",
+    "990107 counts 0/0",
+    "990108 counts 0/0",
+    "990109 drop object:990303:Fixture Strongbox:true:---:-:990303+990302:-:-",
+    "990109 counts 2/0",
+    "990110 drop npc:990001:Fixture Gnoll:true:10-12:1:-:-:-",
+    "990110 counts 0/0",
+    "990111 drop npc:990006:Fixture Stalker:true:30-31:2:-:-:-",
+    "990111 drop npc:990001:Fixture Gnoll:true:10-12:1:-:-:-",
+    "990111 counts 0/0",
+    "990112 counts 0/0",
+    "990113 drop npc:990006:Fixture Stalker:true:30-31:2:-:-:-",
+    "990113 counts 0/0",
+    "990114 counts 0/0",
+    "2589 drop npc:990003:Sample Murk Elder:true:12-12:1:-:-:-",
+    "2589 drop npc:990001:Sample Gnoll Scout:true:7-8:0:-:-:-",
+    "2589 drop npc:990002:Sample Shore Brigand:true:9-10:0:-:-:-",
+    "2589 counts 0/0",
+    "2770 gathered object:990101:Copper Vein:true:---:-:-:mining:1",
+    "2770 counts 0/0",
+    "2447 gathered object:990102:Peacebloom:true:---:-:-:herbalism:1",
+    "2447 counts 0/0",
+    "2678 counts 0/0",
+    "2318 counts 0/0",
+    "818 drop npc:990005:Sample Quarry Overseer:true:26-27:2:-:-:-",
+    "818 drop npc:990004:Sample Ridge Prowler:true:24-24:4:-:-:-",
+    "818 gathered object:990103:Mithril Deposit:true:---:-:-:mining:175",
+    "818 counts 0/0",
+    "10978 drop npc:990005:Sample Quarry Overseer:true:26-27:2:-:-:-",
+    "10978 drop item:4632:Ornate Bronze Lockbox:true:---:-:-:-:-",
+    "10978 drop object:990105:Sample Supply Crate:true:---:-:-:-:-",
+    "10978 drop npc:990001:Sample Gnoll Scout:true:7-8:0:-:-:-",
+    "10978 gathered object:990104:Floating Wreckage:true:---:-:-:fishing:-",
+    "10978 counts 0/0",
+    "117 drop npc:990002:Sample Shore Brigand:true:9-10:0:-:-:-",
+    "117 counts 0/0",
+    "13459 drop npc:990006:Sample Den Mother:true:18-18:3:-:-:-",
+    "13459 drop npc:990001:Sample Gnoll Scout:true:7-8:0:-:-:-",
+    "13459 counts 0/0",
+    "4865 drop npc:990001:Sample Gnoll Scout:true:7-8:0:-:-:-",
+    "4865 drop npc:990021:Sample Plains Stalker:true:11-12:0:-:-:-",
+    "4865 counts 0/0",
+    "7073 drop npc:990006:Sample Den Mother:true:18-18:3:-:-:-",
+    "7073 drop npc:990022:Sample Ridge Bear:true:37-38:0:-:-:-",
+    "7073 counts 0/0",
+    "221314 drop npc:990007:Sample Forge Sentry:true:52-54:0:-:-:-",
+    "221314 counts 0/0",
+    "900001 drop object:33:Invented Chest:true:---:-:33+31+34:-:-",
+    "900001 drop npc:32:Invented Chest:true:4-6:4:-:-:-",
+    "900001 drop object:35:Invented Urn:true:---:-:-:-:-",
+    "900001 drop item:41:TEST Invented Crate:true:---:-:-:-:-",
+    "900001 drop npc:36:Creature 36:false:---:-:-:-:-",
+    "900001 drop npc:38:Creature 38:false:---:-:-:-:-",
+    "900001 drop item:42:Item 42:false:---:-:-:-:-",
+    "900001 counts 1/1",
+    "2447 drop object:106:Invented Chest:true:---:-:-:-:-",
+    "2447 drop npc:201:Invented Elite:true:20--:1:-:-:-",
+    "2447 gathered object:101:Peacebloom:true:---:-:101+102:herbalism:1",
+    "2447 gathered object:104:School of Invented Fish:true:---:-:-:fishing:-",
+    "2447 gathered object:103:Copper Vein:true:---:-:-:mining:1",
+    "2447 gathered object:105:Invented Pool:true:---:-:-:fishing:-",
+    "2447 counts 0/4",
+}
+
+test("item search: the described sources of every fixture item", function()
+    local NS, _, m = T.enableAddon{ mock = function(mm) FDB.install(mm, { preset = "present" }) end }
+    m.fireEvent("PLAYER_ENTERING_WORLD", true, false)
+    NS.ForeverDB.Available()
+    local S = NS.ItemSearch
+    local items, canned = {}, {}
+    for id in pairs(FDB.fixture().item) do items[#items + 1] = id end
+    table.sort(items)
+    for _, item in ipairs(NS.TestMode.ITEMS) do canned[#canned + 1] = item.id end
+    local got = sourceLines(S, NS.ForeverDB, items)
+    for _, line in ipairs(sourceLines(S, NS.TestMode.Reader, canned)) do got[#got + 1] = line end
+    for _, line in ipairs(sourceLines(S, oddDB(), { 900001 })) do got[#got + 1] = line end
+    for _, line in ipairs(sourceLines(S, fakeDB(HERB), { 2447 })) do got[#got + 1] = line end
+    -- red under: a container with a test name dropped, ids on a lone object, another order, or a node lost
+    for i = 1, math.max(#got, #PINNED) do assertEqual(got[i], PINNED[i], "line " .. i) end
 end)
 
 -- ── the ranking ─────────────────────────────────────────────────────────────────────────────

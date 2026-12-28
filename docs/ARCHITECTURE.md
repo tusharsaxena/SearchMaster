@@ -85,7 +85,7 @@ LibDataBroker-1.1 and LibDBIcon-1.0 (the launcher), and LibKa0s v1.148.0, whole,
 included (`LibKa0s icons: all`, IS-7: the Section icons rows' browser offers every glyph), and its WoW Forever
 data files too (`LibKa0s forever: yes`: `libs\LibKa0s\LibKa0sForever.xml`, listed in the TOC right after
 `LibKa0s.xml`, loads ForeverDB, Recipes and the gathering nodes; library-stack-§7). The addon wires Core, Env, Media, Skin, Bus, Schema, Widgets, Pool, Lifecycle, Perf,
-DebugLog, Slash, Options, Launcher, Compat (`IsSecret`), ForeverDB, Verdict, Recipes (the recipe table and the gathering nodes, through
+DebugLog, Slash, Options, Launcher, Compat (`IsSecret`), ForeverDB (its lookups and, since LibKa0s#144, the source rows' rules and the chance text), Verdict, Recipes (the recipe table, the gathering nodes and what a node is gathered with, through
 `core/RecipesSetup.lua`), Tooltip (the placers,
 `PlaceOr`, `FollowGrowth` and `HideFor`, through `modules/RowTooltip.lua`), TooltipBlock (the item
 tooltip's block: `HookType`, the readers and one `NewBlock`, opened by its `Header`, `modules/ItemSearchTip.lua`; the creature

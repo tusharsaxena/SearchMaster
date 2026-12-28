@@ -58,20 +58,22 @@ test("item search: a race mask reads Skyborne's own bits, 32 and 33, past 2^32 e
     assertTrue(S.MaskAllows(2 ^ 40 + 1, 41)); assertFalse(S.MaskAllows(2 ^ 40 + 1, 40)); assertTrue(S.MaskAllows(2 ^ 40 + 1, 1))
 end)
 
-test("item search: SF-DW-01's percent and source merge moved here, and the retired chip's module is gone", function()
+test("item search: a chance reads in the library's words, and the retired chip's module is gone", function()
     local NS = T.newAddon()
     local S = NS.ItemSearch
-    assertEqual(S.Percent(0.25), "25%"); assertEqual(S.Percent(0.05), "5.0%"); assertNil(S.Percent(0))
-    assertEqual(S.Percent(0.0002), "<0.1%")
+    -- red under: the old wording (5.0%, 13%, <0.1%), or Search Master's own beside the library's (LibKa0s#144)
+    assertEqual(S.Percent(0.25), "25%"); assertEqual(S.Percent(0.05), "5%"); assertEqual(S.Percent(0.126), "12.6%")
+    assertEqual(S.Percent(0.0002), "0.02%"); assertEqual(S.Percent(0.001), "0.1%"); assertEqual(S.Percent(0.00001), "<0.01%")
+    assertNil(S.Percent(0)); assertNil(S.Percent(nil))
     -- red under: modules/ItemSources.lua still loaded (the Sources chip is retired, spec §4.8)
     assertNil(NS.ItemSources, "no Sources chip module")
-    local merged = S.MergeSources({ creatures = { { id = 5, chance = 0.25 }, { id = 6 } },
-        objects = { { id = 7, chance = 1 } }, items = { { id = 9, chance = 0.25 } } })
-    local ids = {}
-    for i, s in ipairs(merged) do ids[i] = s.kind .. ":" .. s.id end
-    -- red under: an unknown rate sorted before a known one, or a tie broken against creature first
-    assertEqual(table.concat(ids, ","), "object:7,npc:5,item:9,npc:6")
-    assertEqual(#S.MergeSources(nil), 0); assertEqual(#S.MergeSources("reshaped"), 0)
+end)
+
+test("item search: without LibKa0s a chance still reads as a figure, and the source rules answer nothing", function()
+    local S = dofile("tests/degraded_env.lua")().ItemSearch
+    -- red under: a nil in the settings page's drop floor sentence (an error while the options load)
+    assertEqual(S.Percent(0.001), "0.1%"); assertEqual(S.Percent(0.25), "25%"); assertNil(S.Percent(0))
+    assertFalse(S.IsTestSource("Invented Test")); assertNil(S.GatherKind("Copper Vein")); assertNil(S.GatherSkill("Copper Vein", "mining"))
 end)
 
 local function close(got, want, msg)
@@ -99,24 +101,6 @@ test("item search: a drop is thin under 20 corpses, and only when its chance is 
     assertEqual(S.ChanceKey({ chance = 0.002 }), 0.002)
     assertEqual(S.ChanceKey({ chance = 1, seen = 1, looted = 1 }), 0)
     assertEqual(S.ChanceKey({}), -1)
-end)
-
-test("item search: a thin source keeps its sample, and a merged row the sample of the part whose chance won (SearchMaster#21)", function()
-    local S = T.newAddon().ItemSearch
-    local merged = S.MergeSources({ creatures = { { id = 5, chance = 1, seen = 2, looted = 2 },
-        { id = 6, chance = 0.5, seen = 50, looted = 100 }, { id = 7, chance = 0.4, seen = 1, looted = 1 } } })
-    assertEqual(merged[1].seen, 2); assertEqual(merged[1].looted, 2)
-    assertNil(merged[2].seen, "well recorded: no sample kept"); assertNil(merged[2].looted)
-    assertNil(merged[3].seen, "a chance from elsewhere: no sample kept")
-    local function chests(a, b)
-        a.kind, a.id, a.name, b.kind, b.id, b.name = "object", 31, "Invented Chest", "object", 32, "Invented Chest"
-        return S.MergeNamedObjects({ a, b })[1]
-    end
-    -- red under: the first part's sample left beside the second's chance
-    local r = chests({ chance = 0.25, seen = 1, looted = 4 }, { chance = 0.6 })
-    assertEqual(r.chance, 0.6); assertNil(r.seen); assertNil(r.looted)
-    r = chests({ chance = 0.1 }, { chance = 0.5, seen = 1, looted = 2 })
-    assertEqual(r.chance, 0.5); assertEqual(r.seen, 1); assertEqual(r.looted, 2)
 end)
 
 test("item search: Drops from lists a thin source below a known chance in its tier, above an unknown one (SearchMaster#21)", function()
@@ -975,23 +959,19 @@ end)
 
 -- ── objects with names (Item Search feedback spec §2, W15) ──────────────────────────────────
 
-test("item search: same-named objects merge into one row: the highest chance, every id, creatures untouched", function()
+test("item search: every sampled source holds its sample, and only a thin one says a count (SearchMaster#21, LibKa0s#144)", function()
     local S = IS()
-    local merged = S.MergeNamedObjects({
-        { kind = "object", id = 31, chance = 0.4, name = "Invented Chest", ids = { 31 } },
-        { kind = "npc", id = 32, chance = 0.5, name = "Invented Chest" },
-        { kind = "object", id = 33, chance = 0.6, name = "Invented Chest", ids = { 33 } },
-        { kind = "object", id = 34, name = "Invented Chest", ids = { 34 } },
-        { kind = "object", id = 35, chance = 0.1, name = "Invented Urn", ids = { 35 } },
-    })
-    local got = {}
-    for i, r in ipairs(merged) do got[i] = ("%s:%d=%s"):format(r.kind, r.id, tostring(r.chance)) end
-    -- red under: chances summed (1.0), the lowest kept (0.4), a creature of the same name folded in,
-    -- or each spawn id its own row (the owner's six Large Solid Chests)
-    assertEqual(table.concat(got, ","), "object:31=0.6,npc:32=0.5,object:35=0.1")
-    assertEqual(table.concat(merged[1].ids, ","), "31,33,34", "every part's id, in list order")
-    assertNil(merged[2].ids, "a creature carries no ids")
-    assertEqual(#S.MergeNamedObjects(nil), 0)
+    local db = fakeDB()
+    db.ItemSources = function()
+        return { creatures = { { id = 5, chance = 1, seen = 2, looted = 2 }, { id = 6, chance = 0.5, seen = 50, looted = 100 },
+            { id = 7, chance = 0.4, seen = 1, looted = 1 } }, objects = {}, items = {}, vendors = {} }
+    end
+    local drops = S.Static(900001, { fdb = "loaded", db = db }).drops
+    assertEqual(drops[2].looted, 100, "the library's rows keep a well recorded sample too")
+    local words = {}
+    for i, r in ipairs(drops) do words[i] = r.id .. "=" .. S.ChanceWord(r, "?") end
+    -- red under: a view that takes any `seen` for a thin row ("50 of 100")
+    assertEqual(table.concat(words, ","), "5=2 of 2,6=50%,7=40%")
 end)
 
 test("item search: an object with no name is dropped and counted, never an Object <id> row", function()
