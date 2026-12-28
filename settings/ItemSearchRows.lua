@@ -72,7 +72,6 @@ Settings.ITEM_SEARCH_SECTIONS = SECTIONS
 local KEYS = {}
 for i, s in ipairs(SECTIONS) do KEYS[i] = s.key end
 local validOrder = M.orderOf(KEYS)
-Settings.ValidSectionOrder = validOrder
 
 -- A switch moved: Search Master reads ForeverDB's state again (modules/ItemSearch.lua's IS.Refresh; a
 -- switch is not an ask, so it loads nothing, clients-§11), and the window closes once its switch is off.

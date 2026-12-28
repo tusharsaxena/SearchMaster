@@ -639,7 +639,7 @@
       "blocks_release": false,
       "answer": "yes",
       "date": "2026-12-28",
-      "applied": false
+      "applied": true
     },
     {
       "id": "DEAD:settings/CreatureRows.lua:Settings.CREATURE_ORDER_KEYS",
