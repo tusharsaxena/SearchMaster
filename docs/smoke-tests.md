@@ -153,7 +153,7 @@ free number in its theme, and a retired number is never reused.
   the glyph in its color. Click through the window's six tabs → each section header carries the same icon as its
   heading. Untick Show section icons → the same six headings and headers are words alone. Reset both icons after.
   Failure: a heading with no icon while the switch is on, an icon while it is off, or a Lua error.
-  Result:
+  Result: owner reported pass (2026-12-28)
 - **WINDOW-18. The window fades in and out (FF-2, LibKa0s#98).** With General → Window at its defaults
   (on, 0.2 s, 0.2 s), `/sm toggle` → the window fades in over about a fifth of a second, never popping in
   at full strength; `/sm toggle` again → it fades out, then is gone. Set Master opacity to 50% and toggle
@@ -196,7 +196,7 @@ free number in its theme, and a retired number is never reused.
   panel and the item's tooltip give both prices, Vendor 5 copper and Auction about 3 copper, and the panel's money
   line reads "Auction trails vendor by 34% (needs to beat it by 10%)". Auctionator need not be installed. Failure:
   no auction figure, a badge that says Auction, or a Lua error.
-  Result:
+  Result: owner reported pass (2026-12-28)
 
 ## Item Search
 
@@ -664,7 +664,7 @@ free number in its theme, and a retired number is never reused.
   Result: owner reported pass (2026-12-27)
 - **IS-75. Show section icons says its default (audit IS-52).** Settings → Items → Contents → Section
   icons → hover Show section icons → its tooltip ends with "Default: off." Failure: no default, or a cut line.
-  Result:
+  Result: owner reported pass (2026-12-28)
 
 ## NPC Search tooltip
 
@@ -913,7 +913,7 @@ creature a quest in your log names.
   title and what sits on its right stay. Switch to another skin and back → the title follows. Failure: a
   dull gold title, two lines or two blank lines, a badge off its line, a size change that waits for the
   next hover, or a Lua error.
-  Result:
+  Result: owner reported pass (2026-12-28)
 - **NS-TIP-35. Worth per kill is a section with two rows.** With Auctionator loaded and a scan done,
   hover a creature that drops coins and a tradeable item → "Worth per kill" is a heading like the others,
   with no figure on its right and the same small gaps around it; under it "Vendor worth" and "Auction
@@ -934,7 +934,7 @@ creature a quest in your log names.
 - **NS-TIP-37. One spawn reads "1 spawn" (docs/test-sim/2026-12-28 TS-6).** `/sm test`, click Sample
   Gnoll Scout → its tooltip's label line ends "1 spawn"; Sample Ridge Prowler → "3 spawns". `/sm test`
   again (test mode off). Failure: "1 spawns", a missing count, or a Lua error.
-  Result:
+  Result: owner reported pass (2026-12-28)
 
 ## NPC Search window
 
@@ -1051,7 +1051,7 @@ one-line summaries.
   on the NPCs tab click Sample Gnoll Scout → the line under its name says "1 spawn" before its id;
   Sample Ridge Prowler → "3 spawns". `/sm test` again (test mode off). Failure: "1 spawns", a missing
   count, or a Lua error.
-  Result:
+  Result: owner reported pass (2026-12-28)
 - **NS-WIN-3. The creature pane.** Click a creature row → the right pane shows a paw icon, the
   creature's name, "Level a-b · <rank> · Hostile|Friendly · <zone> · N spawns · id N" and the
   creature's tabs (NS-WIN-9); the item header and its tabs are gone, no verdict panel shows
@@ -1240,7 +1240,7 @@ its own invented creatures and quests, every one named "Sample ...".
   6 silver 40 copper and Auction worth 29 silver 19 copper. Click Sample Ridge Prowler → its label line says 3
   spawns and its Where tab counts 3; Sample Quarry Overseer → 2 and 2. Failure: a missing row, a dash as Sample
   Gnoll Scout's or Sample Den Mother's Auction worth, a count of 1 on either rare, or a Lua error.
-  Result:
+  Result: owner reported pass (2026-12-28)
 
 ## NPC Search diagnostics and perf
 
@@ -1852,32 +1852,32 @@ window titled "Wowhead Link" (a line, a one-line box holding the address, a Clos
   few long frames (open the world map, switch zones or your talents) → the console gets no new
   `long frame:` line. `/sm enable` and do the same → the lines come back for frames over 100 ms.
   Failure: a `long frame:` line while disabled, none after the enable, or a Lua error.
-  Result:
+  Result: owner reported pass (2026-12-28)
 - **DIAG-9. The trace explains a hover (DC-1, DC-2, DC-10, DC-14).** `/sm debug on`, turn on Only while
   holding Shift and hover an item in your bags → one `item block not written: Shift only is on` line. Hold
   Shift and keep the pointer on the item for ten seconds → one `item hover` line that ends with the
   badge's verdict, plus one more only for a refill of 16 ms or more. The same on a creature in combat →
   one `creature hover` line with its worth per kill. Failure: a line every refill, no reason for a missing
-  block, or a Lua error. Result:
+  block, or a Lua error. Result: owner reported pass (2026-12-28)
 - **DIAG-10. The trace explains the window (DC-3, DC-4, DC-15).** `/sm debug on`, show an item, click
   another tab, turn a filter on, then show an item ForeverDB knows nothing of → one `detail:` line for each,
   the last with `nothing known`. Leave the window open for a minute → no new `detail:` or `matches painted`
   line. Switch the window off in the settings and press the Search Master key → one `Search Master key
   refused:` line naming the switch. Failure: a missing line, lines while nothing changes, or a Lua error.
-  Result:
+  Result: owner reported pass (2026-12-28)
 - **DIAG-11. The trace in combat (DC-7, DC-8).** `/reload` with no other ForeverDB addon enabled, `/sm debug
   on`, enter combat before ForeverDB loads and open the window → one `held for combat: ForeverDB load` line.
   Leave combat → `combat over: ForeverDB load goes on`, then the load's own line. Failure: no line for the
-  wait, a line that repeats while you fight, or a Lua error. Result:
+  wait, a line that repeats while you fight, or a Lua error. Result: owner reported pass (2026-12-28)
 - **DIAG-12. The trace of a click and a setting (DC-6, DC-9, DC-11, DC-12).** `/reload`, then `/sm debug on` →
   one `optional addons:` line, right for the addons you run. Move a section up in the settings, change the
   arrow's text color, then click a waypoint pin → a `[Set]` line with the section names, one with a hex
   color, and one `waypoint:` line naming who shows it. Failure: `table: 0x`, no waypoint line, a wrong yes or
-  no, or a Lua error. Result:
+  no, or a Lua error. Result: owner reported pass (2026-12-28)
 - **DIAG-13. The report names what is on screen (DC-13).** Show a creature, open its second tab and turn a
   filter on, then `/sm diagnostics` → the `state` section's `window subject=` line names that creature, tab,
   search and filter, and the `optional:` line names Pawn. Failure: a wrong subject or tab, or a section that
-  says it raised. Result:
+  says it raised. Result: owner reported pass (2026-12-28)
 
 ## Degraded
 
