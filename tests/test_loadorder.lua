@@ -43,7 +43,7 @@ test("toc: the Forever-only shape (clients-§9): one 16001 number and both gatin
     assertEqual(lines[2], "## AllowLoadGameType: camelot")
     assertEqual(lines[3], "## ExcludeLoadGameType: standard")
     assertEqual(lines[4], "## Title: Ka0s Search Master")
-    assertTrue(toc:find("## SavedVariables: SearchMasterDB, SearchMasterPerfDB\n", 1, true) ~= nil, "SavedVariables")
+    assertTrue(toc:find("## SavedVariables: SearchMasterDB, SearchMasterPerfDB, SearchMasterIndexDB\n", 1, true) ~= nil, "SavedVariables")
     assertTrue(toc:find("## IconTexture: Interface\\AddOns\\SearchMaster\\media\\logos\\searchmaster.logo.128.tga\n",
         1, true) ~= nil, "IconTexture is the addon's own 128 px logo")
     assertTrue(toc:find("\n## X-Curse-Project-ID: 1864875\n", 1, true) ~= nil, "the CurseForge project's id (toc-file-§1)")

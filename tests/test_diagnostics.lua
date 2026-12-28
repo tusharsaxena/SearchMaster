@@ -163,6 +163,7 @@ test("diagnostics: each index line says how the index came to be: built, kept or
         }, { pending = false, stepping = false }
     end
     local report = flat(NS2.DebugLog:BuildDiagnostics())
+    assertTrue(report:find("index store: keep=true entries=0", 1, true) ~= nil, report)
     -- red under: a line that does not say whether the player's saved copy was used
     assertTrue(report:find("creature index drops: built=true ms=12.3 kb=5 rows=6 origin=base steps=2 how=saved", 1, true) ~= nil, report)
     assertTrue(report:find("creature index skins: built=true ms=0.1 kb=0 rows=3 origin=full steps=1 how=kept", 1, true) ~= nil, report)

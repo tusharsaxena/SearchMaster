@@ -817,7 +817,44 @@ twice a session in game. Tool window scale is one more settings row: `reportList
 lines, 137 API calls and 328,236 bytes (51, 133 and 322,398). Each ceiling moved to its measured figure (plus 24 bytes,
 or about 2% where the check had such room before). Every timing stayed inside its budget.
 
-**Show section icons (2026-12-27).** One new setting, so `/sm list` prints one row more: `reportList`
+### The saved indexes (SearchMaster#19, SM-19B, 2026-12-28)
+
+`core/IndexStore.lua` hands the library the saved table `SearchMasterIndexDB` at login, so the stepped build reads the
+last session's indexes instead of building them. Keep the search indexes (`global.keepIndexes`, on by default) empties it.
+The library measured the cost (LibKa0s v1.148.0, `docs/api/ForeverDB/version-12.5.3.1.1.1-docs.md`, *Saved indexes: size and
+cost*): offline over the installed ForeverDB 2026.12.27.348, the base addon alone, Lua 5.1, best of five, stepped at 4 ms a
+call. The figures are copied from there and were not measured again here:
+
+| | |
+|---|---|
+| Size in the SavedVariables file | 3.5 MB (`drops` 1.9 MB, `itemNames` 0.8 MB, the rest 0.8 MB) |
+| Parsed by the client at login | 9 to 15 ms, in one block |
+| Read back | 73 to 77 ms in all, 19 or 20 calls, the largest 4.1 ms |
+| Written, once a ForeverDB version | 125 ms in all, 32 calls, the largest 4.0 ms |
+| Built, for comparison | 200 to 208 ms in all, 50 to 52 calls, the largest 4.6 to 5.5 ms |
+
+So a login saves some 130 ms of steps over some 30 frames, and pays 9 to 15 ms of loading screen for it. The formats measured:
+
+| Format | File | Login parse | Decode | Longest step |
+|---|---|---|---|---|
+| Nested tables | 4.4 MB | 143 ms | none | |
+| Strings, every line split at login | 3.5 MB | 15 ms | 177 ms | 4.1 ms |
+| Strings, a creature's `drops` and `skins` line split when it is asked for (chosen) | 3.5 MB | 15 ms | 67 ms | 4.1 ms |
+
+The estimate the work was planned on was about 4.1 MB and 90 ms at login, for plain tables. The setting's tooltip rounds the
+chosen format's figures to 3.5 MB and 15 ms.
+
+- **The base's indexes only.** ForeverDB_Full's `drops` is rebuilt each session it loads in; `skins` and `vendors` are kept.
+- **The session that writes the copy ends its build later.** The steps go on after the last index until the copy is written,
+  some 30 frames, and Search Master's end of build (the creature tooltips, the window's repaint) waits for them. Once a
+  ForeverDB version.
+- **Client figures: NS-PERF-23, not yet run.**
+- One setting row and one report line more: `reportList` 78,553 bytes and 127 lines, `reportDiagnostics` 330,049 bytes, 138 API
+  calls and 53 lines (ceilings 126 lines; 137 and 52, moved).
+
+### Show section icons (2026-12-27)
+
+One new setting, so `/sm list` prints one row more: `reportList`
 77,670 bytes and 125 lines (73,158 and 124 before; ceilings 74,200 and 124, now 79,300 and 125). Some 416
 bytes are the row's; the other 4,096 fit the list's tables growing past 128 slots, a step taken once. No
 hover, window or settings check passed its ceiling: the creature tooltip's two worth rows replace the
@@ -980,7 +1017,7 @@ and search figure the other checks hold), and one that 150 of them drop and the 
 | Quest, history | `questShow`, `questTab_<tab>` for the three tabs; `historyBack`, `historyForward` |
 | Wowhead | `wowheadFirstOpen` |
 | Settings | the Items page (`settingsItemSearchFirst`, then `settingsContentsTab`, which holds the host-built section order list and icon choosers, `settingsSectionOrderRepaint` (a render of that tab: the pooled list's `built` 0 and `binds` 6, IR-IS-ADOPT) and `settingsWaypointsTab`) and the Creatures page (`settingsCreaturesFirst`, `settingsCreaturesTab`, `settingsCreatureSectionsRepaint`: a render of its Contents tab, the pooled Sections list's `built` 0 and `binds` 8, FU-IS-SECTLIST) |
-| Reports, test mode | `reportDiagnostics` (`/sm diagnostics`, 52 lines), `reportList` (`/sm list`, 126 chat lines); `testModeStart`, `testModeEnd` (there is no simulator) |
+| Reports, test mode | `reportDiagnostics` (`/sm diagnostics`, 53 lines), `reportList` (`/sm list`, 127 chat lines); `testModeStart`, `testModeEnd` (there is no simulator) |
 | Stepped | `npcIndexStep`, `npcBadgesInView`, `npcBadgeFill`, on a clock that reads 0.05 ms more at every `debugprofilestop`, so the step count is the same on every run; `recipeIndexStep` (the idle recipe index build, FU-IS-STUT1) on the real clock |
 | Tooltip | `tipHoverLoadFrame` (the frame after the first item hover: the scheduler's base load, `fdbLoads` 1), `npcHoverCold` and `npcHoverWarm` (a creature hover over the 200-drop creature, cold and warm; PL-IS-14), `npcHoverIconsFirst`, `npcHoverIconsCold` and `npcHoverIconsWarm` (3 Top drops and 3 Still need rows with their item icons; IR-IS-T3), `npcHoverColdAuction` (the cold creature hover with Auctionator loaded, every drop priced; IR-IS-REV), `itemHoverFirst` (the first item hover before the idle recipe build: the sync fallback), `itemHoverFirstIdle` and `npcHoverIconsFirstIdle` (the first item hover and badge-on creature hover after it; FU-IS-STUT1) |
 

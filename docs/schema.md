@@ -2,10 +2,14 @@
 
 ## SavedVariables
 
-Exactly two (savedvariables-§4, toc-file-§2):
+Exactly three (savedvariables-§4, toc-file-§2):
 
 - `SearchMasterDB` — AceDB-3.0, defaults from `defaults/Profile.lua`.
 - `SearchMasterPerfDB` — LibKa0s-Perf-1.0's capture ring, outside the profile tree (performance-§5).
+- `SearchMasterIndexDB` — the ForeverDB indexes saved between sessions (SearchMaster#19), for every character on the
+  account. The library fills it, checks it and throws it away (LibKa0s-ForeverDB-1.0's `UseIndexStore`): its shape is
+  the library's, nothing here reads inside it, and it holds no setting and no record. `core/IndexStore.lua` hands it over at
+  login; Keep the search indexes off empties it. Deleting it costs one build.
 
 The addon was called Ka0s Item Search until the rename to Ka0s Search Master on 2026-12-25 (ItemSearch#11),
 and the old names were `ItemSearchDB` and `ItemSearchPerfDB`. Nothing migrates them, so an install from
@@ -25,6 +29,8 @@ SearchMasterDB
   global
     schemaVersion = 0            -- default 0; the runner raises it to NS.SCHEMA_VERSION (6)
     minimap = { hide = false }   -- LibDBIcon's own table (launcher-§3); LibDBIcon adds minimapPos
+    keepIndexes = true           -- Keep the search indexes (SearchMaster#19): SearchMasterIndexDB kept, or
+                                 -- emptied. A new key, no schema step
     prices = { [npcID] = { [itemID] = { p, q, t } } }   -- recorded vendor prices; no default
     learnedRecipes = { [spell] = { skillLine, reagents, made, name, build } }   -- no default
   char
@@ -141,6 +147,7 @@ writers (architecture-§5):
 | `global.learnedRecipes` | `modules/ItemSearchLearn.lua` (store made by `modules/ItemSearch.lua`'s `IS.Learned`) | the profession window's read; the session's first `IS.Learned` prunes entries the shipped table covers |
 | `char.keyDefaulted` | `modules/ItemSearchKey.lua` | `IK.TryDefaultKey`, once per character |
 | `char.wowheadKeyDefaulted` | `modules/ItemSearchKey.lua` | `IK.TryWowheadKey`, once per character |
+| `SearchMasterIndexDB` | `core/IndexStore.lua` (made, emptied) | LibKa0s-ForeverDB-1.0, the only writer of its contents (the stepped build's end) |
 | `global.minimap.minimapPos` | LibDBIcon | LibDBIcon's own drag |
 
 ## Migrations

@@ -129,7 +129,7 @@ What Search Master shows, in the tooltip and the window alike.
 
 | Subsection | Rows |
 |---|---|
-| Opening and data | Enable the Search Master window (`window.enabled`, solo), Load ForeverDB (Full) (`fullDB`: When the Search Master window opens, Never; dims while ForeverDB_Full is not installed) |
+| Opening and data | Enable the Search Master window (`window.enabled`, solo), Load ForeverDB (Full) (`fullDB`: When the Search Master window opens, Never; dims while ForeverDB_Full is not installed), Keep the search indexes (`global.keepIndexes`, on; account-wide, SearchMaster#19: the saved ForeverDB indexes, emptied when it goes off; dims while neither the tooltip block nor the window is on) |
 | Bars | Bar color (`window.barColor`, `classColorSource = "player"`) beside Use class color (`window.barClassColor`, off by default), then Use the skin's color (`window.barFromSkin`) on the next line. The bars draw the player's class color while Use class color is on and it resolves, else the skin's accent while Use the skin's color is on, else the swatch, its opacity kept under every mode (`modules/ItemSearchWindow.lua` through the library's `FollowColor`; options-ui-§17, IS-18). No row dims (anti-pattern #74) |
 
 ### Waypoints

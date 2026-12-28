@@ -16,10 +16,10 @@ free number in its theme, and a retired number is never reused.
 | IS-1..76 | Item Search | The tooltip block and badge, the Search Master key, the window's search, tabs, pins, bars and verdict panel, ForeverDB and ForeverDB_Full, recorded prices, Auctionator, the profession window, the gathering nodes, the Keep or Sell page; the shared waypoint list and Chat only, the withdrawn load and a failed Full, the pooled section order list, kept settings bodies, the 0.08 icon crop; a Skyborne character's race-limited quests (FU-IS-RACEBIT); the Search Master key on a quest (IS-76) |
 | NS-TIP-1..37 | NPC Search tooltip | The creature block on unit tooltips (ItemSearch#10): its label facts and sections, the in-log quests and drops, the badge glyphs, the first-hover load and index build, the gates and modifier, never on players or pets, the refill, combat and the stand-down; the game's quest marks (R1): ready to turn in, too low, completed; the verbs and progress (R2, R3); item icons (R4), their edge neutral and the name in its quality color (FU-IS-EDGE); worth per kill at the vendor price or the auction net the verdict picks (R5, C4); a gap after each item icon (F1), measured (FU-IS-GAP2); no dot before Quests or Worth per kill rows (FU-IS-NODOT) nor any "and N more" (FU-IS-MOREBULLET); the same small gap above and below every section heading (FU-IS-HEADGAP, FU-IS-HEADGAP2); the creature block spaced like the item block, no line between its sections (FU-IS-HEADGAP3); no stutter on the first tooltips (FU-IS-STUT1); a Skyborne character's race-limited quests (FU-IS-RACEBIT); the shared Ka0s header on both blocks (LibKa0s v1.146.0) |
 | NS-WIN-1..28 | NPC Search window | The window as one browser (ItemSearch#10): the grouped search (Items, Creatures, Quests), the group folds and sorts, the creature and quest panes, back and forward, the cross-links from an item's creature sources, the Search Master key over a creature; the creature's header (con color, worth, Nearest spawn) and its tabs, their sorts and filters, the Drops tab's columns and its Value hover (R8), the one column grammar of every creature and quest tab (R9), the quest view, row clicks through the history; the worth and per kill at the vendor price or the auction net the verdict picks (R5, C4); the worth kept in view at the 900 px minimum, the Drops Item header's words, a search the index finished while the window was closed (IR-IS-REV); one spawn's word on the facts line (TS-6) |
-| NS-SET-1..9 | NPC Search settings and slash | The Creatures page (ItemSearch#10): its tabs and rows, the switches, Show it and dimming, the top drops order and the sections, the quest switches, what the search finds, the Drops table's start order, `/sm npc`; the Sections drag list with a checkbox a row and its order (FU-IS-SECTLIST) |
+| NS-SET-1..10 | NPC Search settings and slash | The Creatures page (ItemSearch#10): its tabs and rows, the switches, Show it and dimming, the top drops order and the sections, the quest switches, what the search finds, the Drops table's start order, `/sm npc`; the Sections drag list with a checkbox a row and its order (FU-IS-SECTLIST); Keep the search indexes (NS-SET-10) |
 | NS-TM-1..8 | NPC Search test mode | Test mode's canned creatures and quests (ItemSearch#10): the canned groups, the creature sample tooltip, every state, the quest view, the sample's end, the common turn-ins, Still need, Worth per kill's three states |
 | NS-DIAG-1..2 | NPC Search diagnostics and perf | The report's creatures section and the creature index builds' cost (ItemSearch#10); a creature hover's cost in a perf capture |
-| NS-PERF-1..22 | NPC Search hitches | The stepped creature index build (NS-FIX-3): the Search Master key over a creature right after `/reload`, the first creature hover after `/reload`, the Drops tab gaining ForeverDB_Full's rows; the window's creature badges (NS-FIX-8): no freeze over a creature with hundreds of drops, an instant reopen, no hitches once a second after, a light creature hover; the virtual rows and the badges in view (NS-FIX-9): no frame-rate drop after the open, a fast scroll, the Badge sort's fill, every tab's rows, no stray index step and the long frame's heap figure; the uncached badges (NS-FIX-10): no Hold the tooltip contradicts over 7431 and 7444 without a hover, nothing asked once the window is closed; no item load per drop on a first creature hover (FU-IS-FLOOD) |
+| NS-PERF-1..23 | NPC Search hitches | The stepped creature index build (NS-FIX-3): the Search Master key over a creature right after `/reload`, the first creature hover after `/reload`, the Drops tab gaining ForeverDB_Full's rows; the window's creature badges (NS-FIX-8): no freeze over a creature with hundreds of drops, an instant reopen, no hitches once a second after, a light creature hover; the virtual rows and the badges in view (NS-FIX-9): no frame-rate drop after the open, a fast scroll, the Badge sort's fill, every tab's rows, no stray index step and the long frame's heap figure; the uncached badges (NS-FIX-10): no Hold the tooltip contradicts over 7431 and 7444 without a hover, nothing asked once the window is closed; no item load per drop on a first creature hover (FU-IS-FLOOD); what the saved indexes cost and save (NS-PERF-23) |
 | NS-SN-1..9 | NPC Search Still need | Still need on the creature tooltip (ItemSearch#16): world-drop recipes left out by default and back with Include world-drop recipes in Still need, recipes, pets and mounts only, an uncached recipe filled in without a second hover, no item flood, combat and no loop; toys (IS-TOY-2): a toy you lack listed, one you have not, and whether the verdict engine recognizes a toy on WoW Forever |
 | NS-CT-1..8 | NPC Search common turn-ins | The common turn-in quests left out of the creature tooltip's Quests (ItemSearch#15): the rule over a cloth dropper, its switch, a quest in your log, the Always hide and Never hide lists and their precedence, the window's Common turn-ins filter, a creature's own turn-ins kept, Top drops and Worth per kill unchanged, ForeverDB_Full coming in |
 | WH-1..11 | Wowhead link | The Wowhead key (Ctrl-Alt-W) over a bag item, a creature and a quest, the window's Wowhead button, `/sm wowhead`, Ctrl+C and a paste into a browser, Escape and Close, a rebind, the window's look, no link for test mode's canned creatures and quests, a tracked quest and the map's quest list |
@@ -510,7 +510,7 @@ free number in its theme, and a retired number is never reused.
   the open itself; ForeverDB_Full loads on a later frame of its own. Enter combat right after `/reload`
   and stay in it past 10 s → no load during combat; it loads just after combat ends. Failure: a freeze on
   the open, a load in combat, no diagnostics line, or a Lua error. Result: owner reported pass (2026-12-25)
-- **IS-52. No separate item-name build (SM-19A).** `/sm debug on`, `/reload`, wait 20 s → one
+- **IS-52. No separate item-name build (SM-19A).** `/reload`, type `/sm debug on` at once, wait 20 s → one
   `index build:` line and no `item-name index:` line. Type `li` in the window's box → the matches list
   without a stall. Failure: an `item-name index:` line, a stall on the first search, or a Lua error.
   Result:
@@ -545,7 +545,7 @@ free number in its theme, and a retired number is never reused.
   `/sm config` → Contents → click any Section icons chooser → the icon browser's title bar reads "Item
   Search", not "Ka0s Item Search". Failure: the branded title, or a Lua error. Result: owner reported pass (2026-12-25)
 - **IS-59. Switched off, another addon's load builds nothing (PL-R-ItemSearch review).** In Item
-  Search's settings turn off both the tooltip block and the window, `/sm debug on`, `/reload`, then open
+  Search's settings turn off both the tooltip block and the window, `/reload`, `/sm debug on`, then open
   TradeCraft's Recipe tree (it loads ForeverDB) and wait 20 s → no `index build:` line
   from Item Search. Turn the window back on and wait 20 s → the `index build:` line. Failure: an index
   line while switched off, none after the switch, or a Lua error. Result:
@@ -1194,6 +1194,11 @@ the Sections drag list (FU-IS-SECTLIST).
   tooltip follow each profile. A profile saved before this change loads with the default order (Quests
   first, Skinned into last) and no error. Failure: a profile showing another's order, a reset that misses
   the order, or a Lua error. Result: owner reported pass (2026-12-25)
+- **NS-SET-10. Keep the search indexes (SearchMaster#19).** Settings → Items → Search Master window → Opening
+  and data shows the box ticked, after Load ForeverDB (Full), and its tooltip gives the cost and the default.
+  Untick it → `/sm diagnostics` says `keep=false entries=0`. Log in another character → it is unticked there
+  too. Tick it, `/reload`, wait 20 s → `keep=true` and `entries` above 0. Failure: entries left after
+  unticking, or a Lua error. Result:
 
 ## NPC Search test mode
 
@@ -1440,6 +1445,14 @@ NS-PERF-17 onward came with the owner's rulings of 2026-12-19 on the `[TIMING]` 
   debug on` the `creature hover` line reads `cold facts: item info N reads (0 not loaded), K skipped`.
   Failure: hundreds of `GET_ITEM_INFO_RECEIVED` on the hover, a frame over 100 ms, or a Lua error.
   Result: owner reported pass (2026-12-25)
+- **NS-PERF-23. What the saved indexes cost and save (SearchMaster#19).** With Keep the search indexes on and
+  the window left closed, `/reload`, wait 20 s, `/reload` again, type `/sm debug on` at once, wait 20 s and run
+  `/sm diagnostics` → the indexes say `how=saved`. Write down the `index build:` time and how long the loading
+  screen took. Switch it off, do the same and write down the same two → `how=built`. Then
+  exit the game and note the size of `SearchMaster.lua` in SavedVariables with it on and off. Failure:
+  `how=built` on the second reload with it on, a search that finds different rows on and off, or a Lua
+  error. Result:
+
 ## NPC Search world drops
 
 NS-WD-1..7 came with ItemSearch#13: a creature's world drops (no chance, or under 0.1%, and no quest
@@ -1925,6 +1938,7 @@ window titled "Wowhead Link" (a line, a one-line box holding the address, a Clos
 
 | ID | Origin | Why it is owed |
 |---|---|---|
+| NS-PERF-23, NS-SET-10 | SM-19B (SearchMaster#19, 2026-12-28; Ka0sAddonsCommonTasks `docs/2026-12-28-ISSUE_BATCH/`): the ForeverDB indexes saved between sessions, and the setting that keeps or empties them | new and not yet run in the client; the client's cost is not yet measured |
 | IS-52, IS-59, DIAG-14 | SM-19A (SearchMaster#19, 2026-12-28; Ka0sAddonsCommonTasks `docs/2026-12-28-ISSUE_BATCH/`): the item names are built by the steps alone, and the report says how each index was made | IS-52 and IS-59 are reworded, so their Results are cleared; DIAG-14 is new; not yet run in the client |
 | IS-76 | SM-20B (SearchMaster#20, 2026-12-28; Ka0sAddonsCommonTasks `docs/2026-12-28-ISSUE_BATCH/`): the Search Master key opens the quest under the pointer | new and not yet run in the client |
 | WH-11 | SM-20A (SearchMaster#20, 2026-12-28; Ka0sAddonsCommonTasks `docs/2026-12-28-ISSUE_BATCH/`): one quest read for both keys, over the map's quest list and both trackers | new and not yet run in the client |

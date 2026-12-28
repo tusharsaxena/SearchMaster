@@ -58,7 +58,7 @@ Every file, its responsibility and why the TOC orders it as it does: [module-map
 In short: `core/` holds the identity, the constants, the one setup file per LibKa0s major (Media,
 Env, Core, Skin, Bus, Widgets, Pool, Lifecycle, Perf, DebugLog, Launcher, ForeverDB, Verdict), the
 AceAddon entry with the event dispatcher (`core/SearchMaster.lua`), the store (`core/Database.lua`), the
-compat layer (`core/Compat.lua`, `core/CompatSearch.lua`) and `NS.Recipes`, the LibKa0s-Recipes-1.0
+saved ForeverDB indexes (`core/IndexStore.lua`), the compat layer (`core/Compat.lua`, `core/CompatSearch.lua`) and `NS.Recipes`, the LibKa0s-Recipes-1.0
 seam over the recipe table and the gathering nodes (`core/RecipesSetup.lua`, ItemSearch#8); `defaults/Profile.lua` is the defaults tree; `modules/`
 holds the model, the tooltip block and its lines cache (`modules/ItemSearchTipCache.lua`, one entry
 per tooltip, ItemSearch#4; the block's kept content is a LibKa0s-TooltipBlock-1.0 block), its text
@@ -163,7 +163,8 @@ Named non-setting state (architecture-§5): the window's `profile.window.point`,
 `.minimized` (owner `modules/ItemSearchWindow.lua`; `minimized` is the window folded to its title bar by
 the minimize mark, MIN-IS), the recorded `global.prices` (`modules/ItemSearchPrices.lua`),
 the learned `global.learnedRecipes` (`modules/ItemSearchLearn.lua`) and `char.keyDefaulted` and
-`char.wowheadKeyDefaulted` (`modules/ItemSearchKey.lua`); each owner and writer is in [schema.md](schema.md)'s Writers table.
+`char.wowheadKeyDefaulted` (`modules/ItemSearchKey.lua`), and the saved ForeverDB indexes,
+`SearchMasterIndexDB` (`core/IndexStore.lua`, filled by the library, SearchMaster#19); each owner and writer is in [schema.md](schema.md)'s Writers table.
 LibDBIcon also writes its own `minimapPos` into `global.minimap`, the table the Minimap button row
 shares. NPC Search stores nothing beyond its settings: the window's history of subjects, each group's
 fold and sort, each creature or quest tab's view state and the tab picked last per subject kind live

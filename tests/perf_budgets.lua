@@ -241,6 +241,10 @@
 --   reportList                        lines 126 (ceiling 125)
 --   npcHoverNeedCold, npcHoverToysCold  850,148 bytes (796,300; ceiling 812,100)
 --   itemHoverFirstIdle                180,437 bytes (178,703; ceiling 178,900)
+-- Moved by the Keep the search indexes setting (SM-19B, 2026-12-28; docs/performance.md, "The saved
+-- indexes"): one setting row more, and the report's `index store:` line:
+--   reportDiagnostics                 330,049 bytes, 138 API calls, 53 lines (ceilings 137 and 52)
+--   reportList                        78,553 bytes, lines 127 (ceiling 126)
 local CEIL = {
     isFirstOpen              = { bytes = 3948000, api = 671, frames = 112, rows = 0, fdbLoads = 0 },
     isLoadFrame1             = { bytes = 17900, api = 24, frames = 1, rows = 0, fdbLoads = 1 },
@@ -293,8 +297,8 @@ local CEIL = {
     historyBack              = { bytes = 924500, api = 219, frames = 0, rows = 28, fdbLoads = 0 },
     historyForward           = { bytes = 921300, api = 222, frames = 0, rows = 28, fdbLoads = 0 },
     wowheadFirstOpen         = { bytes = 131900, api = 34, frames = 11, rows = 0, fdbLoads = 0 },
-    reportDiagnostics        = { bytes = 334900, api = 137, frames = 18, lines = 52 },
-    reportList               = { bytes = 79300, api = 0, frames = 0, lines = 126 },
+    reportDiagnostics        = { bytes = 336700, api = 138, frames = 18, lines = 53 },
+    reportList               = { bytes = 80100, api = 0, frames = 0, lines = 127 },
     testModeStart            = { bytes = 3897900, api = 1007, frames = 43, rows = 73, fdbLoads = 0 },
     testModeEnd              = { bytes = 2600, api = 2, frames = 0, rows = 0, fdbLoads = 0 },
     settingsItemSearchFirst  = { bytes = 405500, api = 11, frames = 7, widgets = 30 },

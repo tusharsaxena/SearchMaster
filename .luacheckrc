@@ -8,6 +8,7 @@ exclude_files = { "libs/", "docs/audits/", "docs/reviews/", "docs/revendor/", "_
 globals = {
   "SearchMasterDB",                -- the SavedVariables write target
   "SearchMasterPerfDB",            -- the perf capture ring (core/PerfSetup.lua, performance-§5)
+  "SearchMasterIndexDB",           -- the saved ForeverDB indexes (core/IndexStore.lua, savedvariables-§4)
   "StaticPopupDialogs",          -- the reset confirmation (settings/General.lua)
   "BINDING_HEADER_SEARCHMASTER",   -- the key binding's category title (modules/Window.lua)
   "UISpecialFrames",             -- Escape closes the Search Master window (modules/Window.lua)
@@ -39,7 +40,7 @@ read_globals = {
 
 -- The harness global is declared here, not in read_globals, so addon source cannot reach it (lint).
 files["tests/"] = {
-  globals = { "_G.IS_TEST", "_G.SearchMasterDB", "_G.SearchMasterPerfDB" },
+  globals = { "_G.IS_TEST", "_G.SearchMasterDB", "_G.SearchMasterPerfDB", "_G.SearchMasterIndexDB" },
 }
 
 -- Receivers a calling convention forces, ignored per file and never at the top level (lint):

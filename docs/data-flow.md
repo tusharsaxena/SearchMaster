@@ -177,6 +177,11 @@ the post call: the first creature hover asks the scheduler for ForeverDB (`IS.As
 creature indexes' stepper (`NS.NPCSearch.PrepareSoon`), and a hover before any index build ended draws
 nothing.
 
+**The saved indexes (SearchMaster#19).** `OnInitialize` ──► `NS.IndexStore.Apply` ──► `UseIndexStore(SearchMasterIndexDB)`
+(or nil and an emptied table, Keep the search indexes off). The steps below then read each index from that copy when
+its key fits the ForeverDB loaded, else build it, and write what they built after the last index. The client saves the
+table at logout and `/reload`.
+
 **The stepped index build (NS-FIX-3).** The creature lookups' reverse indexes are built a few
 milliseconds a frame, never in one go: built in one go over ForeverDB_Full (1.67 million drop pairs)
 they froze the client for most of a second, and the owner saw a 5-7 s freeze on the Search Master key

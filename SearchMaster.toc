@@ -6,7 +6,7 @@
 ## Author: add1kted2ka0s
 ## Version: 2.2.0
 ## IconTexture: Interface\AddOns\SearchMaster\media\logos\searchmaster.logo.128.tga
-## SavedVariables: SearchMasterDB, SearchMasterPerfDB
+## SavedVariables: SearchMasterDB, SearchMasterPerfDB, SearchMasterIndexDB
 ## OptionalDeps: Ace3, LibStub, CallbackHandler-1.0, LibSharedMedia-3.0, LibDataBroker-1.1, LibDBIcon-1.0, EllesmereUI, ForeverDB, ForeverDB_Full, Auctionator, Pawn, TomTom
 ## DefaultState: enabled
 ## Category-enUS: UI
@@ -75,6 +75,8 @@ core\SearchMaster.lua
 # Announce host, LN-AD-ItemSearch) is the first in NS.STAND_UP, before any idle job is queued.
 core\AnnounceSetup.lua
 core\Database.lua
+# Conventional: NS.IndexStore, the saved ForeverDB indexes; Apply() runs from OnInitialize.
+core\IndexStore.lua
 # Conventional: builds the launcher object at load; Register() runs from OnEnable.
 core\LauncherSetup.lua
 # LOAD-BEARING: publishes NS.Compat (IsSecret first), which core\CompatSearch.lua extends at FILE SCOPE.

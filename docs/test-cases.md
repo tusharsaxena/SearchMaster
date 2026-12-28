@@ -50,6 +50,17 @@ Total.
 - database: v6 writes the creature block's In your log section just before Quests in a stored order (ItemSearch#17, IS17-1)
 - database: a 2.1.0-release store (schema v2) upgrades end to end to v6, values kept, once (releasing-§2.B10)
 
+### test_index_store.lua (8)
+
+- index store: on by default, the saved table is handed over before any lookup
+- index store: a table saved earlier is handed over untouched
+- index store: switching off empties the table and takes the store away; on again hands over an empty one
+- index store: off at login, a table left in the file is emptied and none is handed over
+- index store: a reshaped saved value (a string) is replaced by a table
+- index store: a library without UseIndexStore changes nothing and raises nothing
+- index store: Reset all settings leaves the account's choice alone, and does not count it
+- index store: the next session reads the copy and answers the same; off, it builds and keeps none
+
 ### test_bus.lua (3)
 
 - bus: the message is declared once, PascalCase on the wire
@@ -977,12 +988,13 @@ Total.
 - verdict tips: every part and How sure key the scorer emits has a tooltip, its numbers read live (R7-DW-02)
 - verdict tips: every breakdown line the scorer builds carries a key with a tooltip (R7-DW-02)
 
-### test_item_search_settings.lua (28)
+### test_item_search_settings.lua (29)
 
 - item search settings: every spec §4.7 row is on the page, in order, with its default
 - item search settings: the defaults are the spec's (on, off, on, on, off; 3 rows, my professions; the window's)
 - item search settings: the seam refuses an out-of-range count, a fractional size and a bad order
 - item search settings: a dimmed knob names what it needs; the block's switch dims its sub-rows
+- item search settings: Keep the search indexes dims only while neither the tooltip block nor the window is on
 - item search settings: the block's switch says ForeverDB loads at the idle moment after login, not on the first hover
 - item search settings: Bar color declares the player's class, Use class color right after it, then the skin's (IS-18)
 - item search settings: the switches reach the load, and the window's switch closes an open window
@@ -1268,6 +1280,7 @@ Total.
 | test_schema.lua | 7 |
 | test_locale.lua | 5 |
 | test_database.lua | 10 |
+| test_index_store.lua | 8 |
 | test_bus.lua | 3 |
 | test_slash.lua | 6 |
 | test_window.lua | 11 |
@@ -1315,7 +1328,7 @@ Total.
 | test_item_search_head_icons.lua | 7 |
 | test_item_search_panel.lua | 17 |
 | test_item_search_round7.lua | 5 |
-| test_item_search_settings.lua | 28 |
+| test_item_search_settings.lua | 29 |
 | test_npc_search_settings.lua | 14 |
 | test_no_foreverdb.lua | 4 |
 | test_test_mode.lua | 26 |
@@ -1339,4 +1352,4 @@ Total.
 | test_toc_paths.lua | 2 |
 | test_foreverdb_loads.lua | 3 |
 | Skipped | 1 |
-| **Total** | **1029** |
+| **Total** | **1038** |

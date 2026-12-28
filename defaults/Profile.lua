@@ -154,7 +154,9 @@ NS.defaults = {
     -- 0, never the current version: AceDB strips a value equal to its default at logout and
     -- backfills it onto legacy accounts (savedvariables-§1). minimap is LibDBIcon's own table,
     -- shared with the Minimap button row (launcher-§3).
-    global = { schemaVersion = 0, minimap = { hide = false } },
+    -- keepIndexes (SearchMaster#19, core/IndexStore.lua): the ForeverDB indexes kept between sessions, for
+    -- every character, as the table they are kept in is.
+    global = { schemaVersion = 0, minimap = { hide = false }, keepIndexes = true },
     -- Per character: whether the Search Master key's one-time default was tried here
     -- (modules/ItemSearchKey.lua). No default value is stored; the key is written on the try.
     char = {},

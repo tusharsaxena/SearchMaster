@@ -232,10 +232,11 @@ function NS.SchemaForPage(pageKey)
     return out
 end
 
---- The global reset is a profile reset (options-ui-§12), counted for its one [Set] line.
+--- The global reset is a profile reset (options-ui-§12), counted for its one [Set] line. An account-wide
+--- row (`global.*`, the minimap's among them) is not the profile's, so it is not counted.
 function NS.ResetProfileCounted(db)
     S.ResetCounted(function() db:ResetProfile() end, function(row)
-        return row.path ~= MINIMAP_PATH and row.page ~= "profiles"
+        return not row.path:find("^global%.") and row.page ~= "profiles"
     end)
 end
 

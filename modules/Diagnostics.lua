@@ -154,6 +154,9 @@ local function creatures(out)
         out:add(TAG, "creature indexes: %s", status)
         return
     end
+    -- the player's saved copy (core/IndexStore.lua): whether it is kept, and the saved table's keys
+    local store = NS.IndexStore.State()
+    out:add(TAG, "index store: keep=%s entries=%s", store.on, store.entries)
     local names = {}
     for name in pairs(status) do names[#names + 1] = name end
     table.sort(names)

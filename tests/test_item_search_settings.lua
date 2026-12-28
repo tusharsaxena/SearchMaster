@@ -58,6 +58,7 @@ local ROWS = {
     { "tooltip.badgeColors.toss.background", "Badge", "Look" },
     { "window.enabled",            "Search Master window", "Opening and data" },
     { "fullDB",                    "Search Master window", "Opening and data" },
+    { "global.keepIndexes",        "Search Master window", "Opening and data" },
     { "window.barColor",           "Search Master window", "Bars" },
     { "window.barClassColor",      "Search Master window", "Bars" },
     { "window.barFromSkin",        "Search Master window", "Bars" },
@@ -91,7 +92,7 @@ local RETIRED = { "window.density", "window.fontSize", "window.columns",
     "window.recent", "tooltip.dropsShown", "window.locked" }
 
 local function profileDefault(NS, path)
-    local node = NS.defaults.profile
+    local node = path:find("^global%.") and NS.defaults or NS.defaults.profile
     for seg in path:gmatch("[^.]+") do
         if type(node) ~= "table" then return nil end
         node = node[seg]
@@ -245,6 +246,23 @@ test("item search settings: a dimmed knob names what it needs; the block's switc
     -- anti-pattern #74: a color and its companion are never dimmed
     assertNil(R("window.barColor").disabledIf); assertNil(R("window.barFromSkin").disabledIf)
     assertNil(R("window.barClassColor").disabledIf)
+end)
+
+test("item search settings: Keep the search indexes dims only while neither the tooltip block nor the window is on", function()
+    local NS = enabled()
+    local row = NS.SchemaRuntime.FindRow("global.keepIndexes")
+    assertEqual(NS.GetSetting("global.keepIndexes"), true)
+    -- options-ui-§32: the scope opens the tooltip, the default comes before the Needs tail
+    assertEqual(row.tooltip:find("Account-wide: shared by every profile. ", 1, true), 1)
+    assertTrue(row.tooltip:find(" Default: on. Needs Enable the Search Master window, or Add Search Master to item tooltips (Items > Item tooltip).", 1, true) ~= nil, row.tooltip)
+    assertFalse(row.disabledIf(), "both on")
+    NS.SchemaRuntime.Set("window.enabled", false)
+    -- red under: a row that dims with the window alone, while the tooltip still has the indexes built
+    assertFalse(row.disabledIf(), "the tooltip block alone")
+    NS.SchemaRuntime.Set("tooltip.enabled", false)
+    assertTrue(row.disabledIf(), "neither: ForeverDB is never read")
+    NS.SchemaRuntime.Set("window.enabled", true)
+    assertFalse(row.disabledIf(), "the window alone")
 end)
 
 -- FU-IS-STALETEXT: since the scheduler's idle load (LibKa0s#150) ForeverDB loads a few seconds after
