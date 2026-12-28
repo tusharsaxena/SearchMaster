@@ -682,7 +682,7 @@ Total.
 - debug timing: the idle recipe build says when it finished, its steps and its largest step
 - debug timing: with debug logging off an item hover and the first blocks write nothing
 
-### test_debug_trace.lua (18)
+### test_debug_trace.lua (19)
 
 - debug trace: with logging off, hovers, a window show, a search and both keys build no text (DC-1)
 - debug trace: an item hover that writes no block says why, once per reason (DC-2)
@@ -702,6 +702,7 @@ Total.
 - debug trace: a waypoint click writes one line, where it went or why nowhere (DC-11)
 - debug trace: turning logging on names the optional addons found, once (DC-12)
 - diagnostics: the state section says what the window shows, and Pawn is an optional addon (DC-13)
+- debug trace: with logging off, the prewarm and Full's load build no text (DC-1)
 
 ### test_npc_search_step.lua (11)
 
@@ -717,7 +718,7 @@ Total.
 - npc step: every stepped pass is held to the owner's 5 ms a step; an index step is logged only past 2x the budget
 - npc step: the first build queues an idle pre-warm that keeps the target creature's facts
 
-### test_npc_search_badges.lua (14)
+### test_npc_search_badges.lua (15)
 
 - npc badges: the window's show works out a fixed few badges in its own frame, the rest marked pending
 - npc badges: after the show, the pass works out the rows in view only, a few a frame, lands them in place and stops
@@ -733,6 +734,7 @@ Total.
 - npc badges: a quest-free drop's badge is not worked out again after a quest log update; a reopen reads it
 - npc badges: a quest-linked badge is worked out again after a quest log update; a quest-free one is kept
 - npc badges: a bump past the quest log (a skill change) empties quest-free and quest-linked badges alike
+- npc badges: with debug logging off a pass ends with its record and builds no text for a line (debug coverage DC-1)
 
 ### test_npc_search_view.lua (14)
 
@@ -1279,9 +1281,9 @@ Total.
 | test_item_search_browse.lua | 19 |
 | test_npc_search_pane.lua | 14 |
 | test_debug_timing.lua | 12 |
-| test_debug_trace.lua | 18 |
+| test_debug_trace.lua | 19 |
 | test_npc_search_step.lua | 11 |
-| test_npc_search_badges.lua | 14 |
+| test_npc_search_badges.lua | 15 |
 | test_npc_search_view.lua | 14 |
 | test_npc_search_uncached.lua | 6 |
 | test_npc_search_flood.lua | 5 |
@@ -1322,4 +1324,4 @@ Total.
 | test_toc_paths.lua | 2 |
 | test_foreverdb_loads.lua | 3 |
 | Skipped | 1 |
-| **Total** | **1012** |
+| **Total** | **1014** |

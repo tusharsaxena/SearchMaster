@@ -241,7 +241,7 @@ function NPC.Prewarm()
         id = id or Compat.CreatureIDFromGUID(Compat.UnitGUID and Compat.UnitGUID(unit) or nil)
     end
     if id then NPC.Static(id) end
-    NS.Timing.Done(t, id and ("creature %d"):format(id) or "(no creature in view)")
+    if id then NS.Timing.Done(t, "creature %d", id) else NS.Timing.Done(t, "(no creature in view)") end
     return true
 end
 

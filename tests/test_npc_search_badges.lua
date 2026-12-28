@@ -424,3 +424,21 @@ test("npc badges: a bump past the quest log (a skill change) empties quest-free 
     local _, kept = NB.Peek(FIRST_ITEM)
     assertFalse(kept, "an invalidation empties it")
 end)
+
+test("npc badges: with debug logging off a pass ends with its record and builds no text for a line (debug coverage DC-1)", function()
+    local NS, m, spy = enabled()
+    assertFalse(NS.State.debug, "precondition: logging is off")
+    local real, built = string.format, {}
+    -- luacheck: push ignore 122
+    string.format = function(fmt, ...)
+        if fmt:find("^facts %%") or fmt:find("^badge") then built[#built + 1] = fmt end
+        return real(fmt, ...)
+    end
+    NS.ItemSearchWindow.ShowCreature(HOARDER)
+    runOut(NS, m, spy)
+    string.format = real
+    -- luacheck: pop
+    assertTrue(stepper(NS).last ~= nil and stepper(NS).runs > 0, "the pass ended and was counted")
+    -- red under: the parts' text and the hitch note built before anything asks whether logging is on
+    assertEqual(table.concat(built, ", "), "")
+end)

@@ -17,7 +17,7 @@ local function up(o)
     o = o or {}
     local tdp
     local NS, _, m = T.enableAddon{ mock = function(mm)
-        FDB.install(mm, { preset = o.preset or "present" })
+        FDB.install(mm, { preset = o.preset or "present", full = o.full })
         tdp = TDP.install(mm, { fonts = true })
         mm.GetCoinTextureString = function(copper) return ("%dc"):format(copper) end
         if o.mock then o.mock(mm) end
@@ -78,7 +78,7 @@ local function builtFor(fn)
     -- luacheck: pop
     if not ok then error(err, 0) end
     for _, c in ipairs(calls) do
-        local text = lineOf(c[1], c[2])
+        local text = lineOf(c[1], c[2] - 2) .. lineOf(c[1], c[2] - 1) .. lineOf(c[1], c[2])
         if c[1]:find("core/Debug", 1, true) or text:find("Debug", 1, true) or text:find("Timing", 1, true)
             or text:find("Trace", 1, true) then
             found[#found + 1] = c[1] .. ":" .. c[2]
@@ -535,4 +535,20 @@ test("diagnostics: the state section says what the window shows, and Pawn is an 
     has(("window subject=npc %d tab=%s "):format(IDS.stalker, NS.NPCSearchPane.ShownTab()))
     NS.SetByPath("enabled", false)
     assertTrue(not report():find("window subject=", 1, true), "a stood-down addon shows no window")
+end)
+
+test("debug trace: with logging off, the prewarm and Full's load build no text (DC-1)", function()
+    local c = up{ off = true, full = "present", mock = function(mm)
+        mm.UnitGUID = function(unit) return unit == "target" and guid(IDS.stalker) or nil end
+    end }
+    local NS, m = c.NS, c.m
+    local found, calls = builtFor(function()
+        assertTrue(NS.NPCSearch.Prewarm(), "precondition: the prewarm ran")
+        NS.ItemSearchWindow.ShowCreature(IDS.stalker)
+        for _ = 1, 40 do m.advance(0.05) end
+    end)
+    assertTrue(calls > 0, "the count sees the addon's own calls")
+    assertEqual(NS.ForeverDB.FullStatus(), "loaded", "precondition: Full loaded")
+    -- red under: a note or a cost formatted for a line nobody asked for
+    assertEqual(table.concat(found, ", "), "", "built for the console with logging off")
 end)

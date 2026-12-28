@@ -415,7 +415,7 @@ local function onFull(measured)
     local cost = measured and NS.ForeverDB.FullCost() or nil
     if type(cost) == "table" and type(cost.kb) == "number" then
         NS.Debug("SEARCH", "ForeverDB_Full loaded: %.1f MB, %s ms", cost.kb / 1024,
-            type(cost.ms) == "number" and ("%d"):format(math.floor(cost.ms + 0.5)) or "?")
+            type(cost.ms) == "number" and math.floor(cost.ms + 0.5) or "?")
     else
         NS.Debug("SEARCH", "ForeverDB_Full already loaded by another addon")
     end

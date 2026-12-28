@@ -250,24 +250,23 @@ local function addParts(st, p)
     st.parts = q
 end
 
--- A pass ended: its [TIMING] line.
+-- A pass ended: kept for NB.State, and its [TIMING] line while debug logging is on.
 local function report(kind, st)
     if st.badges == 0 and st.frames == 0 then return end
+    stats[kind == "view" and "last" or "lastFill"], stats.runs = st, stats.runs + 1
+    if not NS.State.debug then return end   -- the parts' text and the note are the lines' alone
     local p = st.parts or { facts = 0, read = 0, judge = 0, rest = 0 }
     if kind == "view" then
-        stats.last = st
         NS.Debug("TIMING", "badges in view: creature %d: %d badges in %d frames, %.1f ms (%s), largest frame %.1f ms, %d not loaded by the client",
             run.npcID, st.badges, st.frames, st.ms, partsText(p), st.largest, st.uncached or 0)
         NS.Timing.Note(("badges in view (%d)"):format(st.badges))
     else
-        stats.lastFill = st
         local now = clock()
         NS.Debug("TIMING", "badge fill: creature %d: %d badges in %d frames over %.1f s, %.1f ms in all, %.2f ms a frame (%s), largest frame %.1f ms, %d not loaded by the client",
             run.npcID, st.badges, st.frames, (now and st.start) and (now - st.start) / 1000 or 0, st.ms,
             st.ms / math.max(1, st.frames), partsText(p), st.largest, st.uncached or 0)
         NS.Timing.Note(("badge fill (%d)"):format(st.badges))
     end
-    stats.runs = stats.runs + 1
 end
 
 -- The mode this frame works in: the rows in view first, then the fill.
