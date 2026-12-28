@@ -57,8 +57,10 @@ test("head icons: off by default: a bare heading in both blocks and the window; 
     tdp.show(tip, IDS.blade)
     -- red under: a heading that still carries its icon, shipped or picked
     assertTrue(bare("Drops from") and bare("Sold by"), "the item block's headings are words alone")
-    for _, l in ipairs(NS.NPCSearchTip.Lines({ drops = { { id = IDS.ore, name = "Invented Ore", chance = 0.5 } } },
-        NS.ItemSearchTip.Options(), NS.NPCSearchTip.Options(), nil, {})) do
+    -- a local, not a call wrapped inside the loop's header: lizard loses this case otherwise (IS-48)
+    local creature = NS.NPCSearchTip.Lines({ drops = { { id = IDS.ore, name = "Invented Ore", chance = 0.5 } } },
+        NS.ItemSearchTip.Options(), NS.NPCSearchTip.Options(), nil, {})
+    for _, l in ipairs(creature) do
         if l.heading then assertEqual(l.text, "Top drops", "the creature block's too") end
     end
     W.ShowItem(IDS.blade)
