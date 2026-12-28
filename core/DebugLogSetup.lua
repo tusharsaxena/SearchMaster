@@ -109,8 +109,12 @@ NS.DebugLog = lib:New({
     isEnabled  = function() return NS.State.debug == true end,
     setEnabled = function(on)
         NS.State.debug = on and true or false
-        if NS.Timing then NS.Timing.Watch(NS.State.debug) end   -- the hitch watch (core/DebugTiming.lua)
+        if NS.Timing then
+            NS.Timing.Rearm()                    -- the held hover lines write again
+            NS.Timing.Watch(NS.State.debug)      -- the hitch watch (core/DebugTiming.lua)
+        end
     end,
+    onClear    = function() if NS.Timing then NS.Timing.Rearm() end end,
 
     -- Call-time forwarders: NS.Print is reclaimed from AceConsole in a later file.
     print        = function(line) NS.Print(line) end,

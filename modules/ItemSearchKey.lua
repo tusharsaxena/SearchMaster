@@ -123,8 +123,13 @@ function IK.Press()
     local act = IK.Decide(W.IsShown(), W.ShownItem(), hovered, creature)
     NS.Timing.Mark(t, "decide")
     doAct(W, act, hovered, creature)
-    NS.Timing.Done(t, ("act=%s%s"):format(tostring(act),
-        creature and (" creature=" .. creature) or hovered and (" item=" .. hovered) or ""))
+    if creature then
+        NS.Timing.Done(t, "act=%s creature=%d", act, creature)
+    elseif hovered then
+        NS.Timing.Done(t, "act=%s item=%d", act, hovered)
+    else
+        NS.Timing.Done(t, "act=%s", act)
+    end
     return act
 end
 

@@ -118,7 +118,7 @@ local host = {
     deferWhile = function() return NS.Compat.InCombatLockdown() end,
     registerEvent = function(event, fn)
         if not ROUTED[event] then
-            NS.Debug("Init", "verdict: %s has no NS.FEATURE_EVENTS row; it is not heard", tostring(event))
+            NS.Debug("Init", "verdict: %s has no NS.FEATURE_EVENTS row; it is not heard", event)
         end
         handlers[event] = fn
     end,

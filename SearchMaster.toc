@@ -67,6 +67,8 @@ core\PerfSetup.lua
 core\DebugLogSetup.lua
 # NS.Timing (NS-DBG-1): after DebugLogSetup (NS.Debug at call time); the files below time with it.
 core\DebugTiming.lua
+# Conventional: NS.Trace, the console's refusal and answer lines; reads every other module at call time.
+core\DebugTrace.lua
 # LOAD-BEARING: NewAddon(NS, ...) and the NS.Print reclaim at FILE SCOPE, so it follows core\CoreSetup.lua.
 core\SearchMaster.lua
 # LOAD-BEARING: straight after core\SearchMaster.lua, so its stand-up step (the load-time notice's

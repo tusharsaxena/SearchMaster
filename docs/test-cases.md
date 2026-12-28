@@ -682,6 +682,15 @@ Total.
 - debug timing: the idle recipe build says when it finished, its steps and its largest step
 - debug timing: with debug logging off an item hover and the first blocks write nothing
 
+### test_debug_trace.lua (6)
+
+- debug trace: with logging off, hovers, a window show, a search and both keys build no text (DC-1)
+- debug trace: an item hover that writes no block says why, once per reason (DC-2)
+- debug trace: a hover before ForeverDB loads, or without it, says so (DC-2)
+- debug trace: a creature hover that writes no block says why; a player's says nothing (DC-2)
+- debug trace: the hover lines carry the verdict and the worth per kill (DC-10)
+- debug trace: a held hover writes one line, a slow refill or a new answer one more (DC-14)
+
 ### test_npc_search_step.lua (11)
 
 - npc step: a creature hover after /reload: the load the next frame, one step a frame from the frame after, never in the load's
@@ -1258,6 +1267,7 @@ Total.
 | test_item_search_browse.lua | 19 |
 | test_npc_search_pane.lua | 14 |
 | test_debug_timing.lua | 12 |
+| test_debug_trace.lua | 6 |
 | test_npc_search_step.lua | 11 |
 | test_npc_search_badges.lua | 14 |
 | test_npc_search_view.lua | 14 |
@@ -1300,4 +1310,4 @@ Total.
 | test_toc_paths.lua | 2 |
 | test_foreverdb_loads.lua | 3 |
 | Skipped | 1 |
-| **Total** | **994** |
+| **Total** | **1000** |

@@ -487,7 +487,11 @@ test("item search prices: Search Master's own ForeverDB_Full load is logged as i
     end
     local lines, real = {}, NS.Debug
     NS.Debug = function(cat, fmt, ...)
-        if cat == "SEARCH" then lines[#lines + 1] = fmt:format(...) end
+        if cat == "SEARCH" then   -- the console's own SafeToString on each value
+            local args = { n = select("#", ...), ... }
+            for i = 1, args.n do args[i] = tostring(args[i]) end
+            lines[#lines + 1] = fmt:format(unpack(args, 1, args.n))
+        end
         return real(cat, fmt, ...)
     end
     NS.ItemSearchWindow.Open()

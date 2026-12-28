@@ -10,9 +10,20 @@ bug can be reproduced with the console closed and read afterwards. Lines are tag
 the item facts' counts, the default key, the profession window's learner), `[TIP]` (the creature tooltip's icon room,
 once per new font: `tip icon room: asked <W>, drawn <w>, now asking <W'> (font <face> <size>)`, FU-IS-GAP2: the
 spacer escape asked W units drawn w units wide on the tooltip's probe, so W' is asked; see
-`modules/ItemSearchTipIcons.lua`), `[Init]` (a dispatcher
+`modules/ItemSearchTipIcons.lua`; and the hovers that wrote no block, below), `[Init]` (a dispatcher
 handler that raised), `[Migrate]`, `[Bus]`, the verdict engine's own lines (through `host.debug`),
 plus the library's own `[Cmd]`, `[Cfg]`, `[Launcher]` and `[Lifecycle]` lines.
+
+## Why nothing happened
+
+`core/DebugTrace.lua` (`NS.Trace`, the debug coverage check of 2026-12-28) writes the lines that explain a flow
+that ended in nothing. Each is gated on debug logging and written on change, so a held hover adds none.
+
+- **A hover with no block:** `[TIP] item block not written: <why>` and `[TIP] creature block not written:
+  <why>`, one line when the reason changes; a written block resets it. The reasons: the tooltip switched
+  off, ForeverDB not loaded yet, not installed or failed, comparison tooltips off, Shift only on with no
+  Shift held, creature blocks off, the chosen modifier not held. A comparison tooltip keeps a line of its
+  own. A player, a pet or a tooltip with no item is no refusal.
 
 ## Timing lines
 
@@ -35,6 +46,13 @@ and nothing at all while it is off:
   index in its frame, the library's sync fallback; `gear snapshot taken here yes` that the verdict's lazy
   gear read ran in it (the first gear item judged, LibKa0s#108); `first block on this tooltip yes` that
   the tooltip had never carried an item or creature block, so the client made its first lines' fonts.
+- **The answer on the hover lines (DC-10):** the item line ends with the badge's verdict and why,
+  `verdict=Auction (1200c after cut, vendor 300c)`, `verdict=Keep (<its reasons>)` or `verdict=none (the
+  badge is off)`; the creature line carries `worth=192c per kill, 40 priced drops` after its drops.
+- **A held hover writes one line (DC-14):** the client refills a tooltip many times a second, so after a
+  subject's first line on a tooltip a refill writes only when it took 16 ms or more, or when its answer
+  (the lines written, the verdict, the drops, the worth) changed. Clearing the console lets the next
+  refill write again.
 - **The first blocks' next frames (FU-IS-STUT2):** after the session's first item block and first
   creature block, `first item block: the next frames <ms>, <ms> ms (Search Master work meanwhile: <what>,
   …; heap <+/-MB>)` and the same with `first creature block`, whatever the frames' length (the long-frame

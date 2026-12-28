@@ -176,7 +176,7 @@ local function afterStep(reason)
     if reason == "pending" then step.dirty = true; return arm() end
     if reason == "combat" then step.waitCombat = true; return end
     step.fresh = true
-    NS.Debug("SEARCH", "creature indexes: stepping stopped (%s)", tostring(reason))
+    NS.Debug("SEARCH", "creature indexes: stepping stopped (%s)", reason)
 end
 
 -- One frame's step (THE INDEXES ARE STEPPED).
@@ -333,7 +333,7 @@ function NPC.Objectives(questID)
         local list, rung = NS.Compat.QuestObjectives(questID)
         kept = list or false
         objectivesKept[questID] = kept
-        NS.Debug("SEARCH", "quest %s objectives: %d (%s)", tostring(questID), list and #list or 0, tostring(rung))
+        NS.Debug("SEARCH", "quest %s objectives: %d (%s)", questID, list and #list or 0, rung)
     end
     return kept or nil
 end
@@ -526,7 +526,7 @@ function NPC.Prepare()
     local db = IS.Reader()
     if type(db.PrepareIndexes) ~= "function" then return false end
     local ok, reason = db.PrepareIndexes()
-    NS.Debug("SEARCH", "creature indexes: %s (%s)", tostring(ok == true), tostring(reason))
+    NS.Debug("SEARCH", "creature indexes: %s (%s)", ok == true, reason)
     if ok == true then prepared, step.builtFull = true, IS.FullIn() end
     return ok == true
 end

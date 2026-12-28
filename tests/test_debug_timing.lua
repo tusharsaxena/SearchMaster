@@ -224,6 +224,7 @@ test("debug timing: an item hover writes its parts, the recipe index and gear sn
     assertEqual(tonumber(line:match("lines=(%d+)")), #tip.__lines - 1, "every line the block wrote")
     local n = #lines
     NS.ItemSearch.Invalidate()
+    tdp.show(tip, IDS.pebble)   -- another item between: the same one refilled writes no line (DC-14)
     tdp.show(tip, IDS.blade)
     line = lines[#lines] ~= lines[n] and itemHover({ lines[#lines] }, IDS.blade) or nil
     assertTrue(line ~= nil and line:find("recipes ready before the hover yes", 1, true) ~= nil, tostring(line))
@@ -254,6 +255,7 @@ test("debug timing: the item hover line says when the hover took the lazy gear s
     local line = itemHover(lines, IDS.blade)
     assertTrue(line ~= nil and line:find("gear snapshot taken here yes", 1, true) ~= nil, tostring(line))
     NS.ItemSearch.Invalidate()
+    tdp.show(tip, IDS.pebble)
     tdp.show(tip, IDS.blade)
     line = lines[#lines]
     assertTrue(line:find("gear snapshot taken here no", 1, true) ~= nil, "taken once: " .. line)

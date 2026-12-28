@@ -236,7 +236,7 @@ local function notice()
     -- The frame it is first seen in counts as the load's (it may be: the scheduler's load frame runs
     -- every host's timers after it), so no stepper steps in it; seen later, that costs one frame.
     loadMark = loadMark or now()
-    NS.Debug("SEARCH", "ForeverDB load: %s (%s)", tostring(ok == true), tostring(reason))
+    NS.Debug("SEARCH", "ForeverDB load: %s (%s)", ok == true, reason)
     IS.TimeLoad("base", "ForeverDB load")
     return true
 end
@@ -295,7 +295,7 @@ local function landed(ok, reason)
     load.deferred, load.waitCombat = false, false
     if not notice() and ok == false and reason ~= "combat" then
         load.done, load.ok, load.reason = true, false, reason
-        NS.Debug("SEARCH", "ForeverDB load: false (%s)", tostring(reason))
+        NS.Debug("SEARCH", "ForeverDB load: false (%s)", reason)
     end
     IS.State()
     afterLoad()
@@ -439,7 +439,7 @@ local function fullLanded(ok, reason)
         return onFull(true)
     end
     full.done, full.reason = reason ~= "combat", reason
-    NS.Debug("SEARCH", "ForeverDB_Full load refused: %s", tostring(reason))
+    NS.Debug("SEARCH", "ForeverDB_Full load refused: %s", reason)
 end
 
 --- Ask the scheduler for ForeverDB_Full if the window asked for it this session, the setting allows
@@ -466,7 +466,7 @@ function IS.TryFull()
     if ok and how == "loaded" then onFull(false); return true end
     if not ok then
         full.done, full.reason = how ~= "timer", how
-        NS.Debug("SEARCH", "ForeverDB_Full load refused: %s", tostring(how))
+        NS.Debug("SEARCH", "ForeverDB_Full load refused: %s", how)
         return false
     end
     full.requested, full.waitCombat = true, how == "combat"
@@ -530,7 +530,7 @@ function IS.Ask()
     if not ok then
         if how ~= "timer" and how ~= "never" then
             load.done, load.ok, load.reason = true, false, how
-            NS.Debug("SEARCH", "ForeverDB load: false (%s)", tostring(how))
+            NS.Debug("SEARCH", "ForeverDB load: false (%s)", how)
             IS.State()
         end
         return false

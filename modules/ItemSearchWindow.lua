@@ -1198,7 +1198,7 @@ end
 -- Show subject `s` (opening and expanding the window), pushed on the history unless a back or forward
 -- step shows it (ONE BROWSER).
 local function show(s, push)
-    local t = NS.Timing.Start(("window show %s %s"):format(tostring(s.kind), tostring(s.id)))
+    local t = NS.Timing.Start("window show %s %s", s.kind, s.id)
     if not ISW.IsShown() then NS.FadeShow(ensureFrame()) end
     expand()
     if push then HIST.Push(history, s) end

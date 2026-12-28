@@ -349,7 +349,7 @@ function WH.Press()
     local kind, id = WH.Hovered()
     NS.Timing.Mark(t, "decide")
     local act = kind and WH.Show(kind, id) and kind or "none"
-    NS.Timing.Done(t, kind and ("act=%s=%d"):format(kind, id) or "act=none")
+    if kind then NS.Timing.Done(t, "act=%s=%d", kind, id) else NS.Timing.Done(t, "act=none") end
     return act
 end
 

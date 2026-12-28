@@ -144,7 +144,7 @@ local function onArrive()
     local t = target
     target = nil
     if t then NS.Print(L["You have arrived: %s"]:format(t.title)) end
-    NS.Debug("SEARCH", "waypoint arrow: arrived at %s", tostring(t and t.title))
+    NS.Debug("SEARCH", "waypoint arrow: arrived at %s", t and t.title)
 end
 
 -- The arrow is a HUD display of one icon, a body element whose window group is itself: its
@@ -202,7 +202,7 @@ function WP.Instance()
         onEnter = onEnter, onLeave = onLeave, onArrive = onArrive,
         onClear = function() WP.Clear() end,
         menuItems = menuItems, strings = ARROW_STRINGS,
-        debug = function(_, msg) NS.Debug("SEARCH", "waypoint arrow: %s", tostring(msg)) end,
+        debug = function(_, msg) NS.Debug("SEARCH", "waypoint arrow: %s", msg) end,
     })
     inst:ConfigureFrom(get, WP.PATHS)
     return inst

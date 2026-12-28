@@ -159,7 +159,7 @@
       "blocks_release": true,
       "answer": "yes",
       "date": "2026-12-28",
-      "applied": false
+      "applied": true
     },
     {
       "id": "DEBUG:missing:modules/ItemSearchTip.lua:onTooltip",
@@ -175,7 +175,7 @@
       "blocks_release": true,
       "answer": "yes",
       "date": "2026-12-28",
-      "applied": false
+      "applied": true
     },
     {
       "id": "DEBUG:missing:modules/Window.lua:Show",
@@ -303,7 +303,7 @@
       "blocks_release": false,
       "answer": "yes",
       "date": "2026-12-28",
-      "applied": false
+      "applied": true
     },
     {
       "id": "DEBUG:missing:modules/ItemSearchWaypoint.lua:Set",
@@ -367,7 +367,7 @@
       "blocks_release": false,
       "answer": "yes",
       "date": "2026-12-28",
-      "applied": false
+      "applied": true
     },
     {
       "id": "DEBUG:noise:modules/ItemSearchWindow.lua:paintLeft",

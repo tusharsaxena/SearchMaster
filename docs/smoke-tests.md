@@ -27,7 +27,7 @@ free number in its theme, and a retired number is never reused.
 | PROFILE-1 | Profile | A profile switch re-applies the window |
 | STATE-1 | State | Disable and enable |
 | COMBAT-1..2 | Combat | Combat ends test mode; the panel refuses in combat; Reset all settings refused in combat |
-| DIAG-1..8 | Diagnostics | The report, the perf workflow, feature verbs during a capture, the capture's client line, the debug console's fold, the debug console's fade, the load-time indexing lines in chat, the hitch watch stopped while disabled |
+| DIAG-1..9 | Diagnostics | The report, the perf workflow, feature verbs during a capture, the capture's client line, the debug console's fold, the debug console's fade, the load-time indexing lines in chat, the hitch watch stopped while disabled, the debug trace's hover lines |
 | DEGRADED-1 | Degraded | A library-absent install |
 | LOC-1 | Non-English client | What the addon reads that a translation could break |
 | SMR-1..10 | Rename to Search Master | The rename from Ka0s Item Search (ItemSearch#11): the AddOns list and icon, `/sm` and `/searchmaster` with `/is` and `/itemsearch` gone, the launcher logo, the settings pages and landing logo, the key bindings and their defaults, fresh saved data, the names in the window, tooltip, chat, debug console and perf window, the old keys carried over |
@@ -1848,6 +1848,12 @@ window titled "Wowhead Link" (a line, a one-line box holding the address, a Clos
   `long frame:` line. `/sm enable` and do the same → the lines come back for frames over 100 ms.
   Failure: a `long frame:` line while disabled, none after the enable, or a Lua error.
   Result:
+- **DIAG-9. The trace explains a hover (DC-1, DC-2, DC-10, DC-14).** `/sm debug on`, turn on Only while
+  holding Shift and hover an item in your bags → one `item block not written: Shift only is on` line. Hold
+  Shift and keep the pointer on the item for ten seconds → one `item hover` line that ends with the
+  badge's verdict, plus one more only for a refill of 16 ms or more. The same on a creature in combat →
+  one `creature hover` line with its worth per kill. Failure: a line every refill, no reason for a missing
+  block, or a Lua error. Result:
 
 ## Degraded
 
@@ -1869,6 +1875,7 @@ window titled "Wowhead Link" (a line, a one-line box holding the address, a Clos
 
 | ID | Origin | Why it is owed |
 |---|---|---|
+| DIAG-9 | DC-1, DC-2, DC-10 and DC-14, the debug coverage check of 2026-12-28 (docs/debug-coverage/2026-12-28): the hover lines | new and not yet run in the client |
 | NS-TIP-37 | TS-6, the test-sim re-look of 2026-12-28 (docs/test-sim/2026-12-28): a single spawn's word on the creature tooltip | new and not yet run in the client |
 | IS-75 | IS-52, the standards audit of 2026-12-28 (docs/audits/2026-12-28): the Show section icons tooltip names its default | new and not yet run in the client |
 | DIAG-8 | IS-47, the standards audit of 2026-12-28 (docs/audits/2026-12-28): the debug hitch watch stops with the addon | new and not yet run in the client |
