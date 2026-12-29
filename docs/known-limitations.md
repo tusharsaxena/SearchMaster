@@ -16,8 +16,10 @@ What Search Master does not do, or does only in part. Moved out of ARCHITECTURE.
   at the idle moment, a step a frame (`IS.StartRecipeIndex`, the `ItemSearch-recipes` WhenIdle job queued
   at the stand-up; FU-IS-STUT1). A hover before it finishes still builds the rest in its own frame (the
   library's sync fallback), and so does any other first lookup (`/sm diagnostics`' recipe count).
-- The gathering nodes' skills are typed in from the classic values and keyed by the English node
-  names: a localized client reads "?" for a node's skill (smoke IS-16, LOC-1; probe P-LOC1).
+- A gathering node's skill is ForeverDB's, read by the object's id (LibKa0s#176). A node ForeverDB has no
+  skill for falls back to the library's list, typed in from the classic values and keyed by the English
+  node names; one that list lacks too, or knows only under its English name, reads "?" (smoke IS-16,
+  LOC-1; probe P-LOC1).
 - Both keys read a quest from the frame under the mouse (the map's quest list, Blizzard's quest tracker,
   EllesmereUI's quest tracker), else from GameTooltip's own data (`Enum.TooltipDataType.Quest`). A tracker's
   zone header, recipe or achievement line answers nothing. EllesmereUI's row fields are private (read in

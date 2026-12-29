@@ -7,7 +7,7 @@ no decline is filed.
 |---|---|
 | Scale tooltip | Adopted now |
 | `debugEnabled` | Adopted now, on the one verdict host |
-| `GatherNode(name, id)` | Not used here: `modules/ItemSearchModel.lua` keeps `GatherKind`, which also files fishing nodes |
+| `GatherNode(name, id)` | Adopted for the skill: `IS.GatherSkill` passes the object's id. `GatherKind` stays for the kind, because it also files fishing nodes |
 | Charts `valueW` | Not used here: no chart |
 
 ## The windows Tool window scale names

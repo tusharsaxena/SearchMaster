@@ -237,7 +237,7 @@ Total.
 - npc search: the quest log set is read once per QUEST_LOG_UPDATE and decides in-log
 - npc search: the related groups are kept per creature
 
-### test_item_search_sources.lua (24)
+### test_item_search_sources.lua (25)
 
 - item search sources: a test or dev name is caught, and a word that only contains "test" is not
 - item search sources: a quest's giver skips a test-named one for the next
@@ -249,6 +249,7 @@ Total.
 - item search sources: GatherKind files fishing, then mining, then herbalism, else a drop
 - item search sources: the curated nodes name a herb and a vein with their skill; fishing has none
 - item search sources: the gathering nodes leave the drops, one row per name, each with its profession and skill
+- item search sources: a node's skill is ForeverDB's by the object's id, and one nobody knows is nil (LibKa0s#176)
 - item search: the described sources of every fixture item
 - item search sources: same-named chests are judged by their samples added up, so one lucky open does not speak for them (LibKa0s#177)
 - item search sources: Gathered from ranks a profession you have at your skill, then above it, then one you lack
@@ -1312,7 +1313,7 @@ Total.
 | test_announce.lua | 11 |
 | test_item_search_rank.lua | 14 |
 | test_npc_search_model.lua | 42 |
-| test_item_search_sources.lua | 24 |
+| test_item_search_sources.lua | 25 |
 | test_item_search_source_quest.lua | 7 |
 | test_item_search_prices.lua | 21 |
 | test_item_search_auction.lua | 16 |
@@ -1374,4 +1375,4 @@ Total.
 | test_toc_paths.lua | 2 |
 | test_foreverdb_loads.lua | 3 |
 | Skipped | 1 |
-| **Total** | **1060** |
+| **Total** | **1061** |

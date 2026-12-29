@@ -49,8 +49,8 @@ from rows: whether the node names are English or localized, and whether the Skil
 number (Mining 1, Herbalism 1) or a muted "?".
 
 *Safe default until it answers:* the curated nodes (LibKa0s-Recipes-1.0's `GatherNode`, since
-ItemSearch#8) are keyed by English node names. A node name
-it does not know reads "?" for its skill, and the row is still listed and still files under its
+ItemSearch#8) are keyed by English node names, and since LibKa0s#176 they only fill in for a node whose
+skill ForeverDB does not know by its object id. A node neither knows reads "?" for its skill, and the row is still listed and still files under its
 profession (`modules/ItemSearchModel.lua`, `modules/ItemSearchCells.lua`). Smoke LOC-1 checks the
 rest of a localized client.
 

@@ -263,8 +263,10 @@ free number in its theme, and a retired number is never reused.
   import a Pawn scale on Weights → chat names the import; mark an item type unwanted → a matching gear
   item's badge drops its upgrade part. Result: pass (owner sign-off 2026-11-28, ItemSearch#5)
 - **IS-16. The gathering nodes.** Hover Copper Ore and Peacebloom → Gathered from names Mining 1 and
-  Herbalism 1; on the live nodes the "Requires ... N" lines match the curated values (since
-  ItemSearch#8, LibKa0s-Recipes-1.0's `GatherNodes.lua`) for a sample of five nodes. Result: pass (owner sign-off 2026-11-28, ItemSearch#5)
+  Herbalism 1; on the live nodes the "Requires ... N" lines match the Skill column for a sample of five
+  nodes, one of them a high-level vein. The column reads ForeverDB's skill by the object's id, and the library's
+  list by name where ForeverDB has none (LibKa0s#176), so "?" is left only where neither knows. Failure: a
+  number that differs from the node's own line, or a Lua error. Result:
 - **IS-17. Skins.** `/sm skin`, pick each skin in turn → the window, its tabs and the badge follow;
   Ignore fonts keeps the game's faces. Result: pass (owner sign-off 2026-11-28, ItemSearch#5)
 - **IS-18. Stand-down.** `/sm disable` with the window open and the arrow shown → both go, the tooltip
@@ -1968,7 +1970,7 @@ window titled "Wowhead Link" (a line, a one-line box holding the address, a Clos
 ## Non-English client
 
 - **LOC-1. deDE / frFR client.** What a translation could break: the gathering nodes are keyed by
-  their English names (LibKa0s-Recipes-1.0's GatherNode: a localized node shows "?" for its skill), the verdict
+  their English names where ForeverDB has no skill by id (LibKa0s-Recipes-1.0's GatherNode: "?" there), the verdict
   engine's tier-token words are read through `NS.L` (LibKa0s-Verdict-1.0's TierTokens.WORDS), and
   the profession window's learner and the merchant read take ids, not names. On a deDE or frFR client
   run IS-1, IS-6, IS-16 and DIAG-1 → the block, the search and the report work with no stray `%s` or
@@ -1979,6 +1981,7 @@ window titled "Wowhead Link" (a line, a one-line box holding the address, a Clos
 
 | ID | Origin | Why it is owed |
 |---|---|---|
+| IS-16 | R2-SM (2026-12-29, LibKa0s#176): a gathering node's skill read from ForeverDB by the object's id | the expectation changed, so its Result is cleared; not yet run in the client |
 | PANEL-7, IS-78 | R2-SM (2026-12-29, LibKa0s v1.149.0; `docs/revendor/2026-12-29-v1.149.0/`, Ka0sAddonsCommonTasks `docs/2026-12-29-ISSUE_BATCH_2/`): the windows Tool window scale's tooltip names, and same-named chests judged by their samples added up | new and not yet run in the client |
 | DIAG-15 | SM-22 (SearchMaster#22, 2026-12-29; Ka0sAddonsCommonTasks `docs/2026-12-29-ISSUE_BATCH_2/`): the quest objectives line written on change | new and not yet run in the client |
 | IS-77, NS-WD-2, NS-WD-7, NS-WD-8 | SM-144 (LibKa0s#144, 2026-12-28; Ka0sAddonsCommonTasks `docs/2026-12-28-ISSUE_BATCH/`): an item's source rows, the gathering kinds and the chance text from LibKa0s | IS-77 is new; NS-WD-2, NS-WD-7 and NS-WD-8 show chances such as `0.05%` where they showed `<0.1%`, so their Results are cleared; not yet run in the client |

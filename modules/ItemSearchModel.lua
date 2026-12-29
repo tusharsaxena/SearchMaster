@@ -56,7 +56,7 @@ local _, NS = ...
 --
 -- GATHERED FROM (round 3 spec §4.3, item 7): an object IS.GatherKind files as a herb, a vein or a
 -- fishing node leaves the drops for `gathered`, one row per name (merged as the drops are), carrying
--- `gather` (the profession) and `skill` (the node's minimum, LibKa0s-Recipes-1.0's GatherKind; nil when unknown and
+-- `gather` (the profession) and `skill` (the node's minimum, LibKa0s-Recipes-1.0's GatherNode; nil when unknown and
 -- always for fishing). A fishing node that yields a herb (ForeverDB's data quirk) is still fishing,
 -- counted in `fishingHerbs` for the debug log.
 --
@@ -127,14 +127,15 @@ function IS.GatherKind(name, item)
     return (NS.Recipes.GatherKind(name, item))
 end
 
---- A gathering node's minimum skill (the second answer of LibKa0s-Recipes-1.0's GatherKind), or nil: not in the
---- library's table, another profession's node, or fishing.
+--- A gathering node's minimum skill, LibKa0s-Recipes-1.0's GatherNode: ForeverDB's by the object's id, else the
+--- curated list's by name (LibKa0s#176). Nil: neither knows it, another profession's node, or fishing.
 --- @param name string
 --- @param kind string IS.GatherKind's answer
+--- @param id number|nil the object's id
 --- @return number|nil
-function IS.GatherSkill(name, kind)
-    local prof, skill = NS.Recipes.GatherKind(name)
-    return prof == kind and skill or nil
+function IS.GatherSkill(name, kind, id)
+    local node = NS.Recipes.GatherNode(name, id)
+    return node and node.prof == kind and node.skill or nil
 end
 
 -- A drop source's Type as its color (round 4, R4-DW-01): a creature by its rank (ForeverDB's npc
@@ -637,7 +638,7 @@ local function splitGathered(out, drops)
     for _, s in ipairs(drops) do
         local kind = gatherOf(s, out.item)
         if kind then
-            s.gather, s.skill = kind, IS.GatherSkill(s.name, kind)
+            s.gather, s.skill = kind, IS.GatherSkill(s.name, kind, s.id)
             if kind == "fishing" and isHerbItem(out.item) then out.fishingHerbs = out.fishingHerbs + 1 end
             gathered[#gathered + 1] = s
         else

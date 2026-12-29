@@ -12,5 +12,5 @@ Read from the library's `CHANGELOG.md` block v1.149.0.
 |---|---|---|---|
 | `FadeRows{ toolScale = { windows, masterScale } }` (LibKa0s#179) | The scale tooltip names this addon's own windows | `settings/General.lua` | Additive |
 | Verdict host `debugEnabled` (LibKa0s#175) | No debug line is built while logging is off | `core/VerdictSetup.lua` | Additive |
-| `GatherNode(name, id)` (LibKa0s#176) | A node's kind and skill from ForeverDB by its object id | none: this addon reads `GatherKind` | Additive |
+| `GatherNode(name, id)` (LibKa0s#176) | A node's kind and skill from ForeverDB by its object id | `modules/ItemSearchModel.lua` (`IS.GatherSkill`) | Additive |
 | Charts `opts.valueW` (LibKa0s#178) | A wider value column on a bar section | none | Additive |

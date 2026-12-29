@@ -235,6 +235,29 @@ test("item search sources: the gathering nodes leave the drops, one row per name
     assertEqual(#S.Static(2447, { fdb = "missing" }).gathered, 0, "no ForeverDB: no nodes")
 end)
 
+test("item search sources: a node's skill is ForeverDB's by the object's id, and one nobody knows is nil (LibKa0s#176)", function()
+    local NS, _, m = T.enableAddon{ mock = function(mm) FDB.install(mm, { preset = "present" }) end }
+    m.fireEvent("PLAYER_ENTERING_WORLD", true, false)
+    NS.ForeverDB.Available()   -- loaded: the library asks ForeverDB's API for a node only then
+    local live = {}
+    m.ForeverDBAPI = { GetGatherNode = function(id) return live[id] end }
+    local S, db = NS.ItemSearch, fakeDB(ORE)
+    db.ItemSources = function() return { creatures = {}, objects = { { id = 990701, chance = 1 } }, items = {} } end
+    db.Object = function(id) return { id = id, name = "Invented Vein" } end
+    local function node() return S.Static(900001, { fdb = "loaded", db = db }).gathered[1] end
+    assertEqual(node().gather, "mining"); assertNil(node().skill, "no such name in the curated list, no such id in ForeverDB")
+    live[990701] = { kind = "m", skill = 85 }
+    -- red under: the skill read by the name alone
+    assertEqual(node().skill, 85, "ForeverDB's skill for the object")
+    live[990701] = { kind = "m" }
+    assertEqual(node().gather, "mining"); assertNil(node().skill, "ForeverDB knows the node and not its skill")
+    live[990701] = { kind = "h", skill = 85 }
+    assertNil(node().skill, "another profession's node lends no skill")
+    -- A curated node ForeverDB says no skill for keeps the list's.
+    live[990701] = { kind = "m" }
+    assertEqual(S.GatherSkill("Copper Vein", "mining", 990701), 1)
+end)
+
 -- ── the described sources, whole (LibKa0s#144) ───────────────────────────────────────────────
 
 -- One described row as `kind:id:name:named:min-max:rank:ids:gather:skill`, a dash for what it lacks. The chance
