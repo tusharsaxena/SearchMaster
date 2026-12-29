@@ -364,6 +364,40 @@ test("item search: the described sources of every fixture item", function()
     for i = 1, math.max(#got, #PINNED) do assertEqual(got[i], PINNED[i], "line " .. i) end
 end)
 
+-- ── same-named chests, their samples pooled (LK-177, LibKa0s#177) ────────────────────────────
+
+-- The drops row of the invented chests of `objects`, all one name.
+local function chestRow(S, objects)
+    local db = fakeDB(ORE)
+    db.ItemSources = function() return { creatures = {}, objects = objects, items = {} } end
+    db.Object = function(id) return { id = id, name = "Invented Cache" } end
+    local rows = S.Static(900001, { fdb = "loaded", db = db }).drops
+    assertEqual(#rows, 1, "one row for the name")
+    return rows[1]
+end
+
+test("item search sources: same-named chests are judged by their samples added up, so one lucky open does not speak for them (LibKa0s#177)", function()
+    local S = T.newAddon().ItemSearch
+    -- red under: ForeverDBSources minor 1 (the likeliest part's "1 of 1", the whole row thin)
+    local r = chestRow(S, { { id = 71, chance = 1, seen = 1, looted = 1 }, { id = 72, chance = 0.1, seen = 30, looted = 300 } })
+    assertEqual(#r.ids, 2); assertEqual(r.seen, 31); assertEqual(r.looted, 301)
+    assertFalse(S.IsThin(r), "301 opens are enough")
+    local text, tone = S.ChanceWord(r, "?")
+    assertEqual(text, "10.3%", "31 of 301"); assertEqual(tone, "plain")
+    assertTrue(S.ChanceKey(r) > 0, "ranked with the known chances")
+    -- Rarely opened parts stay a count, of every open there is, and count at that sample's rate.
+    r = chestRow(S, { { id = 71, chance = 1, seen = 1, looted = 1 }, { id = 72, chance = 0.25, seen = 1, looted = 4 } })
+    assertTrue(S.IsThin(r), "5 opens in all")
+    text, tone = S.ChanceWord(r, "?")
+    assertEqual(text, "2 of 5"); assertEqual(tone, "muted")
+    assertTrue(math.abs(S.CountedRate(r, 7) - (2 + 20 * 0.05) / 25) < 1e-6, "the pooled rate")
+    -- A part without a sample counts only when no part has one.
+    r = chestRow(S, { { id = 71, chance = 0.9 }, { id = 72, chance = 0.1, seen = 30, looted = 300 } })
+    assertEqual((S.ChanceWord(r, "?")), "10%")
+    r = chestRow(S, { { id = 71, chance = 0.9 }, { id = 72, chance = 0.1 }, { id = 73 } })
+    assertEqual((S.ChanceWord(r, "?")), "90%"); assertEqual(r.looted, nil)
+end)
+
 -- ── the ranking ─────────────────────────────────────────────────────────────────────────────
 
 test("item search sources: Gathered from ranks a profession you have at your skill, then above it, then one you lack", function()

@@ -385,8 +385,9 @@ nameless object are left out, named objects are merged), so only the facts give 
 `MergeNamedObjects`, read through the reader in force, so test mode's canned rows go through the same rules;
 `IS.IsTestSource`, `IS.Percent` and `IS.GatherKind` forward to `IsTestSource`, `ChanceText` and
 LibKa0s-Recipes-1.0's `GatherKind`. Ka0s TradeCraft reads the same ones. What stays here: the words for a source
-with no name, the split into Gathered from, and the thin-drop rule (`IS.IsThin`). A row holds its sample (`seen`,
-`looted`) whether it is thin or not, so a view asks `IS.IsThin` and never `seen` alone.
+with no name, the split into Gathered from, and the thin-drop rule (`IS.IsThin`). Same-named
+chests are one row holding their samples added up, its chance weighted by the opens (LibKa0s#177), so a merged row
+is thin only when all its opens together are too few. A row holds its sample (`seen`, `looted`) whether it is thin or not, so a view asks `IS.IsThin` and never `seen` alone.
 
 **World drops (ItemSearch#13).** ForeverDB gives every creature of a level band its world drops: the
 band's recipes, ores and gems under 0.1%, and the world epics, blues and set greens with no chance at

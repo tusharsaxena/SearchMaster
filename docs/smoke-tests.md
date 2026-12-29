@@ -13,7 +13,7 @@ free number in its theme, and a retired number is never reused.
 | INSTALL-1..3 | Install | Load on Forever, absent on Retail, the first-run skin picker |
 | SLASH-1..2 | Slash | `/sm` and `/searchmaster`, help, the bare command |
 | WINDOW-1..26 | Window | Toggle, drag and lock, test mode, the key binding, the title-bar marks' tooltips, the lock mark's face, test mode's badge words, test mode's tabs and kinds, test mode never naming the player, the fold to the title bar, the folded window's test-mode word, test mode's unknown-quest item, completed quest and six-section item, the window's fade in and out, its reversal, 0 s and the fade off, the folded marker on the library fold, the locked window's hidden grip, test mode through the fade, test mode expanding a folded locked window |
-| IS-1..77 | Item Search | The tooltip block and badge, the Search Master key, the window's search, tabs, pins, bars and verdict panel, ForeverDB and ForeverDB_Full, recorded prices, Auctionator, the profession window, the gathering nodes, the Keep or Sell page; the shared waypoint list and Chat only, the withdrawn load and a failed Full, the pooled section order list, kept settings bodies, the 0.08 icon crop; a Skyborne character's race-limited quests (FU-IS-RACEBIT); the Search Master key on a quest (IS-76) |
+| IS-1..78 | Item Search | The tooltip block and badge, the Search Master key, the window's search, tabs, pins, bars and verdict panel, ForeverDB and ForeverDB_Full, recorded prices, Auctionator, the profession window, the gathering nodes, the Keep or Sell page; the shared waypoint list and Chat only, the withdrawn load and a failed Full, the pooled section order list, kept settings bodies, the 0.08 icon crop; a Skyborne character's race-limited quests (FU-IS-RACEBIT); the Search Master key on a quest (IS-76) |
 | NS-TIP-1..38 | NPC Search tooltip | The creature block on unit tooltips (ItemSearch#10): its label facts and sections, the in-log quests and drops, the badge glyphs, the first-hover load and index build, the gates and modifier, never on players or pets, the refill, combat and the stand-down; the game's quest marks (R1): ready to turn in, too low, completed; the verbs and progress (R2, R3); item icons (R4), their edge neutral and the name in its quality color (FU-IS-EDGE); worth per kill at the vendor price or the auction net the verdict picks (R5, C4); a gap after each item icon (F1), measured (FU-IS-GAP2); no dot before Quests or Worth per kill rows (FU-IS-NODOT) nor any "and N more" (FU-IS-MOREBULLET); the same small gap above and below every section heading (FU-IS-HEADGAP, FU-IS-HEADGAP2); the creature block spaced like the item block, no line between its sections (FU-IS-HEADGAP3); no stutter on the first tooltips (FU-IS-STUT1); a Skyborne character's race-limited quests (FU-IS-RACEBIT); the shared Ka0s header on both blocks (LibKa0s v1.146.0) |
 | NS-WIN-1..29 | NPC Search window | The window as one browser (ItemSearch#10): the grouped search (Items, Creatures, Quests), the group folds and sorts, the creature and quest panes, back and forward, the cross-links from an item's creature sources, the Search Master key over a creature; the creature's header (con color, worth, Nearest spawn) and its tabs, their sorts and filters, the Drops tab's columns and its Value hover (R8), the one column grammar of every creature and quest tab (R9), the quest view, row clicks through the history; the worth and per kill at the vendor price or the auction net the verdict picks (R5, C4); the worth kept in view at the 900 px minimum, the Drops Item header's words, a search the index finished while the window was closed (IR-IS-REV); one spawn's word on the facts line (TS-6); a rough worth and a thin drop's cell (SearchMaster#21) |
 | NS-SET-1..10 | NPC Search settings and slash | The Creatures page (ItemSearch#10): its tabs and rows, the switches, Show it and dimming, the top drops order and the sections, the quest switches, what the search finds, the Drops table's start order, `/sm npc`; the Sections drag list with a checkbox a row and its order (FU-IS-SECTLIST); Keep the search indexes (NS-SET-10) |
@@ -23,7 +23,7 @@ free number in its theme, and a retired number is never reused.
 | NS-SN-1..9 | NPC Search Still need | Still need on the creature tooltip (ItemSearch#16): world-drop recipes left out by default and back with Include world-drop recipes in Still need, recipes, pets and mounts only, an uncached recipe filled in without a second hover, no item flood, combat and no loop; toys (IS-TOY-2): a toy you lack listed, one you have not, and whether the verdict engine recognizes a toy on WoW Forever |
 | NS-CT-1..8 | NPC Search common turn-ins | The common turn-in quests left out of the creature tooltip's Quests (ItemSearch#15): the rule over a cloth dropper, its switch, a quest in your log, the Always hide and Never hide lists and their precedence, the window's Common turn-ins filter, a creature's own turn-ins kept, Top drops and Worth per kill unchanged, ForeverDB_Full coming in |
 | WH-1..11 | Wowhead link | The Wowhead key (Ctrl-Alt-W) over a bag item, a creature and a quest, the window's Wowhead button, `/sm wowhead`, Ctrl+C and a paste into a browser, Escape and Close, a rebind, the window's look, no link for test mode's canned creatures and quests, a tracked quest and the map's quest list |
-| PANEL-1..6 | Panel | The landing page, General's tabs, the Minimap button row, Reset all settings ending test mode, General's Window tab; Tool window scale (PANEL-5); a composed row's tooltip says its default (PANEL-6) |
+| PANEL-1..7 | Panel | The landing page, General's tabs, the Minimap button row, Reset all settings ending test mode, General's Window tab; Tool window scale (PANEL-5); a composed row's tooltip says its default (PANEL-6); the windows Tool window scale's tooltip names (PANEL-7) |
 | PROFILE-1 | Profile | A profile switch re-applies the window |
 | STATE-1 | State | Disable and enable |
 | COMBAT-1..2 | Combat | Combat ends test mode; the panel refuses in combat; Reset all settings refused in combat |
@@ -677,6 +677,12 @@ free number in its theme, and a retired number is never reused.
   chest item, and open each in the window → the same sources, order, merged chests and gathering skills as
   before. Chances now read 5% instead of 5.0%, 12.6% instead of 13%, and 0.02% instead of <0.1%. Failure: a
   missing or doubled source, a node under Drops from, a wrong skill, or a Lua error. Result: pass (owner-marked 2026-12-29)
+- **IS-78. A chest's chance over all its kinds (R2-SM, LibKa0s#177).** Open an item in the window whose Drops
+  from has a chest with a **Merged** line in its row tooltip ("6 kinds of Large Solid Chest") → its chance is a
+  plain percent when the chests together were opened 20 times or more, and the row sorts by it among the other
+  known chances; only a chest rarely opened under every kind reads as a count in gray, such as "2 of 5". The item's
+  tooltip says the same for that chest. Failure: 100% or "1 of 1" on a chest that is opened often, a chance above
+  or below that of every kind, two rows for one name, or a Lua error. Result:
 
 ## NPC Search tooltip
 
@@ -1856,6 +1862,11 @@ window titled "Wowhead Link" (a line, a one-line box holding the address, a Clos
 - **PANEL-6. A composed row's tooltip says its default (RV-SM, LibKa0s#168).** Hover General → Master scale,
   General → Window → Fade-in duration and Tool window scale → each tooltip gives the default once, and before
   any "Needs ..." line. **Fail:** no default, the default twice, or a Lua error. Result: pass (owner-marked 2026-12-29)
+- **PANEL-7. Tool window scale names this addon's windows (R2-SM, LibKa0s#179).** Hover General → Window →
+  **Tool window scale** → "Scales this addon's debug console, copy, performance, icon and skin picker windows.
+  Separate from Master scale.", then "Default: 1." Open each: `/sm debug`, the console's **Copy**, `/sm perf`,
+  the icon browser (Items → Contents → Section icons) and `/sm skin`. **Fail:** an export or simulator window
+  named, one of the five missing, or a Lua error. Result:
 
 ## Profile
 
@@ -1968,6 +1979,7 @@ window titled "Wowhead Link" (a line, a one-line box holding the address, a Clos
 
 | ID | Origin | Why it is owed |
 |---|---|---|
+| PANEL-7, IS-78 | R2-SM (2026-12-29, LibKa0s v1.149.0; `docs/revendor/2026-12-29-v1.149.0/`, Ka0sAddonsCommonTasks `docs/2026-12-29-ISSUE_BATCH_2/`): the windows Tool window scale's tooltip names, and same-named chests judged by their samples added up | new and not yet run in the client |
 | DIAG-15 | SM-22 (SearchMaster#22, 2026-12-29; Ka0sAddonsCommonTasks `docs/2026-12-29-ISSUE_BATCH_2/`): the quest objectives line written on change | new and not yet run in the client |
 | IS-77, NS-WD-2, NS-WD-7, NS-WD-8 | SM-144 (LibKa0s#144, 2026-12-28; Ka0sAddonsCommonTasks `docs/2026-12-28-ISSUE_BATCH/`): an item's source rows, the gathering kinds and the chance text from LibKa0s | IS-77 is new; NS-WD-2, NS-WD-7 and NS-WD-8 show chances such as `0.05%` where they showed `<0.1%`, so their Results are cleared; not yet run in the client |
 | NS-TIP-38, NS-WIN-29, NS-TM-9 | SM-21B (SearchMaster#21, 2026-12-28; Ka0sAddonsCommonTasks `docs/2026-12-28-ISSUE_BATCH/`): a thinly recorded drop as "1 of 1", and a worth that rests on one marked rough | new and not yet run in the client |

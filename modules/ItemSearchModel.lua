@@ -42,8 +42,9 @@ local _, NS = ...
 -- v1.116.0, ForeverDB minor 3). An object with no name is DROPPED, from the tooltip and the window
 -- alike: never an "Object <id>" row; how many went is the static facts' `unnamedObjects`, which
 -- modules/ItemSearch.lua writes to the debug log. Objects with the SAME NAME become one row
--- (LibKa0s-ForeverDB-1.0's MergeNamedObjects): the same chest under several spawn ids. The row keeps the highest chance
--- of its parts (summing them would mislead) and `ids`, every object id it stands for (a lone object
+-- (LibKa0s-ForeverDB-1.0's MergeNamedObjects): the same chest under several spawn ids. The row holds its parts'
+-- samples added up (LibKa0s#177: `seen` and `looted` summed, the chance weighted by the opens; a part with no
+-- sample counts only when none has one, then the highest chance stands) and `ids`, every object id it stands for (a lone object
 -- has none: its `id` is its one part), so the window unions their map spots and its row tooltip
 -- counts them (`#ids`, "6 kinds of Large Solid Chest").
 --

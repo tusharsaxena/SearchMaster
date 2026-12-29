@@ -46,7 +46,7 @@ and no Sim mode row (Search Master ships no simulator):
 
 ### Window
 
-The library's rows (`H.FadeRows{ base = "general", toolScale = true }`, LibKa0s#98 and #167), declared after the
+The library's rows (`H.FadeRows{ base = "general", toolScale = TOOL_SCALE }`, LibKa0s#98, #167 and #179), declared after the
 Master controls so the tab sits between them and Skin:
 
 | Row | Schema path | Default |
@@ -63,7 +63,9 @@ copy window, the perf panel, the waypoint arrow; the icon browser and the skin p
 
 Tool window scale sizes the library's own windows (the debug console, the copy window, the perf panel, the
 icon browser and the skin picker), each around its own center, open ones at once. It is separate from Master
-scale, which sizes the Search Master window alone; the Wowhead link window takes neither.
+scale, which sizes the Search Master window alone; the Wowhead link window takes neither. Its tooltip is the
+library's, composed from the windows `settings/General.lua`'s `TOOL_SCALE` names: "Scales this addon's debug
+console, copy, performance, icon and skin picker windows. Separate from Master scale."
 
 ### Skin
 

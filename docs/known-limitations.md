@@ -94,8 +94,8 @@ What Search Master does not do, or does only in part. Moved out of ARCHITECTURE.
   for weapons and armor and 5% for anything else: `(seen + 20 x rate) / (corpses + 20)`. The worth says
   "about", with why, while more than half of it rests on such drops. A sample can come from an older game
   version, and a drop whose chance came from another source than the sample keeps its percent. Same-named
-  chests in one row show the sample of the likeliest part, so one lucky open of a rarely opened chest can
-  put the whole row below every known source, even when another part is well recorded. In your log,
+  chests in one row are judged by their samples added up, so one lucky open of a rarely opened chest does not
+  speak for a well recorded one; a chest with no sample counts only when none of them has one. In your log,
   Skinned into, Gathered from, Related and a quest's Objectives keep the percent for every drop.
 - The Related tab's "Same family" is a heuristic: creatures that share the first word of the name and
   a spawn zone. It can pair unrelated creatures that share a first word.
