@@ -1942,6 +1942,11 @@ window titled "Wowhead Link" (a line, a one-line box holding the address, a Clos
   `creature index` line ends `how=built`, `how=kept` or `how=saved`. Open the window so ForeverDB (Full)
   loads, wait 20 s and run it again → `skins` and `vendors` say `kept`, and `drops` says `built` with
   `origin=full`. Failure: `how=nil` on a built index, or a Lua error. Result: pass (owner-marked 2026-12-29)
+- **DIAG-15. A held creature hover writes its quest once (SearchMaster#22, DC-17).** With a kill or loot quest
+  in your log, `/sm debug on` and hold the pointer on a creature it needs while kills or loot move its
+  progress → one `quest <id> objectives: N (<read>)` line for that quest, and no other while N stays the same.
+  The tooltip's own counts still move. Failure: the same line again and again, a tooltip count that stands
+  still, or a Lua error. Result:
 
 ## Degraded
 
@@ -1963,6 +1968,7 @@ window titled "Wowhead Link" (a line, a one-line box holding the address, a Clos
 
 | ID | Origin | Why it is owed |
 |---|---|---|
+| DIAG-15 | SM-22 (SearchMaster#22, 2026-12-29; Ka0sAddonsCommonTasks `docs/2026-12-29-ISSUE_BATCH_2/`): the quest objectives line written on change | new and not yet run in the client |
 | IS-77, NS-WD-2, NS-WD-7, NS-WD-8 | SM-144 (LibKa0s#144, 2026-12-28; Ka0sAddonsCommonTasks `docs/2026-12-28-ISSUE_BATCH/`): an item's source rows, the gathering kinds and the chance text from LibKa0s | IS-77 is new; NS-WD-2, NS-WD-7 and NS-WD-8 show chances such as `0.05%` where they showed `<0.1%`, so their Results are cleared; not yet run in the client |
 | NS-TIP-38, NS-WIN-29, NS-TM-9 | SM-21B (SearchMaster#21, 2026-12-28; Ka0sAddonsCommonTasks `docs/2026-12-28-ISSUE_BATCH/`): a thinly recorded drop as "1 of 1", and a worth that rests on one marked rough | new and not yet run in the client |
 | NS-PERF-23, NS-SET-10 | SM-19B (SearchMaster#19, 2026-12-28; Ka0sAddonsCommonTasks `docs/2026-12-28-ISSUE_BATCH/`): the ForeverDB indexes saved between sessions, and the setting that keeps or empties them | new and not yet run in the client; the client's cost is not yet measured |

@@ -1115,7 +1115,7 @@ test("item search tip: crafting rows are a table: glyph and name left, skill lev
         local fs, pt = columnOn(tip, m["GameTooltipTextRight" .. n])
         assertTrue(fs ~= nil, "row " .. i .. ": a column of the tooltip's own on the line's right text")
         assertEqual(table.concat({ pt[1], pt[3], pt[4], pt[5] }, ","), "RIGHT,RIGHT,0,0", "hung from its right end")
-        local tone = C.TONE[IST.ProfessionTone(r.skillLine)]
+        local tone = C.TONE[C.PROFESSION_TONE[r.skillLine]]
         assertEqual(fs:GetText(), NS.Colored(name, tone.r, tone.g, tone.b), "every row names its profession")
         assertEqual(fs.__justify, "RIGHT"); assertEqual(fs:GetWidth(), width - col.GAP, "one fixed column")
         assertEqual(fs.__template, "GameTooltipText", "in the tooltip's own font")

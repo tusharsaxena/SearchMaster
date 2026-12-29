@@ -143,6 +143,7 @@ test("npc model: a rare's static facts: header, rank word, spawns from rarenpc, 
     -- red under: a rare with no spots reading 0 spawns
     assertEqual(s.spawns, 4, "rarenpc's per-map counts stand in for spots")
     assertEqual(s.money.average, 900)
+    assertNil(s.services, "no services read: nothing draws them (SearchMaster#22)")
     assertEqual(ids(s.drops), IDS.fang .. "," .. IDS.tonic, "most likely first, then id")
     local fang = s.drops[1]
     assertEqual(fang.classID, 12, "the fang is a quest item"); assertNil(fang.perKill, "a quest item counts 0")

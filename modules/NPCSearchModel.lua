@@ -7,7 +7,7 @@ local _, NS = ...
 --
 -- THE TWO HALVES, as the item model's (modules/ItemSearchModel.lua). NPC.StaticFacts(npcID, ctx) is what
 -- cannot change in a session (ForeverDB is static data): the creature's row, its rank word, its
--- spawn count, services, rare row, money, drops (with each drop's class, sell price, worth per kill
+-- spawn count, rare row, money, drops (with each drop's class, sell price, worth per kill
 -- and the quests it is an objective of), quests, vendor stock, trainer spells and skins.
 -- NPC.Live(static, me) copies what it changes and adds the player now: each quest's status and
 -- whether it is left out, the drops ranked with the in-log quest drops first, the verdict badges,
@@ -395,7 +395,6 @@ end
 local function staticFromDb(out, db, npcID, ctx)
     out.npc = npcRow(db, npcID)
     out.rare = call(db, "Rare", npcID)
-    out.services = call(db, "Services", npcID)
     out.money = call(db, "Money", npcID)
     out.trains = call(db, "Trains", npcID)
     out.rankWord = NPC.RankWord(out.npc and out.npc.rank, type(out.rare) == "table" and out.rare.rank or nil)
@@ -1045,7 +1044,7 @@ end
 --- `quests` (NPC.LiveQuests), `hiddenQuests`, `commonHidden` (the common turn-ins left out, ItemSearch#15;
 --- the tooltip says nothing of them), `drops` (NPC.LiveDrops), `worldHidden` (the world drops it
 --- left out, ItemSearch#13) and `worldShown` (whether they were asked for: me.worldDrops not false), `stillNeed`,
---- `vendorLive` (NPC.LiveVendor, with services' vendor or any stock), `trainer` (NPC.TrainerCounts)
+--- `vendorLive` (NPC.LiveVendor, with any stock), `trainer` (NPC.TrainerCounts)
 --- and `skinning`. `static` itself is never changed, so a cached one can be read again.
 --- @param static table NPC.StaticFacts' answer
 --- @param me table|nil

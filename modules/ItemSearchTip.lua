@@ -573,14 +573,6 @@ local function professionText(skillLine)
     return memo or nil
 end
 
---- A recipe skill line's profession tone (C.PROFESSION_TONE, round 4 R4-DW-04), or nil: the
---- tooltip's crafting and gathering rows and the window's Profession columns color the name with it.
---- @param skillLine number|nil
---- @return string|nil a C.TONE key
-function IST.ProfessionTone(skillLine)
-    return skillLine and C.PROFESSION_TONE[skillLine] or nil
-end
-
 --- A recipe skill line's profession name (the nine crafting lines and the four gathering ones), or
 --- nil. The Search Master window's Crafting rows name it too.
 --- @param skillLine number|nil

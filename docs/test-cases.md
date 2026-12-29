@@ -720,7 +720,7 @@ Total.
 - debug timing: the idle recipe build says when it finished, its steps and its largest step
 - debug timing: with debug logging off an item hover and the first blocks write nothing
 
-### test_debug_trace.lua (19)
+### test_debug_trace.lua (20)
 
 - debug trace: with logging off, hovers, a window show, a search and both keys build no text (DC-1)
 - debug trace: an item hover that writes no block says why, once per reason (DC-2)
@@ -735,6 +735,7 @@ Total.
 - debug trace: work combat holds says so once, and says when it goes on (DC-8)
 - debug trace: a [Set] line carries a table's contents, never its address (DC-6)
 - debug trace: a merchant visit that records nothing says why; an unchanged visit says nothing (DC-7)
+- debug trace: a quest's objectives are written once, and again only when the count or the read changes (DC-17)
 - debug trace: a profession window not read says why, and says when the held read runs (DC-7)
 - debug trace: an error the verdict engine raises is written once, with the item (DC-9)
 - debug trace: a waypoint click writes one line, where it went or why nowhere (DC-11)
@@ -1327,7 +1328,7 @@ Total.
 | test_item_search_browse.lua | 20 |
 | test_npc_search_pane.lua | 18 |
 | test_debug_timing.lua | 12 |
-| test_debug_trace.lua | 19 |
+| test_debug_trace.lua | 20 |
 | test_npc_search_step.lua | 11 |
 | test_npc_search_badges.lua | 15 |
 | test_npc_search_view.lua | 15 |
@@ -1370,4 +1371,4 @@ Total.
 | test_toc_paths.lua | 2 |
 | test_foreverdb_loads.lua | 3 |
 | Skipped | 1 |
-| **Total** | **1056** |
+| **Total** | **1057** |

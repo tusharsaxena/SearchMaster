@@ -497,9 +497,8 @@ test("item search sources: every profession has its own fixed tone, clear of the
         assertTrue(type(key) == "string" and C.TONE[key] and C.TONE[key].r ~= nil, "a fixed tone for line " .. line)
         assertTrue(not seen[key], "each profession its own: " .. key); seen[key] = true
         profKeys[#profKeys + 1] = key
-        assertEqual(NS.ItemSearchTip.ProfessionTone(line), key)
     end
-    assertNil(NS.ItemSearchTip.ProfessionTone(nil)); assertNil(NS.ItemSearchTip.ProfessionTone(1))
+    assertNil(C.PROFESSION_TONE[1], "no tone for a line that is no profession")
     for i = 1, #profKeys do
         for j = i + 1, #profKeys do
             assertTrue(apart(C.TONE[profKeys[i]], C.TONE[profKeys[j]]) > 0.1, profKeys[i] .. " vs " .. profKeys[j])

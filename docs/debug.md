@@ -40,6 +40,9 @@ that ended in nothing. Each is gated on debug logging and written on change, so 
   off)`, and the same for `profession window:`. On change only: an unchanged visit writes nothing.
 - **An error the verdict engine raised:** `[SEARCH] verdict: the judge raised for item 990101: <error>`, once
   per distinct error; the item shows no badge.
+- **A quest's objectives in your log:** `[SEARCH] quest 990204 objectives: 1 (GetQuestObjectives)`, how many
+  and which client read answered. Once per quest, and again only when either changes (DC-17), so a creature
+  tooltip held through quest log events adds none.
 - **A waypoint click:** one line, `[SEARCH] waypoint: <place> at map 9901, shown by TomTom` (or `Search
   Master's arrow`, or `chat only`), or `waypoint not set: <why>`. A point TomTom refused says so.
 - **The optional addons:** `[Init] optional addons: ForeverDB yes, ForeverDB_Full no, Auctionator yes, TomTom

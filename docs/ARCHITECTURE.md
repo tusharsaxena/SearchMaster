@@ -45,7 +45,7 @@ into and its rank and spawn count. The window becomes one browser over items, cr
 one search box lists all three in groups, the right pane shows one subject (an item, a creature with
 its seven tabs, or a quest view), and back and forward walk a session history of 50 subjects. Every
 creature read goes through LibKa0s-ForeverDB-1.0's creature lookups (its `ForeverDBCreatures`
-secondary, v1.136.0: `DropsOf`, `QuestsOf`, `SearchNPCs`, `SearchQuests`, `VendorItems`, `Services`,
+secondary, v1.136.0: `DropsOf`, `QuestsOf`, `SearchNPCs`, `SearchQuests`, `VendorItems`,
 `Rare`, `Money`, `ItemPrice`, `Trains`, `SkinsInto`, `QuestInfo`, with `PrepareIndexes` and
 `IndexStatus`), so Search Master reads no ForeverDB row position of its own. The settings are the
 Creatures page (`settings/CreatureRows.lua`). The design and its calls are the run's
