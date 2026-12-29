@@ -133,7 +133,7 @@ test("disabled 4: no timer is left armed, the addon's own one-shots included (IS
         assertTrue(#m.__timers() >= 1, "precondition: the " .. ask .. " armed its one-shot")
         iNS.SetByPath("enabled", false)
         local library = iNS.ForeverDB.LoadStats().pending.base and 1 or 0
-        -- red under: putting modules/ItemSearch.lua's after-load one-shot (or the warm it arms) back to
+        -- red under: putting modules/ItemSearch.lua's after-load one-shot back to
         -- C_Timer.After, which no stand-down can cancel
         assertEqual(#m.__timers(), library, "the " .. ask .. "'s one-shot outlived the stand-down")
     end

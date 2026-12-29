@@ -37,7 +37,8 @@ NS.defaults = {
         -- The General > Window tab (FF-2, LibKa0s#98): windows fade in on show and out on hide, the
         -- durations in seconds (0 = no fade). LibKa0s-Widgets-1.0's fader reads this table at every
         -- show and hide (W.RegisterFade, core/WidgetsSetup.lua); the library's own windows follow it.
-        general = { fade = true, fadeIn = 0.2, fadeOut = 0.2 },
+        -- `toolScale` (LibKa0s#167): the scale of the library's own windows (Tool window scale).
+        general = { fade = true, fadeIn = 0.2, fadeOut = 0.2, toolScale = 1 },
         -- The window (modules/ItemSearchWindow.lua): its switch, its bar color (the player's class
         -- color, the skin's accent, or the custom one; IS-18) and the waypoint pins. Its drop point, size and last tab are drag-,
         -- resize- and pick-only state no control sets (`point`, `size`, `tab`), written by
@@ -153,7 +154,9 @@ NS.defaults = {
     -- 0, never the current version: AceDB strips a value equal to its default at logout and
     -- backfills it onto legacy accounts (savedvariables-§1). minimap is LibDBIcon's own table,
     -- shared with the Minimap button row (launcher-§3).
-    global = { schemaVersion = 0, minimap = { hide = false } },
+    -- keepIndexes (SearchMaster#19, core/IndexStore.lua): the ForeverDB indexes kept between sessions, for
+    -- every character, as the table they are kept in is.
+    global = { schemaVersion = 0, minimap = { hide = false }, keepIndexes = true },
     -- Per character: whether the Search Master key's one-time default was tried here
     -- (modules/ItemSearchKey.lua). No default value is stored; the key is written on the try.
     char = {},

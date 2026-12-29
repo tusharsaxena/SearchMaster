@@ -5,7 +5,7 @@
 <br>
 [![License](https://img.shields.io/badge/License-MIT-orange)](LICENSE)
 [![Standard](https://img.shields.io/badge/Ka0s-WoW_Addon_Standard-yellow)](https://github.com/tusharsaxena/WowAddonStandards)
-[![Tests](https://img.shields.io/badge/Tests-1015%2F1015_passing-green)](docs/automated-tests/RESULTS.md)
+[![Tests](https://img.shields.io/badge/Tests-1056%2F1056_passing-green)](docs/automated-tests/RESULTS.md)
 
 ![Search Master: Every item and creature, where it comes from and what it's worth](https://media.forgecdn.net/attachments/2505/16/searchmaster-showcase-webp.webp)
 
@@ -82,8 +82,9 @@ uses Pawn when you have it and your own stat weights when you don't.
 
 ### The Search Master window
 
-Hover an item and press **Ctrl-Alt-S** to open the Search Master window on it; with nothing under the
-pointer the key opens or closes the window. Search Master sets Ctrl-Alt-S once, and only if that key
+Point at an item, a creature or a quest (in the map's quest list or the quest tracker) and press
+**Ctrl-Alt-S** to open the Search Master window on it; with nothing under the pointer the key opens or
+closes the window. Search Master sets Ctrl-Alt-S once, and only if that key
 isn't already bound. If it's taken, pick your own on Settings → General → Keybindings, where a second
 binding, Toggle Search Master window, starts unbound. `/sm toggle` and the minimap button's
 right-click menu open the window too (`/sm show` and `/sm hide` only open or only close it), and `/sm
@@ -117,7 +118,9 @@ Creatures get the same treatment. Hover one and its tooltip gains a **Search Mas
 level, rank and spawn count, the quests in your log first (each with your progress on what this
 creature gives, such as "3/10 Okra (48%)" with its drop chance), its other quests, its top drops with
 their badges (a drop one of your quests needs comes first), the recipes, pets, mounts and toys you
-still lack from it, what a kill is worth on average at the vendor and at auction, and what it sells, trains or skins into. Press
+still lack from it, what a kill is worth on average at the vendor and at auction, and what it sells, trains or skins into.
+A drop seen on only a few corpses shows its count, such as 1 of 1, and counts for less until more kills
+are recorded. Press
 the Search Master key over a creature, or type `/sm npc` and a name or id, and the window opens on it
 with Drops, Quests, Where, Related, Sells, Trains and Skinned into tabs and a Nearest spawn button
 that sets a waypoint. Settings → Creatures turns the block or any of its sections off, or shows it

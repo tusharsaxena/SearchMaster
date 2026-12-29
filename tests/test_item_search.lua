@@ -58,20 +58,61 @@ test("item search: a race mask reads Skyborne's own bits, 32 and 33, past 2^32 e
     assertTrue(S.MaskAllows(2 ^ 40 + 1, 41)); assertFalse(S.MaskAllows(2 ^ 40 + 1, 40)); assertTrue(S.MaskAllows(2 ^ 40 + 1, 1))
 end)
 
-test("item search: SF-DW-01's percent and source merge moved here, and the retired chip's module is gone", function()
+test("item search: a chance reads in the library's words, and the retired chip's module is gone", function()
     local NS = T.newAddon()
     local S = NS.ItemSearch
-    assertEqual(S.Percent(0.25), "25%"); assertEqual(S.Percent(0.05), "5.0%"); assertNil(S.Percent(0))
-    assertEqual(S.Percent(0.0002), "<0.1%")
+    -- red under: the old wording (5.0%, 13%, <0.1%), or Search Master's own beside the library's (LibKa0s#144)
+    assertEqual(S.Percent(0.25), "25%"); assertEqual(S.Percent(0.05), "5%"); assertEqual(S.Percent(0.126), "12.6%")
+    assertEqual(S.Percent(0.0002), "0.02%"); assertEqual(S.Percent(0.001), "0.1%"); assertEqual(S.Percent(0.00001), "<0.01%")
+    assertNil(S.Percent(0)); assertNil(S.Percent(nil))
     -- red under: modules/ItemSources.lua still loaded (the Sources chip is retired, spec §4.8)
     assertNil(NS.ItemSources, "no Sources chip module")
-    local merged = S.MergeSources({ creatures = { { id = 5, chance = 0.25 }, { id = 6 } },
-        objects = { { id = 7, chance = 1 } }, items = { { id = 9, chance = 0.25 } } })
+end)
+
+test("item search: without LibKa0s a chance still reads as a figure, and the source rules answer nothing", function()
+    local S = dofile("tests/degraded_env.lua")().ItemSearch
+    -- red under: a nil in the settings page's drop floor sentence (an error while the options load)
+    assertEqual(S.Percent(0.001), "0.1%"); assertEqual(S.Percent(0.25), "25%"); assertNil(S.Percent(0))
+    assertFalse(S.IsTestSource("Invented Test")); assertNil(S.GatherKind("Copper Vein")); assertNil(S.GatherSkill("Copper Vein", "mining"))
+end)
+
+local function close(got, want, msg)
+    assertTrue(type(got) == "number" and math.abs(got - want) < 0.00001,
+        (msg or "close") .. ": " .. tostring(got) .. ", wanted " .. tostring(want))
+end
+
+test("item search: a drop is thin under 20 corpses, and only when its chance is that sample (SearchMaster#21)", function()
+    local S = T.newAddon().ItemSearch
+    assertTrue(S.IsThin({ chance = 1, seen = 1, looted = 1 }))
+    assertTrue(S.IsThin({ chance = 0.6316, seen = 12, looted = 19 }))
+    assertFalse(S.IsThin({ chance = 0.5, seen = 10, looted = 20 }), "20 corpses are enough")
+    -- red under: any small sample thin, though the chance came from a larger one
+    assertFalse(S.IsThin({ chance = 0.4, seen = 1, looted = 1 }), "the chance is not this sample's")
+    assertFalse(S.IsThin({ chance = 1 })); assertFalse(S.IsThin({ seen = 1, looted = 1 }))
+    assertFalse(S.IsThin({ chance = 0, seen = 0, looted = 0 }), "no corpse at all is no sample")
+    close(S.CountedRate({ chance = 1, seen = 1, looted = 1 }, 4), 0.066667, "armor")
+    close(S.CountedRate({ chance = 1, seen = 1, looted = 1 }, 2), 0.066667, "a weapon")
+    close(S.CountedRate({ chance = 1, seen = 1, looted = 1 }, 7), 0.095238, "a trade good")
+    close(S.CountedRate({ chance = 1, seen = 1, looted = 1 }, nil), 0.095238, "an unknown class")
+    close(S.CountedRate({ chance = 0.6316, seen = 12, looted = 19 }, 4), 0.317949)
+    assertEqual(S.CountedRate({ chance = 0.34 }, 4), 0.34)
+    assertNil(S.CountedRate({}, 4), "an unknown chance stays unknown")
+    -- known, then thin, then unknown, whatever the figures
+    assertEqual(S.ChanceKey({ chance = 0.002 }), 0.002)
+    assertEqual(S.ChanceKey({ chance = 1, seen = 1, looted = 1 }), 0)
+    assertEqual(S.ChanceKey({}), -1)
+end)
+
+test("item search: Drops from lists a thin source below a known chance in its tier, above an unknown one (SearchMaster#21)", function()
+    local S = T.newAddon().ItemSearch
+    local me = { level = 20, mapID = 1, spots = function() return nil end }
+    local rows = S.Rank.drops({ { kind = "npc", id = 1, name = "A", chance = 1, seen = 1, looted = 1, minLevel = 20, maxLevel = 20 },
+        { kind = "npc", id = 2, name = "B", chance = 0.01, minLevel = 20, maxLevel = 20 },
+        { kind = "npc", id = 3, name = "C", minLevel = 20, maxLevel = 20 },
+        { kind = "npc", id = 4, name = "D", chance = 0.9, minLevel = 60, maxLevel = 60 } }, me)
     local ids = {}
-    for i, s in ipairs(merged) do ids[i] = s.kind .. ":" .. s.id end
-    -- red under: an unknown rate sorted before a known one, or a tie broken against creature first
-    assertEqual(table.concat(ids, ","), "object:7,npc:5,item:9,npc:6")
-    assertEqual(#S.MergeSources(nil), 0); assertEqual(#S.MergeSources("reshaped"), 0)
+    for i, r in ipairs(rows) do ids[i] = r.id end
+    assertEqual(table.concat(ids, ","), "2,1,3,4", "the level tier still comes first")
 end)
 
 -- An invented recipe reader in LibKa0s-Recipes-1.0's shape (Get, ByReagent in ascending spell
@@ -629,24 +670,26 @@ test("item search: a stand-down withdraws Search Master's pending ask, so the ar
 end)
 
 -- Audit §5 item 2 (STEP, the audit's row 6): the indexes over the load are never built in the load's
--- frame nor beside each other. The item -> quests index is part of the library's stepped order (the
--- creature stepper's PrepareIndexesStep); the item-name index (the library steps it too since
--- LibKa0s v1.138.0) is warmed once, in a frame of its own after the stepper is done, so a first search
--- pays for neither.
-test("item search: after the load the creature steps run first, then the item-name warm alone in a later frame, once", function()
+-- frame. The item-name index and the item -> quests index are both part of the library's stepped order
+-- (the creature stepper's PrepareIndexesStep), so nothing warms either (SearchMaster#19).
+test("item search: after the load the creature steps build the item names too; no search runs for them", function()
     local NS, m, fake = enabled()
     local F = NS.ForeverDB
-    local log, frameNo = {}, 0
+    local names, lastStep, frameNo = {}, 0, 0
     local step, search = F.PrepareIndexesStep, F.SearchItems
+    local loadedIn
     F.PrepareIndexesStep = function(budget, ...)
-        if (budget or 0) > 0 then log[#log + 1] = { frame = frameNo, what = "step" } end
+        if (budget or 0) > 0 then
+            lastStep = frameNo
+            -- red under: an index step in the load's frame
+            assertTrue(frameNo ~= loadedIn, "a step in the load's frame")
+        end
         return step(budget, ...)
     end
     F.SearchItems = function(...)
-        log[#log + 1] = { frame = frameNo, what = "names" }
+        names[#names + 1] = frameNo
         return search(...)
     end
-    local loadedIn
     NS.ItemSearch.Ask()
     for i = 1, 40 do
         frameNo = i
@@ -655,22 +698,14 @@ test("item search: after the load the creature steps run first, then the item-na
         if fake.loads > before then loadedIn = i end
     end
     assertTrue(loadedIn ~= nil, "loaded")
-    local names, lastStep = {}, 0
-    for _, e in ipairs(log) do
-        if e.what == "names" then names[#names + 1] = e.frame else lastStep = math.max(lastStep, e.frame) end
-        -- red under: an index build in the load's frame
-        assertTrue(e.frame ~= loadedIn, e.what .. " in the load's frame")
-    end
-    -- red under: no warm (a first search builds the name index), or one per ask
-    assertEqual(#names, 1, "the item-name index is warmed once")
-    assertTrue(lastStep > 0, "the creature indexes stepped")
-    -- red under: the warm beside a step (two builds stacked in one frame)
-    assertTrue(names[1] > lastStep, ("the warm (frame %d) after the last step (frame %d)"):format(names[1], lastStep))
-    NS.ItemSearch.Ask(); for _ = 1, 5 do m.__fireTimers() end
-    assertEqual(#names, 1, "once a session")
+    -- red under: IS.WarmNames, a SearchItems call of its own after the steps
+    assertEqual(#names, 0, "no SearchItems call after the load")
+    assertTrue(lastStep > loadedIn, "the steps run after the load's frame")
+    assertTrue(F.IndexReady("itemNames"), "ready once the steps end")
+    assertNil(NS.ItemSearch.WarmNames)
 end)
 
--- PL-R-ItemSearch review: the after-load work (the creature index steps, the item-name warm) is Search
+-- PL-R-ItemSearch review: the after-load work (the index steps, the item names' among them) is Search
 -- Master's, so a load another addon made never runs it while Search Master is switched off or stood down;
 -- a switch turned on, or the stand-up, runs it then.
 local function countBuilds(NS)
@@ -700,13 +735,14 @@ test("item search: switched off, another addon's ForeverDB load builds no index;
     -- red under: afterLoad with no Wanted check (the creature indexes and the name index built for a
     -- feature the player turned off)
     assertEqual(n.steps, 0, "no creature index step while off")
-    assertEqual(n.names, 0, "no item-name warm while off")
+    assertEqual(n.names, 0, "no search while off")
     assertFalse(NS.NPCSearch.Prepared(), "no index build while off")
     p.window.enabled = true
     NS.ItemSearch.Refresh()
     for _ = 1, 60 do m.__fireTimers() end
     assertTrue(n.steps > 0, "switched on: the creature indexes step")
-    assertEqual(n.names, 1, "switched on: the item-name index warmed once")
+    assertEqual(n.names, 0, "switched on: no search runs for the item names")
+    assertTrue(NS.ForeverDB.IndexReady("itemNames"), "the steps built them")
 end)
 
 test("item search: ForeverDB loaded by another addon while stood down: the stand-up runs the after-load work", function()
@@ -718,9 +754,10 @@ test("item search: ForeverDB loaded by another addon while stood down: the stand
     NS.SchemaRuntime.Set("enabled", true)
     for _ = 1, 60 do m.__fireTimers() end
     -- red under: STAND_UP queuing afterLoad only when load.done was already set (no notice() while
-    -- stood down), so nothing ever arms the stepper or the name warm
+    -- stood down), so nothing ever arms the stepper
     assertTrue(n.steps > 0, "the creature indexes step after the stand-up")
-    assertEqual(n.names, 1, "the item-name index warmed after the stand-up")
+    assertEqual(n.names, 0, "no search runs for the item names")
+    assertTrue(NS.ForeverDB.IndexReady("itemNames"), "the steps built them")
 end)
 
 -- ── on WoW Forever: the facts against the kit fake ──────────────────────────────────────────
@@ -922,23 +959,19 @@ end)
 
 -- ── objects with names (Item Search feedback spec §2, W15) ──────────────────────────────────
 
-test("item search: same-named objects merge into one row: the highest chance, every id, creatures untouched", function()
+test("item search: every sampled source holds its sample, and only a thin one says a count (SearchMaster#21, LibKa0s#144)", function()
     local S = IS()
-    local merged = S.MergeNamedObjects({
-        { kind = "object", id = 31, chance = 0.4, name = "Invented Chest", ids = { 31 } },
-        { kind = "npc", id = 32, chance = 0.5, name = "Invented Chest" },
-        { kind = "object", id = 33, chance = 0.6, name = "Invented Chest", ids = { 33 } },
-        { kind = "object", id = 34, name = "Invented Chest", ids = { 34 } },
-        { kind = "object", id = 35, chance = 0.1, name = "Invented Urn", ids = { 35 } },
-    })
-    local got = {}
-    for i, r in ipairs(merged) do got[i] = ("%s:%d=%s"):format(r.kind, r.id, tostring(r.chance)) end
-    -- red under: chances summed (1.0), the lowest kept (0.4), a creature of the same name folded in,
-    -- or each spawn id its own row (the owner's six Large Solid Chests)
-    assertEqual(table.concat(got, ","), "object:31=0.6,npc:32=0.5,object:35=0.1")
-    assertEqual(table.concat(merged[1].ids, ","), "31,33,34", "every part's id, in list order")
-    assertNil(merged[2].ids, "a creature carries no ids")
-    assertEqual(#S.MergeNamedObjects(nil), 0)
+    local db = fakeDB()
+    db.ItemSources = function()
+        return { creatures = { { id = 5, chance = 1, seen = 2, looted = 2 }, { id = 6, chance = 0.5, seen = 50, looted = 100 },
+            { id = 7, chance = 0.4, seen = 1, looted = 1 } }, objects = {}, items = {}, vendors = {} }
+    end
+    local drops = S.Static(900001, { fdb = "loaded", db = db }).drops
+    assertEqual(drops[2].looted, 100, "the library's rows keep a well recorded sample too")
+    local words = {}
+    for i, r in ipairs(drops) do words[i] = r.id .. "=" .. S.ChanceWord(r, "?") end
+    -- red under: a view that takes any `seen` for a thin row ("50 of 100")
+    assertEqual(table.concat(words, ","), "5=2 of 2,6=50%,7=40%")
 end)
 
 test("item search: an object with no name is dropped and counted, never an Object <id> row", function()

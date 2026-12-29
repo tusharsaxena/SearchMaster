@@ -233,7 +233,9 @@ local SOURCES = {
         objects = { { id = 990103, chance = 0.03 } }, items = {}, vendors = { 990011 } },
     -- The shard and the potion are Sample Gnoll Scout's two world drops (ItemSearch#13: one under the 0.1%
     -- floor, one with no chance), so its Drops tab hides them by default and its World drops filter shows them.
-    [10978] = { creatures = { { id = 990001, chance = 0.0005 } },
+    -- Sample Quarry Overseer dropped it once, from the one corpse recorded: a thin drop, "1 of 1", so its Worth
+    -- per kill is rough (SearchMaster#21).
+    [10978] = { creatures = { { id = 990001, chance = 0.0005 }, { id = 990005, chance = 1, seen = 1, looted = 1 } },
         objects = { { id = 990104, chance = 0.1 }, { id = 990105, chance = 0.15 } },
         items = { { id = 4632, chance = 0.25 } }, vendors = {} },
     [117] = { creatures = { { id = 990002, chance = 0.12 } }, objects = {}, items = {}, vendors = {} },

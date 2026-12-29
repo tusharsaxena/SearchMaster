@@ -287,6 +287,13 @@ C.ITEM_SEARCH = {
     -- ForeverDB lists for every creature of a level band; the window and the creature tooltip hide them
     -- unless creatures.worldDrops or the Drops tab's filter shows them (NS.NPCSearch.IsWorldDrop).
     DROP_FLOOR = 0.001,
+    -- A thin drop (SearchMaster#21, the owner's ruling R3 of 2026-12-28): its chance is what fewer than
+    -- THIN_CORPSES corpses or opens gave (IS.IsThin). It counts toward a creature's worth at
+    -- (seen + THIN_CORPSES x p) / (looted + THIN_CORPSES), p the typical rate for its kind: THIN_RATE.GEAR
+    -- for a weapon or armor, OTHER for the rest (IS.CountedRate). The worth is rough when more than half of
+    -- it rests on such drops. Fixed by design (docs/settings-panel.md).
+    THIN_CORPSES = 20,
+    THIN_RATE = { GEAR = 0.02, OTHER = 0.05 },
     -- A common turn-in (ItemSearch#15, IS15-1, the owner's live rule of 2026-12-24): a quest reaches a
     -- creature only through drops that COMMON_DROPPERS or more creatures drop (ForeverDB.ItemSourceCounts'
     -- `creatures`, read from whatever is loaded), none of them a quest item. 100 sits between the trade goods

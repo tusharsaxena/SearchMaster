@@ -701,8 +701,17 @@ end
 -- gap up for it, so its two figures stay under their ceilings:
 --   itemSearchTipCold  30114 = 30089.5 + 24
 --   itemSearchTipWarm  11041 = 11016.8 + 24
-local CEILINGS = { itemSearchTipCold = 30114, itemSearchTipWarm = 11041, itemSearchTipAsk = 24,
-    npcTipCold = 13140, npcTipWarm = 10409, npcIndexBuild = 14217, npcIndexStep = 38243,
+-- Raised by the LibKa0s v1.148.0 payload (RV-SM, 2026-12-28; reason in docs/performance.md): a source row holds
+-- its sample (`seen`, `looted`), and the creature indexes are built through LibKa0s-Stepper-1.0's Index, whose
+-- coroutines the unbroken build (npcIndexBuild) now runs too:
+--   itemSearchTipCold  31914 = 31889.7 + 24
+--   npcIndexBuild      38167 = 38142.9 + 24
+--   npcIndexStep       39572 = 39547.6 + 24
+-- RAISED (SM-21A, SearchMaster#21): a thin source row keeps its sample (`seen`, `looted`), so the fixture
+-- blade's thin rows outgrow their table's 8 slots. A row that is not thin costs nothing more.
+--   itemSearchTipCold  32234 = 32209.8 + 24
+local CEILINGS = { itemSearchTipCold = 32234, itemSearchTipWarm = 11041, itemSearchTipAsk = 24,
+    npcTipCold = 13140, npcTipWarm = 10409, npcIndexBuild = 38167, npcIndexStep = 39572,
     npcWindowShowMany = 1150000, npcWindowShowWorld = 225000, npcWindowShowRelated = 78100 }
 
 print(("Ka0s Search Master — offline perf  (v%s, label '%s')"):format(NS.Version(), opts.label))

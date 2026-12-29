@@ -16,7 +16,7 @@ local IDS = FDB.IDS
 local function enabled(opts)
     opts = opts or {}
     local NS, _, m = T.enableAddon{ mock = function(mm)
-        FDB.install(mm, { preset = opts.preset or "present" })
+        FDB.install(mm, { preset = opts.preset or "present", data = opts.data })
         mm.GetCoinTextureString = function(copper) return ("%dc"):format(copper) end
         if opts.setup then opts.setup(mm) end
     end }
@@ -28,6 +28,18 @@ local function enabled(opts)
         NS.NPCSearch.Prepare()
     end
     return NS, m
+end
+
+-- Invented: the stalker with one thin, dear drop (the tonic, seen on the one corpse looted, 1000c) and one
+-- well-recorded, cheap one (the ore, 50% at 20c), and no coins. Worth 95 + 10 = 105c, 90% of it the tonic.
+local function thinData()
+    local data = FDB.fixture()
+    data.drop[IDS.tonic] = { IDS.stalker, 10000 }
+    data.drop[IDS.ore] = { IDS.gnoll, 1000, IDS.stalker, 5000 }
+    data.seen["c" .. IDS.stalker] = { [IDS.tonic] = { 1, 1 } }
+    data.iprice[IDS.tonic], data.iprice[IDS.ore] = { 4000, 1000 }, { 80, 20 }
+    data.gold[IDS.stalker] = nil
+    return data
 end
 
 local function keys(tabs)
@@ -145,6 +157,70 @@ test("npc cells: the nearest spawn by distance, else your zone's, else the busie
     assertEqual(rows[1][1], "Drops (vendor)"); assertEqual(rows[1][2], "25c")
     assertEqual(rows[2][1], "Drops (with auction)"); assertEqual(rows[2][2], "40c")
     assertEqual(rows[3][1], "Money"); assertEqual(#rows, 3)
+end)
+
+test("npc cells: why a worth is rough: the one drop over half of it, else how much rests on thin ones (SearchMaster#21)", function()
+    local NC = T.newAddon().NPCSearchCells
+    local top = { seen = 1, looted = 1, share = 0.89 }
+    assertEqual(NC.RoughText({ rough = 0.89, thinTop = top }), "Rough: 89% is one drop seen on 1 corpse")
+    assertEqual(NC.RoughText({ rough = 0.7, thinTop = { seen = 12, looted = 19, share = 0.7 } }),
+        "Rough: 70% is one drop, seen on 12 of 19 corpses")
+    -- red under: a drop named though it is only part of what makes it rough
+    assertEqual(NC.RoughText({ rough = 0.55, thinTop = { seen = 1, looted = 2, share = 0.3 } }),
+        "Rough: about 55% rests on thin drops")
+    assertEqual(NC.RoughText({ roughVendor = 0.89, thinTop = top }), "Rough: 89% is one drop seen on 1 corpse",
+        "the vendor's figure alone")
+    assertNil(NC.RoughText({ drops = 5 })); assertNil(NC.RoughText(nil))
+end)
+
+test("npc cells: a rough worth's header and hover rows (SearchMaster#21)", function()
+    local NC = T.newAddon().NPCSearchCells
+    local coin = { coin = function(c) return c .. "c" end }
+    local function said(facts)
+        local out = {}
+        for i, r in ipairs(NC.WorthRows(facts, coin)) do out[i] = r[1] .. "=" .. r[2] end
+        return table.concat(out, ",")
+    end
+    local top = { id = 1, name = "Invented Staff", quality = 3, seen = 1, looted = 1, rate = 2 / 21, share = 0.9 }
+    local w = { drops = 105, money = 0, total = 105, rough = 0.9, roughVendor = 0.9, thinTop = top }
+    assertEqual(NC.WorthText(w, coin), "Worth per kill: about 105c")
+    assertEqual(said({ worth = w }), "Drops=105c,Mostly from=Invented Staff,Seen=1 of 1 corpse,Counted as=9.5%, not 100%")
+    assertEqual(NC.WorthRows({ worth = w }, coin)[2].quality, 3, "its name in its quality color")
+    -- coins and an auction price stay, after and before the thin drop's rows
+    top.seen, top.looted, top.rate = 12, 19, (12 + 1) / 39
+    w = { drops = 300, vendor = 105, money = 9, total = 309, best = true, priced = true, rough = 0.9, thinTop = top }
+    assertEqual(said({ worth = w, money = { smallest = 1, largest = 20, kills = 30 } }),
+        "Drops (vendor)=105c,Drops (with auction)=300c,Mostly from=Invented Staff,Seen=12 of 19 corpses,"
+        .. "Counted as=33.3%, not 63.2%,Money=9c,Money range=1c to 20c,Kills recorded=30")
+    top.share = 0.3
+    assertEqual(said({ worth = { drops = 50, money = 0, total = 50, rough = 0.55, thinTop = top } }),
+        "Drops=50c,From thin drops=55%", "no one drop is most of it")
+    -- only the vendor's figure rough: the header's is not
+    w = { drops = 300, vendor = 105, money = 0, total = 300, best = true, roughVendor = 0.9, thinTop = top }
+    assertEqual(NC.WorthText(w, coin), "Worth per kill: 300c")
+    assertEqual(said({ worth = w }), "Drops (vendor)=105c,Drops (with auction)=300c,Money=–")
+end)
+
+test("npc cells: a thin drop's cell says \"1 of 1\" with no bar, the best known chance fills its bar (SearchMaster#21)", function()
+    local NC = T.newAddon().NPCSearchCells
+    local rows = NC.Creature({ id = 7, drops = {
+        { id = 1, name = "Ore", chance = 0.5, sell = 20, perKill = 10, questIDs = {} },
+        { id = 2, name = "Staff", chance = 1, seen = 1, looted = 1, rate = 2 / 21, sell = 1000, perKill = 95, questIDs = {} },
+        { id = 3, name = "Fang", chance = 0.6, seen = 3, looted = 5, rate = 4 / 25, questIDs = {} },
+        { id = 4, name = "Rag", questIDs = {} } } }, {}, { coin = function(c) return c .. "c" end }).npcDrops
+    -- red under: the thin 100% the top, so the ore's bar is half full
+    assertEqual(rows[1].cells.chance.pct, "50%"); assertEqual(rows[1].cells.chance.fraction, 1)
+    local cell = rows[2].cells.chance
+    assertEqual(cell.pct, "1 of 1"); assertEqual(cell.fraction, 0); assertFalse(cell.known)
+    assertTrue(rows[1].sort.chance > rows[2].sort.chance and rows[2].sort.chance > -1, "the Chance sort: thin under known")
+    assertNil(rows[4].sort.chance, "an unknown chance keeps no key")
+    local function said(r)
+        local out = {}
+        for i, line in ipairs(r.cellTips.perKill(r).rows) do out[i] = line[1] .. "=" .. line[2] end
+        return table.concat(out, ",")
+    end
+    assertEqual(said(rows[2]), "Vendor=1000c,Chance=1 of 1,Counted as=9.5%, not 100%,Per kill=95c")
+    assertEqual(said(rows[3]), "Vendor=–,Chance=3 of 5,Per kill=–", "a quest item counts at nothing")
 end)
 
 -- ── the creature's rows (pure) ──────────────────────────────────────────────────────────────
@@ -334,7 +410,8 @@ test("npc pane: a creature's tabs, each only with rows; the Drops tab in chance 
     assertEqual(NP.ShownTab(), "npcDrops")
     local names = {}
     for i, r in ipairs(NP.TableRows()) do names[i] = r._row.cells.item.text end
-    assertEqual(table.concat(names, ","), "Invented Fang,Fixture Blade,Invented Ore", "most likely first")
+    -- the blade's 25% is 1 of 4 corpses, so it sorts under the ore's well-recorded 10% (SearchMaster#21)
+    assertEqual(table.concat(names, ","), "Invented Fang,Invented Ore,Fixture Blade", "most likely first, a thin one last")
     assertEqual(p.section.note:GetText(), "sorted: Chance")
     NP.SortBy("npcDrops", "quality")
     assertEqual(NP.TableRows()[1]._row.cells.item.text, "Fixture Blade", "Quality: the best quality first")
@@ -478,6 +555,26 @@ test("npc pane: the header's worth with its money range, the Nearest spawn butto
     W.ShowCreature(IDS.mentor)
     assertFalse(p.worthButton:IsShown(), "nothing to say for a creature worth nothing")
     assertNil(p.line:GetText():find("Worth per kill", 1, true))
+end)
+
+test("npc pane: a rough worth in the header and its hover: rough at the title's right, the drop, and why (SearchMaster#21)", function()
+    local NS, m = enabled({ data = thinData() })
+    local W = NS.ItemSearchWindow
+    W.ShowCreature(IDS.stalker)
+    local p = W.Frame().subjectPane
+    assertTrue(p.line:GetText():find("Worth per kill: about 105c", 1, true) ~= nil, p.line:GetText())
+    local lines = NS.Chrome.TooltipOf(p.worthButton)
+    assertEqual(lines[1].text, "Worth per kill"); assertEqual(lines[1].right, "rough")
+    local text = {}
+    for i = 2, #lines do text[#text + 1] = lines[i]:gsub("|cff%x%x%x%x%x%x", ""):gsub("|r", "") end
+    assertEqual(table.concat(text, " / "), "• Drops: 105c / • Mostly from: Invented Tonic / • Seen: 1 of 1 corpse / "
+        .. "• Counted as: 9.5%, not 100% /   / "
+        .. "Drops seen on few corpses are counted closer to a typical rate, until more kills are recorded.")
+    -- the hover itself draws the title as a double line
+    local drawn
+    m.GameTooltip.AddDoubleLine = function(_, left, right) drawn = drawn or (left .. " | " .. right) end
+    p.worthButton:__fire("OnEnter")
+    assertEqual(drawn, "Worth per kill | rough")
 end)
 
 test("npc pane: while the creature indexes still build, the header says ForeverDB is being read", function()

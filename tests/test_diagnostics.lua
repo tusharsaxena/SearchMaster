@@ -138,7 +138,7 @@ test("diagnostics: the creatures section names the index builds and their costs,
     local before = flat(NS2.DebugLog:BuildDiagnostics())
     -- red under: a report with no creatures section, or one that builds the indexes to report them
     assertTrue(before:find("creatures: prepared=false kept=0 related=0 quests=0", 1, true) ~= nil, before)
-    assertTrue(before:find("creature index drops: built=false ms=nil kb=nil rows=nil origin=nil", 1, true) ~= nil, before)
+    assertTrue(before:find("creature index drops: built=false ms=nil kb=nil rows=nil origin=nil steps=nil how=nil", 1, true) ~= nil, before)
     -- the stepper (NS-FIX-3): nothing armed, nothing stepped, the library opted in at the stand-up
     assertTrue(before:find("creature stepper: armed=false waitingForCombat=false steps=0 runs=0 pending=true", 1, true) ~= nil, before)
     assertTrue(not NS2.NPCSearch.Prepared(), "the report built nothing")
@@ -147,8 +147,24 @@ test("diagnostics: the creatures section names the index builds and their costs,
     local after = flat(NS2.DebugLog:BuildDiagnostics())
     assertTrue(after:find("creatures: prepared=true kept=1", 1, true) ~= nil, after)
     for _, name in ipairs({ "drops", "npcNames", "questTitles", "quests", "skins", "vendors" }) do
-        assertTrue(after:find("creature index " .. name .. ": built=true ms=%S+ kb=%d+ rows=%d+ origin=base") ~= nil,
+        assertTrue(after:find("creature index " .. name .. ": built=true ms=%S+ kb=%d+ rows=%d+ origin=base steps=%d+ how=built") ~= nil,
             name .. " in:\n" .. after)
     end
     assertTrue(not after:find("raised", 1, true), "a section raised:\n" .. after)
+end)
+
+test("diagnostics: each index line says how the index came to be: built, kept or saved (SearchMaster#19)", function()
+    local FDB = dofile("tests/_kit/mock_foreverdb.lua")
+    local NS2 = T.enableAddon{ mock = function(mm) FDB.install(mm, { preset = "present" }) end }
+    NS2.ForeverDB.IndexStatus = function()
+        return {
+            drops = { built = true, ms = 12.34, kb = 5, rows = 6, origin = "base", steps = 2, how = "saved" },
+            skins = { built = true, ms = 0.1, kb = 0, rows = 3, origin = "full", steps = 1, how = "kept" },
+        }, { pending = false, stepping = false }
+    end
+    local report = flat(NS2.DebugLog:BuildDiagnostics())
+    assertTrue(report:find("index store: keep=true entries=0", 1, true) ~= nil, report)
+    -- red under: a line that does not say whether the player's saved copy was used
+    assertTrue(report:find("creature index drops: built=true ms=12.3 kb=5 rows=6 origin=base steps=2 how=saved", 1, true) ~= nil, report)
+    assertTrue(report:find("creature index skins: built=true ms=0.1 kb=0 rows=3 origin=full steps=1 how=kept", 1, true) ~= nil, report)
 end)

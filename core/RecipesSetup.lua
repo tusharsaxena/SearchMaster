@@ -2,8 +2,8 @@ local _, NS = ...
 -- core/RecipesSetup.lua — NS.Recipes, the LibKa0s-Recipes-1.0 seam (library-stack-§7; ItemSearch#8).
 --
 -- WoW Forever's recipe table and the curated gathering nodes, as data: what each recipe takes and
--- makes (Get), the recipes that take an item (ByReagent, ascending spell), a node's profession and
--- minimum skill (GatherNode). Both moved from Item Search into the library at LibKa0s v1.127.0 with
+-- makes (Get), the recipes that take an item (ByReagent, ascending spell), what an object is gathered
+-- with and its minimum skill (GatherKind, over the curated GatherNode; LibKa0s#144). Both moved from Item Search into the library at LibKa0s v1.127.0 with
 -- their generator, and Ka0s TradeCraft reads the same copy through the same seam shape. The library
 -- builds its indexes lazily on the first lookup, so nothing here costs anything at load.
 --
@@ -30,4 +30,6 @@ NS.Recipes = R or {
     IndexStep     = function() return true, nil end,
     IndexReady    = function() return true, nil end,
     StartIndexing = none,
+    -- Recipes 5 (LibKa0s v1.148.0, version-5.2.2-docs.md): what a node's name says it is gathered with.
+    GatherKind = none,
 }

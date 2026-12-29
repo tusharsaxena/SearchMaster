@@ -42,7 +42,7 @@ marked as such rather than listed as a requirement.
 
   | Data | On disk | Memory once loaded | Load moment (setting) | Builds over it |
   |---|---|---|---|---|
-  | ForeverDB | about 12 MB | about 110-130 MB (owner capture, docs/performance.md) | idle, 5 s after login, while the tooltip block or the window is on; else the next frame after a hover's, key's or window open's ask (Add Search Master to item tooltips, Enable the Search Master window) | the item-name index, the creature indexes and the item -> quests index, stepped (5 ms a step; the item names since LibKa0s v1.138.0) |
+  | ForeverDB | about 12 MB | about 110-130 MB (owner capture, docs/performance.md) | idle, 5 s after login, while the tooltip block or the window is on; else the next frame after a hover's, key's or window open's ask (Add Search Master to item tooltips, Enable the Search Master window) | the item-name index, the creature indexes and the item -> quests index, all in the library's stepped build (5 ms a step) |
   | ForeverDB_Full | about 80 MB | about 210 MB (owner capture) | on use: the window's first open, a frame after the base (Load ForeverDB (Full): When the Search Master window opens, or Never) | the creature indexes again, stepped |
 
   `/sm diagnostics` prints the scheduler's line (`ForeverDB load: moment=... base N ms +M MB (via)`)

@@ -274,6 +274,8 @@ Kit.run{
         "test_schema",
         "test_locale",
         "test_database",
+        -- the saved ForeverDB indexes (core/IndexStore.lua, SearchMaster#19)
+        "test_index_store",
         "test_bus",
         "test_slash",
         "test_window",

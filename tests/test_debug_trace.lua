@@ -198,6 +198,15 @@ test("debug trace: the hover lines carry the verdict and the worth per kill (DC-
     c.mark()
     c.tdp.showUnit(tip, guid(IDS.stalker))
     c.one(("worth=%dc per kill, %d priced drops"):format(static.worth.total, priced))
+    -- red under: a rough worth the console shows as any other (SearchMaster#21)
+    static.worth.rough = 0.895
+    c.mark()
+    c.tdp.showUnit(tip, guid(IDS.stalker))
+    c.one("priced drops, rough: 90% on thin drops")
+    static.worth.rough, static.worth.roughVendor = nil, 0.6
+    c.mark()
+    c.tdp.showUnit(tip, guid(IDS.stalker))
+    c.one("priced drops, vendor worth rough: 60% on thin drops")
 end)
 
 test("debug trace: a held hover writes one line, a slow refill or a new answer one more (DC-14)", function()
@@ -359,8 +368,10 @@ test("debug trace: work combat holds says so once, and says when it goes on (DC-
     m.fireEvent("PLAYER_REGEN_ENABLED")
     assertEqual(#c.said("combat over"), 3, "once a hold")
     m.inCombat = true
-    NS.ItemSearch.WarmNames()
-    m.__fireTimers()
+    c.mark()
+    NS.db.char.keyDefaulted = nil
+    NS.ItemSearchKey.OnWorld()
+    c.one("held for combat: default keys")
     c.mark()
     NS.SetByPath("enabled", false)
     m.inCombat = false

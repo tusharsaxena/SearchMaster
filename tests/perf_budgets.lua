@@ -19,9 +19,8 @@
 --   Window      first open (W1: the frame, its chrome and panes, its partial state; the base ForeverDB
 --               load is asked of the scheduler, `fdbLoads` = 0), the three frames after (the base's
 --               load, the after-load work and repaint, Full's load: `fdbLoads` 1, 0, 1), full
---               repaint, close, reopen (W2), the settings re-apply (W15). The item-name index warm
---               (30,000 invented names, the audit's row 6, over budget) runs unmeasured: the runner
---               has no expected-over mark (docs/performance.md, its deviation)
+--               repaint, close, reopen (W2), the settings re-apply (W15). The item-name index
+--               (30,000 invented names) is part of the stepped build, measured by `npcIndexStep`
 --   Search      a two-letter query over the 30,000 names (W4), the box's clear mark (W6), the matches'
 --               sort (W5), the fold and an unfold that runs a pending search (W14); the search tabs
 --               (IR-IS-W2): a tab's click, a keystroke's frame (the open tab's search alone) and the
@@ -235,6 +234,17 @@
 -- Moved by Show section icons (`tooltip.sectionIcons`, 2026-12-27; the same figure on each run; reason in
 -- docs/performance.md): `/sm list` prints one row more:
 --   reportList                        bytes 77,670, lines 125 (ceilings 74,200 and 124)
+-- Moved by the LibKa0s v1.148.0 payload and its Tool window scale row (RV-SM, 2026-12-28; reason in
+-- docs/performance.md): a drop row holds its sample, IndexStatus says how each index was made, and the
+-- settings gain one row, so both reports print a line more:
+--   reportDiagnostics                 328,236 bytes, 137 API calls, 52 lines (ceilings 134 and 51)
+--   reportList                        lines 126 (ceiling 125)
+--   npcHoverNeedCold, npcHoverToysCold  850,148 bytes (796,300; ceiling 812,100)
+--   itemHoverFirstIdle                180,437 bytes (178,703; ceiling 178,900)
+-- Moved by the Keep the search indexes setting (SM-19B, 2026-12-28; docs/performance.md, "The saved
+-- indexes"): one setting row more, and the report's `index store:` line:
+--   reportDiagnostics                 330,049 bytes, 138 API calls, 53 lines (ceilings 137 and 52)
+--   reportList                        78,553 bytes, lines 127 (ceiling 126)
 local CEIL = {
     isFirstOpen              = { bytes = 3948000, api = 671, frames = 112, rows = 0, fdbLoads = 0 },
     isLoadFrame1             = { bytes = 17900, api = 24, frames = 1, rows = 0, fdbLoads = 1 },
@@ -287,8 +297,8 @@ local CEIL = {
     historyBack              = { bytes = 924500, api = 219, frames = 0, rows = 28, fdbLoads = 0 },
     historyForward           = { bytes = 921300, api = 222, frames = 0, rows = 28, fdbLoads = 0 },
     wowheadFirstOpen         = { bytes = 131900, api = 34, frames = 11, rows = 0, fdbLoads = 0 },
-    reportDiagnostics        = { bytes = 329000, api = 134, frames = 18, lines = 51 },
-    reportList               = { bytes = 79300, api = 0, frames = 0, lines = 125 },
+    reportDiagnostics        = { bytes = 336700, api = 138, frames = 18, lines = 53 },
+    reportList               = { bytes = 80100, api = 0, frames = 0, lines = 127 },
     testModeStart            = { bytes = 3897900, api = 1007, frames = 43, rows = 73, fdbLoads = 0 },
     testModeEnd              = { bytes = 2600, api = 2, frames = 0, rows = 0, fdbLoads = 0 },
     settingsItemSearchFirst  = { bytes = 405500, api = 11, frames = 7, widgets = 30 },
@@ -310,13 +320,13 @@ local CEIL = {
     npcHoverIconsWarm        = { bytes = 9526, api = 2, frames = 0, rows = 0, fdbLoads = 0 },
     itemHoverFirst           = { bytes = 3363600, api = 38, frames = 2, rows = 0, fdbLoads = 0 },
     recipeIndexStep          = { bytes = 3187800, frames = 1 },
-    itemHoverFirstIdle       = { bytes = 178900, api = 32, frames = 1, rows = 0, fdbLoads = 0 },
+    itemHoverFirstIdle       = { bytes = 181400, api = 32, frames = 1, rows = 0, fdbLoads = 0 },
     npcHoverIconsFirstIdle   = { bytes = 930700, api = 301, frames = 6, rows = 0, fdbLoads = 0 },
     npcHoverCommonCold       = { bytes = 178700, api = 34, frames = 1, rows = 0, fdbLoads = 0 },
     npcHoverCommonWarm       = { bytes = 4100, api = 2, frames = 0, rows = 0, fdbLoads = 0 },
-    npcHoverNeedCold         = { bytes = 812100, api = 758, frames = 3, rows = 0, fdbLoads = 0 },
+    npcHoverNeedCold         = { bytes = 867200, api = 758, frames = 3, rows = 0, fdbLoads = 0 },
     npcHoverNeedWarm         = { bytes = 5500, api = 2, frames = 0, rows = 0, fdbLoads = 0 },
-    npcHoverToysCold         = { bytes = 812100, api = 758, frames = 3, rows = 0, fdbLoads = 0 },
+    npcHoverToysCold         = { bytes = 867200, api = 758, frames = 3, rows = 0, fdbLoads = 0 },
     npcHoverToysWarm         = { bytes = 5500, api = 2, frames = 0, rows = 0, fdbLoads = 0 },
 }
 

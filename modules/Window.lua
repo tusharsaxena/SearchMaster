@@ -8,7 +8,7 @@ local _, NS = ...
 --   * Show window, `CLICK SearchMasterToggleWindow:LeftButton` (launcher-§6): one toggle per press,
 --     W.Toggle, the handler `/sm toggle` and the launcher's Show window run. No default key.
 --   * Search Master, `CLICK SearchMasterKey:LeftButton` (C.ITEM_SEARCH.BINDING, owner ruling R11): the
---     item under the pointer opened in the window, or the window toggled (NS.ItemSearchKey.Press).
+--     item, creature or quest under the pointer opened in the window, or the window toggled (NS.ItemSearchKey.Press).
 --     Ctrl-Alt-S is set for it once per character, only while that key runs nothing
 --     (modules/ItemSearchKey.lua); Bindings.xml carries no `default` attribute (launcher-§6).
 --   * Show Wowhead link, `CLICK SearchMasterWowheadKey:LeftButton` (C.ITEM_SEARCH.WOWHEAD.BINDING, the
@@ -105,7 +105,7 @@ do
     NS.BINDINGS = {
         { command = toggleCommand, tooltip = L["Shows or hides the Search Master window."] },
         { command = C.ITEM_SEARCH.BINDING,
-          tooltip = L["Opens Search Master on the item under the pointer; with no item under it, shows or hides the window."] },
+          tooltip = L["Opens Search Master on the item, creature or quest under the pointer; with none under it, shows or hides the window."] },
         { command = C.ITEM_SEARCH.WOWHEAD.BINDING,
           tooltip = L["Shows the Wowhead link of the item, creature or quest under the pointer, to copy."] },
     }

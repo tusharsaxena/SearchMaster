@@ -201,7 +201,6 @@ tick = function()
         step.fresh, step.dirty = false, type(overall) == "table" and overall.pending == true
     end
     local t0 = NS.Timing.Clock()
-    step.at = GetTime()
     local done, reason = db.PrepareIndexesStep(C.ITEM_SEARCH.INDEX_STEP.BUDGET)
     step.steps = step.steps + 1
     noteStep(t0, runStart)
@@ -215,14 +214,6 @@ end
 -- show asks.
 local function upToDate()
     return prepared and step.builtFull ~= nil and step.builtFull == NS.ItemSearch.FullIn()
-end
-
---- Whether the stepper has a step armed, waits for combat's end (a run under way) or stepped in this
---- frame: a plain boolean (Search Master's name warm keeps out of a step's frame; modules/ItemSearch.lua's
---- IS.WarmNames).
---- @return boolean
-function NPC.Stepping()
-    return step.timer ~= nil or step.waitCombat == true or step.at == GetTime()
 end
 
 --- The first creature lookup's setup, run once at an idle moment after the session's first index build

@@ -177,6 +177,11 @@ the post call: the first creature hover asks the scheduler for ForeverDB (`IS.As
 creature indexes' stepper (`NS.NPCSearch.PrepareSoon`), and a hover before any index build ended draws
 nothing.
 
+**The saved indexes (SearchMaster#19).** `OnInitialize` ──► `NS.IndexStore.Apply` ──► `UseIndexStore(SearchMasterIndexDB)`
+(or nil and an emptied table, Keep the search indexes off). The steps below then read each index from that copy when
+its key fits the ForeverDB loaded, else build it, and write what they built after the last index. The client saves the
+table at logout and `/reload`.
+
 **The stepped index build (NS-FIX-3).** The creature lookups' reverse indexes are built a few
 milliseconds a frame, never in one go: built in one go over ForeverDB_Full (1.67 million drop pairs)
 they froze the client for most of a second, and the owner saw a 5-7 s freeze on the Search Master key
@@ -226,6 +231,19 @@ kept on the row (`ISG.SpotOf`), so a Related list of thousands of rows builds no
 Worth per kill joined its header's one facts line (`NP.WorthText`, `B.CreatureLine`'s `worth`), its
 hover button laid over that line. Crafting has no pin: neither ForeverDB nor LibKa0s maps a recipe to
 the trainers who teach it.
+
+**Thin drops (SearchMaster#21).** ForeverDB's `seen` and `looted` say how often a drop was seen over how
+many corpses or opens. A row is thin (`IS.IsThin`) when that is under 20 corpses and its chance is that
+sample's own ratio; a chance from another source is never judged by the sample. A thin drop counts toward
+a creature's worth at `(seen + 20 x p) / (looted + 20)`, p being 2% for weapons and armor and 5% for the
+rest (`IS.CountedRate`), so one lucky drop no longer carries the figure, and it sorts after every known
+chance and before an unknown one (`IS.ChanceKey`), in the creature's drops and in an item's Drops from; a
+drop for a quest in your log still leads. `NPC.StaticFacts` keeps `seen`, `looted` and `rate` on thin rows
+alone. `NPC.Worth` answers `rough` (the total) and `roughVendor` (the vendor figure), the share of each
+that rests on thin drops, coins counted in, once it is over half, and `thinTop`, the thin drop that adds
+most. On screen a thin chance reads "1 of 1", muted (`IS.ChanceWord`), with no bar (`ISC.DropChance`), in
+both tooltip blocks and both Drops tabs; a rough figure takes "about" before it, and `NC.RoughText` says why
+in the creature block, `NC.WorthRows` in the window's hover on the figure.
 
 **The window's creature badges (NS-FIX-8, NS-FIX-9).** The owner's `[TIMING]` log of 2026-12-19
 measured Ctrl-Alt-S over a creature with 540 drops at 11.7 s in one frame, 11.2 s of it the verdict
@@ -361,6 +379,14 @@ the built tab's rows. The counts come from the facts and not from ForeverDB's `I
 facts the tooltip and the verdict panel read already hold every source, described, and the tabs split the
 library's kinds their own way (a gathering node's object is Gathered from, a test-named source and a
 nameless object are left out, named objects are merged), so only the facts give the counts the rows will.
+
+**The source rows are the library's (LibKa0s#144).** An item's drops come from LibKa0s-ForeverDB-1.0's
+`DescribeSources` (names, levels, order, the nameless and the test-named left out and counted) and
+`MergeNamedObjects`, read through the reader in force, so test mode's canned rows go through the same rules;
+`IS.IsTestSource`, `IS.Percent` and `IS.GatherKind` forward to `IsTestSource`, `ChanceText` and
+LibKa0s-Recipes-1.0's `GatherKind`. Ka0s TradeCraft reads the same ones. What stays here: the words for a source
+with no name, the split into Gathered from, and the thin-drop rule (`IS.IsThin`). A row holds its sample (`seen`,
+`looted`) whether it is thin or not, so a view asks `IS.IsThin` and never `seen` alone.
 
 **World drops (ItemSearch#13).** ForeverDB gives every creature of a level band its world drops: the
 band's recipes, ores and gems under 0.1%, and the world epics, blues and set greens with no chance at

@@ -199,33 +199,84 @@ function NC.Reaction(npc, me)
     return L["Hostile"]
 end
 
---- The worth of one kill as the header says it: "Worth per kill: <money>", or nil when it is nothing.
+--- The worth of one kill as the header says it: "Worth per kill: <money>" ("about <money>" when it is
+--- rough, SearchMaster#21), or nil when it is nothing.
 --- @param worth table|nil NPC.Worth's `{ drops, money, total }`
 --- @param ctx table
 --- @return string|nil
 function NC.WorthText(worth, ctx)
     local total = type(worth) == "table" and coinText(worth.total, ctx or {}) or nil
     if not total then return nil end
-    return L["Worth per kill: %s"]:format(total)
+    return L["Worth per kill: %s"]:format(worth.rough and L["about"] .. " " .. total or total)
+end
+
+local function percentOf(share) return floor(share * 100 + 0.5) end
+
+-- The one thin drop that carries over half of a rough worth by itself, or nil.
+local function mostlyOne(worth)
+    local top = worth.thinTop
+    return type(top) == "table" and (num(top.share) or 0) > 0.5 and top or nil
+end
+
+--- Why a worth is rough (SearchMaster#21): the one thin drop most of it rests on and how few corpses it was
+--- seen on, or how much rests on several; nil for a worth that is not rough.
+--- @param worth table|nil NPC.Worth's (`rough`, `roughVendor`, `thinTop`)
+--- @return string|nil
+function NC.RoughText(worth)
+    local share = type(worth) == "table" and (worth.rough or worth.roughVendor) or nil
+    if not share then return nil end
+    local top = mostlyOne(worth)
+    if not top then return L["Rough: about %d%% rests on thin drops"]:format(percentOf(share)) end
+    if top.looted == 1 then return L["Rough: %d%% is one drop seen on 1 corpse"]:format(percentOf(top.share)) end
+    return L["Rough: %d%% is one drop, seen on %d of %d corpses"]:format(percentOf(top.share), top.seen, top.looted)
+end
+
+-- The rate a thin drop counts at beside its sample's own: "9.5%, not 100%".
+local function countedAs(d)
+    local percent = NS.ItemSearch.Percent
+    return L["%s, not %s"]:format(percent(d.rate) or DASH, percent(d.seen / d.looted) or DASH)
+end
+
+-- A rough worth's rows after its drops: the drop it mostly comes from (`quality` colors its name), how many
+-- corpses it was seen on and the rate it counts at; or how much rests on thin drops when no one drop does.
+local function roughRows(rows, w)
+    local top = mostlyOne(w)
+    if not top then
+        rows[#rows + 1] = { L["From thin drops"], L["%d%%"]:format(percentOf(w.rough)) }
+        return
+    end
+    rows[#rows + 1] = { L["Mostly from"], top.name or L["Item %d"]:format(top.id), quality = num(top.quality) }
+    rows[#rows + 1] = { L["Seen"], (top.looted == 1 and L["%d of %d corpse"] or L["%d of %d corpses"]):format(top.seen,
+        top.looted) }
+    rows[#rows + 1] = { L["Counted as"], countedAs(top) }
+end
+
+-- The hover's money rows: the average (a dash for none, or no row under a rough worth), its range and the
+-- kills it rests on.
+local function moneyRows(rows, w, money, ctx)
+    local coins = coinText(w.money, ctx)
+    if coins or not w.rough then rows[#rows + 1] = { L["Money"], coins or DASH } end
+    local lo, hi = coinText(money.smallest, ctx), coinText(money.largest, ctx)
+    if lo and hi then rows[#rows + 1] = { L["Money range"], L["%s to %s"]:format(lo, hi) } end
+    if num(money.kills) then rows[#rows + 1] = { L["Kills recorded"], tostring(money.kills) } end
 end
 
 --- The worth figure's tooltip rows: the drops' part at the vendor's price, then with the auction nets
 --- counted when the verdict's rule said Auction for a drop (FU-IS-WORTH), the money's average and its
---- range (spec §8: the range shows here), and how many kills ForeverDB's money figure rests on.
---- `{ { label, value } }`.
+--- range (spec §8: the range shows here), and how many kills ForeverDB's money figure rests on. A rough
+--- worth (SearchMaster#21) says after its drops which thin drop it mostly comes from, and has no money row
+--- when the creature drops none. `{ { label, value, quality = } }`, `quality` the color of an item's name.
 --- @param facts table NS.NPCSearch's facts (`worth`, `money`)
 --- @param ctx table
 --- @return table
 function NC.WorthRows(facts, ctx)
     ctx = ctx or {}
     local w = type(facts.worth) == "table" and facts.worth or {}
-    local money = type(facts.money) == "table" and facts.money or {}
-    local rows = { { L["Drops (vendor)"], coinText(w.best and w.vendor or w.drops, ctx) or DASH } }
+    local rows = { { w.rough and not w.best and L["Drops"] or L["Drops (vendor)"],
+        coinText(w.best and w.vendor or w.drops, ctx) or DASH } }
     if w.best then rows[#rows + 1] = { L["Drops (with auction)"], coinText(w.drops, ctx) or DASH } end
-    rows[#rows + 1] = { L["Money"], coinText(w.money, ctx) or DASH }
-    local lo, hi = coinText(money.smallest, ctx), coinText(money.largest, ctx)
-    if lo and hi then rows[#rows + 1] = { L["Money range"], L["%s to %s"]:format(lo, hi) } end
-    if num(money.kills) then rows[#rows + 1] = { L["Kills recorded"], tostring(money.kills) } end
+    if w.rough then roughRows(rows, w) end
+    moneyRows(rows, w, type(facts.money) == "table" and facts.money or {}, ctx)
     return rows
 end
 
@@ -258,10 +309,10 @@ end
 
 --- The Value cell's hover (IR-IS-W4, ruling R8): the vendor price, the auction net "~<net>" (the
 --- price after the cut and the deposit, IAU.NetText's form; a loss reads as the dash) when one was
---- compared (the model's, NPC.LiveDrops' `auction`), the chance and the per kill they make (chance x
---- the vendor price, or the net when the verdict's rule says Auction, FU-IS-WORTH). `{ title, rows,
---- hints }`, ISG's cell tip shape.
---- @param d table a NPC.LiveDrops row (`sell`, `auction`, `chance`, `perKill`)
+--- compared (the model's, NPC.LiveDrops' `auction`), the chance (a thin drop's "1 of 1" with the rate it
+--- counts at under it, SearchMaster#21) and the per kill they make (that rate x the vendor price, or the
+--- net when the verdict's rule says Auction, FU-IS-WORTH). `{ title, rows, hints }`, ISG's cell tip shape.
+--- @param d table a NPC.LiveDrops row (`sell`, `auction`, `chance`, `seen`, `looted`, `rate`, `perKill`)
 --- @param ctx table (`coin`)
 --- @return table
 function NC.ValueTip(d, ctx)
@@ -271,7 +322,8 @@ function NC.ValueTip(d, ctx)
         local text = coinText(floor(auction + 0.5), ctx)   -- a loss reads as the dash
         rows[#rows + 1] = { L["Auction"], text and L["~%s"]:format(text) or DASH }
     end
-    rows[#rows + 1] = { L["Chance"], NS.ItemSearch.Percent(num(d.chance)) or DASH }
+    rows[#rows + 1] = { L["Chance"], (NS.ItemSearch.ChanceWord(d, DASH)) }
+    if d.rate and d.perKill then rows[#rows + 1] = { L["Counted as"], countedAs(d) } end
     rows[#rows + 1] = { L["Per kill"], coinText(d.perKill, ctx) or DASH }
     return { title = L["Value"], rows = rows,
         hints = { L["Per kill: the chance times the vendor price, or the auction price after the cut and deposit when the Keep or Sell comparison says Auction."] } }
@@ -297,10 +349,10 @@ local function dropRow(d, i, top, byId, nearest, ctx)
     return {
         best = i, id = d.id, itemID = d.id, spot = nearest, questDrop = d.questDrop == true, quality = d.quality,
         worldDrop = d.worldDrop == true,   -- the Drops tab's World drops filter reads it (ItemSearch#13)
-        cells = { item = item, chance = chanceCell(d.chance, top),
+        cells = { item = item, chance = ISC.DropChance(d, top),
             quest = textCell(quest and quest.title, inLog and "inLog" or "plain"), badge = badgeCell,
             perKill = textCell(coinText(d.perKill, ctx)) },
-        sort = { item = lower(d.name), chance = num(d.chance), quest = lower(quest and quest.title),
+        sort = { item = lower(d.name), chance = num(d.chance) and NS.ItemSearch.ChanceKey(d), quest = lower(quest and quest.title),
             badge = badgeKey, perKill = num(d.perKill),
             quality = num(d.quality), quests = d.questDrop and (inLog and 2 or 1) or 0 },
         tip = { item = d.id },
@@ -562,7 +614,7 @@ local function dropRows(facts, me, ctx)
         for _, id in ipairs(q.ids or { q.id }) do byId[id] = q end
     end
     local nearest = NC.Nearest(call(ctx.spots, "npc", facts.id), me, ctx)
-    local top = topChance(facts.drops)
+    local top = ISC.TopDropChance(facts.drops)
     for i, d in ipairs(list(facts.drops)) do out[i] = dropRow(d, i, top, byId, nearest, ctx) end
     return out
 end

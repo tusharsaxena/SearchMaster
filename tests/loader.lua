@@ -65,7 +65,7 @@ return function(root, mockBuilder)
 
         -- The kit's AceDB fake resolves a SavedVariables NAME against the real _G, so a previous
         -- instance's saved tables would otherwise be adopted by this one.
-        _G.SearchMasterDB, _G.SearchMasterPerfDB = nil, nil
+        _G.SearchMasterDB, _G.SearchMasterPerfDB, _G.SearchMasterIndexDB = nil, nil, nil
 
         local skinChosen = opts.skin == nil
         for _, src in ipairs(sources) do

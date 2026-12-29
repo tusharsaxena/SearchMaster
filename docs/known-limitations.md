@@ -11,19 +11,19 @@ What Search Master does not do, or does only in part. Moved out of ARCHITECTURE.
 - ForeverDB loads through the library's shared scheduler, idle some 5 s after login (performance-§14),
   so a hover after that shows the block at once. A hover or an open before it asks for the load, which
   runs on a later frame (the window paints "ForeverDB: loading…" meanwhile); the load itself is still a
-  one-time hitch of the 12 MB load, at a moment the player is idle. The item-name index is the first of the
-  library's stepped build (at most 5 ms a step, since LibKa0s v1.138.0): a search typed before it is ready
-  reads "Indexing…" and runs again when it is.
+  one-time hitch of the 12 MB load, at a moment the player is idle.
 - LibKa0s-Recipes-1.0's recipe index (some 3 MB, the first item hover's crafting rows read it) is built
   at the idle moment, a step a frame (`IS.StartRecipeIndex`, the `ItemSearch-recipes` WhenIdle job queued
   at the stand-up; FU-IS-STUT1). A hover before it finishes still builds the rest in its own frame (the
   library's sync fallback), and so does any other first lookup (`/sm diagnostics`' recipe count).
 - The gathering nodes' skills are typed in from the classic values and keyed by the English node
   names: a localized client reads "?" for a node's skill (smoke IS-16, LOC-1; probe P-LOC1).
-- The Wowhead key reads a quest from GameTooltip's own data (`Enum.TooltipDataType.Quest`) or from a
-  quest log entry under the mouse (a `questID` on the entry, or the 1.12-style `QuestLogTitle<n>`
-  button). Which of these WoW Forever's quest log and quest tooltips give is not measured (smoke
-  WH-3); the window's own quest rows always count. A chat link's pinned tooltip is never a hover.
+- Both keys read a quest from the frame under the mouse (the map's quest list, Blizzard's quest tracker,
+  EllesmereUI's quest tracker), else from GameTooltip's own data (`Enum.TooltipDataType.Quest`). A tracker's
+  zone header, recipe or achievement line answers nothing. EllesmereUI's row fields are private (read in
+  10.2.5): an update that renames them leaves its rows with no quest until Search Master follows. Whether
+  the objective lines of Blizzard's tracker take the mouse on WoW Forever is not measured (smoke WH-11). A
+  chat link's pinned tooltip is never a hover.
 - WoW Forever's auction deposits (5%, 20%, 60% by length) are assumed from the Classic house's rule,
   never measured: the client's GetAuctionDeposit needs an item in the sell slot (probe P-AH1,
   `docs/forever-probes.md`).
@@ -89,6 +89,14 @@ What Search Master does not do, or does only in part. Moved out of ARCHITECTURE.
   Auctionator has no database-update callback), so a scan's new prices reach it then, and at once when
   a Prices tab setting changes (`IAU.Restamp`). It is an average over the recorded kills, not a forecast; the window's hover
   on the figure shows the smallest-to-largest range and the kill count.
+- A thinly recorded drop is an estimate (SearchMaster#21). When fewer than 20 corpses gave its chance, it
+  reads "1 of 1" in place of a percent and counts toward Worth per kill pulled toward a typical rate, 2%
+  for weapons and armor and 5% for anything else: `(seen + 20 x rate) / (corpses + 20)`. The worth says
+  "about", with why, while more than half of it rests on such drops. A sample can come from an older game
+  version, and a drop whose chance came from another source than the sample keeps its percent. Same-named
+  chests in one row show the sample of the likeliest part, so one lucky open of a rarely opened chest can
+  put the whole row below every known source, even when another part is well recorded. In your log,
+  Skinned into, Gathered from, Related and a quest's Objectives keep the percent for every drop.
 - The Related tab's "Same family" is a heuristic: creatures that share the first word of the name and
   a spawn zone. It can pair unrelated creatures that share a first word.
 - A creature hover before the idle load (above) shows nothing for about half a second: ForeverDB loads

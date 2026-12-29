@@ -290,8 +290,16 @@ local function worthTip(p)
     if facts.partial then
         return L["Reading ForeverDB..."], TM().Hint(L["This creature's drops, stock and skins fill in when it is done"])
     end
-    local out = { L["Worth per kill"] }
-    for _, r in ipairs(NC.WorthRows(facts, { coin = Compat.CoinText })) do out[#out + 1] = TM().Row(r[1], r[2]) end
+    local w = type(facts.worth) == "table" and facts.worth or {}
+    local out = { w.rough and { text = L["Worth per kill"], right = L["rough"] } or L["Worth per kill"] }
+    for _, r in ipairs(NC.WorthRows(facts, { coin = Compat.CoinText })) do
+        out[#out + 1] = TM().Row(r[1], r.quality and NS.Colored(r[2], NS.QualityColor(r.quality)) or r[2])
+    end
+    if w.rough then
+        out[#out + 1] = " "
+        out[#out + 1] = TM().Hint(L["Drops seen on few corpses are counted closer to a typical rate, until more kills are recorded."])
+        if not w.best then return unpack(out) end   -- the hint below is about the auction figure
+    end
     out[#out + 1] = TM().Hint(L["Drops: each drop's chance times its vendor price, or its auction price after the cut and deposit when the Keep or Sell comparison says Auction"])
     return unpack(out)
 end

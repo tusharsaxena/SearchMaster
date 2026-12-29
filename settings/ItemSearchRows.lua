@@ -20,7 +20,7 @@ local _, NS = ...
 --   * Badge: In the tooltip (Show the Keep / Hold / Auction / Vendor / Toss badge, Explain the
 --     badge, dimmed with the badge off; round 3 spec §4.5); Look (the badge's size, flags, colors).
 --   * Search Master window: Opening and data (its switch and Load ForeverDB (Full), round 3 spec
---     §4.6); Bars (Use class color, else Use the skin's color, else the swatch; IS-18). Density, Font
+--     §4.6, and Keep the search indexes, SearchMaster#19); Bars (Use class color, else Use the skin's color, else the swatch; IS-18). Density, Font
 --     size, Zone and level columns and Remember recent searches went in ISF-DW-05 (feedback spec
 --     §5.1, §5.2, §5.4; schema step 17). The window remembers its size and last tab with no
 --     setting; its lock is the Master controls' Lock row.
@@ -329,6 +329,16 @@ local function window()
                 return on() or st == "missing" or st == "failed"
             end,
             onChange = function() if NS.ItemSearch.TryFull then NS.ItemSearch.TryFull() end end,
+        }))
+    -- SearchMaster#19: the saved ForeverDB indexes (core/IndexStore.lua), account-wide as their table is.
+    -- The cost figures are docs/performance.md's, "The saved indexes".
+    M.bool("global.keepIndexes", NS.defaults.global.keepIndexes, L["Keep the search indexes"],
+        L["Account-wide: shared by every profile. Save the indexes Search Master builds from ForeverDB, so the next login reads them instead of building them again. The file adds about 3.5 MB to your saved data and about 15 ms to each login. A new ForeverDB version builds them afresh. Off, the saved copy is deleted and they are built after each login; switched on again, the copy is back at a later login, not at once. Default: on. Needs Enable the Search Master window, or Add Search Master to item tooltips (Items > Item tooltip)."],
+        M.with(at, {
+            disabledIf = function()
+                return NS.GetSetting("window.enabled") ~= true and NS.GetSetting("tooltip.enabled") ~= true
+            end,
+            onChange = function() NS.IndexStore.Apply() end,
         }))
     local bars = M.with(at, { subgroup = L["Bars"] })
     -- The swatch and its Use class color companion on one line, Use the skin's color on the next

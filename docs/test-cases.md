@@ -50,6 +50,17 @@ Total.
 - database: v6 writes the creature block's In your log section just before Quests in a stored order (ItemSearch#17, IS17-1)
 - database: a 2.1.0-release store (schema v2) upgrades end to end to v6, values kept, once (releasing-§2.B10)
 
+### test_index_store.lua (8)
+
+- index store: on by default, the saved table is handed over before any lookup
+- index store: a table saved earlier is handed over untouched
+- index store: switching off empties the table and takes the store away; on again hands over an empty one
+- index store: off at login, a table left in the file is emptied and none is handed over
+- index store: a reshaped saved value (a string) is replaced by a table
+- index store: a library without UseIndexStore changes nothing and raises nothing
+- index store: Reset all settings leaves the account's choice alone, and does not count it
+- index store: the next session reads the copy and answers the same; off, it builds and keeps none
+
 ### test_bus.lua (3)
 
 - bus: the message is declared once, PascalCase on the wire
@@ -79,12 +90,15 @@ Total.
 - window: test mode refuses to start in combat
 - window: Master scale and opacity reach the window
 
-### test_item_search.lua (46)
+### test_item_search.lua (49)
 
 - item search: the skill-up color is orange, yellow, green, gray at the classic breakpoints
 - item search: a race or class mask lets in its bits, and nil or 0 means any
 - item search: a race mask reads Skyborne's own bits, 32 and 33, past 2^32 exactly (FU-IS-RACEBIT)
-- item search: SF-DW-01's percent and source merge moved here, and the retired chip's module is gone
+- item search: a chance reads in the library's words, and the retired chip's module is gone
+- item search: without LibKa0s a chance still reads as a figure, and the source rules answer nothing
+- item search: a drop is thin under 20 corpses, and only when its chance is that sample (SearchMaster#21)
+- item search: Drops from lists a thin source below a known chance in its tier, above an unknown one (SearchMaster#21)
 - item search: crafting rows are the table's recipes in ascending spell order, then the learned ones it lacks
 - item search: the static facts read ForeverDB's drops, vendors, quests and also-rows when loaded
 - item search: before the load (or without ForeverDB) the reader is never asked; crafting still answers
@@ -109,7 +123,7 @@ Total.
 - item search: before the load the state asks the adapter's Status() once a session, not once a hover (IS-SD-6)
 - item search: a stand-down withdraws the idle wish: no idle load, and the stand-up records it again
 - item search: a stand-down withdraws Search Master's pending ask, so the armed load does not land; the stand-up asks again (IR-IS-ADOPT, #155)
-- item search: after the load the creature steps run first, then the item-name warm alone in a later frame, once
+- item search: after the load the creature steps build the item names too; no search runs for them
 - item search: switched off, another addon's ForeverDB load builds no index; switched on, the after-load work runs
 - item search: ForeverDB loaded by another addon while stood down: the stand-up runs the after-load work
 - item search: the facts read the fake: drops, vendors, each vendor's price, the quest it rewards
@@ -122,7 +136,7 @@ Total.
 - item search: the profession window teaches a recipe the table lacks, out of combat, after the burst
 - item search: a profession read in combat waits for its end; switched off, nothing is read
 - item search: the first read of a session drops learned entries the shipped table covers
-- item search: same-named objects merge into one row: the highest chance, every id, creatures untouched
+- item search: every sampled source holds its sample, and only a thin one says a count (SearchMaster#21, LibKa0s#144)
 - item search: an object with no name is dropped and counted, never an Object <id> row
 - item search: the fake's strongboxes are one row at the higher chance; the husk and the scrap go
 - item search: an item's unnamed objects are logged once, when its facts are kept
@@ -178,14 +192,18 @@ Total.
 - item search rank: the cap is clamped to a whole 1 to 20
 - item search rank: the defaults: rows 3, only the professions you know on, no dropsShown
 
-### test_npc_search_model.lua (38)
+### test_npc_search_model.lua (42)
 
 - npc model: the rank word, a rare's rank over the npc row's
 - npc model: the classic skinning rule, floored at 1
 - npc model: spawn counts per map, bad entries skipped
 - npc model: worth per kill sums chance x sell price plus the money average
 - npc model: worth per kill keeps the vendor-only sum and says when a drop counted at Auction (FU-IS-WORTH)
+- npc model: worth counts a thin drop at its pulled rate and says how much rests on it (SearchMaster#21)
+- npc model: the vendor figure and the figure with auction are rough each by its own share (SearchMaster#21)
 - npc model: a rare's static facts: header, rank word, spawns from rarenpc, money, drops, skins
+- npc model: a thin drop's row carries its sample and its counted rate, and is priced at it (SearchMaster#21)
+- npc model: the drop order: known, then thin, then unknown; a quest in your log still leads (SearchMaster#21)
 - npc model: the client's sell price comes before iprice's
 - npc model: a drop counts at its auction net only when the verdict's rule says Auction (FU-IS-WORTH, C4)
 - npc glue: the kept static facts price drops at their auction net, worked out again once the house closes (R5, IR-IS-T4)
@@ -219,7 +237,7 @@ Total.
 - npc search: the quest log set is read once per QUEST_LOG_UPDATE and decides in-log
 - npc search: the related groups are kept per creature
 
-### test_item_search_sources.lua (21)
+### test_item_search_sources.lua (23)
 
 - item search sources: a test or dev name is caught, and a word that only contains "test" is not
 - item search sources: a quest's giver skips a test-named one for the next
@@ -231,10 +249,12 @@ Total.
 - item search sources: GatherKind files fishing, then mining, then herbalism, else a drop
 - item search sources: the curated nodes name a herb and a vein with their skill; fishing has none
 - item search sources: the gathering nodes leave the drops, one row per name, each with its profession and skill
+- item search: the described sources of every fixture item
 - item search sources: Gathered from ranks a profession you have at your skill, then above it, then one you lack
 - item search sources: the Gathered from tab sits after Drops from with its columns and filters
 - item search sources: Gathered from's rows: the node, its profession, its skill against yours, zone and chance
 - item search sources: an unknown rate's Chance cell is a muted ?, its hover says the rate is unknown (R6-DW-04)
+- item search sources: a thin drop in the Drops tab says "1 of 1" with no bar, below a known chance in its tier (SearchMaster#21)
 - item search sources: every profession has its own fixed tone, clear of the skill-up hues, red and the Type tones
 - item search sources: the window's Crafting and Gathered from Profession cells carry the profession's tone
 - item search sources: the tooltip's crafting row names its profession in that profession's tone
@@ -296,13 +316,14 @@ Total.
 - auction settings: the badge row says the badge sits on the tooltip's right side (R5-DW-12)
 - auction: How sure's money line stays on its word's side of the margin at the edge (R6-REV)
 
-### test_item_search_tip.lua (43)
+### test_item_search_tip.lua (44)
 
 - item search tip: one Item post call is registered at OnEnable, once a session
 - item search tip: the first item hover loads ForeverDB the next frame, never in the post call; the block from the next hover (clients-§11)
 - item search tip: a hover asks only for the block it would draw: switch off, Shift-only without Shift, or test mode ask nothing
 - item search tip: without ForeverDB (or a failed load) no block, not even Crafting
 - item search tip: separator, label line, Drops from, Sold by and Quests, in order; no hint unbound
+- item search tip: Drops from says a thin drop as "1 of 1", muted, a known chance as its percent (SearchMaster#21)
 - item search tip: an unknown drop rate reads a ? on the right, never "rate unknown" (R6-DW-04)
 - item search tip: a Horde player's Sold by hides the Alliance trainer by default and counts it (R4-DW-08)
 - item search tip: the hint names the bound key as the client writes it, and its switch hides it
@@ -372,7 +393,7 @@ Total.
 - tip block header: with no plain line count the block is written bare: no rule, no badge, no font
 - tip block: a paint after a clear hangs exactly what it draws (no region of the last item counted)
 
-### test_npc_search_tip.lua (55)
+### test_npc_search_tip.lua (58)
 
 - npc tip compat: a creature's or vehicle's id from its GUID; players, pets, secrets and junk none
 - npc tip compat: the unit tooltip's GUID from the post call's data, else GetUnit and UnitGUID
@@ -380,6 +401,9 @@ Total.
 - npc tip: the label line counts one spawn as "1 spawn", and more or none as before (TS-6)
 - npc tip: a rare's hover draws the label with its facts and its sections in the spec's order
 - npc tip: worth per kill counts a drop at its auction net when the verdict's rule says Auction (FU-IS-WORTH, C4)
+- npc tip: a thin drop reads "1 of 1" under the known ones, and the worth it carries says about and why (SearchMaster#21)
+- npc tip: each worth figure says about by its own share, and the rough line speaks for either (SearchMaster#21)
+- npc tip: a thin drop for a quest in your log still leads Top drops (SearchMaster#21)
 - npc tip: no block for a player, a pet, a secret GUID or a creature with nothing to show
 - npc tip: the first creature hover loads ForeverDB the next frame; the indexes build the frame after; then the block
 - npc tip: the indexes are never built in combat; the hover after it builds them
@@ -479,15 +503,18 @@ Total.
 - badge look: a size or flags change resizes the pill and the room the tooltip keeps for it
 - badge look: a profile switch builds the badge from the new profile's look
 
-### test_item_search_key.lua (18)
+### test_item_search_key.lua (21)
 
 - item search key: the press's decision follows the owner's table
 - item search key: a pinned chat link's tooltip is not a hover; only GameTooltip and its comparisons are read
+- item search key: the pointer reads item, frame quest, creature, tooltip quest, in that order
 - item search key: with no item tooltip a press opens the window empty, and the next press closes it
 - item search key: over an item tooltip it opens that item; over another it switches, over the same one it stays
 - item search key: a comparison tooltip counts; a hidden one and a pinned chat link's do not
 - item search key: with the window open on an item and a chat link pinned, a press with no hover closes it
 - item search key: stood down, a press refuses with the one line and opens nothing
+- item search key: over a tracked quest the press opens it; the same quest twice repaints nothing
+- item search key: a creature tooltip left up loses to the quest under the mouse
 - item search key: Ctrl-Alt-S (ALT-CTRL-S) is bound at the first PLAYER_ENTERING_WORLD on a free key, saved to the set in force
 - item search key: a bound ALT-CTRL-S that is not ours is left alone, and the hint is omitted until a key is bound
 - item search key: a binding that already has a key keeps it
@@ -500,7 +527,7 @@ Total.
 - item search key: the bound key's text reads Ctrl, Alt, Shift order, and the window's footer carries no key hint (W2)
 - item search key: every key constant the addon binds is in the client's canonical modifier order
 
-### test_wowhead.lua (30)
+### test_wowhead.lua (36)
 
 - wowhead: the address for an item, a creature and a quest, on WoW Forever's Wowhead
 - wowhead: the window shows the address selected and focused, with its line and a Close button
@@ -514,6 +541,12 @@ Total.
 - wowhead key: over a quest tooltip it shows the quest's address
 - wowhead key: over a 1.12-style quest log title it shows that quest's address
 - wowhead key: over a quest log entry that carries its quest id it shows that quest's address
+- wowhead: the map log's row, its checkbox and its text answer the row's quest
+- wowhead: a tracker line's quest is read from its own frame
+- wowhead: EllesmereUI's tracker rows answer only quests
+- wowhead: a forbidden frame ends the read at every step, and a frame that raises raises nothing
+- wowhead key: over a tracked quest it shows that quest's address, over a zone header nothing
+- wowhead key: a creature tooltip left up loses to the quest under the mouse
 - wowhead key: over the window's rows it shows the row's item, creature or quest
 - wowhead key: over a forbidden frame, or one whose name or id cannot be read, it does nothing and raises nothing
 - wowhead key: over a row of an item's Quests tab it shows that quest's address, and the row stays unclickable
@@ -651,11 +684,14 @@ Total.
 - browse links: a creature source row (Drops from, Sold by, Skinned from) opens that creature
 - browse key: over a creature tooltip the key opens the window on that creature
 
-### test_npc_search_pane.lua (14)
+### test_npc_search_pane.lua (18)
 
 - npc tabs: extra sorts, a tab's own best label; Drops is Item, Chance, Quest, Verdict, Value, pin (R8)
 - npc tabs: every creature and quest tab reads the one column grammar, name first and the pin last (R9, IR-IS-W5)
 - npc cells: the nearest spawn by distance, else your zone's, else the busiest map, another continent named
+- npc cells: why a worth is rough: the one drop over half of it, else how much rests on thin ones (SearchMaster#21)
+- npc cells: a rough worth's header and hover rows (SearchMaster#21)
+- npc cells: a thin drop's cell says "1 of 1" with no bar, the best known chance fills its bar (SearchMaster#21)
 - npc cells: the creature's rows, each tab in its order with its cells and sort keys
 - npc cells: the quest view's rows, who gives and takes it, its objectives and rewards
 - npc words: the creature's line with its reaction and zone, the quest's with faction and status
@@ -664,6 +700,7 @@ Total.
 - npc pane: row clicks open items, creatures and quests through the history
 - npc pane: the quest view's header and objectives; a trainer's tab opens a recipe's made item
 - npc pane: the header's worth with its money range, the Nearest spawn button, the con color
+- npc pane: a rough worth in the header and its hover: rough at the title's right, the drop, and why (SearchMaster#21)
 - npc pane: while the creature indexes still build, the header says ForeverDB is being read
 - npc pane: without ForeverDB a creature and a quest show no tabs, and no error
 - npc pane: a quest's title and a creature of unknown level name a skin token that exists (no error)
@@ -737,7 +774,7 @@ Total.
 - npc badges: a bump past the quest log (a skill change) empties quest-free and quest-linked badges alike
 - npc badges: with debug logging off a pass ends with its record and builds no text for a line (debug coverage DC-1)
 
-### test_npc_search_view.lua (14)
+### test_npc_search_view.lua (15)
 
 - npc view: a 620-row Drops tab paints only the rows in view and a buffer; the content keeps every row's height
 - npc view: a scroll paints the rows that came into view, and only those; their hover and click still work
@@ -753,6 +790,7 @@ Total.
 - npc view: without a clock the fill works out at most BLIND badges a frame
 - npc view: a Badge sort picked again counts its fill's seconds from the new start
 - npc view: the fill's end writes its [TIMING] line; another tab wants no badge
+- npc view: a quest ForeverDB does not know opens with the game's title and empty tabs
 
 ### test_npc_search_uncached.lua (6)
 
@@ -917,9 +955,11 @@ Total.
 - item search grip lock: a window first built locked has no grip
 - item search grip lock: test mode turned on over a folded, locked window expands it with no grip
 
-### test_item_search_fade.lua (7)
+### test_item_search_fade.lua (9)
 
 - fade: the General page's Window tab carries the three rows, after Master controls and before the skin
+- window tab: Tool window scale is the fourth row, 0.5 to 2, default 1
+- window tab: a new Tool window scale reaches the open debug console at once, and not the Search Master window
 - fade: the owner's config is the profile's Window tab, read at every show and hide
 - fade: the window fades in to its opacity and out to hidden; a second press reverses a fade-out
 - fade: 0 s and the setting off show and hide the window at once
@@ -965,12 +1005,13 @@ Total.
 - verdict tips: every part and How sure key the scorer emits has a tooltip, its numbers read live (R7-DW-02)
 - verdict tips: every breakdown line the scorer builds carries a key with a tooltip (R7-DW-02)
 
-### test_item_search_settings.lua (28)
+### test_item_search_settings.lua (29)
 
 - item search settings: every spec §4.7 row is on the page, in order, with its default
 - item search settings: the defaults are the spec's (on, off, on, on, off; 3 rows, my professions; the window's)
 - item search settings: the seam refuses an out-of-range count, a fractional size and a bad order
 - item search settings: a dimmed knob names what it needs; the block's switch dims its sub-rows
+- item search settings: Keep the search indexes dims only while neither the tooltip block nor the window is on
 - item search settings: the block's switch says ForeverDB loads at the idle moment after login, not on the first hover
 - item search settings: Bar color declares the player's class, Use class color right after it, then the skin's (IS-18)
 - item search settings: the switches reach the load, and the window's switch closes an open window
@@ -1049,7 +1090,7 @@ Total.
 - test mode: Tough Jerky drops for and is the reward of one quest: one line, Drop for quest (IS-9)
 - test mode: Ruined Pelt has an auction price the vendor beats: both price lines, and the word stays Vendor
 
-### test_npc_test_mode.lua (15)
+### test_npc_test_mode.lua (16)
 
 - npc test mode: the canned reader answers the creature lookups in the library's shapes, invented ids only
 - npc test mode: the window lists the canned creatures and quests and draws a canned creature's tabs
@@ -1065,6 +1106,7 @@ Total.
 - npc test mode: [TS-3] the canned donations are common turn-ins: hidden from the tooltip, behind the window's filter, and Never hide brings one back
 - npc test mode: [TS-4] Sample Shore Brigand's Still need lists the pet and the toy, and the world-drop recipe only with Include world-drop recipes
 - npc test mode: Worth per kill draws its three states: no auction price, one the vendor beats, and one that wins (2026-12-28 TS-1)
+- npc test mode: Sample Quarry Overseer's worth is rough: a shard seen on 1 corpse of 1 (SearchMaster#21)
 - npc test mode: the canned rares stand at as many spots as their rare row says, on the label line and the Where tab (2026-12-28 TS-3)
 
 ### test_launcher.lua (4)
@@ -1136,7 +1178,7 @@ Total.
 - disabled 9: re-enabling restores the registration set from current state
 - disabled 10: releasing ONE hold does not resurrect an addon the other holds down
 
-### test_diagnostics.lua (8)
+### test_diagnostics.lua (9)
 
 - diagnostics: the console's title is the short brand, the report's markers the full one
 - diagnostics: the report carries this addon's sections and raises in none
@@ -1146,6 +1188,7 @@ Total.
 - diagnostics: the search section's lines, word for word, with every store present and with none (RG, CCN split)
 - diagnostics: the report names the large load's time and memory and the moment that asked (performance-§14)
 - diagnostics: the creatures section names the index builds and their costs, and builds nothing (NPC Search)
+- diagnostics: each index line says how the index came to be: built, kept or saved (SearchMaster#19)
 
 ### test_diagnostics_contract.lua (9)
 
@@ -1199,12 +1242,13 @@ Total.
 - layoutcap self-test: a census that states nothing is told apart from one that states none
 - layoutcap self-test: the exempt set takes folders as well as paths
 
-### test_lizard_sighted.lua (8)
+### test_lizard_sighted.lua (9)
 
 - lizard sighted: every hazard lizard loses a function over is neutralized
 - lizard sighted: fields, strings, comments and look-alike names come through unchanged
 - lizard sighted: a method definition is rewritten to its dot form with self
 - lizard sighted: no line is added or removed, CRLF included
+- lizard sighted: a multi-line loop header keeps its line count
 - lizard sighted: countFunctions counts the keyword, not strings, comments or longer names
 - lizard sighted: listedCounts reads the per-file table, once per file
 - lizard sighted: parity names every file whose counts differ, and only those
@@ -1254,38 +1298,39 @@ Total.
 | test_schema.lua | 7 |
 | test_locale.lua | 5 |
 | test_database.lua | 10 |
+| test_index_store.lua | 8 |
 | test_bus.lua | 3 |
 | test_slash.lua | 6 |
 | test_window.lua | 11 |
-| test_item_search.lua | 46 |
+| test_item_search.lua | 49 |
 | test_recipes_seam.lua | 6 |
 | test_recipe_idle.lua | 7 |
 | test_announce.lua | 11 |
 | test_item_search_rank.lua | 14 |
-| test_npc_search_model.lua | 38 |
-| test_item_search_sources.lua | 21 |
+| test_npc_search_model.lua | 42 |
+| test_item_search_sources.lua | 23 |
 | test_item_search_source_quest.lua | 7 |
 | test_item_search_prices.lua | 21 |
 | test_item_search_auction.lua | 16 |
-| test_item_search_tip.lua | 43 |
+| test_item_search_tip.lua | 44 |
 | test_item_search_tip_fonts.lua | 11 |
 | test_item_search_tip_block.lua | 13 |
-| test_npc_search_tip.lua | 55 |
+| test_npc_search_tip.lua | 58 |
 | test_item_search_verdict.lua | 38 |
 | test_item_search_badge.lua | 5 |
-| test_item_search_key.lua | 18 |
-| test_wowhead.lua | 30 |
+| test_item_search_key.lua | 21 |
+| test_wowhead.lua | 36 |
 | test_tip_marks.lua | 3 |
 | test_row_tooltip.lua | 18 |
 | test_tooltip_placement.lua | 4 |
 | test_item_search_window.lua | 58 |
 | test_item_search_browse.lua | 20 |
-| test_npc_search_pane.lua | 14 |
+| test_npc_search_pane.lua | 18 |
 | test_debug_timing.lua | 12 |
 | test_debug_trace.lua | 19 |
 | test_npc_search_step.lua | 11 |
 | test_npc_search_badges.lua | 15 |
-| test_npc_search_view.lua | 14 |
+| test_npc_search_view.lua | 15 |
 | test_npc_search_uncached.lua | 6 |
 | test_npc_search_flood.lua | 5 |
 | test_npc_search_world.lua | 19 |
@@ -1297,15 +1342,15 @@ Total.
 | test_item_search_header_marks.lua | 6 |
 | test_item_search_fold.lua | 10 |
 | test_item_search_grip_lock.lua | 8 |
-| test_item_search_fade.lua | 7 |
+| test_item_search_fade.lua | 9 |
 | test_item_search_head_icons.lua | 7 |
 | test_item_search_panel.lua | 17 |
 | test_item_search_round7.lua | 5 |
-| test_item_search_settings.lua | 28 |
+| test_item_search_settings.lua | 29 |
 | test_npc_search_settings.lua | 14 |
 | test_no_foreverdb.lua | 4 |
 | test_test_mode.lua | 26 |
-| test_npc_test_mode.lua | 15 |
+| test_npc_test_mode.lua | 16 |
 | test_launcher.lua | 4 |
 | test_keybinds.lua | 4 |
 | test_skinsetup.lua | 5 |
@@ -1313,16 +1358,16 @@ Total.
 | test_surface_parity.lua | 13 |
 | test_vendor_sync.lua | 3 |
 | test_disabled.lua | 12 |
-| test_diagnostics.lua | 8 |
+| test_diagnostics.lua | 9 |
 | test_diagnostics_contract.lua | 8 |
 | test_eol.lua | 2 |
 | test_prose.lua | 16 |
 | test_layout_cap.lua | 13 |
-| test_lizard_sighted.lua | 8 |
+| test_lizard_sighted.lua | 9 |
 | test_skin_values.lua | 3 |
 | test_skin_switch.lua | 10 |
 | test_client_globals.lua | 3 |
 | test_toc_paths.lua | 2 |
 | test_foreverdb_loads.lua | 3 |
 | Skipped | 1 |
-| **Total** | **1015** |
+| **Total** | **1056** |

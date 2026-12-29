@@ -807,7 +807,63 @@ badge's reasons has one line more, and a line costs 320 bytes in the tooltip dou
 block's first heading gives up its own gap for the header's, so `npcTipWarm` 9,504.8 and `npcTipCold` 12,324.2 stay
 under theirs. No frame budget passed its ceiling.
 
-**Show section icons (2026-12-27).** One new setting, so `/sm list` prints one row more: `reportList`
+**LibKa0s v1.148.0 (RV-SM, 2026-12-28).** No Search Master code on a measured path changed; the payload and one new
+setting did. A row of `ItemSources` and `DropsOf` holds its sample (`seen`, `looted`), which grows the row's table one
+step where ForeverDB has one, so every cold read of drops allocates more: `itemSearchTipCold` 31,889.7 bytes (30,089.5),
+`npcHoverNeedCold` and `npcHoverToysCold` 850,148 (796,300), `itemHoverFirstIdle` 180,437 (178,703). Warm hovers are as
+before. The creature indexes are built through LibKa0s-Stepper-1.0's `Index`: the unbroken build now runs in the same
+coroutines the stepped one does, `npcIndexBuild` 38,142.9 bytes (14,192.5) and `npcIndexStep` 39,547.6 (38,214.8), once or
+twice a session in game. Tool window scale is one more settings row: `reportList` 126 lines and `reportDiagnostics` 52
+lines, 137 API calls and 328,236 bytes (51, 133 and 322,398). Each ceiling moved to its measured figure (plus 24 bytes,
+or about 2% where the check had such room before). Every timing stayed inside its budget.
+
+**Thin drops (SearchMaster#21, SM-21A, 2026-12-28).** A thin source or drop row keeps `seen` and `looted`, and a
+creature's also its counted `rate`; no other row holds a field more. The fixture blade's thin rows outgrow their table's
+8 slots: `itemSearchTipCold` 32,209.8 bytes (31,889.7), its ceiling 32,234. The creature hovers' figures did not move.
+
+**Source rows from the library (LibKa0s#144, SM-144, 2026-12-28).** `DescribeSources` builds the rows Search Master built.
+Asked to merge, it copies every row, which put three checks over (`itemSearchTipCold` 34,569.8 bytes), so the merge is
+asked for only when an item has two objects or more, as before. `itemSearchTipCold` reads 32,161.9 bytes (32,209.8). No
+ceiling moved.
+
+### The saved indexes (SearchMaster#19, SM-19B, 2026-12-28)
+
+`core/IndexStore.lua` hands the library the saved table `SearchMasterIndexDB` at login, so the stepped build reads the
+last session's indexes instead of building them. Keep the search indexes (`global.keepIndexes`, on by default) empties it.
+The library measured the cost (LibKa0s v1.148.0, `docs/api/ForeverDB/version-12.5.3.1.1.1-docs.md`, *Saved indexes: size and
+cost*): offline over the installed ForeverDB 2026.12.27.348, the base addon alone, Lua 5.1, best of five, stepped at 4 ms a
+call. The figures are copied from there and were not measured again here:
+
+| | |
+|---|---|
+| Size in the SavedVariables file | 3.5 MB (`drops` 1.9 MB, `itemNames` 0.8 MB, the rest 0.8 MB) |
+| Parsed by the client at login | 9 to 15 ms, in one block |
+| Read back | 73 to 77 ms in all, 19 or 20 calls, the largest 4.1 ms |
+| Written, once a ForeverDB version | 125 ms in all, 32 calls, the largest 4.0 ms |
+| Built, for comparison | 200 to 208 ms in all, 50 to 52 calls, the largest 4.6 to 5.5 ms |
+
+So a login saves some 130 ms of steps over some 30 frames, and pays 9 to 15 ms of loading screen for it. The formats measured:
+
+| Format | File | Login parse | Decode | Longest step |
+|---|---|---|---|---|
+| Nested tables | 4.4 MB | 143 ms | none | |
+| Strings, every line split at login | 3.5 MB | 15 ms | 177 ms | 4.1 ms |
+| Strings, a creature's `drops` and `skins` line split when it is asked for (chosen) | 3.5 MB | 15 ms | 67 ms | 4.1 ms |
+
+The estimate the work was planned on was about 4.1 MB and 90 ms at login, for plain tables. The setting's tooltip rounds the
+chosen format's figures to 3.5 MB and 15 ms.
+
+- **The base's indexes only.** ForeverDB_Full's `drops` is rebuilt each session it loads in; `skins` and `vendors` are kept.
+- **The session that writes the copy ends its build later.** The steps go on after the last index until the copy is written,
+  some 30 frames, and Search Master's end of build (the creature tooltips, the window's repaint) waits for them. Once a
+  ForeverDB version.
+- **Client figures: NS-PERF-23, not yet run.**
+- One setting row and one report line more: `reportList` 78,553 bytes and 127 lines, `reportDiagnostics` 330,049 bytes, 138 API
+  calls and 53 lines (ceilings 126 lines; 137 and 52, moved).
+
+### Show section icons (2026-12-27)
+
+One new setting, so `/sm list` prints one row more: `reportList`
 77,670 bytes and 125 lines (73,158 and 124 before; ceilings 74,200 and 124, now 79,300 and 125). Some 416
 bytes are the row's; the other 4,096 fit the list's tables growing past 128 slots, a step taken once. No
 hover, window or settings check passed its ceiling: the creature tooltip's two worth rows replace the
@@ -970,14 +1026,14 @@ and search figure the other checks hold), and one that 150 of them drop and the 
 | Quest, history | `questShow`, `questTab_<tab>` for the three tabs; `historyBack`, `historyForward` |
 | Wowhead | `wowheadFirstOpen` |
 | Settings | the Items page (`settingsItemSearchFirst`, then `settingsContentsTab`, which holds the host-built section order list and icon choosers, `settingsSectionOrderRepaint` (a render of that tab: the pooled list's `built` 0 and `binds` 6, IR-IS-ADOPT) and `settingsWaypointsTab`) and the Creatures page (`settingsCreaturesFirst`, `settingsCreaturesTab`, `settingsCreatureSectionsRepaint`: a render of its Contents tab, the pooled Sections list's `built` 0 and `binds` 8, FU-IS-SECTLIST) |
-| Reports, test mode | `reportDiagnostics` (`/sm diagnostics`, 51 lines), `reportList` (`/sm list`, 125 chat lines); `testModeStart`, `testModeEnd` (there is no simulator) |
+| Reports, test mode | `reportDiagnostics` (`/sm diagnostics`, 53 lines), `reportList` (`/sm list`, 127 chat lines); `testModeStart`, `testModeEnd` (there is no simulator) |
 | Stepped | `npcIndexStep`, `npcBadgesInView`, `npcBadgeFill`, on a clock that reads 0.05 ms more at every `debugprofilestop`, so the step count is the same on every run; `recipeIndexStep` (the idle recipe index build, FU-IS-STUT1) on the real clock |
 | Tooltip | `tipHoverLoadFrame` (the frame after the first item hover: the scheduler's base load, `fdbLoads` 1), `npcHoverCold` and `npcHoverWarm` (a creature hover over the 200-drop creature, cold and warm; PL-IS-14), `npcHoverIconsFirst`, `npcHoverIconsCold` and `npcHoverIconsWarm` (3 Top drops and 3 Still need rows with their item icons; IR-IS-T3), `npcHoverColdAuction` (the cold creature hover with Auctionator loaded, every drop priced; IR-IS-REV), `itemHoverFirst` (the first item hover before the idle recipe build: the sync fallback), `itemHoverFirstIdle` and `npcHoverIconsFirstIdle` (the first item hover and badge-on creature hover after it; FU-IS-STUT1) |
 
 Recorded for step 3 of the run (Ka0sAddonsCommonTasks `docs/2026-12-19-PERF_LOADS_WINDOWS/`): the
-second frame after the first open's load builds the item-name index over the 30,000 names in one frame,
-45 ms offline (the audit's row 6, over the 16 ms frame budget). It has no check yet, because the kit's
-runner has no expected-over mark; it gets one with its stepped build. Since SCHED, `isFirstOpen` asks
+second frame after the first open's load built the item-name index over the 30,000 names in one frame,
+45 ms offline (the audit's row 6, over the 16 ms frame budget). It is part of the stepped build now, and
+`npcIndexStep` measures it. Since SCHED, `isFirstOpen` asks
 the shared load scheduler and loads nothing (`fdbLoads` 0); `isLoadFrame1` and `tipHoverLoadFrame` are
 the scheduler's own load frames, a frame after the asking input, and stay at `fdbLoads` 1 by design. On the watch list, within the limit offline: `searchTwoLetters` (about 20 ms) and
 `testModeStart` (about 17 ms).
@@ -1195,7 +1251,7 @@ and `IS.Ask` turns a hover, a key or a window open into a `RequestLoad`. The sch
 addon reading it; an ask before that loads on the next frame, never in the asking frame; combat waits
 for its end, and the load never shares the regen frame. Its `onDone` arrives a frame after the load, and
 Search Master's after-load work (Full asked for an open window, the creature stepper armed, the window
-repainted from its partial "loading" state, the item-name index warm) runs in that frame or later, never
+repainted from its partial "loading" state) runs in that frame or later, never
 in a load's. Full loads in a frame of its own after the base's, and its repaint runs a frame after that.
 
 | Frame | Before | After |
@@ -1210,20 +1266,7 @@ and with debug logging on each load the library made writes a `[TIMING]` line wi
 moment (`IS.TimeLoad`). `npcBadgeFill`'s API ceiling moved from 7460 to 7694: the badge pass's frame
 check (`IS.LoadedThisFrame`) now also reads the Stepper's `FrameFree`, one `GetTime` a step.
 
-*Closed 2026-12-22 (LibKa0s v1.138.0, LibKa0s#156; IR-RV-ItemSearch and IR-IS-W2): `itemNames` is
-the first index of the library's stepped build (`PrepareIndexesStep`, at most 5 ms a step), so no frame
-builds it whole; a search typed before it is ready shows "Indexing..." and runs again when
-`IndexReady("itemNames")` answers true. `IS.WarmNames` still runs its one `SearchItems` in a frame of
-its own after the load, which over a built index is an ordinary search.*
-**Deviation: the item-name index** (the library steps it from LibKa0s v1.138.0, see *The LibKa0s v1.138.0
-re-vendor*; this paragraph stands until IR-IS-W2 retires `IS.WarmNames`). SearchItems' name index (LibKa0s-ForeverDB-1.0's `nameIndexFor`, one
-pass over every item name plus a sort) has no stepped form, and Search Master cannot step a library build.
-It now runs in a frame of its own, idle after the load, once the creature indexes' stepper is done, out
-of combat and never in a load's frame (`IS.WarmNames`), so no search pays for it. Over the 30,000
-invented names it is some 45 ms offline, over the 16 ms frame budget, and it stays unmeasured in
-`tests/perf_budgets.lua` (the runner has no expected-over mark). The fix is the library's stepped index
-order (the audit's X-4); until then this frame is the one known budget breach. The item -> quests
-index is built stepped in `PrepareIndexesStep`'s order.
+The item-name index is part of the stepped build. Nothing warms it.
 
 ## Capture
 

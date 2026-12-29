@@ -46,7 +46,7 @@ and no Sim mode row (Search Master ships no simulator):
 
 ### Window
 
-The library's three fade rows (`H.FadeRows{ base = "general" }`, LibKa0s#98), declared after the
+The library's rows (`H.FadeRows{ base = "general", toolScale = true }`, LibKa0s#98 and #167), declared after the
 Master controls so the tab sits between them and Skin:
 
 | Row | Schema path | Default |
@@ -54,11 +54,16 @@ Master controls so the tab sits between them and Skin:
 | Fade windows and displays | `general.fade` | on |
 | Fade-in duration (s) | `general.fadeIn` | 0.2 (0 to 1, step 0.05; 0 = no fade) |
 | Fade-out duration (s) | `general.fadeOut` | 0.2 (0 to 1, step 0.05; 0 = no fade) |
+| Tool window scale | `general.toolScale` | 1 (0.5 to 2, step 0.05) |
 
-Both sliders are disabled while the fade is off. LibKa0s-Widgets-1.0's fader reads the three keys at
+Both fade sliders are disabled while the fade is off. LibKa0s-Widgets-1.0's fader reads the three keys at
 every show and hide (`NS.RegisterFadeConfig`, `core/WidgetsSetup.lua`), so a write or a profile switch
 takes at once. They drive the Search Master window and the library's own windows (the debug console, the
 copy window, the perf panel, the waypoint arrow; the icon browser and the skin picker fade in only).
+
+Tool window scale sizes the library's own windows (the debug console, the copy window, the perf panel, the
+icon browser and the skin picker), each around its own center, open ones at once. It is separate from Master
+scale, which sizes the Search Master window alone; the Wowhead link window takes neither.
 
 ### Skin
 
@@ -124,7 +129,7 @@ What Search Master shows, in the tooltip and the window alike.
 
 | Subsection | Rows |
 |---|---|
-| Opening and data | Enable the Search Master window (`window.enabled`, solo), Load ForeverDB (Full) (`fullDB`: When the Search Master window opens, Never; dims while ForeverDB_Full is not installed) |
+| Opening and data | Enable the Search Master window (`window.enabled`, solo), Load ForeverDB (Full) (`fullDB`: When the Search Master window opens, Never; dims while ForeverDB_Full is not installed), Keep the search indexes (`global.keepIndexes`, on; account-wide, SearchMaster#19: the saved ForeverDB indexes, emptied when it goes off; dims while neither the tooltip block nor the window is on) |
 | Bars | Bar color (`window.barColor`, `classColorSource = "player"`) beside Use class color (`window.barClassColor`, off by default), then Use the skin's color (`window.barFromSkin`) on the next line. The bars draw the player's class color while Use class color is on and it resolves, else the skin's accent while Use the skin's color is on, else the swatch, its opacity kept under every mode (`modules/ItemSearchWindow.lua` through the library's `FollowColor`; options-ui-§17, IS-18). No row dims (anti-pattern #74) |
 
 ### Waypoints
@@ -214,3 +219,11 @@ look stays on the Items page.
 ## Profiles
 
 AceDBOptions drawn by AceConfigDialog into the page ([profiles.md](profiles.md)).
+
+## Fixed by design
+
+What Search Master decides that a player cannot change, on purpose (options-ui-§27).
+
+| Element | Where | Fixed value | Why | Re-open when | Ruled |
+|---|---|---|---|---|---|
+| When a drop is thin, and the rate it counts at toward Worth per kill | `core/Constants.lua`, `C.ITEM_SEARCH.THIN_CORPSES` and `THIN_RATE` | fewer than 20 corpses; pulled toward 2% for weapons and armor, 5% for the rest | They follow the data's quality, not a player's taste. | ForeverDB's samples or typical rates change enough that the figures mislead | Owner, 2026-12-28 (SearchMaster#21) |

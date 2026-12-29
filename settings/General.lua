@@ -117,10 +117,11 @@ NS.RegisterSchemaRows(masterRows)
 
 -- ---------------------------------------------------------------------------------------------
 -- The Window tab (FF-2, LibKa0s#98; options-ui: after Master controls, before Skin and
--- Keybindings): the library's three fade rows over `general.*` (defaults/Profile.lua), the sliders
--- disabled while the fade is off. Declared here, so the tab sits where its group is declared.
+-- Keybindings): the library's fade rows over `general.*` (defaults/Profile.lua), the sliders
+-- disabled while the fade is off, and Tool window scale (LibKa0s#167), whose own onChange resizes the
+-- library's open windows. Declared here, so the tab sits where its group is declared.
 -- ---------------------------------------------------------------------------------------------
-NS.RegisterSchemaRows(H.FadeRows({ base = "general" }))
+NS.RegisterSchemaRows(H.FadeRows({ base = "general", toolScale = true }))
 
 -- ---------------------------------------------------------------------------------------------
 -- The skin choice: stored rows the Skin tab writes through NS.WriteSkinChoice (skipRender: the
@@ -170,7 +171,7 @@ local TABS = { tabs = {
     -- The one line options-ui-§20 lets a host add under the library's intro: the Search Master key's
     -- run-time default (owner ruling R11, docs/ARCHITECTURE.md register row).
     H.KeybindingsTab({ bindings = NS.BINDINGS,
-        intro = L["The Search Master key opens Search Master on the item under the pointer, or closes it. Ctrl-Alt-S is set for you once, only when that key runs nothing else."] }),
+        intro = L["The Search Master key opens Search Master on the item, creature or quest under the pointer; with none under it, it shows or hides the window. Ctrl-Alt-S is set for you once, only when that key runs nothing else."] }),
 } }
 
 local function build(mainCategory)

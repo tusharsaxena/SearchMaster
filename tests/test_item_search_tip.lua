@@ -144,10 +144,12 @@ test("item search tip: separator, label line, Drops from, Sold by and Quests, in
     assertEqual(b[3], " "); assertEqual(b[5], " "); assertEqual(b[11], " "); assertEqual(b[13], " ")
     assertEqual(b[16], " "); assertEqual(b[18], " ")
     -- ranked for a level-80 player standing nowhere (feedback spec §3): the object and the
-    -- container (no level) before the creatures far below the band, each tier by chance
-    assertEqual(b[6], "  · Fixture Crate | 100%")
-    assertEqual(b[7], "  · Fixture Coffer | 5.0%")
-    assertEqual(b[8], "  · Fixture Gnoll (10-12) | 25%")
+    -- container (no level) before the creatures far below the band, each tier by chance, a thin
+    -- one last (SearchMaster#21: the crate's 100% is 3 of 3)
+    assertEqual(b[6], "  · Fixture Coffer | 5%")
+    -- red under: 100% for three opens
+    assertEqual(b[7], "  · Fixture Crate | 3 of 3")
+    assertEqual(b[8], "  · Fixture Gnoll (10-12) | 1 of 4")
     -- red under: the old default of 5 rows per section (ISR3-DW-07: 3), which listed the Kobold too
     assertEqual(b[9], "  · World drop | level 8+")
     assertEqual(b[10], "  and 1 more")
@@ -162,6 +164,27 @@ test("item search tip: separator, label line, Drops from, Sold by and Quests, in
     -- red under: a hint with nothing bound
     assertEqual(#b, 19)
     assertTrue(find(b, "open in Search Master") == nil)
+end)
+
+test("item search tip: Drops from says a thin drop as \"1 of 1\", muted, a known chance as its percent (SearchMaster#21)", function()
+    local NS = T.newAddon()
+    local IS, IST = NS.ItemSearch, NS.ItemSearchTip
+    local thin = { kind = "npc", id = 1, name = "Invented Bat", named = true, chance = 1, seen = 1, looted = 1 }
+    local word, tone = IS.ChanceWord(thin, "?")
+    assertEqual(word, "1 of 1"); assertEqual(tone, "muted")
+    word, tone = IS.ChanceWord({ chance = 0.34 }, "?")
+    assertEqual(word, "34%"); assertEqual(tone, "plain")
+    word, tone = IS.ChanceWord({}, "?")
+    assertEqual(word, "?"); assertEqual(tone, "muted")
+    local facts = { id = 7, fdb = "loaded", item = {}, gathered = {}, vendors = {}, quests = {}, rewardFrom = {},
+        skinnedFrom = {}, questLinks = {}, crafting = {},
+        drops = { thin, { kind = "npc", id = 2, name = "Invented Wolf", named = true, chance = 0.1 } } }
+    local at = {}
+    for _, l in ipairs(IST.Lines(facts, { order = IST.ORDER, sections = IST.SECTIONS, rows = 5, header = false }, nil, {})) do
+        if l.right then at[#at + 1] = l.right .. "/" .. tostring(l.rightTone) end
+    end
+    -- red under: the thin drop first at 100%, in the plain tone
+    assertEqual(table.concat(at, ","), "10%/plain,1 of 1/muted")
 end)
 
 test("item search tip: an unknown drop rate reads a ? on the right, never \"rate unknown\" (R6-DW-04)", function()
@@ -553,7 +576,7 @@ test("item search tip: the drop count setting caps the rows, the rest is \"and N
     local tip = tdp.tooltip("GameTooltip")
     tdp.show(tip, IDS.blade)
     local b = block(tdp, tip)
-    assertEqual(b[6], "  · Fixture Crate | 100%"); assertEqual(b[7], "  · World drop | level 8+")
+    assertEqual(b[6], "  · Fixture Coffer | 5%"); assertEqual(b[7], "  · World drop | level 8+")
     assertEqual(b[8], "  and 3 more")
 end)
 
@@ -960,17 +983,18 @@ test("item search tip: the rows follow the player: the level band and the zone m
     m.__context.level = 11
     tdp.show(tip, IDS.blade)
     local b = block(tdp, tip)
-    -- red under: the old chance-only order (Gnoll after Coffer) for a level-11 player
-    assertEqual(b[5], "  · Fixture Crate | 100%")
-    assertEqual(b[6], "  · Fixture Gnoll (10-12) | 25%", "in the band [6, 14]: with the object and the container, by chance")
-    assertEqual(b[7], "  · Fixture Coffer | 5.0%")
+    -- red under: the gnoll left in the tier under the object and the container for a level-11 player, whose
+    -- three rows then end on the Kobold; the coffer leads, the only one well recorded (SearchMaster#21)
+    assertEqual(b[5], "  · Fixture Coffer | 5%")
+    assertEqual(b[6], "  · Fixture Crate | 3 of 3")
+    assertEqual(b[7], "  · Fixture Gnoll (10-12) | 1 of 4", "in the band [6, 14]: with the object and the container, by chance")
     m.C_Map = { GetBestMapForUnit = function() return IDS.mapA end,
         GetMapInfo = function(id) if id == IDS.mapA then return { mapType = 3 } end end }
     m.__context.level = 80
     tdp.hide(tip)
     tdp.show(tip, IDS.blade)
     b = block(tdp, tip)
-    assertEqual(b[5], "  · Fixture Gnoll (10-12) | 25%", "a spot in your zone first, whatever its level")
+    assertEqual(b[5], "  · Fixture Gnoll (10-12) | 1 of 4", "a spot in your zone first, whatever its level")
     assertEqual(NS.ItemSearch.Me().mapID, IDS.mapA)
 end)
 

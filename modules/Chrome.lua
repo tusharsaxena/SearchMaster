@@ -66,7 +66,13 @@ local function showTooltip(self)
     local placer = PLACERS[self.tipPlace] or PLACERS.body
     GameTooltip:SetOwner(self, "ANCHOR_NONE")
     local r, g, b = NS.Skin.Color("gtip.title")
-    GameTooltip:SetText(lines[1], r, g, b)
+    local title = lines[1]
+    if type(title) == "table" then
+        local hr, hg, hb = NS.Skin.Color("is.tipHint")
+        GameTooltip:AddDoubleLine(title.text, title.right, r, g, b, hr, hg, hb)
+    else
+        GameTooltip:SetText(title, r, g, b)
+    end
     for i = 2, #lines do addTipLine(lines[i]) end
     GameTooltip:Show()
     placer(GameTooltip, self)
@@ -77,7 +83,8 @@ local function hideTooltip(self)
     NS.RowTooltip.HideFor(GameTooltip, self)
 end
 
---- Give `widget` a tooltip: `fn()` answers the title, then each line (a string, which wraps,
+--- Give `widget` a tooltip: `fn()` answers the title (a string, or `{ text, right }` with a word in the
+--- hint's gray at its right), then each line (a string, which wraps,
 --- or `{ text, wrap = false }`, which does not). Read on every hover, so it is
 --- never stale, and kept as `widget.tooltip` so a suite reads exactly what a hover would show.
 --- Hooked rather than set, so a library widget keeps its own hover tint. A button shows it while

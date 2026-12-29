@@ -33,8 +33,8 @@ Start here, then read the docs:
   registered in `docs/ARCHITECTURE.md` -> `## Documentation map`.
 - **`DEPENDENCIES.md`** — the toolchain contract: what to install to build, run, test or release.
 
-Folder `SearchMaster`, slash `/sm` and `/searchmaster`, saved data `SearchMasterDB` and
-`SearchMasterPerfDB`. Renamed from Ka0s Item Search on 2026-12-25 (ItemSearch#11); the `ItemSearch*` and
+Folder `SearchMaster`, slash `/sm` and `/searchmaster`, saved data `SearchMasterDB`,
+`SearchMasterPerfDB` and `SearchMasterIndexDB` (the saved ForeverDB indexes, `core/IndexStore.lua`). Renamed from Ka0s Item Search on 2026-12-25 (ItemSearch#11); the `ItemSearch*` and
 `NPCSearch*` feature modules keep their names, and nothing migrates (`docs/schema.md`).
 
 **WoW Forever only** (roster Clients `Forever`, clients-§9): ForeverDB, the data source Search Master
@@ -48,6 +48,6 @@ recipe table and the gathering nodes are LibKa0s-Recipes-1.0's (ItemSearch#8), g
 `tests/_kit/` (vendored; re-vendor instead). Never auto-stage/commit/push and never bump the version
 without an explicit instruction.
 
-Bundles [LibKa0s](https://github.com/tusharsaxena/LibKa0s) v1.147.0 (MIT).
+Bundles [LibKa0s](https://github.com/tusharsaxena/LibKa0s) v1.148.0 (MIT).
 LibKa0s icons: all (icon browser).
 LibKa0s forever: yes.

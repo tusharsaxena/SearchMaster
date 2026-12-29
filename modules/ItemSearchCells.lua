@@ -240,6 +240,27 @@ local function topChance(rows)
     return top
 end
 
+--- A drop row's chance cell (an item's Drops from, a creature's Drops): chanceCell's, but a thin drop
+--- (NS.ItemSearch.IsThin, SearchMaster#21) says how often it was seen, "1 of 1", muted and with no bar.
+--- @param row table `{ chance, seen, looted }`
+--- @param top number ISC.TopDropChance's
+--- @return table
+function ISC.DropChance(row, top)
+    if IS.IsThin(row) then return { pct = (IS.ChanceWord(row, "?")), fraction = 0, known = false } end
+    return chanceCell(row.chance, top)
+end
+
+--- The highest chance of `rows` that is no thin drop's: the one that fills its bar (0 for none).
+--- @param rows table|nil
+--- @return number
+function ISC.TopDropChance(rows)
+    local top = 0
+    for _, r in ipairs(list(rows)) do
+        if num(r.chance) and r.chance > top and not IS.IsThin(r) then top = r.chance end
+    end
+    return top
+end
+
 -- ── Drops from ──────────────────────────────────────────────────────────────────────────────
 
 local RANK_TYPE = { [1] = L["Elite"], [2] = L["Rare Elite"], [3] = L["Boss"], [4] = L["Rare"] }
@@ -268,7 +289,7 @@ local function dropTip(s, typeText, where, me)
     local level = ISV.LevelText(s.minLevel, s.maxLevel)
     rows[1] = { L["Type"], level and L["%s, level %s"]:format(typeText, level) or typeText }
     zoneRows(rows, where)
-    rows[#rows + 1] = { L["Chance"], IS.Percent(s.chance) or L["rate unknown"] }
+    rows[#rows + 1] = { L["Chance"], (IS.ChanceWord(s, L["rate unknown"])) }
     local n = #list(s.ids)
     if n > 1 then rows[#rows + 1] = { L["Merged"], L["%d kinds of %s"]:format(n, s.name) } end
     if s.kind == "npc" and level then
@@ -290,13 +311,13 @@ end
 -- dropRow's sort keys.
 local function dropSort(s, typeOrder, where)
     return { source = lower(s.name), type = typeOrder, level = num(s.minLevel), zone = lower(where and where.zone),
-        chance = num(s.chance) }
+        chance = num(s.chance) and IS.ChanceKey(s) }
 end
 
 local function dropRow(s, i, top, me, ctx)
     local where = ISC.Where(spotsOf(s.kind, s, ctx), me.mapID, ctx.mapName)
     local typeText, typeOrder = ISC.TypeOf(s)
-    local chance = chanceCell(s.chance, top)
+    local chance = ISC.DropChance(s, top)
     local hasLevel = num(s.minLevel) ~= nil
     return {
         best = i, kind = s.kind, id = s.id, spot = where and where.spot or nil,
@@ -330,7 +351,7 @@ end
 function ISC.Drops(facts, me, ctx)
     me, ctx = me or {}, ctx or {}
     local ranked = IS.Rank.drops(facts.drops, me)
-    local top = topChance(ranked)
+    local top = ISC.TopDropChance(ranked)
     local out = {}
     for i, s in ipairs(ranked) do out[i] = dropRow(s, i, top, me, ctx) end
     if num(facts.worldMinLevel) then out[#out + 1] = worldRow(facts.worldMinLevel, #out + 1) end

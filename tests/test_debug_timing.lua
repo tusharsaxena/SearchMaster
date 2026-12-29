@@ -70,6 +70,13 @@ test("debug timing: a creature hover, a window show and the key each write their
     local key = has(lines, "key press: ")
     assertTrue(key ~= nil and key:find("decide ", 1, true) ~= nil and key:find("act=creature", 1, true) ~= nil,
         tostring(key))
+    -- a quest names its id, as an item and a creature do (SearchMaster#20)
+    IK.HoveredCreature = function() return nil end
+    local entry = m.CreateFrame("Button", nil, m.UIParent)
+    rawset(entry, "questID", IDS.errand)
+    m.GetMouseFoci = function() return { entry } end
+    IK.Press()
+    assertTrue(has(lines, ("act=quest quest=%d"):format(IDS.errand)) ~= nil, table.concat(lines, "\n"))
 end)
 
 -- NS-DBG-2 (the owner, 2026-12-19: where do a reopen's some 65 ms of `paint` go?). The window show's

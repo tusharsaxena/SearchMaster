@@ -31,7 +31,7 @@ that ended in nothing. Each is gated on debug logging and written on change, so 
   narrowed`, or why it is empty: `detail: item 990102, nothing known (ForeverDB loaded)`, `detail: nothing
   picked (ForeverDB loading)`. `the creature indexes are building` ends a creature's line until they are in.
 - **Work combat holds:** `[SEARCH] held for combat: <what>`, once a hold, and `[SEARCH] combat over: <what>
-  goes on` at its end, for the ForeverDB load, the ForeverDB_Full load, the item-name index, the creature
+  goes on` at its end, for the ForeverDB load, the ForeverDB_Full load, the creature
   index and the default keys. A hold with no second line was dropped (the addon was disabled meanwhile).
 - **Learned recipes removed:** `[SEARCH] learned recipes: 3 dropped, now in the shipped table`, at most once
   a session, held until logging is turned on. Nothing when none goes.
@@ -68,7 +68,9 @@ and nothing at all while it is off:
   the tooltip had never carried an item or creature block, so the client made its first lines' fonts.
 - **The answer on the hover lines (DC-10):** the item line ends with the badge's verdict and why,
   `verdict=Auction (1200c after cut, vendor 300c)`, `verdict=Keep (<its reasons>)` or `verdict=none (the
-  badge is off)`; the creature line carries `worth=192c per kill, 40 priced drops` after its drops.
+  badge is off)`; the creature line carries `worth=192c per kill, 40 priced drops` after its drops,
+  then `, rough: 89% on thin drops` when over half of it rests on drops seen on few corpses (`vendor worth
+  rough` when that is the vendor's figure alone).
 - **A held hover writes one line (DC-14):** the client refills a tooltip many times a second, so after a
   subject's first line on a tooltip a refill writes only when it took 16 ms or more, or when its answer
   (the lines written, the verdict, the drops, the worth) changed. Clearing the console lets the next
@@ -89,7 +91,8 @@ and nothing at all while it is off:
   None prints when something else built the index first (a hover, or `/sm diagnostics`' recipe count).
 - **The Wowhead key:** `wowhead key: <ms> ms (decide …) act=<item|npc|quest>=<id>`, or `act=none`
   over nothing. `decide` is the read of what is under the pointer (modules/Wowhead.lua, WH.Hovered).
-- **The Search Master key:** `key press: <ms> ms (decide …) act=<item|creature|close|open>`. The
+- **The Search Master key:** `key press: <ms> ms (decide …) act=<show|quest|creature> <item|quest|creature>=<id>`,
+  or `act=<close|open>` with nothing under the pointer. The
   window's own line follows: `window show <kind> <id>` or `window open`, with its `ForeverDB_Full`,
   `ForeverDB` and `paint` parts. The `paint` part carries its own parts in brackets (NS-DBG-2), in
   the order they ran: `panel` (the title, the verdict panel and the back and forward buttons),
@@ -163,7 +166,7 @@ section. This addon writes the sections, in `modules/Diagnostics.lua`:
 | `settings` | every setting that differs from its default, plus `enabled`, `skin.source`, `skin.skin` always |
 | `state` | whether the window is shown, test mode is on, the window is locked and it is folded to its title bar (`window.minimized`); what it shows (DC-13): its subject, the tab, the search box's words and tab, and the filters in force; or "stood down: runtime state released" |
 | `search` | ForeverDB's state for Search Master (never a load), its fail reason, a first-use ask waiting for the next frame and the combat wait; ForeverDB_Full's state, the policy and what its load cost; the recipe table's build; the price store's entries against its cap (`PRICE_CAP`) and the learned-recipe count, each read as stored (no store created or pruned); the Search Master key and the Wowhead key (as the hint writes them) and whether each one-time default was tried here |
-| `creatures` | NPC Search (ItemSearch#10): whether an index build ended this session (`prepared`), how many creatures, related groups and quest views NPC Search keeps; the stepper (NS-FIX-3: `creature stepper: armed waitingForCombat steps runs pending`, `pending` the library's word that some index is not built for the tables read now); then one line per reverse index the library builds (`creature index <name>: built ms kb rows origin steps`, from LibKa0s-ForeverDB-1.0's `IndexStatus`, which builds nothing; a stepped build's `ms` and `kb` are the sums of its steps), or one line saying the payload has no `IndexStatus` |
+| `creatures` | NPC Search (ItemSearch#10): whether an index build ended this session (`prepared`), how many creatures, related groups and quest views NPC Search keeps; the stepper (NS-FIX-3: `creature stepper: armed waitingForCombat steps runs pending`, `pending` the library's word that some index is not built for the tables read now); then one line per reverse index the library builds (`creature index <name>: built ms kb rows origin steps how`, from LibKa0s-ForeverDB-1.0's `IndexStatus`, which builds nothing; `how` is `built`, `kept` when ForeverDB_Full came in and changed nothing in it, or `saved` when it was read from the saved copy; above them `index store: keep entries`, whether Keep the search indexes is on and how many top-level keys the saved table holds; a stepped build's `ms` and `kb` are the sums of its steps), or one line saying the payload has no `IndexStatus` |
 | `integrations` | the launcher; the verdict engine (LibKa0s-Verdict-1.0 or absent), the scorer configured and in use; Auctionator by presence and TomTom by its folder name (LibKa0s-WaypointArrow-1.0's `TomTomLoaded`) and Pawn by the global the engine reads |
 | `skin` | the skin engine's minor, the stored and the applied choice |
 | `rejected` | the events `SafeRegisterEvent` refused this session |

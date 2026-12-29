@@ -86,4 +86,12 @@ NS.ForeverDB = FDB or {
     -- LibKa0s v1.141.0 (ForeverDB 11.4.3.1, version-11.4.3.1-docs.md, Degradation): IsToy answers
     -- false, never nil, as the live member does when ForeverDB is unavailable.
     IsToy            = function() return false end,
+    -- 12.5.3.1.1.1 (LibKa0s v1.148.0, #144 and SearchMaster#19): the shared source rules and the saved
+    -- index store, as docs/api/ForeverDB/version-12.5.3.1.1.1-docs.md answers them library-absent.
+    Readable          = function() return false end,
+    DescribeSources   = function() return {}, { unnamed = 0, test = 0 } end,
+    MergeNamedObjects = function() return {} end,
+    IsTestSource      = function() return false end,
+    ChanceText        = none,
+    UseIndexStore     = none,
 }

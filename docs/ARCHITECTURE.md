@@ -58,7 +58,7 @@ Every file, its responsibility and why the TOC orders it as it does: [module-map
 In short: `core/` holds the identity, the constants, the one setup file per LibKa0s major (Media,
 Env, Core, Skin, Bus, Widgets, Pool, Lifecycle, Perf, DebugLog, Launcher, ForeverDB, Verdict), the
 AceAddon entry with the event dispatcher (`core/SearchMaster.lua`), the store (`core/Database.lua`), the
-compat layer (`core/Compat.lua`, `core/CompatSearch.lua`) and `NS.Recipes`, the LibKa0s-Recipes-1.0
+saved ForeverDB indexes (`core/IndexStore.lua`), the compat layer (`core/Compat.lua`, `core/CompatSearch.lua`) and `NS.Recipes`, the LibKa0s-Recipes-1.0
 seam over the recipe table and the gathering nodes (`core/RecipesSetup.lua`, ItemSearch#8); `defaults/Profile.lua` is the defaults tree; `modules/`
 holds the model, the tooltip block and its lines cache (`modules/ItemSearchTipCache.lua`, one entry
 per tooltip, ItemSearch#4; the block's kept content is a LibKa0s-TooltipBlock-1.0 block), its text
@@ -81,11 +81,11 @@ the settings pages.
 
 Libraries (`library-stack-§3`, vendored under `libs/`): Ace3 (AceAddon, AceEvent, AceTimer, AceDB,
 AceDBOptions, AceConsole, AceGUI, AceConfig), LibStub, CallbackHandler-1.0, LibSharedMedia-3.0,
-LibDataBroker-1.1 and LibDBIcon-1.0 (the launcher), and LibKa0s v1.147.0, whole, its icon catalog
+LibDataBroker-1.1 and LibDBIcon-1.0 (the launcher), and LibKa0s v1.148.0, whole, its icon catalog
 included (`LibKa0s icons: all`, IS-7: the Section icons rows' browser offers every glyph), and its WoW Forever
 data files too (`LibKa0s forever: yes`: `libs\LibKa0s\LibKa0sForever.xml`, listed in the TOC right after
 `LibKa0s.xml`, loads ForeverDB, Recipes and the gathering nodes; library-stack-§7). The addon wires Core, Env, Media, Skin, Bus, Schema, Widgets, Pool, Lifecycle, Perf,
-DebugLog, Slash, Options, Launcher, Compat (`IsSecret`), ForeverDB, Verdict, Recipes (the recipe table and the gathering nodes, through
+DebugLog, Slash, Options, Launcher, Compat (`IsSecret`), ForeverDB (its lookups and, since LibKa0s#144, the source rows' rules and the chance text), Verdict, Recipes (the recipe table, the gathering nodes and what a node is gathered with, through
 `core/RecipesSetup.lua`), Tooltip (the placers,
 `PlaceOr`, `FollowGrowth` and `HideFor`, through `modules/RowTooltip.lua`), TooltipBlock (the item
 tooltip's block: `HookType`, the readers and one `NewBlock`, opened by its `Header`, `modules/ItemSearchTip.lua`; the creature
@@ -163,7 +163,8 @@ Named non-setting state (architecture-§5): the window's `profile.window.point`,
 `.minimized` (owner `modules/ItemSearchWindow.lua`; `minimized` is the window folded to its title bar by
 the minimize mark, MIN-IS), the recorded `global.prices` (`modules/ItemSearchPrices.lua`),
 the learned `global.learnedRecipes` (`modules/ItemSearchLearn.lua`) and `char.keyDefaulted` and
-`char.wowheadKeyDefaulted` (`modules/ItemSearchKey.lua`); each owner and writer is in [schema.md](schema.md)'s Writers table.
+`char.wowheadKeyDefaulted` (`modules/ItemSearchKey.lua`), and the saved ForeverDB indexes,
+`SearchMasterIndexDB` (`core/IndexStore.lua`, filled by the library, SearchMaster#19); each owner and writer is in [schema.md](schema.md)'s Writers table.
 LibDBIcon also writes its own `minimapPos` into `global.minimap`, the table the Minimap button row
 shares. NPC Search stores nothing beyond its settings: the window's history of subjects, each group's
 fold and sort, each creature or quest tab's view state and the tab picked last per subject kind live
@@ -201,7 +202,7 @@ event once, its one handler directly or, for an event two rows share, the dispat
 |---|---|---|---|
 | `PLAYER_REGEN_DISABLED` | `core/SearchMaster.lua` | `OnEnterCombat` | combat ends test mode (preview-mode) |
 | `PLAYER_ENTERING_WORLD` | `modules/ItemSearch.lua` | `OnItemSearchWorld` | the pre-rename keys moved to the Search Master commands (`IK.MoveOldBindings`), then the Search Master key's and the Wowhead key's one-time defaults (it loads nothing: LibKa0s-ForeverDB-1.0's scheduler loads ForeverDB at its idle moment, performance-§14) |
-| `PLAYER_REGEN_ENABLED` | `modules/ItemSearch.lua`, `modules/ItemSearchLearn.lua`, `modules/NPCSearch.lua`, `modules/NPCSearchBadges.lua`, `core/VerdictSetup.lua` | `OnItemSearchRegen`, `OnItemSearchLearnRegen`, `OnNPCSearchRegen`, `OnNPCSearchBadgesRegen`, `OnVerdictEvent` | the item-name warm, the key and the reads that waited out combat (the scheduler waits out combat for the loads itself, on its own frame); the creature indexes' stepper and the window's badge pass, which waited out combat, step again the next frame; the engine's held bag read |
+| `PLAYER_REGEN_ENABLED` | `modules/ItemSearch.lua`, `modules/ItemSearchLearn.lua`, `modules/NPCSearch.lua`, `modules/NPCSearchBadges.lua`, `core/VerdictSetup.lua` | `OnItemSearchRegen`, `OnItemSearchLearnRegen`, `OnNPCSearchRegen`, `OnNPCSearchBadgesRegen`, `OnVerdictEvent` | the key and the reads that waited out combat (the scheduler waits out combat for the loads itself, on its own frame); the creature indexes' stepper and the window's badge pass, which waited out combat, step again the next frame; the engine's held bag read |
 | `ADDON_LOADED` | `modules/ItemSearch.lua` | `OnItemSearchAddonLoaded` | ForeverDB_Full loaded by another addon: the per-item cache and the spot memo emptied once (NPC Search's creature, related and quest caches with them, through `IS.Invalidate`), never a load of ours, whatever `fullDB` says (IS-38) |
 | `TRADE_SKILL_SHOW`, `TRADE_SKILL_LIST_UPDATE` | `modules/ItemSearchLearn.lua` | `OnItemSearchTradeSkill` | the profession window's recipes, learned |
 | `MERCHANT_SHOW`, `MERCHANT_UPDATE`, `MERCHANT_CLOSED` | `modules/ItemSearchPrices.lua` | `OnItemSearchMerchant*` | the vendor's prices, recorded (debounced) |
@@ -219,7 +220,7 @@ by a stand-up. Every registration goes through `NS.SafeRegisterEvent`
 (events-frames-taint-§1); a refused name lands in `NS.rejectedEvents`, which the `[Init]` summary and
 the diagnostics report print. The stand-
 down unregisters every event and message and cancels every timer: the AceTimer ones, and each
-one-shot a module arms (the after-load work, the item-name warm, Full's repaint, the creature
+one-shot a module arms (the after-load work, Full's repaint, the creature
 indexes' stepper, the creature pane's Related read, the window's unfold search, the window's badge pass, the window's uncached-item retry, Still need's arrivals' refresh and the verdict
 panel's retry and throttle), which are `C_Timer.NewTimer` handles
 for that reason, never `C_Timer.After` (slash-commands-§7, IS-26). It also stops the debug hitch watch's per-frame

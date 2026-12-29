@@ -38,6 +38,18 @@ local function enabled(opts)
     return NS, m, tdp, fake
 end
 
+-- Invented: the stalker with one thin, dear drop (the tonic, seen on the one corpse looted, 1000c) and one
+-- well-recorded, cheap one (the ore, 50% at 20c), and no coins. Worth 95 + 10 = 105c, 90% of it the tonic.
+local function thinData()
+    local data = FDB.fixture()
+    data.drop[IDS.tonic] = { IDS.stalker, 10000 }
+    data.drop[IDS.ore] = { IDS.gnoll, 1000, IDS.stalker, 5000 }
+    data.seen["c" .. IDS.stalker] = { [IDS.tonic] = { 1, 1 } }
+    data.iprice[IDS.tonic], data.iprice[IDS.ore] = { 4000, 1000 }, { 80, 20 }
+    data.gold[IDS.stalker] = nil
+    return data
+end
+
 local function bare(s) return (s:gsub("^|T[^|]*|t ", "")) end
 local function plain(s)
     s = bare(s):gsub("|cff%x%x%x%x%x%x·|r", "·")
@@ -168,6 +180,69 @@ test("npc tip: worth per kill counts a drop at its auction net when the verdict'
     b = hover(tdp, tip, IDS.stalker)
     worth = find(b, "Worth per kill")
     assertEqual(b[worth + 2], "  Vendor worth | 905c"); assertEqual(b[worth + 3], "  Auction worth | 905c")
+end)
+
+test("npc tip: a thin drop reads \"1 of 1\" under the known ones, and the worth it carries says about and why (SearchMaster#21)", function()
+    local NS, _, tdp = enabled({ data = thinData() })
+    local tip = tdp.tooltip("GameTooltip")
+    local b = hover(tdp, tip, IDS.stalker)
+    local drops, worth = find(b, "Top drops"), find(b, "Worth per kill")
+    assertTrue(b[drops + 2]:find("Invented Fang | 60%", 1, true) ~= nil, b[drops + 2])
+    assertTrue(b[drops + 3]:find("Invented Ore | 50%", 1, true) ~= nil, b[drops + 3])
+    -- red under: the one lucky drop first at 100%
+    assertTrue(b[drops + 4]:find("Invented Tonic | 1 of 1", 1, true) ~= nil, b[drops + 4])
+    assertEqual(b[worth + 2], "  Vendor worth | about 105c", "the tonic at 9.5%, not 100%")
+    assertEqual(b[worth + 3], "  Auction worth | –")
+    assertEqual(b[worth + 4], "  Rough: 90% is one drop seen on 1 corpse")
+    local muted = NS.Constants.TONE.muted
+    local tonic, vendor, why
+    for _, l in ipairs(NS.NPCSearchTipCache.Of(tip)) do
+        if l.right == "1 of 1" then tonic = l end
+        if l.text:find("Vendor worth", 1, true) then vendor = l end
+        if l.text:find("Rough: ", 1, true) then why = l end
+    end
+    assertEqual(tonic.rightTone, "muted"); assertEqual(why.tone, "muted")
+    assertEqual(vendor.right, NS.Colored("about", muted.r, muted.g, muted.b) .. " 105c", "\"about\" alone is muted")
+end)
+
+test("npc tip: each worth figure says about by its own share, and the rough line speaks for either (SearchMaster#21)", function()
+    local price
+    local NS, _, tdp = enabled({ data = thinData(), setup = function(mm)
+        mm.Auctionator = { API = { v1 = { GetAuctionPriceByItemID = function(_, id) return price and price[id] end } } }
+    end })
+    local tip = tdp.tooltip("GameTooltip")
+    local function worth()
+        NS.ItemSearchAuction.Touch()
+        local b = hover(tdp, tip, IDS.stalker)
+        local at = find(b, "Worth per kill")
+        return b[at + 2], b[at + 3], b[at + 4]
+    end
+    -- the well-recorded ore wins at auction: the vendor's figure alone is rough
+    price = { [IDS.ore] = 5000 }
+    local vendor, auction, why = worth()
+    assertEqual(vendor, "  Vendor worth | about 105c")
+    assertTrue(auction:find("about", 1, true) == nil and auction:find("%d") ~= nil, auction)
+    -- red under: a rough vendor figure with no reason beside it
+    assertEqual(why, "  Rough: 90% is one drop seen on 1 corpse")
+    -- the thin tonic at auction: both are rough
+    price = { [IDS.tonic] = 9000 }
+    vendor, auction, why = worth()
+    assertEqual(vendor, "  Vendor worth | about 105c")
+    assertTrue(auction:find("Auction worth | about ", 1, true) ~= nil, auction)
+    assertTrue(why:find("Rough: 9%d%% is one drop seen on 1 corpse") ~= nil, why)
+end)
+
+test("npc tip: a thin drop for a quest in your log still leads Top drops (SearchMaster#21)", function()
+    local data = thinData()
+    data.seenq = {}
+    data.seen["c" .. IDS.stalker][IDS.fang] = { 3, 5 }   -- the fang's 60% is 3 of 5
+    local _, _, tdp = enabled({ data = data, setup = function(mm)
+        mm.C_QuestLog = mm.C_QuestLog or {}
+        mm.C_QuestLog.IsOnQuest = function(id) return id == IDS.fangs end
+    end })
+    local b = hover(tdp, tdp.tooltip("GameTooltip"), IDS.stalker)
+    local drops = find(b, "Top drops")
+    assertTrue(b[drops + 2]:find("Invented Fang | 3 of 5", 1, true) ~= nil, b[drops + 2])
 end)
 
 test("npc tip: no block for a player, a pet, a secret GUID or a creature with nothing to show", function()

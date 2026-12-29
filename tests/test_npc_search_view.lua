@@ -403,3 +403,30 @@ test("npc view: the fill's end writes its [TIMING] line; another tab wants no ba
     assertFalse(pass(NS).armed, "another tab: nothing wanted")
     assertEqual(pass(NS).left, 0)
 end)
+
+test("npc view: a quest ForeverDB does not know opens with the game's title and empty tabs", function()
+    local NS, m = enabled()
+    local W, NP = NS.ItemSearchWindow, NS.NPCSearchPane
+    local ID = 999901
+    m.C_QuestLog = m.C_QuestLog or {}
+    local function header(titleOf)
+        m.C_QuestLog.GetTitleForQuestID = titleOf
+        assertTrue(W.ShowQuest(ID), "it opens")
+        return W.Frame().subjectPane.name:GetText()
+    end
+    -- red under: "Quest 999901" while the client can name the quest (SearchMaster#20)
+    assertEqual(header(function(id) return id == ID and "Invented Errand" or nil end), "Invented Errand")
+    assertEqual(NS.ItemSearchSubject.SubjectName({ kind = "quest", id = ID }), "Invented Errand", "the back mark's too")
+    for _, tab in ipairs({ "questPeople", "questObjectives", "questRewards" }) do
+        NP.SelectTab(tab)
+        assertEqual(#NP.TableRows(), 0, tab .. " is empty")
+    end
+    assertEqual(header(function() return T.secret("x") end), "Quest 999901", "a secret title")
+    assertEqual(header(function() return "" end), "Quest 999901", "an empty title")
+    assertEqual(header(function() error("boom") end), "Quest 999901", "a client that raises")
+    assertEqual(header(nil), "Quest 999901", "a client with no such read")
+    -- a quest ForeverDB knows keeps ForeverDB's title
+    m.C_QuestLog.GetTitleForQuestID = function() return "Another Name" end
+    W.ShowQuest(FDB.IDS.errand)
+    assertEqual(W.Frame().subjectPane.name:GetText(), "Fixture Errand")
+end)

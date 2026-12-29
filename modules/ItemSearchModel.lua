@@ -42,7 +42,7 @@ local _, NS = ...
 -- v1.116.0, ForeverDB minor 3). An object with no name is DROPPED, from the tooltip and the window
 -- alike: never an "Object <id>" row; how many went is the static facts' `unnamedObjects`, which
 -- modules/ItemSearch.lua writes to the debug log. Objects with the SAME NAME become one row
--- (IS.MergeNamedObjects): the same chest under several spawn ids. The row keeps the highest chance
+-- (LibKa0s-ForeverDB-1.0's MergeNamedObjects): the same chest under several spawn ids. The row keeps the highest chance
 -- of its parts (summing them would mislead) and `ids`, every object id it stands for (a lone object
 -- has none: its `id` is its one part), so the window unions their map spots and its row tooltip
 -- counts them (`#ids`, "6 kinds of Large Solid Chest").
@@ -50,12 +50,12 @@ local _, NS = ...
 -- TEST AND DEV SOURCES (round 3 spec §4.3, RECON test-rows option A): a creature, object, vendor or
 -- skinned creature whose name reads like the database's test data (IS.IsTestSource: the word "test",
 -- "(DND)", "UNUSED", "[PH]") is dropped from every list; how many went is `testSources`, written to
--- the debug log once per item. The filter is presentation policy, so it lives here and not in the
--- adapter, which answers what the database holds.
+-- the debug log once per item. A container keeps its row whatever its name. The rule is LibKa0s-ForeverDB-1.0's
+-- (LibKa0s#144, shared with Ka0s TradeCraft); asking for it (`dropTest`) is this file's.
 --
 -- GATHERED FROM (round 3 spec §4.3, item 7): an object IS.GatherKind files as a herb, a vein or a
 -- fishing node leaves the drops for `gathered`, one row per name (merged as the drops are), carrying
--- `gather` (the profession) and `skill` (the node's minimum, LibKa0s-Recipes-1.0's GatherNode; nil when unknown and
+-- `gather` (the profession) and `skill` (the node's minimum, LibKa0s-Recipes-1.0's GatherKind; nil when unknown and
 -- always for fishing). A fishing node that yields a herb (ForeverDB's data quirk) is still fishing,
 -- counted in `fishingHerbs` for the debug log.
 --
@@ -77,6 +77,7 @@ local _, NS = ...
 
 NS.ItemSearch = NS.ItemSearch or {}
 local IS = NS.ItemSearch
+local C = NS.Constants
 local L = NS.L
 
 local floor = math.floor
@@ -85,8 +86,6 @@ local floor = math.floor
 -- 1 to 20; it replaced the drops-only dropsShown, 3, through schema step 16). 3 by default since
 -- ISR3-DW-07 (the owner's round 3 addendum), 5 before; a value the player stored stays.
 IS.TIP_ROWS, IS.TIP_ROWS_MIN, IS.TIP_ROWS_MAX = 3, 1, 20
-
-local KIND_ORDER = { npc = 1, object = 2, item = 3 }
 
 local function num(v)
     if type(v) == "number" and v == v then return v end
@@ -100,68 +99,41 @@ end
 
 -- ── test sources and gathering nodes (round 3 spec §4.3) ───────────────────────────────────
 
---- Whether a source's name reads like the database's test or dev data: the whole word "test" in any
---- case ("Contest", "Testament" and "Attest" are not), "(DND)", "UNUSED" in capitals, or "[PH]".
+--- Whether a source's name reads like the database's test or dev data: LibKa0s-ForeverDB-1.0's
+--- IsTestSource (the whole word "test", "(DND)", "UNUSED", "[PH]"; LibKa0s#144).
 --- @param name string|nil
 --- @return boolean
 function IS.IsTestSource(name)
-    if type(name) ~= "string" then return false end
-    if name:find("%f[%a][Tt][Ee][Ss][Tt]%f[%A]") then return true end
-    return name:find("(DND)", 1, true) ~= nil or name:find("UNUSED", 1, true) ~= nil
-        or name:find("[PH]", 1, true) ~= nil
+    return NS.ForeverDB.IsTestSource(name)
 end
 
 --- Each gathering profession's skill line, for the player's rank in it.
 IS.GATHER_LINE = { herbalism = 182, mining = 186, fishing = 356 }
 
-local FISHING_NAMES = { ["Floating Wreckage"] = true, ["Floating Debris"] = true, ["Oil Spill"] = true,
-    ["Patch of Elemental Water"] = true }
 local QUEST_CLASS, TRADE_CLASS, HERB_SUBCLASS = 12, 7, 9
 
 local function isHerbItem(item)
     return type(item) == "table" and item.classID == TRADE_CLASS and item.subclassID == HERB_SUBCLASS
 end
 
--- A curated node's `{ prof, skill }` from LibKa0s-Recipes-1.0 (NS.Recipes), or nil.
-local function gatherNode(name)
-    local R = NS.Recipes
-    return type(R) == "table" and type(R.GatherNode) == "function" and R.GatherNode(name) or nil
-end
-
-local function isFishing(name, item)
-    if name:find("School", 1, true) or FISHING_NAMES[name] then return true end
-    local classID = type(item) == "table" and item.classID or nil
-    return name:find("Pool", 1, true) ~= nil and classID ~= QUEST_CLASS
-end
-
 --- What gathering an object named `name` is, for the searched item `item` (`{ name, classID,
---- subclassID }`): "fishing" (a School, a Floating Wreckage or Debris, an Oil Spill, a Patch of
---- Elemental Water, or a Pool when the item is not a quest item), "mining" (a Vein, a Deposit or an
---- Obsidian Chunk), "herbalism" (a herb LibKa0s-Recipes-1.0's GatherNode knows, or the item's own name when it is a herb,
---- class 7 subclass 9), else nil: a chest, a crate or any other object stays a drop. Pure.
+--- subclassID }`): "fishing", "mining", "herbalism", or nil for a chest, a crate or any other object, which
+--- stays a drop. The rules are LibKa0s-Recipes-1.0's GatherKind (LibKa0s#144).
 --- @param name string|nil
 --- @param item table|nil
 --- @return string|nil
 function IS.GatherKind(name, item)
-    if type(name) ~= "string" or name == "" then return nil end
-    if isFishing(name, item) then return "fishing" end
-    if name:find("Vein", 1, true) or name:find("Deposit", 1, true) or name:find("Obsidian Chunk", 1, true) then
-        return "mining"
-    end
-    local node = gatherNode(name)
-    if type(node) == "table" and node.prof == "herbalism" then return "herbalism" end
-    if isHerbItem(item) and item.name == name then return "herbalism" end
-    return nil
+    return (NS.Recipes.GatherKind(name, item))
 end
 
---- A gathering node's minimum skill (LibKa0s-Recipes-1.0's GatherNode), or nil: not in the table, or fishing.
+--- A gathering node's minimum skill (the second answer of LibKa0s-Recipes-1.0's GatherKind), or nil: not in the
+--- library's table, another profession's node, or fishing.
 --- @param name string
 --- @param kind string IS.GatherKind's answer
 --- @return number|nil
 function IS.GatherSkill(name, kind)
-    if kind == "fishing" then return nil end
-    local node = gatherNode(name)
-    return type(node) == "table" and node.prof == kind and num(node.skill) or nil
+    local prof, skill = NS.Recipes.GatherKind(name)
+    return prof == kind and skill or nil
 end
 
 -- A drop source's Type as its color (round 4, R4-DW-01): a creature by its rank (ForeverDB's npc
@@ -182,104 +154,66 @@ end
 
 -- ── sources (SF-DW-01's model) ──────────────────────────────────────────────────────────────
 
---- A chance (0..1) as the tooltip writes it: `25%`, `2.5%`, `<0.1%`; nil for an unknown rate.
+--- A chance (0..1) as text, LibKa0s-ForeverDB-1.0's ChanceText (LibKa0s#144): `25%`, `12.6%`, `0.02%`,
+--- `<0.01%` under that; nil for an unknown rate. Without the library its stand-in answers nil, and the figure is
+--- written plainly, for the settings page's drop floor.
 --- @param chance number|nil
 --- @return string|nil
 function IS.Percent(chance)
     chance = num(chance)
     if not chance or chance <= 0 then return nil end
-    local p = chance * 100
-    if p >= 10 then return ("%d%%"):format(floor(p + 0.5)) end
-    if p >= 0.1 then return ("%.1f%%"):format(p) end
-    return "<0.1%"
+    return NS.ForeverDB.ChanceText(chance) or ("%g%%"):format(chance * 100)
 end
 
-local function before(a, b)
-    if a.chance ~= b.chance then
-        if a.chance == nil then return false end
-        if b.chance == nil then return true end
-        return a.chance > b.chance
-    end
-    if a.kind ~= b.kind then return KIND_ORDER[a.kind] < KIND_ORDER[b.kind] end
-    return a.id < b.id
+-- How far a chance may sit from its sample's own ratio and still be that sample's: ForeverDB keeps a
+-- chance to 1 part in 10,000.
+local SAMPLE_SLACK = 0.0001
+-- The item classes that count as gear: weapons and armor.
+local GEAR_CLASS = { [2] = true, [4] = true }
+
+--- Whether a drop row is thin (SearchMaster#21): ForeverDB says how often it dropped (`seen`) over how
+--- many corpses or opens (`looted`), those are under C.ITEM_SEARCH.THIN_CORPSES, and the row's chance is
+--- that sample's ratio. A chance from another source, or a row with no sample, is never thin.
+--- @param row table `{ chance, seen, looted }`
+--- @return boolean
+function IS.IsThin(row)
+    local seen, looted = num(row.seen), num(row.looted)
+    if not (seen and looted) or looted < 1 or looted >= C.ITEM_SEARCH.THIN_CORPSES then return false end
+    local chance = num(row.chance)
+    return chance ~= nil and math.abs(chance - seen / looted) <= SAMPLE_SLACK
 end
 
---- Every drop source of an ItemSources answer, merged over its three lists, most likely first:
---- new rows `{ kind = "npc"|"object"|"item", id, chance }`.
---- @param src table|nil LibKa0s-ForeverDB-1.0's ItemSources answer
---- @return table
-function IS.MergeSources(src)
-    local out = {}
-    if type(src) ~= "table" then return out end
-    for kind, rows in pairs({ npc = src.creatures, object = src.objects, item = src.items }) do
-        for _, s in ipairs(list(rows)) do
-            if type(s) == "table" and num(s.id) then
-                out[#out + 1] = { kind = kind, id = s.id, chance = num(s.chance) }
-            end
-        end
-    end
-    table.sort(out, before)
-    return out
+--- The rate a drop counts at toward a creature's worth: a thin one's pulled toward the typical rate for
+--- its class (C.ITEM_SEARCH.THIN_RATE), as if THIN_CORPSES more corpses had shown it; else its chance.
+--- @param row table `{ chance, seen, looted }`
+--- @param classID number|nil the item's class
+--- @return number|nil nil for an unknown chance
+function IS.CountedRate(row, classID)
+    if not IS.IsThin(row) then return num(row.chance) end
+    local n, rate = C.ITEM_SEARCH.THIN_CORPSES, C.ITEM_SEARCH.THIN_RATE
+    return (row.seen + n * (GEAR_CLASS[classID] and rate.GEAR or rate.OTHER)) / (row.looted + n)
 end
 
--- An object's name from the reader's Object(id) (minor 3), or nil: no row, no string, or an empty one.
-local function objectName(db, id)
-    local o = type(db.Object) == "function" and db.Object(id) or nil
-    local name = type(o) == "table" and o.name or nil
-    if type(name) ~= "string" or name == "" then return nil end
-    return name
+--- A drop's sort key by chance, the higher first: a known chance (0 to 1), then a thin one (its chance
+--- less 1), then an unknown one (-1).
+--- @param row table `{ chance, seen, looted }`
+--- @return number
+function IS.ChanceKey(row)
+    local chance = num(row.chance)
+    if not chance then return -1 end
+    return IS.IsThin(row) and chance - 1 or chance
 end
 
--- A source's name, level range and whether the name is real, from the reader; nil for an object
--- with no name (dropped, spec §2).
-local function describe(db, s)
-    if s.kind == "npc" then
-        local n = db.NPC(s.id)
-        if type(n) == "table" and n.name then
-            s.name, s.named, s.minLevel, s.maxLevel = n.name, true, num(n.minLevel), num(n.maxLevel)
-            s.rank = num(n.rank)
-            return s
-        end
-        s.name, s.named = L["Creature %d"]:format(s.id), false
-    elseif s.kind == "item" then
-        local it = db.Item(s.id)
-        if type(it) == "table" and it.name then s.name, s.named = it.name, true; return s end
-        s.name, s.named = L["Item %d"]:format(s.id), false
-    else
-        local name = objectName(db, s.id)
-        if not name then return nil end
-        s.name, s.named = name, true
-    end
-    return s
-end
-
---- Same-named objects of a described drop list merged into one row (spec §2): the first one in the
---- list's order stands for them, with the highest chance of its parts (an unknown rate only when
---- every part's is) and `ids`, every object id in list order. An object no other shares a name
---- with carries no `ids` (its own `id` stands for it; the static facts are built once per item, and
---- a table per object would be spent for nothing). Creatures and containers pass untouched. A new
---- list, sorted as IS.MergeSources sorts.
---- @param drops table rows `{ kind, id, chance, name, ids }`
---- @return table
-function IS.MergeNamedObjects(drops)
-    local out, byName = {}, {}
-    for _, s in ipairs(list(drops)) do
-        local first = s.kind == "object" and s.name and byName[s.name] or nil
-        if first then
-            first.ids = first.ids or { first.id }
-            if type(s.ids) == "table" then
-                for _, id in ipairs(s.ids) do first.ids[#first.ids + 1] = id end
-            else
-                first.ids[#first.ids + 1] = s.id
-            end
-            if s.chance and (not first.chance or s.chance > first.chance) then first.chance = s.chance end
-        else
-            if s.kind == "object" and s.name then byName[s.name] = s end
-            out[#out + 1] = s
-        end
-    end
-    table.sort(out, before)
-    return out
+--- A drop's chance as its row says it, and the row's tone: "1 of 1" in muted for a thin one (how often it
+--- dropped, of how many corpses or opens), the percent in plain for a known one, else `unknown` in muted.
+--- @param row table `{ chance, seen, looted }`
+--- @param unknown string
+--- @return string text, string tone a C.TONE key
+function IS.ChanceWord(row, unknown)
+    if IS.IsThin(row) then return L["%d of %d"]:format(row.seen, row.looted), "muted" end
+    local percent = IS.Percent(row.chance)
+    if percent then return percent, "plain" end
+    return unknown, "muted"
 end
 
 -- ── the skill-up color ─────────────────────────────────────────────────────────────────────
@@ -606,17 +540,19 @@ end
 
 -- ── the static half ─────────────────────────────────────────────────────────────────────────
 
+-- `src`'s fields that `out` lacks, copied onto it.
+local function fillFrom(out, src)
+    if type(src) ~= "table" then return end
+    for k, v in pairs(src) do if out[k] == nil then out[k] = v end end
+end
+
 -- The item's facts: ForeverDB's row when loaded (`inDB`: it had one), the client's item filling the rest.
 local function itemFacts(itemID, ctx, db)
     local client = type(ctx.clientItem) == "function" and ctx.clientItem(itemID) or nil
-    local sources = { db and db.Item(itemID) or false, client or false }
-    local out = { id = itemID, inDB = sources[1] ~= false }
-    for i = 1, 2 do
-        local src = sources[i]
-        if type(src) == "table" then
-            for k, v in pairs(src) do if out[k] == nil then out[k] = v end end
-        end
-    end
+    local row = db and db.Item(itemID) or false
+    local out = { id = itemID, inDB = row ~= false }
+    fillFrom(out, row)
+    fillFrom(out, client)
     return out
 end
 
@@ -710,22 +646,24 @@ local function splitGathered(out, drops)
     out.drops = kept
 end
 
--- The drop sources, described: a nameless object and a test-named source left out (counted).
+-- The drop sources as the library's rows (LibKa0s-ForeverDB-1.0's DescribeSources, LibKa0s#144): a nameless object
+-- and a test-named source left out and counted, same-named objects one row, most likely first. A creature or a
+-- container with no name gets its words here. Every row holds its sample (`seen`, `looted`) where ForeverDB has one:
+-- a view asks IS.IsThin, never `seen` alone.
+local SOURCE_OPTS = { dropTest = true }   -- one table, its reader set at each call: a cold hover builds these
+
 local function describedDrops(out, db, src)
-    local drops, objects = {}, 0
-    for _, s in ipairs(IS.MergeSources(src)) do
-        local d = describe(db, s)
-        if not d then
-            out.unnamedObjects = out.unnamedObjects + 1
-        elseif d.named and d.kind ~= "item" and IS.IsTestSource(d.name) then
-            out.testSources = out.testSources + 1
-        else
-            drops[#drops + 1] = d
-            if d.kind == "object" then objects = objects + 1 end
-        end
+    SOURCE_OPTS.reader = db
+    local rows, left = NS.ForeverDB.DescribeSources(src, SOURCE_OPTS)
+    out.unnamedObjects = out.unnamedObjects + left.unnamed
+    out.testSources = out.testSources + left.test
+    local objects = 0
+    for _, r in ipairs(rows) do
+        if r.kind == "object" then objects = objects + 1 end
+        if not r.named then r.name = (r.kind == "item" and L["Item %d"] or L["Creature %d"]):format(r.id) end
     end
-    -- Fewer than two named objects: nothing to merge, and MergeSources' order already stands.
-    return objects > 1 and IS.MergeNamedObjects(drops) or drops
+    -- Fewer than two objects: nothing to merge, and merging copies every row.
+    return objects > 1 and NS.ForeverDB.MergeNamedObjects(rows) or rows
 end
 
 -- The ForeverDB half of the static facts, onto `out`.
@@ -1049,11 +987,12 @@ local function dropTier(row, me)
 end
 
 local function dropKey(row, me)
-    return dropTier(row, me), chanceKey(row.chance)
+    return dropTier(row, me), -IS.ChanceKey(row)
 end
 
 --- DROPS FROM: a spot in your zone; then a creature in your band, or an object or container (no
---- level); then a creature outside the band. Within a tier, the higher chance first.
+--- level); then a creature outside the band. Within a tier, the higher chance first, a thin one
+--- (IS.IsThin) after every known one.
 --- @param rows table facts.drops
 --- @param me table
 --- @return table
