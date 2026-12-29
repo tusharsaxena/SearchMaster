@@ -515,7 +515,7 @@ free number in its theme, and a retired number is never reused.
 - **IS-52. No separate item-name build (SM-19A).** `/reload`, type `/sm debug on` at once, wait 20 s → one
   `index build:` line and no `item-name index:` line. Type `li` in the window's box → the matches list
   without a stall. Failure: an `item-name index:` line, a stall on the first search, or a Lua error.
-  Result:
+  Result: pass (owner-marked 2026-12-29)
 - **IS-53. The badge passes at 5 ms a step (PL-R-ItemSearch STEP).** Open the window over a creature with
   hundreds of drops (7444) and sort Drops by Badge → the frame rate holds while the badges fill (a 4 ms
   badge a frame: some ten seconds over 577 drops at 60 fps), and no `index step N: X ms (over the 5 ms
@@ -550,7 +550,7 @@ free number in its theme, and a retired number is never reused.
   Search's settings turn off both the tooltip block and the window, `/reload`, `/sm debug on`, then open
   TradeCraft's Recipe tree (it loads ForeverDB) and wait 20 s → no `index build:` line
   from Item Search. Turn the window back on and wait 20 s → the `index build:` line. Failure: an index
-  line while switched off, none after the switch, or a Lua error. Result:
+  line while switched off, none after the switch, or a Lua error. Result: pass (owner-marked 2026-12-29)
 - **IS-60. Item Search's own Full load is named (PL-R-ItemSearch review).** `/sm debug on`, `/reload`,
   open the window (`fullDB` at "window") → a `ForeverDB_Full load: N ms, heap +X MB` line and a
   `ForeverDB_Full loaded: X MB, N ms` line, and no "already loaded by another addon" line. Failure: the
@@ -672,11 +672,11 @@ free number in its theme, and a retired number is never reused.
   and whether the window opens in front of the map or behind it. Press over a zone header and a tracked recipe
   → the window only opens or closes. Press over an item in a bag → the item. Afterwards open the map, click a
   tracked quest and use an action bar. Failure: the wrong quest, a window that closes over a quest, a "blocked
-  action" message, or a Lua error. Result:
+  action" message, or a Lua error. Result: pass (owner-marked 2026-12-29)
 - **IS-77. Source rows from the shared library (LibKa0s#144).** Hover an herb, an ore, a fish, a cloth and a
   chest item, and open each in the window → the same sources, order, merged chests and gathering skills as
   before. Chances now read 5% instead of 5.0%, 12.6% instead of 13%, and 0.02% instead of <0.1%. Failure: a
-  missing or doubled source, a node under Drops from, a wrong skill, or a Lua error. Result:
+  missing or doubled source, a node under Drops from, a wrong skill, or a Lua error. Result: pass (owner-marked 2026-12-29)
 
 ## NPC Search tooltip
 
@@ -954,7 +954,7 @@ creature a quest in your log names.
   Matriarch → "about", near 51s 42c. Ashen Acolyte (its drops were seen over 36 corpses) → near 10s 19c with
   no "about". Skeletal Warrior → near 1s 22c, 29c of it coins, with no "about". Hover the 1-of-1 item itself
   → Drops from says "1 of 1" too. Failure: 100% on such a drop, "about" on a well-recorded creature, or a Lua
-  error. Result:
+  error. Result: pass (owner-marked 2026-12-29)
 
 ## NPC Search window
 
@@ -1077,7 +1077,7 @@ one-line summaries.
   "Seen: 1 of 1 corpse" and "Counted as: 6.7%, not 100%". In the Drops tab the thin row says "1 of 1" with
   no bar, the text fits its column (try a "12 of 19" row too), and the other rows' bars fill as before; its
   Value hover has "Counted as" too. Sort by chance both ways. Failure: a cut-off text, a bar on the thin
-  row, or a Lua error. Result:
+  row, or a Lua error. Result: pass (owner-marked 2026-12-29)
 - **NS-WIN-3. The creature pane.** Click a creature row → the right pane shows a paw icon, the
   creature's name, "Level a-b · <rank> · Hostile|Friendly · <zone> · N spawns · id N" and the
   creature's tabs (NS-WIN-9); the item header and its tabs are gone, no verdict panel shows
@@ -1220,7 +1220,7 @@ the Sections drag list (FU-IS-SECTLIST).
   and data shows the box ticked, after Load ForeverDB (Full), and its tooltip gives the cost and the default.
   Untick it → `/sm diagnostics` says `keep=false entries=0`. Log in another character → it is unticked there
   too. Tick it, `/reload`, wait 20 s → `keep=true` and `entries` above 0. Failure: entries left after
-  unticking, or a Lua error. Result:
+  unticking, or a Lua error. Result: pass (owner-marked 2026-12-29)
 
 ## NPC Search test mode
 
@@ -1276,7 +1276,7 @@ its own invented creatures and quests, every one named "Sample ...".
   Result: owner reported pass (2026-12-28)
 - **NS-TM-9. Test mode's thin drop (SearchMaster#21).** `/sm test`, click Sample Quarry Overseer → its
   tooltip shows Small Glimmering Shard as "1 of 1" and a worth with "about", 27 copper, and "Rough: 70% is
-  one drop seen on 1 corpse". Failure: a plain percent, no rough line, or a Lua error. Result:
+  one drop seen on 1 corpse". Failure: a plain percent, no rough line, or a Lua error. Result: pass (owner-marked 2026-12-29)
 
 ## NPC Search diagnostics and perf
 
@@ -1476,7 +1476,7 @@ NS-PERF-17 onward came with the owner's rulings of 2026-12-19 on the `[TIMING]` 
   screen took. Switch it off, do the same and write down the same two → `how=built`. Then
   exit the game and note the size of `SearchMaster.lua` in SavedVariables with it on and off. Failure:
   `how=built` on the second reload with it on, a search that finds different rows on and off, or a Lua
-  error. Result:
+  error. Result: pass (owner-marked 2026-12-29)
 
 ## NPC Search world drops
 
@@ -1500,7 +1500,7 @@ build may move them a little.
   uncheck it → back to `Drops 11` and the note; check it and press Reset → hidden again. Open another
   creature with it checked → its world drops show too (the filter is the session's, as the others).
   Failure: the count or note not following, a hitch much longer than a normal open when it turns on, a
-  Lua error. Result:
+  Lua error. Result: pass (owner-marked 2026-12-29)
 - **NS-WD-3. Show world drops sets the default.** Settings → Creatures → Contents → Drops: Show world
   drops, hover it → its tooltip names the 0.1% floor and the quest exception. Turn it on with the window
   open over 7448 → the Drops tab reads `Drops 505` at once and the funnel's World drops is checked;
@@ -1527,7 +1527,7 @@ build may move them a little.
 - **NS-WD-7. Test mode has both kinds.** Test mode on (`/sm test`), open Sample Gnoll Scout → `Drops 2`
   with `· 2 world drops hidden`; check World drops → `Drops 4`, Small Glimmering Shard at `0.05%` and
   Greater Shadow Protection Potion at `?`; its sample tooltip's Top drops lists the two own drops only.
-  Failure: no world drop in test mode, or a Lua error. Result:
+  Failure: no world drop in test mode, or a Lua error. Result: pass (owner-marked 2026-12-29)
 - **NS-WD-8. Still need lists world recipes (IS13-7).** On a character with a crafting profession, Show
   world drops off, hover a creature of a level band whose world drops carry a recipe or pattern of that
   profession you do not know (Winterspring's 7448 or 7458 for a tailor or alchemist near 300) → Top drops
@@ -1535,7 +1535,7 @@ build may move them a little.
   `?` chance or one under 0.1%; turn Show world drops on and hover again → Still need lists the same. Hover
   again with `/sm debug` on → the warm `creature hover` line's `collect(Judge)` part is absent or small.
   Failure: no world recipe under Still need with the setting off, a world drop in Top drops, or a Lua
-  error. Result:
+  error. Result: pass (owner-marked 2026-12-29)
 - **NS-WD-9. The Related tab fills in when selected (IS13-8).** With `/sm debug` on, open 7458 (`/sm npc
   7458`) on its Drops tab, close it and open it again → the tab strip reads `Related 2209` (about that on a
   newer build) before Related is ever selected, and the reopen's `window show npc` line reads a much
@@ -1814,7 +1814,7 @@ window titled "Wowhead Link" (a line, a one-line box holding the address, a Clos
   EllesmereUI's off and `/reload`). Open the map and press it over a quest's title, its objective text and its
   checkbox → each shows that quest's Wowhead link. Move quickly from a creature onto a tracked quest and
   press → the quest, not the creature. Over a zone header, a tracked recipe and an empty part of the tracker
-  nothing happens. Failure: another quest's link, a creature's link, or a Lua error. Result:
+  nothing happens. Failure: another quest's link, a creature's link, or a Lua error. Result: pass (owner-marked 2026-12-29)
 
 ## Panel
 
@@ -1852,10 +1852,10 @@ window titled "Wowhead Link" (a line, a one-line box holding the address, a Clos
   and the icon browser (Item Search → Contents → Section icons) → all are larger, and each opens where it did
   before. The Search Master window does not change size. Fold the console → its title bar stays put. Set the
   row back to 1 → every open one returns to its size. **Fail:** a window that jumps or opens somewhere else,
-  or a Lua error. Result:
+  or a Lua error. Result: pass (owner-marked 2026-12-29)
 - **PANEL-6. A composed row's tooltip says its default (RV-SM, LibKa0s#168).** Hover General → Master scale,
   General → Window → Fade-in duration and Tool window scale → each tooltip gives the default once, and before
-  any "Needs ..." line. **Fail:** no default, the default twice, or a Lua error. Result:
+  any "Needs ..." line. **Fail:** no default, the default twice, or a Lua error. Result: pass (owner-marked 2026-12-29)
 
 ## Profile
 
@@ -1941,7 +1941,7 @@ window titled "Wowhead Link" (a line, a one-line box holding the address, a Clos
 - **DIAG-14. How each index came to be (SearchMaster#19).** `/reload`, wait 20 s, `/sm diagnostics` → each
   `creature index` line ends `how=built`, `how=kept` or `how=saved`. Open the window so ForeverDB (Full)
   loads, wait 20 s and run it again → `skins` and `vendors` say `kept`, and `drops` says `built` with
-  `origin=full`. Failure: `how=nil` on a built index, or a Lua error. Result:
+  `origin=full`. Failure: `how=nil` on a built index, or a Lua error. Result: pass (owner-marked 2026-12-29)
 
 ## Degraded
 
