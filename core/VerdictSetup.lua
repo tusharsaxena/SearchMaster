@@ -18,6 +18,8 @@ local _, NS = ...
 --              read per judgment; no verdict mode, so the library's Forever default stands.
 --   reads      none: Search Master has no simulator and no role store, so every read the instance
 --              makes is the library's own (lib.Reads; LibKa0s#111).
+--   debugEnabled whether logging is on (NS.State.debug): asked before a debug line is built, so none is
+--              while it is off (Verdict 6, LibKa0s#175).
 --   deferWhile combat: a bag event in combat waits for the combat's end.
 --   events     one NS.FEATURE_EVENTS row per event lib.EventsFor("forever") lists (core/SearchMaster.lua's
 --              dispatcher), so the stand-down drops them with every other row. host.registerEvent
@@ -111,10 +113,12 @@ local host = {
     config = function() return NS.VerdictConfig() end,
     debug = function(tag, msg)
         -- a gear read (RefreshGear's "gear: ..." line) is counted, so the item hover's timing line can
-        -- say whether that hover took the lazy snapshot (FU-IS-STUT2; modules/ItemSearchTip.lua)
+        -- say whether that hover took the lazy snapshot (FU-IS-STUT2; modules/ItemSearchTip.lua). Counted
+        -- while logging is on alone (debugEnabled), as that line is written
         if type(msg) == "string" and msg:find("^gear:") then NS.VerdictGearReads = (NS.VerdictGearReads or 0) + 1 end
         NS.Debug(tag, "%s", msg)
     end,
+    debugEnabled = function() return NS.State.debug == true end,
     deferWhile = function() return NS.Compat.InCombatLockdown() end,
     registerEvent = function(event, fn)
         if not ROUTED[event] then

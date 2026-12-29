@@ -56,7 +56,6 @@ test("npc test mode: the canned reader answers the creature lookups in the libra
         assertTrue(id >= 990001 and n.name:find("^Sample ") ~= nil, "an invented creature: " .. tostring(n.name))
     end
     for _, id in ipairs(TM.QUEST_IDS) do assertTrue(id >= 990201, "an invented quest id") end
-    assertTrue(R.Services(990011).vendor and R.Services(990031).trainer, "a vendor and a trainer")
     assertEqual(R.Rare(990004).rank, 4, "a rare")
     assertEqual(R.SkinsInto(990021)[1].id, 2318, "a skinnable beast")
     assertTrue(#R.VendorItems(990011) >= 2 and R.Trains(990031).spells[1].name ~= nil)

@@ -330,7 +330,9 @@ function NPC.Objectives(questID)
         local list, rung = NS.Compat.QuestObjectives(questID)
         kept = list or false
         objectivesKept[questID] = kept
-        NS.Debug("SEARCH", "quest %s objectives: %d (%s)", questID, list and #list or 0, rung)
+        -- on change per quest (DC-17): a held hover reads them again after every quest log event. The
+        -- id itself is the gate's key, so nothing is built with logging off; every other key is a word.
+        NS.DebugChanged(questID, "SEARCH", "quest %s objectives: %d (%s)", questID, list and #list or 0, rung)
     end
     return kept or nil
 end

@@ -51,9 +51,6 @@ local function copy(t)
     return out
 end
 
--- [npcID] = nsvc's letters (v vendor, q quest giver, t trainer).
-local SERVICES = { [990011] = "vq", [990012] = "vq", [990013] = "vq", [990031] = "t" }
-
 -- [npcID] = rarenpc's row in the library's shape (rank 4 rare, 2 rare elite).
 local RARE = {
     [990004] = { rank = 4, minLevel = 24, maxLevel = 24, zones = { [1429] = 3 }, spawns = 3, sightings = 5,
@@ -188,15 +185,6 @@ end
 
 function R.DropsOf(id) return copy(DROPS[id]) or {}, "base" end
 function R.SkinsInto(id) return copy(SKINS[id]) or {}, "base" end
-function R.Services(id)
-    local s = SERVICES[id]
-    if not s then return nil end
-    local out = { letters = s, vendor = false, repair = false, innkeeper = false, trainer = false, banker = false,
-        auctioneer = false, stable = false, flight = false, questgiver = false }
-    local word = { v = "vendor", q = "questgiver", t = "trainer" }
-    for ch in s:gmatch(".") do if word[ch] then out[word[ch]] = true end end
-    return out
-end
 function R.Rare(id) return copy(RARE[id]) end
 function R.Money(id) return copy(MONEY[id]) end
 function R.Trains(id) return copy(TRAINS[id]) end

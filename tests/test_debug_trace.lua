@@ -439,6 +439,41 @@ test("debug trace: a merchant visit that records nothing says why; an unchanged 
     c.one("vendor prices: not read (the vendor has no id)")
 end)
 
+test("debug trace: a quest's objectives are written once, and again only when the count or the read changes (DC-17)", function()
+    local c = up()
+    local m = c.m
+    local reads, list = 0, { { text = "Invented Fang: 1/8", type = "item", finished = false } }
+    m.C_QuestLog = {
+        GetNumQuestLogEntries = function() return 1 end,
+        GetInfo = function(i) return i == 1 and { questID = IDS.fangs } or nil end,
+        IsQuestFlaggedCompleted = function() return false end,
+        GetQuestObjectives = function(id) reads = reads + 1; return id == IDS.fangs and list or nil end,
+    }
+    -- a quest log event, then the refill of the creature tooltip the pointer is on
+    local function event()
+        m.fireEvent("QUEST_LOG_UPDATE")
+        c.tdp.showUnit(c.tip, guid(IDS.stalker))
+    end
+    event()
+    local line = ("quest %d objectives: "):format(IDS.fangs)
+    assertTrue(c.one(line):find("1 (GetQuestObjectives)", 1, true) ~= nil, "the first read is written, count and rung")
+    c.mark()
+    local before = reads
+    for _ = 1, 100 do event() end
+    assertTrue(reads >= before + 100, "precondition: every event reads the objectives again")
+    -- red under: the line written on every read (100 lines for 100 unchanged events)
+    assertEqual(#c.said(line), 0, "nothing changed, no line")
+    list = { list[1], { text = "Invented Hide: 0/2", type = "item", finished = false } }
+    for _ = 1, 5 do event() end
+    assertTrue(c.one(line):find("2 (GetQuestObjectives)", 1, true) ~= nil, "a changed count is written once")
+    c.mark()
+    -- the same count from the next rung down
+    m.C_QuestLog.GetQuestObjectives, m.C_QuestLog.GetNumQuestObjectives = nil, function() return 2 end
+    m.GetQuestObjectiveInfo = function(_, i) return ("Invented Fang %d: 1/8"):format(i), "item", false end
+    for _ = 1, 5 do event() end
+    assertTrue(c.one(line):find("2 (GetQuestObjectiveInfo)", 1, true) ~= nil, "another read answering is written once")
+end)
+
 test("debug trace: a profession window not read says why, and says when the held read runs (DC-7)", function()
     local c = up()
     local NS, m = c.NS, c.m

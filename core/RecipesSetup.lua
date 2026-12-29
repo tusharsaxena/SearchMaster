@@ -3,7 +3,8 @@ local _, NS = ...
 --
 -- WoW Forever's recipe table and the curated gathering nodes, as data: what each recipe takes and
 -- makes (Get), the recipes that take an item (ByReagent, ascending spell), what an object is gathered
--- with and its minimum skill (GatherKind, over the curated GatherNode; LibKa0s#144). Both moved from Item Search into the library at LibKa0s v1.127.0 with
+-- with (GatherKind; LibKa0s#144) and its minimum skill (GatherNode: ForeverDB's by the object's id, else the
+-- curated list's by name; LibKa0s#176). Both moved from Item Search into the library at LibKa0s v1.127.0 with
 -- their generator, and Ka0s TradeCraft reads the same copy through the same seam shape. The library
 -- builds its indexes lazily on the first lookup, so nothing here costs anything at load.
 --

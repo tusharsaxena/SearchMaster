@@ -369,7 +369,7 @@ local function gatherRank(g, ranks)
 end
 
 --- A gathering node's Skill: its minimum in red while above your rank in that profession, plain
---- otherwise; "?" (muted) when the curated table does not know the node; the dim dash for fishing,
+--- otherwise; "?" (muted) when neither ForeverDB nor the curated list knows it; the dim dash for fishing,
 --- which has no per-node skill on this client. The tooltip's Gathered from rows color it the same.
 --- @param g table a gathered row (`gather`, `skill`)
 --- @param ranks table|nil the player's ranks

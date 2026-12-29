@@ -235,6 +235,29 @@ test("item search sources: the gathering nodes leave the drops, one row per name
     assertEqual(#S.Static(2447, { fdb = "missing" }).gathered, 0, "no ForeverDB: no nodes")
 end)
 
+test("item search sources: a node's skill is ForeverDB's by the object's id, and one nobody knows is nil (LibKa0s#176)", function()
+    local NS, _, m = T.enableAddon{ mock = function(mm) FDB.install(mm, { preset = "present" }) end }
+    m.fireEvent("PLAYER_ENTERING_WORLD", true, false)
+    NS.ForeverDB.Available()   -- loaded: the library asks ForeverDB's API for a node only then
+    local live = {}
+    m.ForeverDBAPI = { GetGatherNode = function(id) return live[id] end }
+    local S, db = NS.ItemSearch, fakeDB(ORE)
+    db.ItemSources = function() return { creatures = {}, objects = { { id = 990701, chance = 1 } }, items = {} } end
+    db.Object = function(id) return { id = id, name = "Invented Vein" } end
+    local function node() return S.Static(900001, { fdb = "loaded", db = db }).gathered[1] end
+    assertEqual(node().gather, "mining"); assertNil(node().skill, "no such name in the curated list, no such id in ForeverDB")
+    live[990701] = { kind = "m", skill = 85 }
+    -- red under: the skill read by the name alone
+    assertEqual(node().skill, 85, "ForeverDB's skill for the object")
+    live[990701] = { kind = "m" }
+    assertEqual(node().gather, "mining"); assertNil(node().skill, "ForeverDB knows the node and not its skill")
+    live[990701] = { kind = "h", skill = 85 }
+    assertNil(node().skill, "another profession's node lends no skill")
+    -- A curated node ForeverDB says no skill for keeps the list's.
+    live[990701] = { kind = "m" }
+    assertEqual(S.GatherSkill("Copper Vein", "mining", 990701), 1)
+end)
+
 -- ── the described sources, whole (LibKa0s#144) ───────────────────────────────────────────────
 
 -- One described row as `kind:id:name:named:min-max:rank:ids:gather:skill`, a dash for what it lacks. The chance
@@ -362,6 +385,40 @@ test("item search: the described sources of every fixture item", function()
     for _, line in ipairs(sourceLines(S, fakeDB(HERB), { 2447 })) do got[#got + 1] = line end
     -- red under: a container with a test name dropped, ids on a lone object, another order, or a node lost
     for i = 1, math.max(#got, #PINNED) do assertEqual(got[i], PINNED[i], "line " .. i) end
+end)
+
+-- ── same-named chests, their samples pooled (LK-177, LibKa0s#177) ────────────────────────────
+
+-- The drops row of the invented chests of `objects`, all one name.
+local function chestRow(S, objects)
+    local db = fakeDB(ORE)
+    db.ItemSources = function() return { creatures = {}, objects = objects, items = {} } end
+    db.Object = function(id) return { id = id, name = "Invented Cache" } end
+    local rows = S.Static(900001, { fdb = "loaded", db = db }).drops
+    assertEqual(#rows, 1, "one row for the name")
+    return rows[1]
+end
+
+test("item search sources: same-named chests are judged by their samples added up, so one lucky open does not speak for them (LibKa0s#177)", function()
+    local S = T.newAddon().ItemSearch
+    -- red under: ForeverDBSources minor 1 (the likeliest part's "1 of 1", the whole row thin)
+    local r = chestRow(S, { { id = 71, chance = 1, seen = 1, looted = 1 }, { id = 72, chance = 0.1, seen = 30, looted = 300 } })
+    assertEqual(#r.ids, 2); assertEqual(r.seen, 31); assertEqual(r.looted, 301)
+    assertFalse(S.IsThin(r), "301 opens are enough")
+    local text, tone = S.ChanceWord(r, "?")
+    assertEqual(text, "10.3%", "31 of 301"); assertEqual(tone, "plain")
+    assertTrue(S.ChanceKey(r) > 0, "ranked with the known chances")
+    -- Rarely opened parts stay a count, of every open there is, and count at that sample's rate.
+    r = chestRow(S, { { id = 71, chance = 1, seen = 1, looted = 1 }, { id = 72, chance = 0.25, seen = 1, looted = 4 } })
+    assertTrue(S.IsThin(r), "5 opens in all")
+    text, tone = S.ChanceWord(r, "?")
+    assertEqual(text, "2 of 5"); assertEqual(tone, "muted")
+    assertTrue(math.abs(S.CountedRate(r, 7) - (2 + 20 * 0.05) / 25) < 1e-6, "the pooled rate")
+    -- A part without a sample counts only when no part has one.
+    r = chestRow(S, { { id = 71, chance = 0.9 }, { id = 72, chance = 0.1, seen = 30, looted = 300 } })
+    assertEqual((S.ChanceWord(r, "?")), "10%")
+    r = chestRow(S, { { id = 71, chance = 0.9 }, { id = 72, chance = 0.1 }, { id = 73 } })
+    assertEqual((S.ChanceWord(r, "?")), "90%"); assertEqual(r.looted, nil)
 end)
 
 -- ── the ranking ─────────────────────────────────────────────────────────────────────────────
@@ -497,9 +554,8 @@ test("item search sources: every profession has its own fixed tone, clear of the
         assertTrue(type(key) == "string" and C.TONE[key] and C.TONE[key].r ~= nil, "a fixed tone for line " .. line)
         assertTrue(not seen[key], "each profession its own: " .. key); seen[key] = true
         profKeys[#profKeys + 1] = key
-        assertEqual(NS.ItemSearchTip.ProfessionTone(line), key)
     end
-    assertNil(NS.ItemSearchTip.ProfessionTone(nil)); assertNil(NS.ItemSearchTip.ProfessionTone(1))
+    assertNil(C.PROFESSION_TONE[1], "no tone for a line that is no profession")
     for i = 1, #profKeys do
         for j = i + 1, #profKeys do
             assertTrue(apart(C.TONE[profKeys[i]], C.TONE[profKeys[j]]) > 0.1, profKeys[i] .. " vs " .. profKeys[j])

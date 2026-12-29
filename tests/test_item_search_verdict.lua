@@ -944,6 +944,35 @@ test("verdict host: the instance stands up lazily, its first gear read waits for
     assertTrue(type(got) == "table" and got.lazy == true, "StandUp{ lazy = true }")
 end)
 
+-- LK-175 (LibKa0s#175, v1.149.0): the engine asks host.debugEnabled before it formats a line.
+test("verdict host: no verdict debug line is built while logging is off (LibKa0s#175)", function()
+    local built, said = 0, 0
+    -- What Debug formats: `fmt:format(...)`, so a table with the method counts every line built.
+    local fmt = { format = function() built = built + 1; return "a line" end }
+    -- A fresh addon each, so RefreshGear's first read has its "gear: ..." line to say.
+    local function engine(logging)
+        local NS = T.newAddon()
+        local v = NS.VerdictEngine
+        local sink = v.host.debug
+        v.host.debug = function(...) said = said + 1; return sink(...) end
+        NS.State.debug = logging
+        return v, NS
+    end
+    -- red under: a host without debugEnabled (the line is built, then dropped by NS.Debug's own gate)
+    local v, NS = engine(false)
+    v:Debug("GEAR", fmt, 1); v:DebugOnce("k", "GEAR", fmt, 1); assertTrue(v:RefreshGear("off", true))
+    assertEqual(built, 0, "nothing formatted"); assertEqual(said, 0, "and nothing handed over, a gear read's line included")
+    NS.State.debug = true
+    v:Debug("GEAR", fmt, 1); assertEqual(built, 1, "logging on: built")
+    v:DebugOnce("k", "GEAR", fmt, 1); assertEqual(built, 2, "the once line was not counted as said while off")
+    said = 0
+    v, NS = engine(true)
+    assertTrue(v:RefreshGear("on", true))
+    NS.State.debug = false
+    assertTrue(said > 0, "a gear read's own line is handed over")
+    assertEqual(NS.VerdictGearReads, 1, "and still counted for the item hover's timing line")
+end)
+
 test("verdict: a Sell's price pair, Vendor then Auction, counts as one reason; the tooltip draws each on its own line (the owner, 2026-11-28)", function()
     local NS, IS = addon()
     local coins = NS.Compat.CoinText

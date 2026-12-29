@@ -16,8 +16,10 @@ What Search Master does not do, or does only in part. Moved out of ARCHITECTURE.
   at the idle moment, a step a frame (`IS.StartRecipeIndex`, the `ItemSearch-recipes` WhenIdle job queued
   at the stand-up; FU-IS-STUT1). A hover before it finishes still builds the rest in its own frame (the
   library's sync fallback), and so does any other first lookup (`/sm diagnostics`' recipe count).
-- The gathering nodes' skills are typed in from the classic values and keyed by the English node
-  names: a localized client reads "?" for a node's skill (smoke IS-16, LOC-1; probe P-LOC1).
+- A gathering node's skill is ForeverDB's, read by the object's id (LibKa0s#176). A node ForeverDB has no
+  skill for falls back to the library's list, typed in from the classic values and keyed by the English
+  node names; one that list lacks too, or knows only under its English name, reads "?" (smoke IS-16,
+  LOC-1; probe P-LOC1).
 - Both keys read a quest from the frame under the mouse (the map's quest list, Blizzard's quest tracker,
   EllesmereUI's quest tracker), else from GameTooltip's own data (`Enum.TooltipDataType.Quest`). A tracker's
   zone header, recipe or achievement line answers nothing. EllesmereUI's row fields are private (read in
@@ -94,8 +96,8 @@ What Search Master does not do, or does only in part. Moved out of ARCHITECTURE.
   for weapons and armor and 5% for anything else: `(seen + 20 x rate) / (corpses + 20)`. The worth says
   "about", with why, while more than half of it rests on such drops. A sample can come from an older game
   version, and a drop whose chance came from another source than the sample keeps its percent. Same-named
-  chests in one row show the sample of the likeliest part, so one lucky open of a rarely opened chest can
-  put the whole row below every known source, even when another part is well recorded. In your log,
+  chests in one row are judged by their samples added up, so one lucky open of a rarely opened chest does not
+  speak for a well recorded one; a chest with no sample counts only when none of them has one. In your log,
   Skinned into, Gathered from, Related and a quest's Objectives keep the percent for every drop.
 - The Related tab's "Same family" is a heuristic: creatures that share the first word of the name and
   a spawn zone. It can pair unrelated creatures that share a first word.
