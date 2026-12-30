@@ -28,6 +28,6 @@ repeated here.
 
 Each is read only through its one member, and each is presence-guarded there: ForeverDB and
 ForeverDB_Full through LibKa0s-ForeverDB-1.0 (`core/ForeverDBSetup.lua`), Auctionator through
-`AuctionatorLoaded` / `AuctionPrice`, TomTom through LibKa0s-WaypointArrow-1.0's `TomTomLoaded` (by its folder name) and `AddTomTomWaypoint` since IR-IS-ADOPT (LibKa0s#141; Compat's own pair is gone), Pawn through
+`AuctionatorLoaded` / `AuctionPrice`, EllesmereUI's quest tracker through `QuestOfFrame` (its look is LibKa0s-Skin-1.0's), TomTom through LibKa0s-WaypointArrow-1.0's `TomTomLoaded` (by its folder name) and `AddTomTomWaypoint` since IR-IS-ADOPT (LibKa0s#141; Compat's own pair is gone), Pawn through
 LibKa0s-Verdict-1.0's Pawn reads. The debug console and the diagnostics report say whether Pawn is
-there from the global that engine reads (`NS.Trace.PawnLoaded`, `core/DebugTrace.lua`). None is a `## Dependencies` line; all five are `## OptionalDeps`.
+there from the global that engine reads (`NS.Trace.PawnLoaded`, `core/DebugTrace.lua`). None is a `## Dependencies` line; all six are `## OptionalDeps`.

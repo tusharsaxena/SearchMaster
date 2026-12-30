@@ -102,8 +102,8 @@ What Search Master does not do, or does only in part. Moved out of ARCHITECTURE.
 - The Related tab's "Same family" is a heuristic: creatures that share the first word of the name and
   a spawn zone. It can pair unrelated creatures that share a first word.
 - A creature hover before the idle load (above) shows nothing for about half a second: ForeverDB loads
-  on a later frame, then the creature indexes step over some 25 frames (5 ms each), and the block shows from
-  the next hover after that. In combat the steps pause until combat ends. Spawn counts and the Where
+  on a later frame, then the creature indexes are read from the saved copy, or built when there is none that
+  fits, over a few dozen frames at most (5 ms each), and the block shows from the next hover after that. In combat the steps pause until combat ends. Spawn counts and the Where
   tab are fuller with ForeverDB_Full loaded (the library's Spots).
 - Two load hitches remain, and both are the client's own `LoadAddOn` of a data addon: ForeverDB's
   (some 0.5 s and 110-130 MB of Lua heap, measured offline over the real data at v2026.12.14.248) at

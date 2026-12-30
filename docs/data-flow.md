@@ -73,7 +73,7 @@ QUEST_LOG_UPDATE ──► NPC Search's quest-log set marked stale; read once on
     a match ──► IS.Get ──► ItemSearchCells' rows per tab ──► the grid; the verdict panel on the Items tab, held or not (FU-IS-PANE)
     a creature ──► NPC.Get (NPC.RelatedOf the frame after) ──► NPCSearchCells' rows per tab ──► NPCSearchPane's tabs
     a quest ──► NPC.Quest ──► the quest view's tabs (Start and end, Objectives, Rewards)
-    every show (a match, a row's click, /sm npc, the key over a creature) ──► pushed on the session
+    every show (a match, a row's click, /sm npc, the key over an item, creature or quest) ──► pushed on the session
                 history; the back and forward marks walk it (50 subjects)
     first open of a session ──► ForeverDB_Full may load (its setting, out of combat, while it stays open)
     every open ──► NPC.PrepareSoon: the creature indexes step from the frame after the loads; the
@@ -229,8 +229,8 @@ after the text in its tone: `ISC.CreatureCell`'s Rare, Elite, Rare Elite or Boss
 its `spot`, or a `lazySpot` (a function and its two arguments) worked out at the row's first paint and
 kept on the row (`ISG.SpotOf`), so a Related list of thousands of rows builds no spot. The creature's
 Worth per kill joined its header's one facts line (`NP.WorthText`, `B.CreatureLine`'s `worth`), its
-hover button laid over that line. Crafting has no pin: neither ForeverDB nor LibKa0s maps a recipe to
-the trainers who teach it.
+hover button laid over that line. Crafting has no pin: Search Master does
+not read the trainers who teach a recipe, though LibKa0s-ForeverDB-1.0 answers them since v1.150.0 (`RecipeTaught`).
 
 **Thin drops (SearchMaster#21).** ForeverDB's `seen` and `looted` say how often a drop was seen over how
 many corpses or opens. A row is thin (`IS.IsThin`) when that is under 20 corpses and its chance is that

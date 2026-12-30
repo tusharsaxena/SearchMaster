@@ -102,7 +102,8 @@ heading's game icon (`modules/ItemSearchHeadIcons.lua`); glyphs are drawn whole.
 marks on Widgets' `HeaderButtons` strip (`modules/ItemSearchGrid.lua`), and the block's separator (`Header`'s) takes its
 pixel from Core's `PixelSize`. Optional addons, each presence-guarded at its one read
 ([compat-layer.md](compat-layer.md)): ForeverDB, ForeverDB_Full, Auctionator, Pawn; TomTom is read
-through LibKa0s-WaypointArrow-1.0 (by its folder name, its `AddWaypoint` under pcall).
+through LibKa0s-WaypointArrow-1.0 (by its folder name, its `AddWaypoint` under pcall); EllesmereUI gives a
+skin through LibKa0s-Skin-1.0, and both keys read its quest tracker (`Compat.QuestOfFrame`, SearchMaster#20).
 
 ### Per-client features
 
@@ -230,7 +231,7 @@ current state.
 ## Taint Notes
 
 Nothing touches a protected function or a secure frame. The window and its rows are plain frames;
-both key bindings click plain, non-secure buttons. The tooltip block writes into the game's tooltip
+all three key bindings click plain, non-secure buttons. The tooltip block writes into the game's tooltip
 from a TooltipDataProcessor post call (LibKa0s-TooltipBlock-1.0's `HookType` trampoline; no
 hooksecurefunc on a secure method) and skips a forbidden or non-writable tooltip (`TB.Writable`); its
 own work is never re-entered (the block's `Guard`). The one-time

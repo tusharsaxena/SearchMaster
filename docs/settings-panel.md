@@ -6,7 +6,7 @@ login; each page body builds on its first show.
 | Page | Covers |
 |---|---|
 | Ka0s Search Master (landing) | The logo, the tagline and the slash command list |
-| General | Master controls, the window fade, the skin, the three key bindings |
+| General | Master controls, the window fade and Tool window scale, the skin, the three key bindings |
 | Items | The item tooltip's block, its sections, filters and their order, the badge, the Search Master window, the waypoints and the arrow |
 | Creatures | NPC Search (ItemSearch#10): the creature tooltip's block, when it shows, its sections and quests, what the window's search finds and how a creature's drops start sorted |
 | Keep or Sell | Every input that decides the badge's word: auction prices, then the verdict's six settings (scoring, every spec's stat weights, unwanted item types) |

@@ -17,7 +17,8 @@ marked as such rather than listed as a requirement.
   ordering, not as things to download.
 - **Optional: EllesmereUI.** A third-party addon, not required and not vendored. `## OptionalDeps:`
   also names it so it loads first when installed; with it present, the General page's Skin source
-  can take this addon's look from EllesmereUI instead of a Ka0s skin (`core/SkinSetup.lua`).
+  can take this addon's look from EllesmereUI instead of a Ka0s skin (`core/SkinSetup.lua`), and both keys
+  read the quest under the pointer in its quest tracker (`Compat.QuestOfFrame`, `core/CompatSearch.lua`).
 
 - **Optional: ForeverDB** (strongly recommended). The WoW Forever data addon Search Master reads drop
   sources, vendors, quests and the name search from, through LibKa0s-ForeverDB-1.0
@@ -42,13 +43,13 @@ marked as such rather than listed as a requirement.
 
   | Data | On disk | Memory once loaded | Load moment (setting) | Builds over it |
   |---|---|---|---|---|
-  | ForeverDB | about 12 MB | about 110-130 MB (owner capture, docs/performance.md) | idle, 5 s after login, while the tooltip block or the window is on; else the next frame after a hover's, key's or window open's ask (Add Search Master to item tooltips, Enable the Search Master window) | the item-name index, the creature indexes and the item -> quests index, all in the library's stepped build (5 ms a step) |
+  | ForeverDB | about 12 MB | about 110-130 MB (owner capture, docs/performance.md) | idle, 5 s after login, while the tooltip block or the window is on; else the next frame after a hover's, key's or window open's ask (Add Search Master to item tooltips, Enable the Search Master window) | the item-name index, the creature indexes and the item -> quests index, all in the library's stepped build (5 ms a step), read back from the saved copy when it still fits (Keep the search indexes, on by default) |
   | ForeverDB_Full | about 80 MB | about 210 MB (owner capture) | on use: the window's first open, a frame after the base (Load ForeverDB (Full): When the Search Master window opens, or Never) | the creature indexes again, stepped |
 
   `/sm diagnostics` prints the scheduler's line (`ForeverDB load: moment=... base N ms +M MB (via)`)
   and, with debug logging on, each load writes a `[TIMING]` line with its time and memory.
 
-All five are `## OptionalDeps:` lines (load order only); none is a `## Dependencies` line, and each
+All six are `## OptionalDeps:` lines (load order only); none is a `## Dependencies` line, and each
 is read only behind a presence check. Ka0s Drop Watcher is neither: the two addons share nothing but
 the vendored LibKa0s (library-stack-§6).
 
