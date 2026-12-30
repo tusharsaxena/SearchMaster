@@ -81,7 +81,7 @@ the settings pages.
 
 Libraries (`library-stack-§3`, vendored under `libs/`): Ace3 (AceAddon, AceEvent, AceTimer, AceDB,
 AceDBOptions, AceConsole, AceGUI, AceConfig), LibStub, CallbackHandler-1.0, LibSharedMedia-3.0,
-LibDataBroker-1.1 and LibDBIcon-1.0 (the launcher), and LibKa0s v1.150.0, whole, its icon catalog
+LibDataBroker-1.1 and LibDBIcon-1.0 (the launcher), and LibKa0s v1.151.0, whole, its icon catalog
 included (`LibKa0s icons: all`, IS-7: the Section icons rows' browser offers every glyph), and its WoW Forever
 data files too (`LibKa0s forever: yes`: `libs\LibKa0s\LibKa0sForever.xml`, listed in the TOC right after
 `LibKa0s.xml`, loads ForeverDB, Recipes and the gathering nodes; library-stack-§7). The addon wires Core, Env, Media, Skin, Bus, Schema, Widgets, Pool, Lifecycle, Perf,
@@ -154,6 +154,8 @@ writes nothing, so the default (In your log first) stands.
 Kept settings bodies (IR-IS-ADOPT, LibKa0s#160, R17): the Items and Creatures pages render with
 `keep` (`settings/Pages.lua`), so a tab click, a skin change and a profile switch (`reloadProfile`
 refreshes the panels under `O.ViewSwitch(nil, ...)`) re-show a tab's body and run its refreshers.
+A profile switch, copy or reset first forgets any text typed in a settings box and not saved
+(`O.DropSaveDrafts`, LibKa0s v1.151.0); no Search Master setting is a text box today.
 Each page's Sections list (FU-IS-SECTLIST, `settings/SectionList.lua`: a row a section, its drag handle
 and an enabled checkbox) is LibKa0s-Widgets-1.0's pooled `ReorderPool` (LibKa0s#161), built once with its
 host and bound again on each render; the Waypoints tab takes a `KeepProbe` on the choice whose value

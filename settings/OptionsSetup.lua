@@ -82,6 +82,7 @@ if not lib then
         "SetRenderer", "SetChromeHeight", "TabStrip", "PageHeader", "RenderTabbedSchema",
         "ChoiceGrid", "IdInput", "IdList", "SelectTab", "NavRail", "LabelFont", "HideSkinPicker",
         "RefreshScalars", "SideTabs", "ForgetTabs", "KeepProbe",
+        "SaveBox", "SaveBoxState", "DropSaveDrafts",   -- the save box (OptionsSaveBox 1, LibKa0s v1.151.0)
     }) do
         H[name] = function() end
     end

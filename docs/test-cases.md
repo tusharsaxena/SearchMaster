@@ -1010,7 +1010,7 @@ Total.
 - verdict tips: every part and How sure key the scorer emits has a tooltip, its numbers read live (R7-DW-02)
 - verdict tips: every breakdown line the scorer builds carries a key with a tooltip (R7-DW-02)
 
-### test_item_search_settings.lua (29)
+### test_item_search_settings.lua (30)
 
 - item search settings: every spec §4.7 row is on the page, in order, with its default
 - item search settings: the defaults are the spec's (on, off, on, on, off; 3 rows, my professions; the window's)
@@ -1040,6 +1040,7 @@ Total.
 - item search settings: Waypoints names Search Master's arrow without TomTom
 - item search settings: Waypoints names the forced choice under TomTom or arrow
 - item search settings: a tab click and a profile switch re-show the kept Contents body, refreshed (IR-IS-ADOPT, #160)
+- item search settings: a profile switch, copy and reset forget a settings box's unsaved text (LibKa0s v1.151.0)
 - item search settings: a profile whose Waypoints choice hides the arrow's rows builds the tab anew (IR-IS-ADOPT, #160 probe)
 
 ### test_npc_search_settings.lua (14)
@@ -1356,7 +1357,7 @@ Total.
 | test_item_search_head_icons.lua | 7 |
 | test_item_search_panel.lua | 17 |
 | test_item_search_round7.lua | 5 |
-| test_item_search_settings.lua | 29 |
+| test_item_search_settings.lua | 30 |
 | test_npc_search_settings.lua | 14 |
 | test_no_foreverdb.lua | 4 |
 | test_test_mode.lua | 28 |
@@ -1380,4 +1381,4 @@ Total.
 | test_toc_paths.lua | 2 |
 | test_foreverdb_loads.lua | 3 |
 | Skipped | 1 |
-| **Total** | **1066** |
+| **Total** | **1067** |
