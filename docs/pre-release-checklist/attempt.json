@@ -1136,6 +1136,22 @@
       "answer": null,
       "date": null,
       "applied": false
+    },
+    {
+      "id": "README:Keep the search indexes",
+      "asked_by": "readme",
+      "apply_in": "readme",
+      "kind": "readme",
+      "question": "Should the README say that Search Master saves its search lists between logins, and how to turn that off?",
+      "evidence": "README.md:176 (code: settings/ItemSearchRows.lua:335, core/IndexStore.lua:22)",
+      "before": "The lists are saved by default and add about 3.5 MB to your saved data. The README mentions neither that nor the setting.",
+      "after": "A new bullet at the end of How the search and the badge work: \"The search lists it builds from ForeverDB are saved for your next login, about 3.5 MB on disk. To have them built after each login instead, untick Keep the search indexes on Settings → Items → Search Master window.\"",
+      "recommendation": "Yes. A player who finds the larger saved file can then see what it is, and it stays out of Usage's word budget.",
+      "changes_files": true,
+      "blocks_release": false,
+      "answer": null,
+      "date": null,
+      "applied": false
     }
   ],
   "version": null,
