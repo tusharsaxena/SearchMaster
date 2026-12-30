@@ -996,6 +996,36 @@ test("item search window: a pin is a dim map pin, lit on its row's hover, and it
     assertTrue(text:find("Click: set a waypoint", 1, true) ~= nil, "the hint")
 end)
 
+test("item search window: a trainer's recipe has a pin, and its click points at the trainer (LIB:ForeverDB:RecipeTaught)", function()
+    local NS, _, fake = enabled({ setup = function(mm)
+        local lines = { { name = "First Aid", rank = 40, skillID = 129 } }
+        mm.C_SkillInfo = { GetNumSkillLines = function() return #lines end, GetSkillLineInfo = function(i) return lines[i] end }
+        mm.UnitFactionGroup = function() return "Alliance", "Alliance" end
+    end })
+    local W = NS.ItemSearchWindow
+    local bandage
+    for _, r in ipairs(NS.ItemSearch.Get(LINEN).crafting) do if r.name == "Linen Bandage" then bandage = r.spell end end
+    assertTrue(bandage ~= nil, "Linen Bandage, a First Aid recipe of Linen")
+    -- the kit's ForeverDB has no row for a shipped recipe: one invented, taught by a creature with a spot
+    fake.data.recipe[bandage] = { s = 129, l = 1, t = { IDS.gnoll, IDS.vendor } }
+    fake.data.nfac[IDS.gnoll] = "A"
+    local got
+    local set = W.SetPin
+    W.SetPin = function(spot, title) got = { spot = spot, title = title } end
+    W.ShowItem(LINEN)
+    local row
+    for _, r in ipairs(W.TableRows()) do if r._tip.title == "Linen Bandage" then row = r end end
+    assertTrue(row ~= nil, "its row")
+    -- red under: ForeverDB's answer never handed to the cells, or a Crafting tab with no pin column
+    local tip = table.concat(NS.Chrome.TooltipOf(row), "\n")
+    assertTrue(tip:find("Fixture Gnoll", 1, true) ~= nil and tip:find("Fixture Vendor", 1, true) ~= nil, tip)
+    assertTrue(row.pin:IsShown(), "a pin to the trainer")
+    row.pin:__fire("OnClick", "LeftButton")
+    W.SetPin = set
+    -- red under: a waypoint named after the recipe
+    assertTrue(got.title:find("^Fixture ") ~= nil, tostring(got.title)); assertTrue(got.spot.map ~= nil)
+end)
+
 test("item search window: a stand-down takes Search Master's arrow down", function()
     local NS = enabled()
     local WP = NS.ItemSearchWaypoint

@@ -35,8 +35,8 @@ local _, NS = ...
 -- and Why), and the pin last on every tab whose rows have a place. TABS.WIDTH holds the shared widths:
 -- Level 64, Chance 120, money 84, For you 110, Verdict 76, pin 28. The item Quests tab folds Min into
 -- For you ("from level N") and its mark into the Quest cell; Crafting folds Uses into the recipe's
--- hover and its glyph into the Recipe cell, and has no pin (ForeverDB names no trainer for a recipe,
--- so no row has a place); Skinned from reads Zone before Skill, as Drops from does.
+-- hover and its glyph into the Recipe cell, and its pin is the trainer its For you cell names (a recipe
+-- with no such trainer has none); Skinned from reads Zone before Skill, as Drops from does.
 
 NS.ItemSearchTabs = NS.ItemSearchTabs or {}
 local TABS = NS.ItemSearchTabs
@@ -140,6 +140,7 @@ TABS.DEF = {
             col("makes", L["Makes"], "flex", { tip = L["what it makes; hover it for the item"] }),
             col("skill", L["Skill"], 130, { kind = "parts", tip = L["where orange, yellow, green and gray start; your band in brackets"] }),
             col("status", L["For you"], W.FOR_YOU, { tip = L["known; else where to learn it (a trainer, or the recipe item's best vendor, quest or drop); or the profession you lack"] }),
+            PIN,
         },
         filters = {
             { key = "mine", label = L["Only my professions"], default = "mine", narrows = true, keep = function(r) return r.mine end },

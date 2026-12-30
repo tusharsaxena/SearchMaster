@@ -103,6 +103,19 @@ test("test mode: the canned reader answers the ForeverDB reader's shapes", funct
     assertEqual(table.concat(R.ItemVendors(2678).vendors, ","), table.concat(R.ItemSources(2678).vendors, ","))
     assertTrue(R.ItemVendors(2589) == nil and R.ItemVendors(1) == nil, "no vendor: nil")
     assertEqual(#R.QuestsForItem(1), 0); assertEqual(#R.RewardFrom(1), 0); assertEqual(#R.SkinnedFrom(1), 0)
+    -- RecipeTaught (LibKa0s v1.150.0): a trainer of each side and one for both, each with a spot; a Cooking
+    -- recipe has none, so its row still reads Trainer; an unknown spell nil
+    local taught = R.RecipeTaught(2152)
+    assertEqual(#taught.trainers, 4); assertEqual(#taught.items, 0)
+    local sides = {}
+    for _, t in ipairs(taught.trainers) do
+        sides[t.faction] = true
+        assertTrue(t.name:find("^Sample ") ~= nil and R.Spots("npc", t.id) ~= nil, t.name)
+        assertFalse(NS.ItemSearch.IsTestSource(t.name))
+    end
+    assertTrue(sides.A and sides.H and sides.AH, "both sides and one for both")
+    assertEqual(#R.RecipeTaught(2538).trainers, 0, "Charred Wolf Meat, a Cooking recipe")
+    assertTrue(R.RecipeTaught(1) == nil)
     local p, origin = R.VendorPriceAt(990011, 2678)
     assertEqual(p, 10); assertEqual(origin, "vendx")
     assertTrue(R.Item(TM.FIRST) ~= R.Item(TM.FIRST), "a fresh table each call, as the library's")

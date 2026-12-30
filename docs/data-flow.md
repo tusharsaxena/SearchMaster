@@ -229,8 +229,15 @@ after the text in its tone: `ISC.CreatureCell`'s Rare, Elite, Rare Elite or Boss
 its `spot`, or a `lazySpot` (a function and its two arguments) worked out at the row's first paint and
 kept on the row (`ISG.SpotOf`), so a Related list of thousands of rows builds no spot. The creature's
 Worth per kill joined its header's one facts line (`NP.WorthText`, `B.CreatureLine`'s `worth`), its
-hover button laid over that line. Crafting has no pin: Search Master does
-not read the trainers who teach a recipe, though LibKa0s-ForeverDB-1.0 answers them since v1.150.0 (`RecipeTaught`).
+hover button laid over that line.
+
+**A trainer's recipe (`LIB:ForeverDB:RecipeTaught`).** A recipe you don't know and that no item teaches is a
+trainer's. The Crafting tab asks LibKa0s-ForeverDB-1.0's `RecipeTaught` (the cells' `ctx.taught`) who teaches
+it and ranks the answer as Sold by does (`IS.Rank.vendors`: your side, your zone, your continent, the name).
+The best one your side can use is the For you cell, "Trainer: <Name> · <Zone>", and the row's pin (`spot`, named
+by `spotTitle`, so the waypoint reads the trainer and not the recipe). The hover lists up to `ISC.SOURCE_ROWS`,
+the other side's last and marked "(Horde only)". With no answer, or none of your side, the cell says "Trainer"
+and there is no pin. "Learn at N" keeps its words and still pins the trainer. A profession you lack asks nothing.
 
 **Thin drops (SearchMaster#21).** ForeverDB's `seen` and `looted` say how often a drop was seen over how
 many corpses or opens. A row is thin (`IS.IsThin`) when that is under 20 corpses and its chance is that

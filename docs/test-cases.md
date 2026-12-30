@@ -603,7 +603,7 @@ Total.
 - tooltip placement: a hover of every hooked widget calls its class's placer, owned at ANCHOR_NONE
 - tooltip placement: the addon's own code names no cursor or corner anchor (anti-pattern #119)
 
-### test_item_search_window.lua (58)
+### test_item_search_window.lua (59)
 
 - item search view: the box's text is an id (all digits), a name (two letters or more), short or empty
 - item search view: an id is looked up directly, without ForeverDB from the client's cache, else a bare row
@@ -648,6 +648,7 @@ Total.
 - item search window: TomTom refusing the point falls to Search Master's arrow, else to chat
 - item search window: without TomTom, Search Master's arrow points at the spot; Search Master's arrow wins over TomTom
 - item search window: a pin is a dim map pin, lit on its row's hover, and its tooltip names the arrow
+- item search window: a trainer's recipe has a pin, and its click points at the trainer (LIB:ForeverDB:RecipeTaught)
 - item search window: a stand-down takes Search Master's arrow down
 - item search window: the arrow's tooltip opens beside the arrow, owned at ANCHOR_NONE
 - item search settings: the arrow's rows are LibKa0s's, dimmed while TomTom draws the way
@@ -898,7 +899,7 @@ Total.
 - npc lazy: NP.Kept answers the last build's facts while only one tab is built
 - npc lazy: a quest's view builds the shown tab alone and the rest on selection, with their counts
 
-### test_item_search_tabs.lua (25)
+### test_item_search_tabs.lua (26)
 
 - item search tabs: one tab per section with rows, in spec order; Crafting counts my professions of all
 - item search tabs: each tab draws the one column grammar: name first, then kind, level, zone, number, For you, pin last (IR-IS-W5)
@@ -917,6 +918,7 @@ Total.
 - item search cells: the leather's quests from the fake carry their giver and their zone
 - item search cells: CRAFTING's rows: the breakpoints, the uses, what it makes and the status
 - item search cells: a not-known recipe's Status says where it is learned: a trainer, a vendor, a quest, a drop (ISR3-DW-08)
+- item search cells: a trainer's recipe names a trainer of your side, pins it and lists the others (LIB:ForeverDB:RecipeTaught)
 - item search cells: a recipe source's tooltip caps each kind, and of several recipe items the best source wins
 - item search cells: Known, Learn at N and No <profession> keep their Status; the last two still open the recipe item
 - item search cells: the Skill cue: the orange start always, your band bracketed and bright, the rest dimmed
@@ -1334,7 +1336,7 @@ Total.
 | test_tip_marks.lua | 3 |
 | test_row_tooltip.lua | 18 |
 | test_tooltip_placement.lua | 4 |
-| test_item_search_window.lua | 58 |
+| test_item_search_window.lua | 59 |
 | test_item_search_browse.lua | 20 |
 | test_npc_search_pane.lua | 18 |
 | test_debug_timing.lua | 12 |
@@ -1349,7 +1351,7 @@ Total.
 | test_npc_search_need.lua | 17 |
 | test_npc_search_inlog.lua | 12 |
 | test_npc_search_lazy.lua | 7 |
-| test_item_search_tabs.lua | 25 |
+| test_item_search_tabs.lua | 26 |
 | test_item_search_header_marks.lua | 6 |
 | test_item_search_fold.lua | 10 |
 | test_item_search_grip_lock.lua | 8 |
@@ -1381,4 +1383,4 @@ Total.
 | test_toc_paths.lua | 2 |
 | test_foreverdb_loads.lua | 3 |
 | Skipped | 1 |
-| **Total** | **1067** |
+| **Total** | **1069** |

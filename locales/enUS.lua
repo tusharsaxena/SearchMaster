@@ -712,6 +712,7 @@ L["Too high"] = true
 L["Top drops"] = true
 L["Toss"] = true
 L["Trainer"] = true
+L["Trainer: %s"] = true
 L["Trains"] = true
 L["Trains %d"] = true
 L["Turn test mode on or off"] = true

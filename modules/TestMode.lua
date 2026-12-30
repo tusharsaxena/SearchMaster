@@ -5,7 +5,7 @@ local _, NS = ...
 --
 -- THE CANNED READER (NS.TestMode.Reader) answers the members of LibKa0s-ForeverDB-1.0's reader that
 -- Search Master reads (Item, ItemSources, ItemSourceCounts, ItemVendors, IsToy, NPC, Object, Quest, QuestsForItem,
--- QuestsSourcingItem, RewardFrom, StartsQuest, SkinnedFrom, SearchItems, Spots, VendorPriceAt, Meta), in the reader's
+-- QuestsSourcingItem, RewardFrom, RecipeTaught, StartsQuest, SkinnedFrom, SearchItems, Spots, VendorPriceAt, Meta), in the reader's
 -- own shapes, from the small
 -- table below. Its items are real item ids (so the client draws their icons and links). Every
 -- source's id, level, drop chance and spot, and every quest and price, is INVENTED here, never a
@@ -39,6 +39,9 @@ local _, NS = ...
 -- Sample Ridge Bear, Tigerseye off Sample Crag Basilisk; TS-1, TS-2, TS-5), a second Sample Supply Crate
 -- the first one's row merges with (TS-3), and a vein whose skill neither ForeverDB nor the curated list knows, "?"
 -- (TS-4).
+-- LIB:ForeverDB:RecipeTaught (2026-12-31): four sample trainers teach every shipped recipe but Cooking's, one for
+-- each side and two for both, so a trainer's recipe of a profession you have names one and has a pin; a Cooking
+-- recipe has none and still reads Trainer.
 --
 -- NPC SEARCH (ItemSearch#10). The reader's creature lookups (DropsOf, QuestsOf, VendorItems, Trains,
 -- SearchNPCs, QuestInfo, ...) and the creature sample tooltip are modules/TestModeCreatures.lua's, over
@@ -308,6 +311,17 @@ local SKINNED = {
     [818] = { { id = 990023, name = "Sample Crag Basilisk", chance = 0.2 } },
 }
 
+-- A recipe's trainers (RecipeTaught's `trainers`), in ForeverDB's shape and order; apart from CREATURES, so the
+-- window's creature list stays as it is. NO_TRAINER is the skill line ForeverDB "names none" for (Cooking).
+local TRAINERS = {
+    { id = 990034, name = "Sample Camp Trainer", subname = "Trade Trainer", faction = "H" },
+    { id = 990032, name = "Sample Workshop Trainer", subname = "Trade Trainer", faction = "AH" },
+    { id = 990033, name = "Sample Guild Trainer", subname = "Trade Trainer", faction = "A" },
+    { id = 990035, name = "Sample Harbor Trainer", subname = "Trade Trainer", faction = "AH" },
+}
+local IS_TRAINER, NO_TRAINER = {}, 185
+for _, t in ipairs(TRAINERS) do IS_TRAINER[t.id] = true end
+
 local PRICES = { ["990011:2678"] = 10, ["990012:2678"] = 10, ["990013:2678"] = 12, ["990011:818"] = 400 }
 
 -- One spot per source, on Elwynn Forest (map 1429), so a row carries a waypoint pin; the two rares have as many
@@ -372,6 +386,11 @@ function R.Quest(id) return copy(QUESTS[id]) end
 function R.QuestsForItem(id) return copy(QUESTS_FOR[id]) or {} end
 function R.QuestsSourcingItem(id) return copy(SOURCING_FOR[id]) or {} end
 function R.RewardFrom(id) return copy(REWARD_FROM[id]) or {} end
+function R.RecipeTaught(spell)
+    local r = NS.Recipes and NS.Recipes.Get(spell)
+    if type(r) ~= "table" then return nil end
+    return { skillLine = r.skillLine, skill = r.min, trainers = r.skillLine ~= NO_TRAINER and copy(TRAINERS) or {}, items = {} }
+end
 function R.StartsQuest(id) return copy(STARTS[id]) end
 function R.SkinnedFrom(id) return copy(SKINNED[id]) or {} end
 function R.Meta() return { version = "test" } end
@@ -437,6 +456,7 @@ function R.SearchItems(text, limit)
 end
 
 function R.Spots(kind, id)
+    if kind == "npc" and IS_TRAINER[id] then return { [SPOT_MAP] = { copy(SPOT) } } end
     if (kind == "npc" and CREATURES[id] and not CREATURES[id].noSpots) or (kind == "object" and OBJECTS[id]) then
         local spots = { copy(kind == "object" and CRATE_SPOT[id] or SPOT) }
         for _, s in ipairs(kind == "npc" and MORE_SPOTS[id] or {}) do spots[#spots + 1] = copy(s) end

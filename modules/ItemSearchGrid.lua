@@ -488,7 +488,8 @@ local function paintPin(row, at, r, opts)
     local pin = row.pin
     local spot = spotOf(r)
     local how = spot and opts.canPin(spot) or nil
-    pin.spot, pin.title, pin.how = spot, r.tip and r.tip.title or nil, how
+    -- `spotTitle`: the place's own name where the row is not named for it (a recipe's trainer)
+    pin.spot, pin.title, pin.how = spot, r.spotTitle or (r.tip and r.tip.title) or nil, how
     pin.where = spot and ("%s %.1f, %.1f"):format(Compat.MapName(spot.map) or L["Map %d"]:format(spot.map),
         spot.x * 100, spot.y * 100) or nil
     ISG.PlacePin(row, at)

@@ -13,7 +13,7 @@ free number in its theme, and a retired number is never reused.
 | INSTALL-1..3 | Install | Load on Forever, absent on Retail, the first-run skin picker |
 | SLASH-1..2 | Slash | `/sm` and `/searchmaster`, help, the bare command |
 | WINDOW-1..27 | Window | Toggle, drag and lock, test mode, the key binding, the title-bar marks' tooltips, the lock mark's face, test mode's badge words, test mode's tabs and kinds, test mode never naming the player, the fold to the title bar, the folded window's test-mode word, test mode's unknown-quest item, completed quest and six-section item, the window's fade in and out, its reversal, 0 s and the fade off, the folded marker on the library fold, the locked window's hidden grip, test mode through the fade, test mode expanding a folded locked window, test mode's merged crates and unknown skill |
-| IS-1..78 | Item Search | The tooltip block and badge, the Search Master key, the window's search, tabs, pins, bars and verdict panel, ForeverDB and ForeverDB_Full, recorded prices, Auctionator, the profession window, the gathering nodes, the Keep or Sell page; the shared waypoint list and Chat only, the withdrawn load and a failed Full, the pooled section order list, kept settings bodies, the 0.08 icon crop; a Skyborne character's race-limited quests (FU-IS-RACEBIT); the Search Master key on a quest (IS-76) |
+| IS-1..79 | Item Search | The tooltip block and badge, the Search Master key, the window's search, tabs, pins, bars and verdict panel, ForeverDB and ForeverDB_Full, recorded prices, Auctionator, the profession window, the gathering nodes, the Keep or Sell page; the shared waypoint list and Chat only, the withdrawn load and a failed Full, the pooled section order list, kept settings bodies, the 0.08 icon crop; a Skyborne character's race-limited quests (FU-IS-RACEBIT); the Search Master key on a quest (IS-76) |
 | NS-TIP-1..38 | NPC Search tooltip | The creature block on unit tooltips (ItemSearch#10): its label facts and sections, the in-log quests and drops, the badge glyphs, the first-hover load and index build, the gates and modifier, never on players or pets, the refill, combat and the stand-down; the game's quest marks (R1): ready to turn in, too low, completed; the verbs and progress (R2, R3); item icons (R4), their edge neutral and the name in its quality color (FU-IS-EDGE); worth per kill at the vendor price or the auction net the verdict picks (R5, C4); a gap after each item icon (F1), measured (FU-IS-GAP2); no dot before Quests or Worth per kill rows (FU-IS-NODOT) nor any "and N more" (FU-IS-MOREBULLET); the same small gap above and below every section heading (FU-IS-HEADGAP, FU-IS-HEADGAP2); the creature block spaced like the item block, no line between its sections (FU-IS-HEADGAP3); no stutter on the first tooltips (FU-IS-STUT1); a Skyborne character's race-limited quests (FU-IS-RACEBIT); the shared Ka0s header on both blocks (LibKa0s v1.146.0) |
 | NS-WIN-1..29 | NPC Search window | The window as one browser (ItemSearch#10): the grouped search (Items, Creatures, Quests), the group folds and sorts, the creature and quest panes, back and forward, the cross-links from an item's creature sources, the Search Master key over a creature; the creature's header (con color, worth, Nearest spawn) and its tabs, their sorts and filters, the Drops tab's columns and its Value hover (R8), the one column grammar of every creature and quest tab (R9), the quest view, row clicks through the history; the worth and per kill at the vendor price or the auction net the verdict picks (R5, C4); the worth kept in view at the 900 px minimum, the Drops Item header's words, a search the index finished while the window was closed (IR-IS-REV); one spawn's word on the facts line (TS-6); a rough worth and a thin drop's cell (SearchMaster#21) |
 | NS-SET-1..10 | NPC Search settings and slash | The Creatures page (ItemSearch#10): its tabs and rows, the switches, Show it and dimming, the top drops order and the sections, the quest switches, what the search finds, the Drops table's start order, `/sm npc`; the Sections drag list with a checkbox a row and its order (FU-IS-SECTLIST); Keep the search indexes (NS-SET-10) |
@@ -584,6 +584,7 @@ free number in its theme, and a retired number is never reused.
   pin. Every Chance column is the same width on every tab, every pin is the last column, and every
   icon is cropped (no gray border). Failure: a column out of that order, a pin not last, an icon
   missing or uncropped, a white level, a mark column left of the Quest column, or a Lua error.
+  *Note 2026-12-31:* Crafting now has the pin column too, after For you (IS-79).
   Result: owner reported pass (2026-12-25)
 - **IS-63. Lazy tabs: counts first, a tab's rows on its first pick (IR-IS-W6, spec §3.6, LibKa0s#157).**
   `/reload`, open the window and show an item with sources on several tabs (Linen Cloth, or any item
@@ -692,6 +693,14 @@ free number in its theme, and a retired number is never reused.
   known chances; only a chest rarely opened under every kind reads as a count in gray, such as "2 of 5". The item's
   tooltip says the same for that chest. Failure: 100% or "1 of 1" on a chest that is opened often, a chance above
   or below that of every kind, two rows for one name, or a Lua error. Result:
+- **IS-79. Who teaches a recipe (LIB:ForeverDB:RecipeTaught).** On a character with a crafting profession, open a
+  reagent of it in the window and pick Crafting → a recipe you don't know and that no item teaches reads "Trainer:"
+  with a trainer of your faction and their zone (a "Learn at" row keeps its words), and has a map pin at its right
+  end. Hover the row → the other trainers, at most six and then "and N more", the other faction's marked "(Horde
+  only)" or "(Alliance only)". Click the pin → the arrow or chat line names the trainer, and the trainer stands
+  there. A recipe from an item still names its vendor, quest or drop. Drag the window to its narrowest → the
+  columns still fit. Failure: a trainer of the other faction in the For you column, a waypoint named after the
+  recipe, a wrong spot, a stutter when the tab opens, or a Lua error. Result:
 
 ## NPC Search tooltip
 
@@ -1997,6 +2006,7 @@ window titled "Wowhead Link" (a line, a one-line box holding the address, a Clos
 
 | ID | Origin | Why it is owed |
 |---|---|---|
+| IS-79 | `LIB:ForeverDB:RecipeTaught` (2026-12-31; `docs/revendor/2026-12-30-v1.150.0/`): the Crafting tab names a recipe's trainer and pins them | new and not yet run in the client |
 | WINDOW-27, NS-TM-10 | TS-1 to TS-5, the test-sim re-look of 2026-12-30 (docs/test-sim/2026-12-30): test mode's other rough worths, two crates merged into one row, and a vein of unknown skill | new and not yet run in the client |
 | IS-16 | R2-SM (2026-12-29, LibKa0s#176): a gathering node's skill read from ForeverDB by the object's id | the expectation changed, so its Result is cleared; not yet run in the client |
 | PANEL-7, IS-78 | R2-SM (2026-12-29, LibKa0s v1.149.0; `docs/revendor/2026-12-29-v1.149.0/`, Ka0sAddonsCommonTasks `docs/2026-12-29-ISSUE_BATCH_2/`): the windows Tool window scale's tooltip names, and same-named chests judged by their samples added up | new and not yet run in the client |
