@@ -72,6 +72,7 @@ local ROWS = {
     { "arrow.farColor",            "Waypoints", "Arrow look" },
     { "arrow.nearColor",           "Waypoints", "Arrow look" },
     { "arrow.scale",               "Waypoints", "Arrow look" },
+    { "arrow.alpha",               "Waypoints", "Arrow look" },
     { "arrow.font",                "Waypoints", "Arrow text" },
     { "arrow.fontSize",            "Waypoints", "Arrow text" },
     { "arrow.fontColor",           "Waypoints", "Arrow text" },
@@ -189,7 +190,7 @@ test("item search settings: the defaults are the spec's (on, off, on, on, off; 3
     local PATHS = NS.ItemSearchWaypoint.PATHS
     for key, v in pairs(Arrow.DEFAULTS) do
         -- Only the settings Search Master names a path for (a "FromSkin" companion rides its base's
-        -- path): a library key with no path, such as v1.142.0's `alpha`, has no row and no default.
+        -- path): a library key with no path has no row and no default.
         local base = key:match("^(.-)FromSkin$")
         local got = S("arrow." .. key)
         if not (PATHS[key] or (base and PATHS[base])) then
@@ -482,7 +483,7 @@ test("item search settings: each tab's subsections in strip order; none restates
     end
     local at = {}
     for i, row in ipairs(NS.SchemaForPage("itemSearch")) do at[row.path] = i end
-    assertTrue(at["window.pins"] < at["waypoints"], "Waypoint pins leads the Waypoints choice that needs it")
+    assertTrue(at["window.pins"] < at["waypoints"], "Show waypoint pins leads the Waypoints choice that needs it")
     -- options-ui-§7: a subgroup MUST NOT restate its tab's name, stems included. A stem is a word of
     -- the tab's name of four letters or more, cut back to its first five (Waypoints -> waypo,
     -- Sections -> secti, Window -> windo).
@@ -509,10 +510,10 @@ test("item search settings: the pins and the Waypoints choice each name the row 
     -- tab named with no location
     local pins = R("window.pins").tooltip
     local tail = " Needs Enable the Search Master window (Items > Search Master window)."
-    assertEqual(pins:sub(-#tail), tail, "Waypoint pins names the window's switch and where it is")
+    assertEqual(pins:sub(-#tail), tail, "Show waypoint pins names the window's switch and where it is")
     local tip = R("waypoints").tooltip
     tip = tip(R("waypoints"))
-    tail = " Needs Waypoint pins."
+    tail = " Needs Show waypoint pins."
     assertEqual(tip:sub(-#tail), tail, "Waypoints names the pins, on its own subsection")
 end)
 
@@ -549,7 +550,7 @@ test("item search settings: the arrow's blocks show while Waypoints can pick the
     -- red under: the arrow's rows drawn (dimmed) while TomTom is the choice
     assertNil(words["Arrow style"], "TomTom: the arrow's rows are hidden")
     assertNil(words["Reset position"], "and its Reset position with its block")
-    assertTrue(words["Waypoint pins"] ~= nil, "the pins' row stays")
+    assertTrue(words["Show waypoint pins"] ~= nil, "the pins' row stays")
     assertTrue((NS.SchemaRuntime.Set("waypoints", "arrow")))
     NS.Helpers.RefreshPanel(ctx, true)
     assertTrue(drawnWords(NS, ctx)["Arrow style"], "Search Master's arrow: shown again")
@@ -652,7 +653,7 @@ end)
 local WAYPOINTS_TIP = "Who shows a waypoint pin's way. Automatic uses TomTom when it is loaded, and Search Master's arrow otherwise. TomTom needs the TomTom addon: while it is not loaded, Search Master's arrow is used instead. Chat only names the place in one chat line and draws no arrow. Search Master's arrow's settings below show while this is Automatic or Search Master's arrow."
 
 -- The dependent-row tail (options-ui-§21), after who draws now: only a pin's click sets a waypoint.
-local NEEDS_PINS = " Needs Waypoint pins."
+local NEEDS_PINS = " Needs Show waypoint pins."
 
 local function waypointsTip(NS)
     for _, row in ipairs(NS.SchemaForPage("itemSearch")) do
@@ -769,4 +770,36 @@ test("item search settings: a profile whose Waypoints choice hides the arrow's r
     assertNil(drawnWords(NS, ctx)["Arrow style"], "TomTom: the arrow's rows are hidden")
     NS.db:SetProfile(home)
     assertTrue(drawnWords(NS, ctx)["Arrow style"], "back: shown again")
+end)
+
+-- ── the arrow's opacity and the library's words (docs/settings/2026-12-30/, D-2, D-16) ──────────
+
+test("item search settings: Arrow opacity follows Arrow scale, starts at 100%, keeps its bounds and reaches the arrow", function()
+    local NS = enabled()
+    local row = NS.SchemaRuntime.FindRow("arrow.alpha")
+    -- red under: no `alpha` path (the arrow has a size row and no opacity one)
+    assertTrue(row ~= nil, "the row is declared")
+    assertEqual(row.label, "Arrow opacity"); assertEqual(row.default, 1); assertTrue(row.isPercent)
+    assertEqual(NS.GetSetting("arrow.alpha"), 1, "as drawn before the row")
+    assertFalse((NS.SchemaRuntime.Set("arrow.alpha", 0)), "below 10%")
+    assertFalse((NS.SchemaRuntime.Set("arrow.alpha", 1.5)), "past 100%")
+    local arrow = NS.ItemSearchWaypoint.Instance()
+    assertTrue(arrow ~= nil, "the arrow is built")
+    local drawn
+    local frame = arrow:Frame()
+    frame:Show()
+    frame.SetAlpha = function(_, a) drawn = a end
+    assertTrue((NS.SchemaRuntime.Set("arrow.alpha", 0.5)))
+    assertEqual(drawn, 0.5, "the write reaches the arrow at once")
+end)
+
+test("item search settings: the arrow's rows read in the library's own words", function()
+    local NS, m = enabled()
+    local STR = m.LibStub("LibKa0s-WaypointArrow-1.0").SETTINGS_STRINGS
+    local units = NS.SchemaRuntime.FindRow("arrow.distanceUnits")
+    local seen = {}
+    for _, e in ipairs(units.values) do seen[e.value] = e.text end
+    -- red under: this addon's older copies ("Compact")
+    assertEqual(seen.compact, STR.UNITS_COMPACT); assertEqual(seen.compact, "Compact (4.2k yd)")
+    assertTrue(units.tooltip:find(STR.UNITS_TIP, 1, true) ~= nil)
 end)

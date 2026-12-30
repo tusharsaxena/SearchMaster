@@ -138,14 +138,15 @@ What Search Master shows, in the tooltip and the window alike.
 
 ### Waypoints
 
-Map pins: Waypoint pins (`window.pins`), then Waypoints (`waypoints`: LibKa0s-WaypointArrow-1.0's
+Map pins: Show waypoint pins (`window.pins`), then Waypoints (`waypoints`: LibKa0s-WaypointArrow-1.0's
 shared list, LibKa0s#141: Automatic, TomTom, Search Master's arrow, Chat only; the library's
 `ProviderValues` in this addon's words). Chat only draws no arrow: a pin's click writes the one chat
 line alone. Only a pin's click sets a waypoint, so the pins lead and each tooltip names the row
-it needs: Waypoint pins ends "Needs Enable the Search Master window (Items > Search Master window).",
-Waypoints "Needs Waypoint pins." (options-ui-§21, *Dependent rows*). Then the arrow's own blocks,
+it needs: Show waypoint pins ends "Needs Enable the Search Master window (Items > Search Master window).",
+Waypoints "Needs Show waypoint pins." (options-ui-§21, *Dependent rows*). Then the arrow's own blocks,
 LibKa0s-WaypointArrow-1.0's WaypointArrowSettings at `arrow.*` (Arrow look, Arrow text, Arrow
-position with its Reset position button); the look block's heading is this addon's `subgroup`
+position with its Reset position button); the look block ends with Arrow scale and Arrow opacity (`arrow.alpha`, 10% to 100% by 5%, 100% as
+shipped), every word is the library's, and the look block's heading is this addon's `subgroup`
 argument, so Character Ledger may name the same block differently. The arrow's blocks show while
 Waypoints is Automatic or Search Master's arrow, the choices that can pick the arrow, and are hidden
 while it is TomTom or Chat only, Reset position with them (`shownWhen`, options-ui-§22). Under Automatic they

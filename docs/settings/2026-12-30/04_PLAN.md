@@ -53,7 +53,7 @@ Items are cut when the rulings are in. One item is one commit, and each commit k
 | Item | From | What | State |
 |---|---|---|---|
 | SET-01 | D-1 | Defaults asks first on three pages | built 2026-12-31 |
-| SET-02 | D-2 | Arrow opacity | waiting |
+| SET-02 | D-2 | Arrow opacity | built 2026-12-31 |
 | SET-03 | D-3 | Skin texture on the drop chance bars | waiting |
 | SET-04 | D-4 | Fixed by design rows | waiting |
 | SET-05 | D-5 | Badge: Font and Colors | built 2026-12-31 |
@@ -67,7 +67,7 @@ Items are cut when the rulings are in. One item is one commit, and each commit k
 | SET-13 | D-13 | Hide completed quests: dimming and words | waiting |
 | SET-14 | D-14 | Badge label | waiting |
 | SET-15 | D-15 | Words on Search Master window | not taken (leave) |
-| SET-16 | D-16 | Words on Waypoints | waiting |
+| SET-16 | D-16 | Words on Waypoints | built 2026-12-31 |
 | SET-17 | D-17 | Needs lines on Prices | waiting |
 | SET-18 | D-18 | Show the block | waiting |
 | SET-19 | D-19 | Words and dimming on Creatures > Contents | waiting |

@@ -5,7 +5,7 @@
 <br>
 [![License](https://img.shields.io/badge/License-MIT-orange)](LICENSE)
 [![Standard](https://img.shields.io/badge/Ka0s-WoW_Addon_Standard-yellow)](https://github.com/tusharsaxena/WowAddonStandards)
-[![Tests](https://img.shields.io/badge/Tests-1072%2F1072_passing-green)](docs/automated-tests/RESULTS.md)
+[![Tests](https://img.shields.io/badge/Tests-1074%2F1074_passing-green)](docs/automated-tests/RESULTS.md)
 
 ![Search Master: Every item and creature, where it comes from and what it's worth](https://media.forgecdn.net/attachments/2505/16/searchmaster-showcase-webp.webp)
 
@@ -103,7 +103,7 @@ quest the search results take the whole column.
 
 The map pin on a row sets a waypoint: TomTom's arrow when TomTom is installed, Search Master's own
 arrow when it isn't, or only a chat line naming the place if you pick Chat only. Settings → Items →
-Waypoints holds that choice and the look of Search Master's arrow. Drag that arrow to move it.
+Waypoints holds that choice and the look, size and opacity of Search Master's arrow. Drag that arrow to move it.
 Right-click it to clear the waypoint, share it in chat, show it on the map, or lock the arrow in place.
 
 Drag the window by its title and resize it from the corner. The lock mark at its top right (or `/sm

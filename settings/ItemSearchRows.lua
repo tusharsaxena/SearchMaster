@@ -26,7 +26,7 @@ local _, NS = ...
 --     size, Zone and level columns and Remember recent searches went in ISF-DW-05 (feedback spec
 --     §5.1, §5.2, §5.4; schema step 17). The window remembers its size and last tab with no
 --     setting; its lock is the Master controls' Lock row.
---   * Waypoints (ISF-DW-07, feedback spec §6): Map pins (Waypoint pins, then Waypoints: Automatic,
+--   * Waypoints (ISF-DW-07, feedback spec §6): Map pins (Show waypoint pins, then Waypoints: Automatic,
 --     TomTom or Search Master's arrow, which only a pin's click uses); then Search Master's arrow's own
 --     blocks, LibKa0s's WaypointArrowSettings rows (settings/ItemSearchArrowRows.lua, after the
 --     Options instance), under Arrow look, Arrow text and Arrow position.
@@ -384,7 +384,7 @@ Settings.ITEM_SEARCH_MAP_PINS = L["Map pins"]   -- its afterSubgroup takes the k
 local function waypoints()
     local at = { page = PAGE, group = Settings.ITEM_SEARCH_WAYPOINTS, subgroup = Settings.ITEM_SEARCH_MAP_PINS }
     local WP = NS.ItemSearchWaypoint
-    M.bool("window.pins", D.window.pins, L["Waypoint pins"],
+    M.bool("window.pins", D.window.pins, L["Show waypoint pins"],
         L["Show a map pin on each row of the Search Master window with a known spot. Clicking it sets a waypoint there, with the arrow Waypoints names. Needs Enable the Search Master window (Items > Search Master window)."],
         M.with(at, { onChange = repaintSearchWindow }))
     -- The shared list (LibKa0s-WaypointArrow-1.0's ProviderValues, LibKa0s#141): Automatic, TomTom,
@@ -395,7 +395,7 @@ local function waypoints()
         function()
             return L["Who shows a waypoint pin's way. Automatic uses TomTom when it is loaded, and Search Master's arrow otherwise. TomTom needs the TomTom addon: while it is not loaded, Search Master's arrow is used instead. Chat only names the place in one chat line and draws no arrow. Search Master's arrow's settings below show while this is Automatic or Search Master's arrow."]
                 .. " " .. L["Now: %s."]:format(WP.MethodLabel(WP.Method()))
-                .. " " .. L["Needs Waypoint pins."]
+                .. " " .. L["Needs Show waypoint pins."]
         end,
         M.with(at, { onChange = function()
             WP.ApplySettings()

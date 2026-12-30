@@ -53,7 +53,7 @@ SearchMasterDB
       barClassColor = false,     -- DROPS FROM's bars: the class color, else the skin's accent,
       barFromSkin = true,        -- else the swatch, its opacity kept (IS-18)
       barColor = { r = 0.90, g = 0.75, b = 0.30 },
-      pins = true,               -- Waypoint pins
+      pins = true,               -- Show waypoint pins
       minimized = false,         -- folded to its title bar (the minimize mark, MIN-IS); see Writers
       searchItems = true,        -- Items > Search Master window > Search finds: Items (NPC Search, v3)
       searchNPCs = true,         --   ... Creatures
@@ -108,7 +108,8 @@ SearchMasterDB
     fullDB = "window"            -- Load ForeverDB (Full): "window" (the window's first open) | "never"
     auction = { enabled = true, duration = 8, cut = 5, margin = 10 }   -- 2 / 8 / 24 h; 0..50 %; 0..200 %
     waypoints = "auto"           -- "auto" | "tomtom" | "arrow" | "chat" (LibKa0s-WaypointArrow-1.0's shared list)
-    arrow = { ... }              -- LibKa0s-WaypointArrow-1.0's settings at its own key names (its DEFAULTS)
+    arrow = { ... }              -- LibKa0s-WaypointArrow-1.0's settings at its own key names (its DEFAULTS);
+                                 -- arrow.alpha (Arrow opacity, 0.1 .. 1, default 1) is a new key, no schema step
     comparison = {               -- the verdict's six (LibKa0s-Verdict-1.0's Settings.DEFAULTS, R10)
       scorer = "auto", weights = {}, sidegradeBand = 0, compareOwned = false,
       heirloomProtect = true, undesired = {},

@@ -13,7 +13,7 @@ free number in its theme, and a retired number is never reused.
 | INSTALL-1..3 | Install | Load on Forever, absent on Retail, the first-run skin picker |
 | SLASH-1..2 | Slash | `/sm` and `/searchmaster`, help, the bare command |
 | WINDOW-1..27 | Window | Toggle, drag and lock, test mode, the key binding, the title-bar marks' tooltips, the lock mark's face, test mode's badge words, test mode's tabs and kinds, test mode never naming the player, the fold to the title bar, the folded window's test-mode word, test mode's unknown-quest item, completed quest and six-section item, the window's fade in and out, its reversal, 0 s and the fade off, the folded marker on the library fold, the locked window's hidden grip, test mode through the fade, test mode expanding a folded locked window, test mode's merged crates and unknown skill |
-| IS-1..80 | Item Search | The tooltip block and badge, the Search Master key, the window's search, tabs, pins, bars and verdict panel, ForeverDB and ForeverDB_Full, recorded prices, Auctionator, the profession window, the gathering nodes, the Keep or Sell page; the shared waypoint list and Chat only, the withdrawn load and a failed Full, the pooled section order list, kept settings bodies, the 0.08 icon crop; a Skyborne character's race-limited quests (FU-IS-RACEBIT); the Search Master key on a quest (IS-76) |
+| IS-1..81 | Item Search | The tooltip block and badge, the Search Master key, the window's search, tabs, pins, bars and verdict panel, ForeverDB and ForeverDB_Full, recorded prices, Auctionator, the profession window, the gathering nodes, the Keep or Sell page; the shared waypoint list and Chat only, the withdrawn load and a failed Full, the pooled section order list, kept settings bodies, the 0.08 icon crop; a Skyborne character's race-limited quests (FU-IS-RACEBIT); the Search Master key on a quest (IS-76) |
 | NS-TIP-1..38 | NPC Search tooltip | The creature block on unit tooltips (ItemSearch#10): its label facts and sections, the in-log quests and drops, the badge glyphs, the first-hover load and index build, the gates and modifier, never on players or pets, the refill, combat and the stand-down; the game's quest marks (R1): ready to turn in, too low, completed; the verbs and progress (R2, R3); item icons (R4), their edge neutral and the name in its quality color (FU-IS-EDGE); worth per kill at the vendor price or the auction net the verdict picks (R5, C4); a gap after each item icon (F1), measured (FU-IS-GAP2); no dot before Quests or Worth per kill rows (FU-IS-NODOT) nor any "and N more" (FU-IS-MOREBULLET); the same small gap above and below every section heading (FU-IS-HEADGAP, FU-IS-HEADGAP2); the creature block spaced like the item block, no line between its sections (FU-IS-HEADGAP3); no stutter on the first tooltips (FU-IS-STUT1); a Skyborne character's race-limited quests (FU-IS-RACEBIT); the shared Ka0s header on both blocks (LibKa0s v1.146.0) |
 | NS-WIN-1..29 | NPC Search window | The window as one browser (ItemSearch#10): the grouped search (Items, Creatures, Quests), the group folds and sorts, the creature and quest panes, back and forward, the cross-links from an item's creature sources, the Search Master key over a creature; the creature's header (con color, worth, Nearest spawn) and its tabs, their sorts and filters, the Drops tab's columns and its Value hover (R8), the one column grammar of every creature and quest tab (R9), the quest view, row clicks through the history; the worth and per kill at the vendor price or the auction net the verdict picks (R5, C4); the worth kept in view at the 900 px minimum, the Drops Item header's words, a search the index finished while the window was closed (IR-IS-REV); one spawn's word on the facts line (TS-6); a rough worth and a thin drop's cell (SearchMaster#21) |
 | NS-SET-1..11 | NPC Search settings and slash | The Creatures page (ItemSearch#10): its tabs and rows, the switches, Show it and dimming, the top drops order and the sections, the quest switches, what the search finds, the Drops table's start order, `/sm npc`; the Sections drag list with a checkbox a row and its order (FU-IS-SECTLIST); Keep the search indexes (NS-SET-10) |
@@ -349,7 +349,7 @@ free number in its theme, and a retired number is never reused.
 - **IS-27. The arrow's settings follow the Waypoints choice (options-ui-§22).** Settings → Item
   Search → Waypoints, without TomTom loaded: Waypoints Automatic → Arrow look, Arrow text and
   Arrow position show, live, with Reset position. Pick TomTom → the three blocks and Reset position
-  disappear at once, Map pins (Waypoint pins, then Waypoints) stays. Pick Item Search's arrow → they come back,
+  disappear at once, Map pins (Show waypoint pins, then Waypoints) stays. Pick Item Search's arrow → they come back,
   live. With TomTom loaded and Waypoints Automatic → the blocks show, dimmed. Result: pass (owner-marked 2026-12-10)
 - **IS-28. Item tooltips grow in place and a leave hides only Search Master's own tooltip (RV124A-IS).**
   Open Search Master on an item whose recipe makes something you have never seen, select Crafting and
@@ -433,7 +433,7 @@ free number in its theme, and a retired number is never reused.
   either run was blocked. No Lua error. Result:
 - **IS-39. Waypoints names who draws now (LibKa0s#133).** Settings → Item Search → Waypoints, with
   TomTom loaded and Waypoints Automatic: hover Waypoints → its tooltip says "Now: TomTom." just before
-  its closing "Needs Waypoint pins." Pick Item Search's arrow and hover again → "Now: Item Search's
+  its closing "Needs Show waypoint pins." Pick Item Search's arrow and hover again → "Now: Item Search's
   arrow." Disable TomTom, `/reload`, pick TomTom and hover → "Now: Item Search's arrow." (TomTom is not
   loaded, so the arrow draws). No Lua error.
   Result: pass (owner-marked 2026-12-10)
@@ -707,6 +707,11 @@ free number in its theme, and a retired number is never reused.
   the Search Master window → the three dim. Hover the page's Defaults button → "Restore every Items setting on
   this profile to its default: ...". Failure: a Look or Details heading, a row missing or drawn twice, or a Lua
   error. Result:
+- **IS-81. Arrow opacity (settings review 2026-12-30, D-2, D-16).** Settings → Items → Waypoints, Waypoints on
+  Search Master's arrow. Click a pin so the arrow shows, then move Arrow opacity (right of Arrow scale) to 10%
+  → the arrow and its distance fade at once; 100% → as before. At 50% turn the arrow off and on (another pin)
+  → still 50%. Distance units offers Yards and Compact (4.2k yd). Failure: an arrow that ignores the slider,
+  a jump in place or size, or a Lua error. Result:
 
 ## NPC Search tooltip
 
@@ -1871,7 +1876,7 @@ window titled "Wowhead Link" (a line, a one-line box holding the address, a Clos
   Section icons, Filters and data; Badge: In the tooltip, Font, Colors; Search Master window: Opening and data,
   Search finds, Bars; Waypoints: Map
   pins, Arrow look, Arrow text, Arrow position), the Sections drag list under its own heading;
-  on Waypoints, Waypoint pins comes before Waypoints, and hovering Waypoint pins ends "Needs Enable the
+  on Waypoints, Show waypoint pins comes before Waypoints, and hovering Show waypoint pins ends "Needs Enable the
   Search Master window (Items > Search Master window).";
   Keep or Sell has Prices, Scoring, Weights and Unwanted types, and Prices dims while Auctionator is
   not loaded; Profiles works. On Badge, untick Add Item Search to item tooltips first (on Item
@@ -2026,6 +2031,7 @@ window titled "Wowhead Link" (a line, a one-line box holding the address, a Clos
 
 | ID | Origin | Why it is owed |
 |---|---|---|
+| IS-81 | the same review, D-2 and D-16: the arrow's opacity and the library's words | new and not yet run in the client |
 | IS-80, NS-SET-11 | the settings review of 2026-12-30 (`docs/settings/2026-12-30/`, D-5 to D-8 and D-11), built 2026-12-31: rows regrouped and moved | new and not yet run in the client |
 | PANEL-8 | the same review, D-1 and D-10: the question before a page's Defaults, and the reset question's words | new and not yet run in the client |
 | NS-SET-1, PANEL-1 | the same: the tabs and headings each lists changed | the expectation changed, so its Result is cleared; not yet run in the client |

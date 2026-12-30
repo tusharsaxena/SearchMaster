@@ -131,7 +131,7 @@ NS.defaults = {
         arrow = {
             style = "raised", useSkinColors = true,
             farColor = { r = 1, g = 0.82, b = 0, a = 1 }, nearColor = { r = 0.35, g = 0.80, b = 0.45, a = 1 },
-            scale = 1,
+            scale = 1, alpha = 1,
             font = "Ka0s Prototype", fontFromSkin = true, fontSize = 12,
             fontColor = { r = 1, g = 1, b = 1, a = 1 }, fontColorFromSkin = true, useClassColorFont = false,
             fontFlags = "@skin", fontShadow = true, fontShadowFromSkin = true,
