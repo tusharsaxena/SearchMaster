@@ -1152,6 +1152,22 @@
       "answer": null,
       "date": null,
       "applied": false
+    },
+    {
+      "id": "BLIND:tests/test_npc_test_mode.lua",
+      "asked_by": "tests",
+      "apply_in": "fixes",
+      "kind": "code",
+      "question": "Should the loop at line 398 of tests/test_npc_test_mode.lua be rewritten so the complexity check sees every function in the file?",
+      "evidence": "tests/test_npc_test_mode.lua:398",
+      "before": "The release gate fails on this one point: the check lists 31 of the file's 32 functions, because a small function is written inside the loop's header. Today's sample data work (89ac135) added that loop.",
+      "after": "The rows are put in a local variable before the loop, and all 32 functions are listed. The test checks the same things.",
+      "recommendation": "Yes. It is the only thing failing the release's test gate, and no addon code changes.",
+      "changes_files": true,
+      "blocks_release": true,
+      "answer": null,
+      "date": null,
+      "applied": false
     }
   ],
   "version": null,
