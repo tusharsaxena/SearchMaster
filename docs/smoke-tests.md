@@ -13,10 +13,10 @@ free number in its theme, and a retired number is never reused.
 | INSTALL-1..3 | Install | Load on Forever, absent on Retail, the first-run skin picker |
 | SLASH-1..2 | Slash | `/sm` and `/searchmaster`, help, the bare command |
 | WINDOW-1..27 | Window | Toggle, drag and lock, test mode, the key binding, the title-bar marks' tooltips, the lock mark's face, test mode's badge words, test mode's tabs and kinds, test mode never naming the player, the fold to the title bar, the folded window's test-mode word, test mode's unknown-quest item, completed quest and six-section item, the window's fade in and out, its reversal, 0 s and the fade off, the folded marker on the library fold, the locked window's hidden grip, test mode through the fade, test mode expanding a folded locked window, test mode's merged crates and unknown skill |
-| IS-1..82 | Item Search | The tooltip block and badge, the Search Master key, the window's search, tabs, pins, bars and verdict panel, ForeverDB and ForeverDB_Full, recorded prices, Auctionator, the profession window, the gathering nodes, the Keep or Sell page; the shared waypoint list and Chat only, the withdrawn load and a failed Full, the pooled section order list, kept settings bodies, the 0.08 icon crop; a Skyborne character's race-limited quests (FU-IS-RACEBIT); the Search Master key on a quest (IS-76) |
+| IS-1..83 | Item Search | The tooltip block and badge, the Search Master key, the window's search, tabs, pins, bars and verdict panel, ForeverDB and ForeverDB_Full, recorded prices, Auctionator, the profession window, the gathering nodes, the Keep or Sell page; the shared waypoint list and Chat only, the withdrawn load and a failed Full, the pooled section order list, kept settings bodies, the 0.08 icon crop; a Skyborne character's race-limited quests (FU-IS-RACEBIT); the Search Master key on a quest (IS-76) |
 | NS-TIP-1..38 | NPC Search tooltip | The creature block on unit tooltips (ItemSearch#10): its label facts and sections, the in-log quests and drops, the badge glyphs, the first-hover load and index build, the gates and modifier, never on players or pets, the refill, combat and the stand-down; the game's quest marks (R1): ready to turn in, too low, completed; the verbs and progress (R2, R3); item icons (R4), their edge neutral and the name in its quality color (FU-IS-EDGE); worth per kill at the vendor price or the auction net the verdict picks (R5, C4); a gap after each item icon (F1), measured (FU-IS-GAP2); no dot before Quests or Worth per kill rows (FU-IS-NODOT) nor any "and N more" (FU-IS-MOREBULLET); the same small gap above and below every section heading (FU-IS-HEADGAP, FU-IS-HEADGAP2); the creature block spaced like the item block, no line between its sections (FU-IS-HEADGAP3); no stutter on the first tooltips (FU-IS-STUT1); a Skyborne character's race-limited quests (FU-IS-RACEBIT); the shared Ka0s header on both blocks (LibKa0s v1.146.0) |
 | NS-WIN-1..29 | NPC Search window | The window as one browser (ItemSearch#10): the grouped search (Items, Creatures, Quests), the group folds and sorts, the creature and quest panes, back and forward, the cross-links from an item's creature sources, the Search Master key over a creature; the creature's header (con color, worth, Nearest spawn) and its tabs, their sorts and filters, the Drops tab's columns and its Value hover (R8), the one column grammar of every creature and quest tab (R9), the quest view, row clicks through the history; the worth and per kill at the vendor price or the auction net the verdict picks (R5, C4); the worth kept in view at the 900 px minimum, the Drops Item header's words, a search the index finished while the window was closed (IR-IS-REV); one spawn's word on the facts line (TS-6); a rough worth and a thin drop's cell (SearchMaster#21) |
-| NS-SET-1..11 | NPC Search settings and slash | The Creatures page (ItemSearch#10): its tabs and rows, the switches, Show it and dimming, the top drops order and the sections, the quest switches, what the search finds, the Drops table's start order, `/sm npc`; the Sections drag list with a checkbox a row and its order (FU-IS-SECTLIST); Keep the search indexes (NS-SET-10) |
+| NS-SET-1..12 | NPC Search settings and slash | The Creatures page (ItemSearch#10): its tabs and rows, the switches, Show the block and dimming, the top drops order and the sections, the quest switches, what the search finds, the Drops table's start order, `/sm npc`; the Sections drag list with a checkbox a row and its order (FU-IS-SECTLIST); Keep the search indexes (NS-SET-10) |
 | NS-TM-1..10 | NPC Search test mode | Test mode's canned creatures and quests (ItemSearch#10): the canned groups, the creature sample tooltip, every state, the quest view, the sample's end, the common turn-ins, Still need, Worth per kill's three states, a thin drop, the other rough worths |
 | NS-DIAG-1..2 | NPC Search diagnostics and perf | The report's creatures section and the creature index builds' cost (ItemSearch#10); a creature hover's cost in a perf capture |
 | NS-PERF-1..23 | NPC Search hitches | The stepped creature index build (NS-FIX-3): the Search Master key over a creature right after `/reload`, the first creature hover after `/reload`, the Drops tab gaining ForeverDB_Full's rows; the window's creature badges (NS-FIX-8): no freeze over a creature with hundreds of drops, an instant reopen, no hitches once a second after, a light creature hover; the virtual rows and the badges in view (NS-FIX-9): no frame-rate drop after the open, a fast scroll, the Badge sort's fill, every tab's rows, no stray index step and the long frame's heap figure; the uncached badges (NS-FIX-10): no Hold the tooltip contradicts over 7431 and 7444 without a hover, nothing asked once the window is closed; no item load per drop on a first creature hover (FU-IS-FLOOD); what the saved indexes cost and save (NS-PERF-23) |
@@ -224,7 +224,7 @@ free number in its theme, and a retired number is never reused.
   Item Search*. Clear the key and `/reload` → it is not put back. Result: pass (owner sign-off 2026-11-28, ItemSearch#5)
 - **IS-3. The settings switches.** Settings → Item Search → Item tooltip: untick Add Item Search to
   item tooltips → no block; tick Only while holding Shift → the block only with Shift held as the
-  tooltip opens; untick Separator line, Show the badge, Show the key hint in turn → each part goes.
+  tooltip opens; untick Show the separator line, Show the verdict badge, Show the key hint in turn → each part goes.
   Result: pass (owner sign-off 2026-11-28, ItemSearch#5)
 - **IS-4. Nothing at login; the first use loads it, and a first use in combat waits (clients-§11).**
   With no other ForeverDB consumer enabled, `/reload` and wait a minute without hovering an item or
@@ -307,7 +307,7 @@ free number in its theme, and a retired number is never reused.
   a quest's `!` / `?` mark and a recipe's glyph come after the bullet. Result:
 - **IS-22. The block's text sizes.** With the defaults, hover a cloth → the label is the largest line
   (14), the headings 12, the rows, reasons and key hint 1 point smaller than the item's own lines above
-  the block (11), which keep the game's size. Settings → Item Search → Item tooltip → Text size: set
+  the block (11), which keep the game's size. Settings → Item Search → Item tooltip → Font size: set
   Item Search label 18, Section headings 8, Rows and reasons 16, hover again → each role follows,
   every line in the tooltip's own face; the Crafting rows' skill levels stay in their columns. Then hover
   a long armor tooltip, a spell and a unit → none of their lines is drawn at any of those sizes (IS-19's
@@ -335,7 +335,7 @@ free number in its theme, and a retired number is never reused.
   the client's tooltip text: Interface (or System) options' UI scale, or an addon or `/console` setting
   that changes the game's tooltip font size, then hover a spell, a unit and a long armor tooltip →
   every line follows the new size, none is stuck at the old one (the lines the block wrote before
-  included). With a block shown, set Settings → Items → Item tooltip → Text size → Rows and
+  included). With a block shown, set Settings → Items → Item tooltip → Font size → Rows and
   reasons to 16 → the shown rows grow at once, with no new hover. Put it back to 11. Throughout, the
   block's lines keep the drop shadow the client's lines above them have (T10, F1), and any
   right-hand text on a resized line (a price or a count) still sits flush right. Result:
@@ -387,11 +387,11 @@ free number in its theme, and a retired number is never reused.
   chat tooltip carries the whole block (line, label, badge, Crafting columns). Click a link to an item
   with no block → the pinned tooltip shows no line, badge or column from the last one. With a cloth link
   pinned, `/sm skin` and pick another skin → the thin line takes the new skin's tooltip rule color at
-  once. Settings → Items → Item tooltip → Text size → Rows and reasons to 16 with the link pinned
+  once. Settings → Items → Item tooltip → Font size → Rows and reasons to 16 with the link pinned
   → its rows grow at once; put it back to 11. Result:
 - **IS-32. Comparison tooltips (TB-IS).** Hover an equippable item you could wear, so the comparison
   tooltips open beside it → by default only the hovered item carries the block, the comparison
-  tooltips none. Settings → Items → Item tooltip: tick Comparison tooltips → hover again → each
+  tooltips none. Settings → Items → Item tooltip: tick Show on comparison tooltips → hover again → each
   comparison tooltip has its own block (line, label, rows), each line in place, no line or badge
   borrowed from the hovered tooltip; move off and on a few times → nothing doubles. Untick it again.
   Result:
@@ -405,9 +405,9 @@ free number in its theme, and a retired number is never reused.
   shows, then `/sm disable` → its thin line, badge and profession column go at once and its text drops
   back to the client's size (the words themselves stay until the tooltip is shown again); hover any bag
   item → no block. `/sm enable` → hover the cloth → the block is back. No Lua error. Result:
-- **IS-35. Text sizes across two tooltips (TB-IS review).** Click a Linen Cloth link in chat so its
+- **IS-35. Font sizes across two tooltips (TB-IS review).** Click a Linen Cloth link in chat so its
   tooltip stays pinned, then hover the same cloth in your bags and move off it. Settings → Items
-  → Item tooltip → Text size → Search Master label to 16 → the pinned tooltip's label grows at once.
+  → Item tooltip → Font size → Search Master label to 16 → the pinned tooltip's label grows at once.
   Now hover a weapon in your bags and move off, then set Section headings to 13 → the pinned
   tooltip's headings grow; hover a few unrelated items with no block (a gray vendor item, a quest
   item) → their lines read at the client's own size, none at 13. Put both sizes back (14 and 12).
@@ -479,7 +479,7 @@ free number in its theme, and a retired number is never reused.
   a small game icon at the heading's own height, its border cropped: Drops from a skull, Gathered from
   the herbalism flower, Sold by a coin, Quests a note, Crafting the blacksmith's hammer, Skinned from a
   wolf pelt. Show the item in the window → the section header above the table carries the same icon
-  for the tab shown. Raise Section headings (Item tooltip → Text size) to 18 → the icon grows with the
+  for the tab shown. Raise Section headings (Item tooltip → Font size) to 18 → the icon grows with the
   text. Failure: a green question-mark box (an icon WoW Forever lacks), a heading with no icon, or a
   Lua error. Result: pass (owner-marked 2026-12-16)
 - **IS-47. Pick a section's icon (IS-7).** Settings → Item Search → Contents → Section icons: six rows,
@@ -718,6 +718,12 @@ free number in its theme, and a retired number is never reused.
   Change Bar color on Items > Search Master window → the texture takes the color. Clear the Texture → flat again,
   the color right. Failure: a bar with the wrong tint, one left textured, a stutter on scrolling, or a Lua error.
   Result:
+- **IS-83. Every tooltip says its default; words and dimming on Items and Prices (settings review 2026-12-30, D-9,
+  D-12 to D-14, D-17).** Hover each row of Items, Creatures and Keep or Sell > Prices, and the boxes of both
+  Sections lists → one "Default: ..." each, before "Needs ..." (a color swatch has none). Items > Contents: untick
+  Crafting → Show recipe skill levels dims; untick Quests → Hide completed quests stays lit, and it still changes
+  a creature's tooltip. Untick Compare with Auctionator prices → the three below it dim and their tooltips name
+  it. Failure: no default, one twice, a wrong value, text cut off, or a Lua error. Result:
 
 ## NPC Search tooltip
 
@@ -743,7 +749,7 @@ creature a quest in your log names.
   turn-ins shows them as one row, "repeatable (N)", last. Failure: an Alliance quest on a Horde
   character (or the reverse), or each turn-in on its own row. Result: owner reported pass (2026-12-25)
 - **NS-TIP-4. No verdict color on drops (FU-IS-NOEDGE, reworded 2026-12-23).** Each shown drop row's
-  item icon has no border at all, with Show the badge on or off, then the name in its quality color
+  item icon has no border at all, with Show the verdict badge on or off, then the name in its quality color
   (gray poor, white common, green uncommon, blue rare, purple epic); no glyph of its own. Failure: any
   border around an icon (white, gray or colored), or a name not in its quality color. Result: owner reported pass (2026-12-25)
 - **NS-TIP-5. The first hover after login.** Log in, open nothing, hover a creature → no block (and no
@@ -809,7 +815,7 @@ creature a quest in your log names.
   objective's item), `starts` (it gives the quest) or `ends` (it takes it in), then " · level N", or
   " · from level N" in gray while the quest is above your level. Failure: the old words "its drop" or
   "gives", or a raw `%s`/`%d`. Result: owner reported pass (2026-12-25)
-- **NS-TIP-17. Item icons on Top drops (IR-IS-T3, R4).** With Show the badge on, hover a creature with
+- **NS-TIP-17. Item icons on Top drops (IR-IS-T3, R4).** With Show the verdict badge on, hover a creature with
   drops → each Top drops row starts with the item's own icon, a little in from the tooltip's left, as
   tall as the line, its art cropped (no gray built-in border inside it) and no border around it
   (FU-IS-NOEDGE, reworded 2026-12-23), then the name in its quality color a small gap after it, every name starting at the same x; no
@@ -864,14 +870,14 @@ creature a quest in your log names.
   same roles. Switch to another skin and back → every role color follows. Failure: a heading still in
   the muted gold, a meaning color lost to a role, or a color that keeps the old skin. Result: owner reported pass (2026-12-25)
 - **NS-TIP-23. No rule between the sections; the separator above the label (IR-IS-T5, reworded by
-  FU-IS-HEADGAP3).** With Separator line on, hover a creature with three sections or more → the thin
+  FU-IS-HEADGAP3).** With Show the separator line on, hover a creature with three sections or more → the thin
   separator lies above the "Item Search" label as on an item tooltip, and no rule lies between the
   sections (the owner, 2026-12-23, retired IR-IS-T5's section rules). Hold the tooltip over the creature
   for a few seconds → no blink. Hover a creature, then an item, then a player → no rule left over from
-  the last block. Change the UI scale → the separator stays one crisp pixel. Switch Separator line off →
+  the last block. Change the UI scale → the separator stays one crisp pixel. Switch Show the separator line off →
   no separator; the headings' gaps stay. Failure: a rule between two sections, a stray rule on another
   tooltip, or a separator left with the setting off. Result: pass (the owner, 2026-12-23: "tooltips look great now")
-- **NS-TIP-24. The role sizes follow the Text size settings (IR-IS-T5).** On the Item tooltip tab, move
+- **NS-TIP-24. The role sizes follow the Font size settings (IR-IS-T5).** On the Item tooltip tab, move
   the body text size from 11 to 13 → the rows draw at 13 and "and N more" and the key hint at 12; set
   the heading size to 15 → the headings follow; set the body size to its smallest (8) → the note and
   the hint stay at 8. Each change shows on the tooltip at once. Failure: a note or hint at the body
@@ -920,7 +926,7 @@ creature a quest in your log names.
   about 3 px above it as below it, in both tooltips: between "Item Search" (or the last reason) and the
   first heading, between "and N more" and the next heading, and above Worth per kill; there is no full
   blank line before Top drops (or any heading) and no rule between sections (FU-IS-HEADGAP3). Turn the
-  Separator line off → the gaps stay, the separator above the label goes. Switch a section off → no gap is left where it was; the block never
+  Show the separator line off → the gaps stay, the separator above the label goes. Switch a section off → no gap is left where it was; the block never
   ends on a gap. The Top drops icons stay beside their rows. Failure: a full blank line above a heading,
   a heading flush under the line before it, two gaps stacked, or a gap left by a switched-off section.
   Result: pass (the owner, 2026-12-23: "tooltips look great now")
@@ -961,8 +967,8 @@ creature a quest in your log names.
   Holdings title (this replaces NS-TIP-22's words on the label's muted gold), larger than the other
   lines; the item's badge sits on the title's right, centered on it; the creature's level, rank and
   spawns sit on the title's right, muted, at the game's own text size. With the creature's tooltip kept
-  up by test mode (`/sm test`), change Items → Item tooltip → Text size → Search Master label → the title
-  alone changes size at once. Untick Separator line → the line and its blank line go on both blocks, the
+  up by test mode (`/sm test`), change Items → Item tooltip → Font size → Search Master label → the title
+  alone changes size at once. Untick Show the separator line → the line and its blank line go on both blocks, the
   title and what sits on its right stay. Switch to another skin and back → the title follows. Failure: a
   dull gold title, two lines or two blank lines, a badge off its line, a size change that waits for the
   next hover, or a Lua error.
@@ -1211,25 +1217,25 @@ the Sections drag list (FU-IS-SECTLIST).
 
 - **NS-SET-1. The Creatures page.** `/sm config` → the sidebar lists Items, Creatures, Keep or
   Sell in that order. Open Creatures → two tabs: General (Add Search Master to creature
-  tooltips, unheaded; Display: Show it, Rare and spawn count) and Contents (Sections: a drag list of
+  tooltips, unheaded; Display: Show the block, Show the spawn count) and Contents (Sections: a drag list of
   eight sections, each row a checkbox; Drops: Top drops order, Hide gray drops, Show world drops, Include
-  world-drop recipes in Still need, Drops table starts sorted by; Quests: Leave out other factions', races'
-  and classes' quests, Group repeatable turn-ins into one row, Hide common turn-in quests, and the two
+  world-drop recipes in Still need, Drops table starts sorted by; Quests: Leave out quests you can't take,
+  Group repeatable turn-ins into one row, Hide common turn-in quests, and the two
   quest lists). Hover each row → its tooltip. Failure: a row on the wrong tab, a Details heading, a missing
   tooltip, or a Lua error. Result:
-- **NS-SET-2. The switches and Show it.** Untick Add Item Search to creature tooltips → hover a creature:
-  no block, and every other General and Contents row dims. Tick it; set Show it to While holding Shift
+- **NS-SET-2. The switches and Show the block.** Untick Add Item Search to creature tooltips → hover a creature:
+  no block, and every other General and Contents row dims. Tick it; set Show the block to While holding Shift
   → a hover shows no block until you hold Shift as the tooltip opens; Ctrl and Alt the same. On Item
   Search > Item tooltip untick Add Item Search to item tooltips → the Creatures page's rows dim too.
   (Since 2026-12-31 Show world drops and Drops table starts sorted by stay lit.) Failure: a block that ignores a switch or the key, or a row that stays lit. Result: owner reported pass (2026-12-25)
 - **NS-SET-3. Top drops order and the sections.** Set Top drops order to Quality, then Value, then
   Quests first → the next hover's Top drops heading names the order and the rows follow it (a drop a
   quest in your log needs still leads). Untick each section in turn → that section leaves the block;
-  untick Rare and spawn count → the label line keeps the level and drops the rank and spawns. Tick
+  untick Show the spawn count → the label line keeps the level and the rank and drops the spawns. Tick
   Hide gray drops → no gray drop in Top drops. Failure: a section that stays, or an order that does
-  not change. Result: owner reported pass (2026-12-25)
+  not change. Result:
 - **NS-SET-4. Quests.** Hover a creature with a quest for the other faction (or race or class) → it is
-  not listed; untick Leave out ... → it is listed. Hover a cloth donation quest giver in a capital
+  not listed; untick Leave out quests you can't take → it is listed. Hover a cloth donation quest giver in a capital
   with Group repeatable turn-ins on → one row; off → one row per quest. Failure: a quest you cannot
   take listed with the switch on. Result: owner reported pass (2026-12-25)
 - **NS-SET-5. Search finds.** On Items > Search Master window > Search finds, type `kurzen` in the window: untick Items → no item listed, the
@@ -1268,6 +1274,11 @@ the Sections drag list (FU-IS-SECTLIST).
   shows Quests unticked. Press the Creatures page's Defaults → the drops rows go back and Search finds'
   Quests stays unticked; press the Items page's Defaults → Quests is ticked. Failure: a value lost, a
   Defaults that resets the other page's row, or a Lua error. Result:
+- **NS-SET-12. Words and dimming on the Creatures page (settings review 2026-12-30, D-18, D-19).** Creatures >
+  Contents: untick Top drops → Top drops order and Hide gray drops dim, Show world drops stays lit; untick Still
+  need → Include world-drop recipes in Still need dims. Hover each → its tooltip ends with the row it needs.
+  On General untick Show the spawn count → a rare's label line keeps its level and rank and loses the spawns.
+  Failure: a lit row that does nothing, a tooltip naming another row, or a Lua error. Result:
 
 ## NPC Search test mode
 
@@ -1286,7 +1297,7 @@ its own invented creatures and quests, every one named "Sample ...".
   Quests lists Pelts for the Furrier with its level and one "A Sack of Sample Pelts" row reading
   "repeatable (2)"; Top drops has Ruined Pelt orange with "for The Sample Tanner's Order (in your log)" in
   green, Linen Cloth orange with "for Scraps of Linen (in your log)" in red; then Worth per kill. Set
-  Settings → Items → Item tooltip → Display → Rows per section to 4 and show the creature again → In your log adds The Sample
+  Settings → Items → Item tooltip → Display → Maximum rows per section to 4 and show the creature again → In your log adds The Sample
   Tanner's Order with "8/8 Ruined Pelt (45%)" in green and no Broken Fang line. Failure: no tooltip, no
   test-data line, a missing section or sub-line, a tone other than the one named, or a Lua error.
   Result: ruled passed (owner, 2026-12-26)
@@ -1635,7 +1646,7 @@ build may move them a little.
 NS-CT-1..8 came with ItemSearch#15 (the owner's rulings of 2026-12-24): a quest that reaches a creature
 only through drops 100 or more creatures drop, none of them a quest item, is a common turn-in and is left
 out of the creature tooltip's Quests. Each needs ForeverDB enabled, Settings → Creatures → Contents →
-Quests at its defaults (Hide common turn-in quests on, both lists empty) and Rows per section at least 5,
+Quests at its defaults (Hide common turn-in quests on, both lists empty) and Maximum rows per section at least 5,
 unless the row says otherwise. ForeverDB_Full makes the counts larger (Runecloth 279 creatures on the
 base, 785 with Full), so a borderline item can differ with and without it.
 
@@ -1687,7 +1698,7 @@ unless Include world-drop recipes in Still need is on; and a candidate it judged
 loaded is asked of the client once a session, the open tooltip refreshed when it arrives. Each needs
 ForeverDB enabled, a character with a crafting profession whose world patterns it lacks (Tailoring or
 Leatherworking for War Reaver's), Settings → Creatures → Contents → Drops at its defaults (Show world
-drops off, Include world-drop recipes in Still need off) and Rows per section at least 5, unless the row
+drops off, Include world-drop recipes in Still need off) and Maximum rows per section at least 5, unless the row
 says otherwise. Toys were left out of the first build (IS16-1, an owner call recorded in the Record of
 docs/superpowers/plans/2026-12-24-is-15-16-17.md); the owner asked for them on 2026-12-24 and NS-SN-7..9
 came with IS-TOY-2 (Ka0sAddonsCommonTasks docs/2026-12-24-IS_TOYS): a drop ForeverDB's `toy` table names
@@ -1741,7 +1752,7 @@ NS-SN-3's "recipes, pets and mounts only" still holds for lockboxes and junk tha
 NS-IL-1..9 came with ItemSearch#17 (the owner's rulings of 2026-12-24): the quests in your log, ready to
 turn in too, leave the creature tooltip's Quests for a section of their own, In your log, first. Each
 quest is a title line, then one line per objective the creature answers. Each needs ForeverDB enabled,
-Settings → Creatures at its defaults and Rows per section at least 3, unless the row says otherwise. The
+Settings → Creatures at its defaults and Maximum rows per section at least 3, unless the row says otherwise. The
 examples are Westfall's: Westfall Stew (its Okra from the Harvest Watchers and Golems) and a kill quest
 on the same creatures; any quest you hold works the same way.
 
@@ -1774,7 +1785,7 @@ on the same creatures; any quest you hold works the same way.
   takes in (and that has no objective on it), hover that NPC → In your log lists the quest with one muted
   "ends here" line (a quest it starts, "starts here"). Failure: no line under the title, the line in a
   progress color, or a Lua error. Result: pass (owner-marked 2026-12-24)
-- **NS-IL-7. The cap counts quests; an empty section draws nothing.** Set Rows per section to 1 and hover
+- **NS-IL-7. The cap counts quests; an empty section draws nothing.** Set Maximum rows per section to 1 and hover
   a creature two of your logged quests need → one quest's whole block (its title and every objective
   line), then "and 1 more". Hover a creature none of your quests need → no In your log heading at all.
   Failure: a block cut between its lines, "and N more" counting lines, an empty heading, or a Lua error.
@@ -1886,7 +1897,7 @@ window titled "Wowhead Link" (a line, a one-line box holding the address, a Clos
   Search Master window (Items > Search Master window).";
   Keep or Sell has Prices, Scoring, Weights and Unwanted types, and Prices dims while Auctionator is
   not loaded; Profiles works. On Badge, untick Add Item Search to item tooltips first (on Item
-  tooltip) → Show the badge and Explain the badge dim, Font's and Colors' rows do not. Each page's Defaults resets
+  tooltip) → Show the verdict badge and Explain the badge dim, Font's and Colors' rows do not. Each page's Defaults resets
   its own tabs only: Keep or Sell's puts the auction prices back, Items' does not touch
   them. Result:
 - **PANEL-2. Minimap button.** Uncheck Minimap button → the button hides; Reset all settings does not
@@ -2037,11 +2048,12 @@ window titled "Wowhead Link" (a line, a one-line box holding the address, a Clos
 
 | ID | Origin | Why it is owed |
 |---|---|---|
+| IS-83, NS-SET-12 | the same review, D-9, D-12 to D-14 and D-17 to D-19: defaults in every tooltip, words and dimming | new and not yet run in the client |
 | IS-82 | the same review, D-3: the Skin tab's Texture on the drop chance bars | new and not yet run in the client |
 | IS-81 | the same review, D-2 and D-16: the arrow's opacity and the library's words | new and not yet run in the client |
 | IS-80, NS-SET-11 | the settings review of 2026-12-30 (`docs/settings/2026-12-30/`, D-5 to D-8 and D-11), built 2026-12-31: rows regrouped and moved | new and not yet run in the client |
 | PANEL-8 | the same review, D-1 and D-10: the question before a page's Defaults, and the reset question's words | new and not yet run in the client |
-| NS-SET-1, PANEL-1 | the same: the tabs and headings each lists changed | the expectation changed, so its Result is cleared; not yet run in the client |
+| NS-SET-1, NS-SET-3, PANEL-1 | the same: the tabs, headings and label line facts each lists changed | the expectation changed, so its Result is cleared; not yet run in the client |
 | IS-79 | `LIB:ForeverDB:RecipeTaught` (2026-12-31; `docs/revendor/2026-12-30-v1.150.0/`): the Crafting tab names a recipe's trainer and pins them | new and not yet run in the client |
 | WINDOW-27, NS-TM-10 | TS-1 to TS-5, the test-sim re-look of 2026-12-30 (docs/test-sim/2026-12-30): test mode's other rough worths, two crates merged into one row, and a vein of unknown skill | new and not yet run in the client |
 | IS-16 | R2-SM (2026-12-29, LibKa0s#176): a gathering node's skill read from ForeverDB by the object's id | the expectation changed, so its Result is cleared; not yet run in the client |

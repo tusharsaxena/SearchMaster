@@ -263,7 +263,7 @@ Total.
 - item search sources: the window's Crafting and Gathered from Profession cells carry the profession's tone
 - item search sources: the tooltip's crafting row names its profession in that profession's tone
 - item search sources: every Type has its own fixed tone; a source's name is plain everywhere
-- item search sources: the tooltip's Gathered from section, after Drops from, capped by Rows per section
+- item search sources: the tooltip's Gathered from section, after Drops from, capped by Maximum rows per section
 - item search sources: the tooltip draws every source's name plain, an unnamed one muted
 - item search sources: on WoW Forever a hovered herb's Gathered from section comes from the kit fake
 
@@ -337,7 +337,7 @@ Total.
 - item search tip: a refill of the same item keeps the separator up: no one-frame gap
 - item search tip: a refill never draws the separator at a second height: no ghost line
 - item search tip: the post call never shows the tooltip mid-fill; a paint outside a fill does
-- item search tip: Separator line off: no spacer and no hairline; the label line stays
+- item search tip: Show the separator line off: no spacer and no hairline; the label line stays
 - item search tip: sections follow their switches and the stored order; Quests labels each quest's relation (IS-9)
 - item search tip: an objective that drops reads Drop for quest; a quest the item starts and needs reads Starts quest, once (IS-9)
 - item search tip: a quest item ForeverDB ties to no quest reads Quest item (quest unknown) (IS-9, the owner)
@@ -357,7 +357,7 @@ Total.
 - item search tip: an error inside the post call releases the guard (R5-DW-00)
 - item search tip: it reads only data.id and data.hyperlink, and a secret id writes nothing
 - item search tip: the rows follow the player: the level band and the zone move a creature up
-- item search tip: every section stops at Rows per section, the rest one "and N more" line
+- item search tip: every section stops at Maximum rows per section, the rest one "and N more" line
 - item search tip: only the professions you know: the rest counted on one dim line, or that line alone
 - item search tip: crafting rows are a table: glyph and name left, skill levels and profession right in fixed columns (R5-DW-09, R5-DW-10)
 - item search tip: a larger body text widens the crafting profession column instead of cutting the name short (R5-REV)
@@ -456,7 +456,7 @@ Total.
 - npc tip gap: the gap above Top drops is drawn at GAP, no rule on it, never a full blank line (FU-IS-HEADGAP2, FU-IS-HEADGAP3)
 - npc tip gap: one small gap under the title and one above the key hint, the item block's too (the owner, 2026-12-27)
 - npc tip gap: a creature heading's spacing is the item block's: the same gap lines, roles and sizes around it (FU-IS-HEADGAP3)
-- npc tip settings: the Separator line row names the line above the block alone (FU-IS-HEADGAP3)
+- npc tip settings: the Show the separator line row names the line above the block alone (FU-IS-HEADGAP3)
 
 ### test_item_search_verdict.lua (39)
 
@@ -1015,11 +1015,13 @@ Total.
 - verdict tips: every breakdown line the scorer builds carries a key with a tooltip (R7-DW-02)
 - item search window: a bar texture picked on the Skin tab draws the chance bars in their color; none picked is the flat color
 
-### test_item_search_settings.lua (32)
+### test_item_search_settings.lua (34)
 
 - item search settings: every spec §4.7 row is on the page, in order, with its default
 - item search settings: the defaults are the spec's (on, off, on, on, off; 3 rows, my professions; the window's)
 - item search settings: the seam refuses an out-of-range count, a fractional size and a bad order
+- item search settings: every row of the three pages says its default once, before its Needs tail
+- item search settings: a row lit for nothing dims and says what it needs; Hide completed quests outlives Quests
 - item search settings: a dimmed knob names what it needs; the block's switch dims its sub-rows
 - item search settings: Keep the search indexes dims only while neither the tooltip block nor the window is on
 - item search settings: the block's switch says ForeverDB loads at the idle moment after login, not on the first hover
@@ -1050,7 +1052,7 @@ Total.
 - item search settings: Arrow opacity follows Arrow scale, starts at 100%, keeps its bounds and reaches the arrow
 - item search settings: the arrow's rows read in the library's own words
 
-### test_npc_search_settings.lua (15)
+### test_npc_search_settings.lua (16)
 
 - npc settings: every spec §6 row is on the Creatures page, in order, on its tab, with its default
 - npc settings: the spec's defaults: on, always, chance, every section, gray kept, others left out, grouped
@@ -1067,6 +1069,7 @@ Total.
 - npc settings: /sm npc <id> shows that creature, /sm npc <name> its first match, with the search listed
 - npc settings: /sm npc with the window switched off says so and opens nothing
 - npc settings: each page's Defaults tooltip follows the shared pattern and names what the player built first
+- npc settings: the drops rows dim with their section off, and the labels say what the rows do
 
 ### test_no_foreverdb.lua (4)
 
@@ -1365,8 +1368,8 @@ Total.
 | test_item_search_head_icons.lua | 7 |
 | test_item_search_panel.lua | 17 |
 | test_item_search_round7.lua | 6 |
-| test_item_search_settings.lua | 32 |
-| test_npc_search_settings.lua | 15 |
+| test_item_search_settings.lua | 34 |
+| test_npc_search_settings.lua | 16 |
 | test_no_foreverdb.lua | 4 |
 | test_test_mode.lua | 28 |
 | test_npc_test_mode.lua | 19 |
@@ -1389,4 +1392,4 @@ Total.
 | test_toc_paths.lua | 2 |
 | test_foreverdb_loads.lua | 3 |
 | Skipped | 1 |
-| **Total** | **1075** |
+| **Total** | **1078** |

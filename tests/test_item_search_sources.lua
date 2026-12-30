@@ -669,7 +669,7 @@ local function enabled()
     return NS, m, tdp
 end
 
-test("item search sources: the tooltip's Gathered from section, after Drops from, capped by Rows per section", function()
+test("item search sources: the tooltip's Gathered from section, after Drops from, capped by Maximum rows per section", function()
     local NS = T.newAddon()
     local IST = NS.ItemSearchTip
     assertEqual(table.concat(IST.ORDER, ","), "drops,gathered,vendors,quests,crafting,skinned")

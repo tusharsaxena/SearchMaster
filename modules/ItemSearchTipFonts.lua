@@ -3,7 +3,7 @@ local _, NS = ...
 -- main text font size (not header text) by 1 px - make this and all tooltip font sizes configurable").
 --
 -- THE ROLES. Every line the block writes (modules/ItemSearchTip.lua, IST.Paint) is drawn at its
--- role's size, a setting on the Item tooltip tab (settings/ItemSearchRows.lua, Text size):
+-- role's size, a setting on the Item tooltip tab (settings/ItemSearchRows.lua, Font size):
 --   * the "Search Master" label line           tooltip.labelSize   (14: the client's 12, 2 larger)
 --   * a section's heading (Drops from, ...)   tooltip.headingSize (12)
 --   * every other line: the rows, the badge's reasons and the test-data line

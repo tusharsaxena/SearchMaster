@@ -55,20 +55,20 @@ Items are cut when the rulings are in. One item is one commit, and each commit k
 | SET-01 | D-1 | Defaults asks first on three pages | built 2026-12-31 |
 | SET-02 | D-2 | Arrow opacity | built 2026-12-31 |
 | SET-03 | D-3 | Skin texture on the drop chance bars | built 2026-12-31 |
-| SET-04 | D-4 | Fixed by design rows | waiting |
+| SET-04 | D-4 | Fixed by design rows | built 2026-12-31 |
 | SET-05 | D-5 | Badge: Font and Colors | built 2026-12-31 |
 | SET-06 | D-6 | Hide completed quests into Filters and data | built 2026-12-31 |
 | SET-07 | D-7 | Drops settings together | built 2026-12-31 |
 | SET-08 | D-8 | Search finds and the drops sort order | built 2026-12-31 |
-| SET-09 | D-9 | Default sentences | waiting |
+| SET-09 | D-9 | Default sentences | built 2026-12-31 |
 | SET-10 | D-10 | Reset question | built 2026-12-31 |
 | SET-11 | D-11 | Page Defaults tooltips | built 2026-12-31 |
-| SET-12 | D-12 | Words on Item tooltip | waiting |
-| SET-13 | D-13 | Hide completed quests: dimming and words | waiting |
-| SET-14 | D-14 | Badge label | waiting |
+| SET-12 | D-12 | Words on Item tooltip | built 2026-12-31 |
+| SET-13 | D-13 | Hide completed quests: dimming and words | built 2026-12-31 |
+| SET-14 | D-14 | Badge label | built 2026-12-31 |
 | SET-15 | D-15 | Words on Search Master window | not taken (leave) |
 | SET-16 | D-16 | Words on Waypoints | built 2026-12-31 |
-| SET-17 | D-17 | Needs lines on Prices | waiting |
-| SET-18 | D-18 | Show the block | waiting |
-| SET-19 | D-19 | Words and dimming on Creatures > Contents | waiting |
+| SET-17 | D-17 | Needs lines on Prices | built 2026-12-31 |
+| SET-18 | D-18 | Show the block | built 2026-12-31 |
+| SET-19 | D-19 | Words and dimming on Creatures > Contents | built 2026-12-31 |
 | SET-20 | D-20 | Reported on LibKa0s, no commit here | done by the main session |

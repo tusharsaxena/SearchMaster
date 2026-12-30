@@ -410,7 +410,7 @@ test("item search tip: the post call never shows the tooltip mid-fill; a paint o
     assertEqual(tip.shows - before, 1, "a shown tooltip painted outside a fill lays itself out again")
 end)
 
-test("item search tip: Separator line off: no spacer and no hairline; the label line stays", function()
+test("item search tip: Show the separator line off: no spacer and no hairline; the label line stays", function()
     local NS, _, tdp = enabled({ skin = "ka0s" })   -- the one skin whose is.tipLabel is not its gtip.title
     local tip = tdp.tooltip("GameTooltip")
     tdp.show(tip, IDS.blade)
@@ -427,7 +427,7 @@ test("item search tip: Separator line off: no spacer and no hairline; the label 
     assertEqual(table.concat({ label.r, label.g, label.b }, ","), table.concat({ r, g, bl }, ","), "the title gold")
     -- the settings row's name and words (spec §5)
     local row = NS.SchemaRuntime.FindRow("tooltip.header")
-    assertEqual(row.label, "Separator line")
+    assertEqual(row.label, "Show the separator line")
     assertTrue(row.tooltip:find("thin line", 1, true) ~= nil)
 end)
 
@@ -864,7 +864,7 @@ test("item search tip: every item tooltip, comparison tooltips only with their s
     assertEqual(#block(tdp, shop), 0); assertEqual(#block(tdp, ref), 0)
     tipSettings(NS).comparison = true
     tdp.show(shop, IDS.blade)
-    assertTrue(#block(tdp, shop) > 0, "Comparison tooltips too")
+    assertTrue(#block(tdp, shop) > 0, "Show on comparison tooltips")
 end)
 
 test("item search tip: Shift-only writes the block only while Shift is held", function()
@@ -998,7 +998,7 @@ test("item search tip: the rows follow the player: the level band and the zone m
     assertEqual(NS.ItemSearch.Me().mapID, IDS.mapA)
 end)
 
-test("item search tip: every section stops at Rows per section, the rest one \"and N more\" line", function()
+test("item search tip: every section stops at Maximum rows per section, the rest one \"and N more\" line", function()
     local NS, _, tdp = enabled()
     local p = tipSettings(NS)
     p.header, p.rows = false, 1

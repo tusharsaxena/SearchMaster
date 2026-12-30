@@ -15,7 +15,7 @@ local _, NS = ...
 --                                    CP.AddQuest and CP.RemoveQuest (a new list each write, so the
 --                                    tooltip's lines cache sees the change by identity).
 --
--- Rare and spawn count is not a row here: it is a part of the block's label line, not a section, so it
+-- Show the spawn count is not a row here: it is a part of the block's label line, not a section, so it
 -- has no place in the order (a plain checkbox on the General tab, settings/CreatureRows.lua).
 
 local Settings = NS.Settings

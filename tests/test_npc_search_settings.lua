@@ -126,7 +126,7 @@ test("npc settings: the block's rows dim with either switch off; the window rows
     NS.SetByPath("window.enabled", false)
     assertTrue(R("window.searchItems").disabledIf()); assertTrue(R("window.dropsSort").disabledIf())
     -- a dependent row names its parent, and where it is when that is another tab or page (options-ui-§21)
-    assertEqual(R("creatures.order").tooltip:match(" Needs .*$"), " Needs Add Search Master to creature tooltips (Creatures > General).")
+    assertEqual(R("creatures.order").tooltip:match(" Needs .*$"), " Needs Add Search Master to creature tooltips (Creatures > General). Needs Top drops.")
     assertEqual(R("creatures.sections.rare").tooltip:match(" Needs .*$"), " Needs Add Search Master to creature tooltips.")
     assertEqual(R("window.searchItems").tooltip:match(" Needs .*$"), " Needs Enable the Search Master window.")
     assertTrue(R("creatures.sections.quests").tooltip:find("(Creatures > General)", 1, true) ~= nil)
@@ -153,7 +153,7 @@ test("npc settings: the page's Defaults puts every row back and touches no other
     assertEqual(NS.GetSetting("tooltip.rows"), 3, "and the row count, its own")
     NS.SetByPath("tooltip.rows", 7)
     NS.Helpers.RestoreDefaults("creatures", ctx)
-    assertEqual(NS.GetSetting("tooltip.rows"), 7, "Rows per section is the Items page's")
+    assertEqual(NS.GetSetting("tooltip.rows"), 7, "Maximum rows per section is the Items page's")
 end)
 
 -- ── the Sections list (FU-IS-SECTLIST, the owner 2026-12-23) ──────────────────────────────────
@@ -202,7 +202,7 @@ test("npc settings: Sections is one drag list of the block's eight sections with
     walk(NS.Helpers.EnsureScroll(ctx))
     assertEqual(table.concat(heads, ","), "Sections,Drops,Quests")
     assertTrue(boxes["Hide gray drops"] and boxes["Show world drops"], "plain checkboxes under Drops")
-    assertNil(boxes["Rare and spawn count"], "the spawn count is on the General tab")
+    assertNil(boxes["Show the spawn count"], "the spawn count is on the General tab")
     assertNil(boxes["Top drops"], "no section switch drawn in the flow")
 end)
 
@@ -335,4 +335,27 @@ test("npc settings: each page's Defaults tooltip follows the shared pattern and 
     for key, tip in pairs(want) do
         assertEqual(NS.Helpers.__panelFor(key).panel.defaultsTooltip, tip, key)
     end
+end)
+
+-- The words and the dimming of docs/settings/2026-12-30/, D-18 and D-19.
+test("npc settings: the drops rows dim with their section off, and the labels say what the rows do", function()
+    local NS = enabled({ load = false })
+    local R = function(p) return rowOf(NS, p) end
+    assertFalse(R("creatures.hideGray").disabledIf()); assertFalse(R("creatures.stillNeedWorld").disabledIf())
+    NS.SetByPath("creatures.sections.drops", false)
+    -- red under: an order and a filter lit for a section that is not drawn
+    assertTrue(R("creatures.order").disabledIf(), "Top drops order"); assertTrue(R("creatures.hideGray").disabledIf(), "Hide gray drops")
+    assertFalse(R("creatures.stillNeedWorld").disabledIf(), "Still need is its own section")
+    assertTrue(R("creatures.worldDrops").disabledIf == nil, "the window reads it too")
+    NS.SetByPath("creatures.sections.stillNeed", false)
+    assertTrue(R("creatures.stillNeedWorld").disabledIf())
+    assertTrue(R("creatures.stillNeedWorld").tooltip:find("Needs Still need (recipes and collectibles).", 1, true) ~= nil)
+    for path, label in pairs({ ["creatures.modifier"] = "Show the block", ["creatures.sections.rare"] = "Show the spawn count",
+        ["creatures.hideOther"] = "Leave out quests you can't take" }) do
+        assertEqual(R(path).label, label, path)
+    end
+    -- red under: a rank the switch never hid, a badge the section never draws, a count that is the row setting's
+    assertTrue(R("creatures.sections.rare").tooltip:find("level and rank always show", 1, true) ~= nil)
+    assertTrue(R("creatures.sections.drops").tooltip:find("badge", 1, true) == nil)
+    assertTrue(R("creatures.sections.vendor").tooltip:find("up to Maximum rows per section", 1, true) ~= nil)
 end)

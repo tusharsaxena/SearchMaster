@@ -24,9 +24,9 @@ local ROWS = {
     { "tooltip.shiftOnly",         "Item tooltip", "Display" },
     { "tooltip.header",            "Item tooltip", "Display" },
     { "tooltip.craftSkill",        "Item tooltip", "Display" },
-    { "tooltip.labelSize",         "Item tooltip", "Text size" },
-    { "tooltip.headingSize",       "Item tooltip", "Text size" },
-    { "tooltip.bodySize",          "Item tooltip", "Text size" },
+    { "tooltip.labelSize",         "Item tooltip", "Font size" },
+    { "tooltip.headingSize",       "Item tooltip", "Font size" },
+    { "tooltip.bodySize",          "Item tooltip", "Font size" },
     { "tooltip.sections.drops",    "Contents", "Sections" },
     { "tooltip.sections.gathered", "Contents", "Sections" },
     { "tooltip.sections.vendors",  "Contents", "Sections" },
@@ -91,7 +91,7 @@ local ROWS = {
 }
 -- Gone in ISF-DW-05 (Item Search feedback spec §5.1, §5.2, §5.4; schema step 17): the window takes
 -- Drop Watcher's main-window font and row height, draws every column, and keeps no recent searches.
--- Gone in ISF-DW-03 (feedback spec §7, schema step 16): dropsShown, replaced by Rows per section.
+-- Gone in ISF-DW-03 (feedback spec §7, schema step 16): dropsShown, replaced by the row count (tooltip.rows).
 local RETIRED = { "window.density", "window.fontSize", "window.columns",
     "window.recent", "tooltip.dropsShown", "window.locked" }
 
@@ -232,6 +232,75 @@ test("item search settings: the seam refuses an out-of-range count, a fractional
     assertEqual(table.concat(NS.ItemSearchTip.Options().order, ","), "quests,drops,gathered,vendors,crafting,skinned")
 end)
 
+-- A row's tooltip as the panel shows it: the library puts the default sentence in at the hover.
+local function hover(row)
+    local body = row.tooltip or row.desc
+    if type(body) == "function" then body = body(row) end
+    return T.mocks.LibStub("LibKa0s-Options-1.0").__withDefault(row, body)
+end
+
+-- options-ui-§32 (docs/settings/2026-12-30/, D-9): every row with a value a sentence can carry says its
+-- default, once, before any dependent row's tail.
+test("item search settings: every row of the three pages says its default once, before its Needs tail", function()
+    local NS = enabled()
+    local n = 0
+    local function check(row)
+        local tip = hover(row)
+        local _, said = tip:gsub("Default: ", "")
+        -- red under: a row maker that stamps no `defaultAfter`, or a default typed into the words as well
+        assertEqual(said, 1, row.path .. ": " .. tip)
+        local at, needs = tip:find("Default: ", 1, true), tip:find(" Needs %u")
+        assertTrue(not (needs and needs < at) or tip:find(" Needs %u", at) ~= nil or row.solo == true, row.path .. ": the tail comes last: " .. tip)
+        n = n + 1
+    end
+    for _, page in ipairs({ "itemSearch", "creatures", "comparison" }) do
+        for _, row in ipairs(NS.SchemaForPage(page)) do
+            if row.type ~= "map" and row.type ~= "color" then check(row) end
+        end
+    end
+    check(NS.SchemaRuntime.FindRow("announceLoad"))
+    assertTrue(n > 60, "rows read: " .. n)
+    local R = NS.SchemaRuntime.FindRow
+    assertTrue(hover(R("tooltip.rows")):find(" Default: 3. Needs Add Search Master to item tooltips.", 1, true) ~= nil, "a count")
+    assertTrue(hover(R("auction.cut")):find(" Default: 5%. Needs the Auctionator addon", 1, true) ~= nil, "a percent")
+    assertTrue(hover(R("creatures.modifier")):find(" Default: Always. ", 1, true) ~= nil, "a choice's own words")
+    assertTrue(hover(R("waypoints")):find(" Default: Automatic. Now: ", 1, true) ~= nil, "a function tooltip")
+    -- the section lists' boxes are the addon's own widgets
+    local SL = NS.Settings.SectionList
+    local tip = SL.TipOf({ pathOf = function(k) return "tooltip.sections." .. k end }, NS.Settings.ITEM_SEARCH_SECTIONS[1])
+    assertTrue(tip:find("Default: on.", 1, true) ~= nil, tip)
+end)
+
+-- The words and the dimming of docs/settings/2026-12-30/, D-12, D-13, D-14 and D-17.
+test("item search settings: a row lit for nothing dims and says what it needs; Hide completed quests outlives Quests", function()
+    local NS = enabled()
+    local R, Set = NS.SchemaRuntime.FindRow, NS.SchemaRuntime.Set
+    local function tail(path) return R(path).tooltip:match(" (Needs %u.*)$") end
+    assertFalse(R("tooltip.craftSkill").disabledIf())
+    assertTrue((Set("tooltip.sections.crafting", false)))
+    -- red under: Show recipe skill levels lit with no Crafting section to draw them in
+    assertTrue(R("tooltip.craftSkill").disabledIf(), "dims with Crafting off")
+    assertEqual(tail("tooltip.craftSkill"), "Needs Add Search Master to item tooltips. Needs Crafting (Items > Contents > Sections).")
+    assertTrue((Set("tooltip.sections.quests", false)))
+    -- red under: dimmed with the item block's Quests off, though creature tooltips still read it
+    assertFalse(R("tooltip.hideCompleted").disabledIf(), "creature tooltips read it too")
+    assertEqual(tail("tooltip.hideCompleted"), "Needs Add Search Master to item tooltips (Items > Item tooltip).")
+    assertEqual(R("tooltip.badge").label, "Show the verdict badge")
+    assertEqual(tail("tooltip.reasons"), "Needs Show the verdict badge.")
+    for _, key in ipairs({ "duration", "cut", "margin" }) do
+        assertTrue(R("auction." .. key).tooltip:find(" Needs Compare with Auctionator prices.", 1, true) ~= nil, key)
+    end
+    assertTrue(R("auction.enabled").tooltip:find("Needs Compare", 1, true) == nil, "not the switch itself")
+    for path, label in pairs({ ["tooltip.comparison"] = "Show on comparison tooltips", ["tooltip.rows"] = "Maximum rows per section",
+        ["tooltip.header"] = "Show the separator line", ["window.pins"] = "Show waypoint pins" }) do
+        assertEqual(R(path).label, label, path)
+    end
+    -- the rows creature tooltips read too say so
+    for _, key in ipairs({ "rows", "hint", "header", "labelSize", "headingSize", "bodySize", "hideCompleted" }) do
+        assertTrue(R("tooltip." .. key).tooltip:find("item and creature tooltips", 1, true) ~= nil, key)
+    end
+end)
+
 test("item search settings: a dimmed knob names what it needs; the block's switch dims its sub-rows", function()
     local NS = enabled()
     local R = NS.SchemaRuntime.FindRow
@@ -258,7 +327,8 @@ test("item search settings: Keep the search indexes dims only while neither the 
     assertEqual(NS.GetSetting("global.keepIndexes"), true)
     -- options-ui-§32: the scope opens the tooltip, the default comes before the Needs tail
     assertEqual(row.tooltip:find("Account-wide: shared by every profile. ", 1, true), 1)
-    assertTrue(row.tooltip:find(" Default: on. Needs Enable the Search Master window, or Add Search Master to item tooltips (Items > Item tooltip).", 1, true) ~= nil, row.tooltip)
+    local tip = hover(row)
+    assertTrue(tip:find(" Default: on. Needs Enable the Search Master window, or Add Search Master to item tooltips (Items > Item tooltip).", 1, true) ~= nil, tip)
     assertFalse(row.disabledIf(), "both on")
     NS.SchemaRuntime.Set("window.enabled", false)
     -- red under: a row that dims with the window alone, while the tooltip still has the indexes built
@@ -459,7 +529,7 @@ end)
 -- subgroup split by another would show up twice here. The arrow's three blocks are the library's,
 -- headed by this addon's words (settings/ItemSearchArrowRows.lua).
 local SUBSECTIONS = {
-    { "Item tooltip", ",Display,Text size" },
+    { "Item tooltip", ",Display,Font size" },
     { "Contents", "Sections,Section icons,Filters and data" },
     { "Badge", "In the tooltip,Font,Colors" },
     { "Search Master window", "Opening and data,Search finds,Bars" },

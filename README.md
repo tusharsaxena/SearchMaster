@@ -5,7 +5,7 @@
 <br>
 [![License](https://img.shields.io/badge/License-MIT-orange)](LICENSE)
 [![Standard](https://img.shields.io/badge/Ka0s-WoW_Addon_Standard-yellow)](https://github.com/tusharsaxena/WowAddonStandards)
-[![Tests](https://img.shields.io/badge/Tests-1075%2F1075_passing-green)](docs/automated-tests/RESULTS.md)
+[![Tests](https://img.shields.io/badge/Tests-1078%2F1078_passing-green)](docs/automated-tests/RESULTS.md)
 
 ![Search Master: Every item and creature, where it comes from and what it's worth](https://media.forgecdn.net/attachments/2505/16/searchmaster-showcase-webp.webp)
 
@@ -187,7 +187,7 @@ help` (or `/searchmaster help`) lists every command.
 | Can I get Auction prices without Auctionator? | No. Without Auctionator every sale says Vendor. The auction length, the house's cut and how much the auction must beat the vendor by are on Settings → Keep or Sell → Prices. |
 | How does it decide gear is an upgrade? | Through Pawn when Pawn is installed, otherwise through your own stat weights on Settings → Keep or Sell → Weights, where you can also import a Pawn scale. Unwanted types, on the same page, marks the item types that should never count as an upgrade for you. |
 | Why don't I see the other faction's vendors? | Hide the other faction's vendors is on by default (Settings → Items → Contents). The tooltip counts them on one line, and the window's Sold by tab shows them when you turn off its Only my faction filter. |
-| Can I make the tooltip block shorter? | Yes. Settings → Items → Item tooltip sets Rows per section, and Only while holding Shift shows the block only when you want it. The Contents tab turns single sections off and changes their order. |
+| Can I make the tooltip block shorter? | Yes. Settings → Items → Item tooltip sets Maximum rows per section, and Only while holding Shift shows the block only when you want it. The Contents tab turns single sections off and changes their order. |
 | Why does a creature show no block on the first hover? | ForeverDB loads a few seconds after you log in, and then Search Master gets its creature lists ready, never in combat. A hover before that only starts the work, so hover it again a moment later. Players and pets never get a block. |
 | Can it show which quest rewards an item? | Yes. The Quests section lists every quest the item ties to, and each line says how: Starts quest, Drop for quest, Used in quest or Reward from. A quest item ForeverDB links to no quest reads Quest item (quest unknown). |
 | Can I change how the badge looks? | Settings → Items → Badge sets its font size and outline. Untick Use the skin's colors there to give each word its own text and background color. |

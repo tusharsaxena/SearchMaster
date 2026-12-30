@@ -81,7 +81,7 @@ SearchMasterDB
     creatures = {                -- NPC Search's creature block (ItemSearch#10, schema v3); rows per
                                  -- section are tooltip.rows
       enabled = true,            -- Add Search Master to creature tooltips (dims under tooltip.enabled)
-      modifier = "always",       -- Show it: "always" | "shift" | "ctrl" | "alt"
+      modifier = "always",       -- Show the block: "always" | "shift" | "ctrl" | "alt"
       order = "chance",          -- Top drops order: "chance" | "quality" | "value" | "quests"
       hideGray = false,          -- Hide gray drops no quest wants
       worldDrops = false,        -- Show world drops (ItemSearch#13): a drop with no chance or under 0.1%

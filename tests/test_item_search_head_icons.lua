@@ -47,7 +47,8 @@ test("head icons: off by default: a bare heading in both blocks and the window; 
     local pick = "Interface\\Icons\\INV_Misc_Gem_01"
     assertFalse(NS.GetSetting("tooltip.sectionIcons"), "off by default")
     -- red under: the switch's tooltip without its default (options-ui-§32, IS-52)
-    local desc = NS.FindSchemaRow("tooltip.sectionIcons").tooltip
+    local row = NS.FindSchemaRow("tooltip.sectionIcons")
+    local desc = T.mocks.LibStub("LibKa0s-Options-1.0").__withDefault(row, row.tooltip)
     assertEqual(desc:match("Default: off%.$"), "Default: off.", desc)
     assertTrue(HI.Set("drops", pick))
     local tip = tdp.tooltip("GameTooltip")

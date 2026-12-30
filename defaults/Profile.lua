@@ -93,7 +93,7 @@ NS.defaults = {
         -- (under the tooltip block's, tooltip.enabled), when it shows ("always", "shift", "ctrl" or
         -- "alt" held), the top drops' order ("chance", "quality", "value" or "quests"), gray drops no
         -- quest wants left out, the other faction's, race's and class's quests left out, repeatable
-        -- turn-ins grouped to one row, and each section's switch. Rows per section are the item
+        -- turn-ins grouped to one row, and each section's switch. The row count is the item
         -- block's (tooltip.rows). Show world drops (ItemSearch#13), off: a creature's drops with no
         -- chance or one under 0.1% that no quest wants are left out of the block and, to start with, out
         -- of the window's Drops tab. sectionOrder (FU-IS-SECTLIST): the order the block writes its eight

@@ -140,7 +140,7 @@ quests (`creatures.hideCommon`) and the Always hide and Never hide quest lists (
 need (`creatures.stillNeedWorld`, ItemSearch#16, a new key with no schema step); one switch per
 section, In your log among them, `creatures.sections.inLog`, ItemSearch#17) and the window's `window.dropsSort`, on the
 Creatures page, and its `window.searchItems`, `.searchNPCs` and `.searchQuests`, on the Items page's Search
-Master window tab (docs/settings/2026-12-30/, D-8). Rows per section stays the item block's `tooltip.rows`. The v2 → v3 step is a no-op
+Master window tab (docs/settings/2026-12-30/, D-8). Maximum rows per section stays the item block's `tooltip.rows`. The v2 → v3 step is a no-op
 that stamps the version: the rows arrive with their defaults and no stored value moves. The v3 → v4
 step (IR-IS-W4, ruling R8) removes `window.auctionColumn` from every stored profile: the Drops tab's
 Vendor, Auction and Per kill columns folded into one Value column, so the Auction column's switch went
