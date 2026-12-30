@@ -311,11 +311,12 @@ Frozen and generated material is out of the map and named once per directory (do
 `docs/audits/`, `docs/reviews/`, `docs/automated-tests/<run>/`, `docs/perf-analysis/<run>/`,
 `docs/revendor/<date>-v<tag>/`, `docs/test-sim/<date>/` (the test and sim mode re-looks,
 `/dev-copilot:wow-test-sim-mode-data`), `docs/settings-rework/<date>/` (the settings-panel reworks, an
-old store: `/dev-copilot:wow-settings` now writes `docs/settings/<date>/`), `docs/debug-coverage/<date>/` (the debug
+old store), `docs/settings/` (the settings reviews since, `/dev-copilot:wow-settings`, a dated bundle
+each, frozen once ruled), `docs/debug-coverage/<date>/` (the debug
 trace checks, `/dev-copilot:wow-debug-coverage`), `docs/pre-release-checklist/<date>/` (the pre-release check's record,
 frozen once a release tag carries it), `docs/superpowers/` and
 `docs/seed-research/<date>-<flavor>/` (the seed bundles, frozen; historical since ItemSearch#8 moved the table into LibKa0s). `docs/automated-tests/<run>/`,
-`docs/perf-analysis/<run>/`, `docs/seed-research/`, `docs/audits/`, `docs/reviews/`, `docs/revendor/`, `docs/test-sim/`, `docs/settings-rework/`, `docs/debug-coverage/`, `docs/pre-release-checklist/` and `docs/superpowers/` exist today; the split's design, plan and research live in Drop Watcher's
+`docs/perf-analysis/<run>/`, `docs/seed-research/`, `docs/audits/`, `docs/reviews/`, `docs/revendor/`, `docs/test-sim/`, `docs/settings-rework/`, `docs/settings/`, `docs/debug-coverage/`, `docs/pre-release-checklist/` and `docs/superpowers/` exist today; the split's design, plan and research live in Drop Watcher's
 `docs/superpowers/`.
 
 ## Documented deviations
