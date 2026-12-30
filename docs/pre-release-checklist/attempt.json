@@ -704,6 +704,22 @@
       "answer": "leave",
       "date": "2026-12-28",
       "applied": false
+    },
+    {
+      "id": "LIB:ForeverDB:RecipeTaught",
+      "asked_by": "libka0s",
+      "apply_in": "libka0s",
+      "kind": "library-feature",
+      "question": "Should the Crafting tab name the trainers who teach a recipe, with their zone and a waypoint pin, now that the library can look them up? (\"not now\" and \"never\" are filed as a public GitHub issue; \"leave\" files nothing)",
+      "evidence": "modules/ItemSearchCells.lua:785",
+      "before": "A recipe you learn from a trainer says only \"Trainer\", and its tooltip says \"from a profession trainer\".",
+      "after": "The row names a trainer of your faction and has a pin to them, and its tooltip lists the others. It still says \"Trainer\" where ForeverDB has no answer.",
+      "recommendation": "Yes, but it need not hold this release: it is a new feature and fixes no defect. It only adds to rows that say \"Trainer\" today. It touches modules/ItemSearchCells.lua, ItemSearchTabs.lua, ItemSearch.lua, TestMode.lua, locales/enUS.lua, their tests and docs, needs no new icon, and adds one in-game check.",
+      "changes_files": true,
+      "blocks_release": false,
+      "answer": null,
+      "date": null,
+      "applied": false
     }
   ],
   "version": null,
