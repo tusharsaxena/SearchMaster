@@ -109,8 +109,8 @@
       "recommendation": "Leave it for after this release, then split before the next feature. Two of the files draw the window and the tooltip, and moving that code now would need another in-game check.",
       "changes_files": true,
       "blocks_release": false,
-      "answer": null,
-      "date": null,
+      "answer": "leave",
+      "date": "2026-12-31",
       "applied": false
     },
     {
@@ -685,8 +685,8 @@
       "recommendation": "Yes, but it need not hold this release: it is a new feature and fixes no defect. It only adds to rows that say \"Trainer\" today. It touches modules/ItemSearchCells.lua, ItemSearchTabs.lua, ItemSearch.lua, TestMode.lua, locales/enUS.lua, their tests and docs, needs no new icon, and adds one in-game check.",
       "changes_files": true,
       "blocks_release": false,
-      "answer": null,
-      "date": null,
+      "answer": "yes, as recommended",
+      "date": "2026-12-31",
       "applied": false
     },
     {
@@ -701,8 +701,8 @@
       "recommendation": "Yes. The standard changed this in v2.151.0. It is one sentence in a developer doc and players see nothing.",
       "changes_files": true,
       "blocks_release": false,
-      "answer": null,
-      "date": null,
+      "answer": "yes, as recommended",
+      "date": "2026-12-31",
       "applied": false
     },
     {
@@ -717,8 +717,8 @@
       "recommendation": "Yes. It is a comment only and players see nothing.",
       "changes_files": true,
       "blocks_release": false,
-      "answer": null,
-      "date": null,
+      "answer": "yes, as recommended",
+      "date": "2026-12-31",
       "applied": false
     },
     {
@@ -733,8 +733,8 @@
       "recommendation": "Yes, before the release's test run. It is a test change only and players see nothing.",
       "changes_files": true,
       "blocks_release": false,
-      "answer": null,
-      "date": null,
+      "answer": "yes, as recommended",
+      "date": "2026-12-31",
       "applied": false
     },
     {
@@ -749,8 +749,8 @@
       "recommendation": "Yes: typed weights and quest lists cannot be brought back, and the standard asks for this question.",
       "changes_files": true,
       "blocks_release": false,
-      "answer": null,
-      "date": null,
+      "answer": "yes, as recommended",
+      "date": "2026-12-31",
       "applied": false
     },
     {
@@ -765,8 +765,8 @@
       "recommendation": "Yes: the arrow sits over play, and the library already has the slider.",
       "changes_files": true,
       "blocks_release": false,
-      "answer": null,
-      "date": null,
+      "answer": "yes, as recommended",
+      "date": "2026-12-31",
       "applied": false
     },
     {
@@ -781,8 +781,8 @@
       "recommendation": "Yes: today that setting does nothing you can see in Search Master.",
       "changes_files": true,
       "blocks_release": false,
-      "answer": null,
-      "date": null,
+      "answer": "yes, as recommended",
+      "date": "2026-12-31",
       "applied": false
     },
     {
@@ -797,8 +797,8 @@
       "recommendation": "Yes: documentation only.",
       "changes_files": true,
       "blocks_release": false,
-      "answer": null,
-      "date": null,
+      "answer": "yes, as recommended",
+      "date": "2026-12-31",
       "applied": false
     },
     {
@@ -813,8 +813,8 @@
       "recommendation": "Yes: headings only, and it fixes the one section that is over the limit.",
       "changes_files": true,
       "blocks_release": false,
-      "answer": null,
-      "date": null,
+      "answer": "yes, as recommended",
+      "date": "2026-12-31",
       "applied": false
     },
     {
@@ -829,8 +829,8 @@
       "recommendation": "Yes: it is a filter, and a heading over one setting is not allowed.",
       "changes_files": true,
       "blocks_release": false,
-      "answer": null,
-      "date": null,
+      "answer": "yes, as recommended",
+      "date": "2026-12-31",
       "applied": false
     },
     {
@@ -845,8 +845,8 @@
       "recommendation": "Yes: one place for everything that shapes the drops list. Same page, so its Defaults button covers what it did.",
       "changes_files": true,
       "blocks_release": false,
-      "answer": null,
-      "date": null,
+      "answer": "yes, as recommended",
+      "date": "2026-12-31",
       "applied": false
     },
     {
@@ -861,8 +861,8 @@
       "recommendation": "Yes: the window's settings are in one place, and nothing stored moves.",
       "changes_files": true,
       "blocks_release": false,
-      "answer": null,
-      "date": null,
+      "answer": "yes, as recommended",
+      "date": "2026-12-31",
       "applied": false
     },
     {
@@ -877,8 +877,8 @@
       "recommendation": "Yes: tooltip text only.",
       "changes_files": true,
       "blocks_release": false,
-      "answer": null,
-      "date": null,
+      "answer": "yes, as recommended",
+      "date": "2026-12-31",
       "applied": false
     },
     {
@@ -893,8 +893,8 @@
       "recommendation": "Yes: it is the wording every Ka0s addon must use.",
       "changes_files": true,
       "blocks_release": false,
-      "answer": null,
-      "date": null,
+      "answer": "yes, as recommended",
+      "date": "2026-12-31",
       "applied": false
     },
     {
@@ -909,8 +909,8 @@
       "recommendation": "Yes: text only, the same form in every Ka0s addon.",
       "changes_files": true,
       "blocks_release": false,
-      "answer": null,
-      "date": null,
+      "answer": "yes, as recommended",
+      "date": "2026-12-31",
       "applied": false
     },
     {
@@ -925,8 +925,8 @@
       "recommendation": "Yes: names and tooltip text, and one setting that dims when it does nothing.",
       "changes_files": true,
       "blocks_release": false,
-      "answer": null,
-      "date": null,
+      "answer": "yes, as recommended",
+      "date": "2026-12-31",
       "applied": false
     },
     {
@@ -941,8 +941,8 @@
       "recommendation": "Yes: today you have to turn Quests on to change what creature tooltips show.",
       "changes_files": true,
       "blocks_release": false,
-      "answer": null,
-      "date": null,
+      "answer": "yes, as recommended",
+      "date": "2026-12-31",
       "applied": false
     },
     {
@@ -957,8 +957,8 @@
       "recommendation": "Yes: name only.",
       "changes_files": true,
       "blocks_release": false,
-      "answer": null,
-      "date": null,
+      "answer": "yes, as recommended",
+      "date": "2026-12-31",
       "applied": false
     },
     {
@@ -973,8 +973,8 @@
       "recommendation": "Leave is fine too: text only, and few players would notice.",
       "changes_files": true,
       "blocks_release": false,
-      "answer": null,
-      "date": null,
+      "answer": "leave",
+      "date": "2026-12-31",
       "applied": false
     },
     {
@@ -989,8 +989,8 @@
       "recommendation": "Yes: names and tooltip text only.",
       "changes_files": true,
       "blocks_release": false,
-      "answer": null,
-      "date": null,
+      "answer": "yes, as recommended",
+      "date": "2026-12-31",
       "applied": false
     },
     {
@@ -1005,8 +1005,8 @@
       "recommendation": "Yes: it explains why they are dimmed.",
       "changes_files": true,
       "blocks_release": false,
-      "answer": null,
-      "date": null,
+      "answer": "yes, as recommended",
+      "date": "2026-12-31",
       "applied": false
     },
     {
@@ -1021,8 +1021,8 @@
       "recommendation": "Yes: name only, and the label then says what is shown.",
       "changes_files": true,
       "blocks_release": false,
-      "answer": null,
-      "date": null,
+      "answer": "yes, as recommended",
+      "date": "2026-12-31",
       "applied": false
     },
     {
@@ -1037,8 +1037,8 @@
       "recommendation": "Yes: names, tooltip text and dimming. What the tooltips on creatures show does not change.",
       "changes_files": true,
       "blocks_release": false,
-      "answer": null,
-      "date": null,
+      "answer": "yes, as recommended",
+      "date": "2026-12-31",
       "applied": false
     },
     {
@@ -1053,8 +1053,8 @@
       "recommendation": "Yes: a small report on LibKa0s; it does not hold this release.",
       "changes_files": false,
       "blocks_release": false,
-      "answer": null,
-      "date": null,
+      "answer": "yes, as recommended",
+      "date": "2026-12-31",
       "applied": false
     },
     {
@@ -1069,8 +1069,8 @@
       "recommendation": "Yes. Both keys now read EllesmereUI's tracker through its private fields, so an update there would break the key silently. No line is added, and it can also wait.",
       "changes_files": true,
       "blocks_release": false,
-      "answer": null,
-      "date": null,
+      "answer": "yes, as recommended",
+      "date": "2026-12-31",
       "applied": false
     },
     {
@@ -1085,8 +1085,8 @@
       "recommendation": "Yes. The line is wrong since the indexes are saved between sessions; today only the diagnostics report tells them apart. No line is added.",
       "changes_files": true,
       "blocks_release": false,
-      "answer": null,
-      "date": null,
+      "answer": "yes, as recommended",
+      "date": "2026-12-31",
       "applied": false
     },
     {
@@ -1101,8 +1101,8 @@
       "recommendation": "Yes, as a low-severity issue. A yes files a public issue on LibKa0s; nothing changes in this addon.",
       "changes_files": false,
       "blocks_release": false,
-      "answer": null,
-      "date": null,
+      "answer": "yes, as recommended",
+      "date": "2026-12-31",
       "applied": false
     },
     {
@@ -1117,8 +1117,8 @@
       "recommendation": "Yes. Comment only. If you say yes to LIB:ForeverDB:RecipeTaught, that work rewrites this comment anyway.",
       "changes_files": true,
       "blocks_release": false,
-      "answer": null,
-      "date": null,
+      "answer": "yes, as recommended",
+      "date": "2026-12-31",
       "applied": false
     },
     {
@@ -1133,8 +1133,8 @@
       "recommendation": "Yes. Comments only, and docs/module-map.md already says the same.",
       "changes_files": true,
       "blocks_release": false,
-      "answer": null,
-      "date": null,
+      "answer": "yes, as recommended",
+      "date": "2026-12-31",
       "applied": false
     },
     {
@@ -1149,8 +1149,8 @@
       "recommendation": "Yes. A player who finds the larger saved file can then see what it is, and it stays out of Usage's word budget.",
       "changes_files": true,
       "blocks_release": false,
-      "answer": null,
-      "date": null,
+      "answer": "yes, as recommended",
+      "date": "2026-12-31",
       "applied": false
     },
     {
@@ -1165,8 +1165,8 @@
       "recommendation": "Yes. It is the only thing failing the release's test gate, and no addon code changes.",
       "changes_files": true,
       "blocks_release": true,
-      "answer": null,
-      "date": null,
+      "answer": "yes, as recommended",
+      "date": "2026-12-31",
       "applied": false
     }
   ],
