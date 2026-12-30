@@ -30,6 +30,9 @@ local _, NS = ...
 -- docs/test-sim/2026-12-28: Worth per kill's three states (TS-1): Sample Murk Elder has no auction price (a dash),
 -- Sample Gnoll Scout one the vendor beats (two equal figures) and Sample Den Mother one that wins, over her coins.
 -- SearchMaster#21: Sample Quarry Overseer's worth is rough, since most of it is a drop seen on 1 corpse of 1.
+-- docs/test-sim/2026-12-30: its other rough states. Sample Forge Sentry's rests on two thin drops, neither over
+-- half (TS-1); Sample Ridge Bear's Auction worth rests on one seen on 2 corpses of 14, beside a sure Vendor worth
+-- (TS-2); Sample Crag Basilisk's Vendor worth rests on one, beside a sure Auction worth (TS-5).
 --
 -- THE SAMPLE TOOLTIP. Test mode's sample tooltip is an item's (modules/TestMode.lua). A canned creature
 -- has no unit to hover, so while test mode is on, the window showing a canned creature (a click on a
@@ -65,7 +68,9 @@ local MONEY = {
     [990002] = { average = 52, smallest = 20, largest = 110, kills = 41 },
     [990004] = { average = 420, smallest = 150, largest = 900, kills = 12 },
     [990006] = { average = 640, smallest = 250, largest = 1300, kills = 9 },
+    [990007] = { average = 10, smallest = 4, largest = 22, kills = 12 },
     [990021] = { average = 18, smallest = 5, largest = 40, kills = 30 },
+    [990022] = { average = 95, smallest = 40, largest = 180, kills = 14 },
 }
 
 -- ["npc:item"] = vlim's { count, restock seconds }.

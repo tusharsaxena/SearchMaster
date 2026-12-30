@@ -1066,7 +1066,7 @@ Total.
 - no foreverdb: loading late, the first hover shows no block and loads nothing in its post call; after the load, the block
 - no foreverdb: a reshaped or failing ForeverDB says it did not load, and the tooltip stays quiet
 
-### test_test_mode.lua (26)
+### test_test_mode.lua (28)
 
 - test mode: without ForeverDB the window shows the canned set and the strip
 - test mode: the sample tooltip is the first canned item's, beside the window, with the canned block
@@ -1084,6 +1084,8 @@ Total.
 - test mode: the Quests tab and the block label every relation: starts, drop for, used in, reward (IS-9)
 - test mode: Mild Spices has a vendor only the other side can use
 - test mode: the canned drops and nodes hold every kind the tabs filter on
+- test mode: the canned crates of one name draw one row with their samples pooled (2026-12-30 TS-3)
+- test mode: a canned vein whose skill nobody knows reads a muted ? in Gathered from (2026-12-30 TS-4)
 - test mode: the canned matches overflow the list and span four qualities
 - test mode: with no Widgets library the title carries the mode word
 - test mode: Reset all settings previews it through the re-armed picker; the picker's close leaves it off
@@ -1095,7 +1097,7 @@ Total.
 - test mode: Tough Jerky drops for and is the reward of one quest: one line, Drop for quest (IS-9)
 - test mode: Ruined Pelt has an auction price the vendor beats: both price lines, and the word stays Vendor
 
-### test_npc_test_mode.lua (16)
+### test_npc_test_mode.lua (19)
 
 - npc test mode: the canned reader answers the creature lookups in the library's shapes, invented ids only
 - npc test mode: the window lists the canned creatures and quests and draws a canned creature's tabs
@@ -1113,6 +1115,9 @@ Total.
 - npc test mode: Worth per kill draws its three states: no auction price, one the vendor beats, and one that wins (2026-12-28 TS-1)
 - npc test mode: Sample Quarry Overseer's worth is rough: a shard seen on 1 corpse of 1 (SearchMaster#21)
 - npc test mode: the canned rares stand at as many spots as their rare row says, on the label line and the Where tab (2026-12-28 TS-3)
+- npc test mode: Sample Forge Sentry's worth is rough on several thin drops, none of them over half (2026-12-30 TS-1)
+- npc test mode: Sample Ridge Bear's auction figure alone is rough, on a potion seen on 2 of 14 corpses (2026-12-30 TS-2)
+- npc test mode: Sample Crag Basilisk's vendor figure alone is rough, beside a sure auction one (2026-12-30 TS-5)
 
 ### test_launcher.lua (4)
 
@@ -1354,8 +1359,8 @@ Total.
 | test_item_search_settings.lua | 29 |
 | test_npc_search_settings.lua | 14 |
 | test_no_foreverdb.lua | 4 |
-| test_test_mode.lua | 26 |
-| test_npc_test_mode.lua | 16 |
+| test_test_mode.lua | 28 |
+| test_npc_test_mode.lua | 19 |
 | test_launcher.lua | 4 |
 | test_keybinds.lua | 4 |
 | test_skinsetup.lua | 5 |
@@ -1375,4 +1380,4 @@ Total.
 | test_toc_paths.lua | 2 |
 | test_foreverdb_loads.lua | 3 |
 | Skipped | 1 |
-| **Total** | **1061** |
+| **Total** | **1066** |

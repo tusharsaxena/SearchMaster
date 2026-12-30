@@ -12,12 +12,12 @@ free number in its theme, and a retired number is never reused.
 |---|---|---|
 | INSTALL-1..3 | Install | Load on Forever, absent on Retail, the first-run skin picker |
 | SLASH-1..2 | Slash | `/sm` and `/searchmaster`, help, the bare command |
-| WINDOW-1..26 | Window | Toggle, drag and lock, test mode, the key binding, the title-bar marks' tooltips, the lock mark's face, test mode's badge words, test mode's tabs and kinds, test mode never naming the player, the fold to the title bar, the folded window's test-mode word, test mode's unknown-quest item, completed quest and six-section item, the window's fade in and out, its reversal, 0 s and the fade off, the folded marker on the library fold, the locked window's hidden grip, test mode through the fade, test mode expanding a folded locked window |
+| WINDOW-1..27 | Window | Toggle, drag and lock, test mode, the key binding, the title-bar marks' tooltips, the lock mark's face, test mode's badge words, test mode's tabs and kinds, test mode never naming the player, the fold to the title bar, the folded window's test-mode word, test mode's unknown-quest item, completed quest and six-section item, the window's fade in and out, its reversal, 0 s and the fade off, the folded marker on the library fold, the locked window's hidden grip, test mode through the fade, test mode expanding a folded locked window, test mode's merged crates and unknown skill |
 | IS-1..78 | Item Search | The tooltip block and badge, the Search Master key, the window's search, tabs, pins, bars and verdict panel, ForeverDB and ForeverDB_Full, recorded prices, Auctionator, the profession window, the gathering nodes, the Keep or Sell page; the shared waypoint list and Chat only, the withdrawn load and a failed Full, the pooled section order list, kept settings bodies, the 0.08 icon crop; a Skyborne character's race-limited quests (FU-IS-RACEBIT); the Search Master key on a quest (IS-76) |
 | NS-TIP-1..38 | NPC Search tooltip | The creature block on unit tooltips (ItemSearch#10): its label facts and sections, the in-log quests and drops, the badge glyphs, the first-hover load and index build, the gates and modifier, never on players or pets, the refill, combat and the stand-down; the game's quest marks (R1): ready to turn in, too low, completed; the verbs and progress (R2, R3); item icons (R4), their edge neutral and the name in its quality color (FU-IS-EDGE); worth per kill at the vendor price or the auction net the verdict picks (R5, C4); a gap after each item icon (F1), measured (FU-IS-GAP2); no dot before Quests or Worth per kill rows (FU-IS-NODOT) nor any "and N more" (FU-IS-MOREBULLET); the same small gap above and below every section heading (FU-IS-HEADGAP, FU-IS-HEADGAP2); the creature block spaced like the item block, no line between its sections (FU-IS-HEADGAP3); no stutter on the first tooltips (FU-IS-STUT1); a Skyborne character's race-limited quests (FU-IS-RACEBIT); the shared Ka0s header on both blocks (LibKa0s v1.146.0) |
 | NS-WIN-1..29 | NPC Search window | The window as one browser (ItemSearch#10): the grouped search (Items, Creatures, Quests), the group folds and sorts, the creature and quest panes, back and forward, the cross-links from an item's creature sources, the Search Master key over a creature; the creature's header (con color, worth, Nearest spawn) and its tabs, their sorts and filters, the Drops tab's columns and its Value hover (R8), the one column grammar of every creature and quest tab (R9), the quest view, row clicks through the history; the worth and per kill at the vendor price or the auction net the verdict picks (R5, C4); the worth kept in view at the 900 px minimum, the Drops Item header's words, a search the index finished while the window was closed (IR-IS-REV); one spawn's word on the facts line (TS-6); a rough worth and a thin drop's cell (SearchMaster#21) |
 | NS-SET-1..10 | NPC Search settings and slash | The Creatures page (ItemSearch#10): its tabs and rows, the switches, Show it and dimming, the top drops order and the sections, the quest switches, what the search finds, the Drops table's start order, `/sm npc`; the Sections drag list with a checkbox a row and its order (FU-IS-SECTLIST); Keep the search indexes (NS-SET-10) |
-| NS-TM-1..9 | NPC Search test mode | Test mode's canned creatures and quests (ItemSearch#10): the canned groups, the creature sample tooltip, every state, the quest view, the sample's end, the common turn-ins, Still need, Worth per kill's three states, a thin drop |
+| NS-TM-1..10 | NPC Search test mode | Test mode's canned creatures and quests (ItemSearch#10): the canned groups, the creature sample tooltip, every state, the quest view, the sample's end, the common turn-ins, Still need, Worth per kill's three states, a thin drop, the other rough worths |
 | NS-DIAG-1..2 | NPC Search diagnostics and perf | The report's creatures section and the creature index builds' cost (ItemSearch#10); a creature hover's cost in a perf capture |
 | NS-PERF-1..23 | NPC Search hitches | The stepped creature index build (NS-FIX-3): the Search Master key over a creature right after `/reload`, the first creature hover after `/reload`, the Drops tab gaining ForeverDB_Full's rows; the window's creature badges (NS-FIX-8): no freeze over a creature with hundreds of drops, an instant reopen, no hitches once a second after, a light creature hover; the virtual rows and the badges in view (NS-FIX-9): no frame-rate drop after the open, a fast scroll, the Badge sort's fill, every tab's rows, no stray index step and the long frame's heap figure; the uncached badges (NS-FIX-10): no Hold the tooltip contradicts over 7431 and 7444 without a hover, nothing asked once the window is closed; no item load per drop on a first creature hover (FU-IS-FLOOD); what the saved indexes cost and save (NS-PERF-23) |
 | NS-SN-1..9 | NPC Search Still need | Still need on the creature tooltip (ItemSearch#16): world-drop recipes left out by default and back with Include world-drop recipes in Still need, recipes, pets and mounts only, an uncached recipe filled in without a second hover, no item flood, combat and no loop; toys (IS-TOY-2): a toy you lack listed, one you have not, and whether the verdict engine recognizes a toy on WoW Forever |
@@ -104,6 +104,8 @@ free number in its theme, and a retired number is never reused.
   lists it with a `?` chance. The result above was recorded before that change.
   *Note 2026-12-28 (SearchMaster#21):* the shard's Drops from tab now lists Sample Quarry Overseer too, as
   "1 of 1" (NS-TM-9).
+  *Note 2026-12-30 (docs/test-sim/2026-12-30):* the crate's row now stands for two crates (WINDOW-27), and the
+  shard, Tigerseye and the potion list one or two more creatures, most with a count such as "1 of 12" (NS-TM-10).
   *Note 2026-12-22 (IR-IS-W5, R9):* Light Leather's Quests tab now reads Quest (its mark before the
   title), Role, Level, Giver, For you and the pin; under level 60 its For you cell says *from level 60*
   where it said *Requires level 60*, and the Min column is gone. The result above was recorded before
@@ -199,6 +201,11 @@ free number in its theme, and a retired number is never reused.
   line reads "Auction trails vendor by 34% (needs to beat it by 10%)". Auctionator need not be installed. Failure:
   no auction figure, a badge that says Auction, or a Lua error.
   Result: owner reported pass (2026-12-28)
+- **WINDOW-27. Test mode's merged crates and unknown skill (docs/test-sim/2026-12-30 TS-3, TS-4).** `/sm test`,
+  click Small Glimmering Shard → Drops from has one Sample Supply Crate row, "Object ×2", at 14%; hover it → 2
+  spots and "Merged: 2 kinds of Sample Supply Crate". Click Copper Ore → Gathered from lists Copper Vein at 1 and
+  Sample Ore Vein with a gray "?" under Skill. Failure: two crate rows, no Merged line, a blank Skill, or a Lua
+  error. Result:
 
 ## Item Search
 
@@ -1233,7 +1240,7 @@ the Sections drag list (FU-IS-SECTLIST).
 ## NPC Search test mode
 
 NS-TM-1..5 came with test mode's canned creatures (NS-IS-06); NS-TM-2 was rewritten and NS-TM-6, NS-TM-7 added by
-the test-sim re-look of 2026-12-26 (docs/test-sim/2026-12-26, TS-1 to TS-4), NS-TM-8 by the one of 2026-12-28. No ForeverDB is needed: test mode reads
+the test-sim re-look of 2026-12-26 (docs/test-sim/2026-12-26, TS-1 to TS-4), NS-TM-8 by the one of 2026-12-28, NS-TM-10 by the one of 2026-12-30. No ForeverDB is needed: test mode reads
 its own invented creatures and quests, every one named "Sample ...".
 
 - **NS-TM-1. The canned groups.** `/sm test` → the window opens on Linen Cloth as before, and the left
@@ -1285,6 +1292,15 @@ its own invented creatures and quests, every one named "Sample ...".
 - **NS-TM-9. Test mode's thin drop (SearchMaster#21).** `/sm test`, click Sample Quarry Overseer → its
   tooltip shows Small Glimmering Shard as "1 of 1" and a worth with "about", 27 copper, and "Rough: 70% is
   one drop seen on 1 corpse". Failure: a plain percent, no rough line, or a Lua error. Result: pass (owner-marked 2026-12-29)
+- **NS-TM-10. Test mode's other rough worths (docs/test-sim/2026-12-30 TS-1, TS-2, TS-5).** With Compare with
+  Auctionator prices on, `/sm test`, click Sample Forge Sentry → its tooltip has Tigerseye at "2 of 12", Small
+  Glimmering Shard at "1 of 12", Vendor worth "about" 32 copper and "Rough: about 69% rests on thin drops"; hover
+  the worth in the window → "From thin drops: 69%" and no "Mostly from". Click Sample Ridge Bear → Vendor worth 95
+  copper with no "about", Auction worth "about" 51 silver 23 copper and "Rough: 98% is one drop, seen on 2 of 14
+  corpses"; hover the worth → "Mostly from: Greater Shadow Protection Potion", "Seen: 2 of 14 corpses" and
+  "Counted as: 8.8%, not 14.3%". Click Sample Crag Basilisk → Vendor worth "about" 7 copper, Auction worth 11
+  silver 47 copper with no "about", and "Rough: 100% is one drop, seen on 1 of 8 corpses". Failure: "about" on the wrong figure, another percent, a cut-off line, or a Lua
+  error. Result:
 
 ## NPC Search diagnostics and perf
 
@@ -1981,6 +1997,7 @@ window titled "Wowhead Link" (a line, a one-line box holding the address, a Clos
 
 | ID | Origin | Why it is owed |
 |---|---|---|
+| WINDOW-27, NS-TM-10 | TS-1 to TS-5, the test-sim re-look of 2026-12-30 (docs/test-sim/2026-12-30): test mode's other rough worths, two crates merged into one row, and a vein of unknown skill | new and not yet run in the client |
 | IS-16 | R2-SM (2026-12-29, LibKa0s#176): a gathering node's skill read from ForeverDB by the object's id | the expectation changed, so its Result is cleared; not yet run in the client |
 | PANEL-7, IS-78 | R2-SM (2026-12-29, LibKa0s v1.149.0; `docs/revendor/2026-12-29-v1.149.0/`, Ka0sAddonsCommonTasks `docs/2026-12-29-ISSUE_BATCH_2/`): the windows Tool window scale's tooltip names, and same-named chests judged by their samples added up | new and not yet run in the client |
 | DIAG-15 | SM-22 (SearchMaster#22, 2026-12-29; Ka0sAddonsCommonTasks `docs/2026-12-29-ISSUE_BATCH_2/`): the quest objectives line written on change | new and not yet run in the client |

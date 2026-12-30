@@ -35,6 +35,10 @@ local _, NS = ...
 -- docs/test-sim/2026-12-28: Ruined Pelt has an auction price the vendor beats, so its block and its verdict panel
 -- show both prices, and Sample Gnoll Scout's Worth per kill two equal figures (TS-1, TS-2); the two rares stand at
 -- as many spots as their rare row says (TS-3).
+-- docs/test-sim/2026-12-30: four more thin drops (the shard and Tigerseye off Sample Forge Sentry, the potion off
+-- Sample Ridge Bear, Tigerseye off Sample Crag Basilisk; TS-1, TS-2, TS-5), a second Sample Supply Crate
+-- the first one's row merges with (TS-3), and a vein whose skill neither ForeverDB nor the curated list knows, "?"
+-- (TS-4).
 --
 -- NPC SEARCH (ItemSearch#10). The reader's creature lookups (DropsOf, QuestsOf, VendorItems, Trains,
 -- SearchNPCs, QuestInfo, ...) and the creature sample tooltip are modules/TestModeCreatures.lua's, over
@@ -137,14 +141,17 @@ local CREATURES = {
 }
 
 -- Gathering nodes keep the game's node names (IS.GatherKind files them by name): a herb, a vein at
--- skill 1, a deposit at 175 (red for a new miner) and a fishing node. The crate is invented and
--- stays a drop (TS-6).
+-- skill 1, a deposit at 175 (red for a new miner) and a fishing node. The crates are invented and
+-- stay drops (TS-6); they share a name, so an item's Drops from draws them as one row. The Sample Ore Vein is
+-- invented too: a vein by its name, on no list, so its skill is unknown.
 local OBJECTS = {
     [990101] = { name = "Copper Vein" },
     [990102] = { name = "Peacebloom" },
     [990103] = { name = "Mithril Deposit" },
     [990104] = { name = "Floating Wreckage" },
     [990105] = { name = "Sample Supply Crate" },
+    [990106] = { name = "Sample Supply Crate" },
+    [990107] = { name = "Sample Ore Vein" },
 }
 
 -- A container is an item: the canned reader names it (Item) without listing it as a match.
@@ -222,25 +229,35 @@ local QUEST_STATE = {
 local SOURCES = {
     [2589] = { creatures = { { id = 990001, chance = 0.32 }, { id = 990002, chance = 0.18 },
         { id = 990003, chance = 0.6 } }, objects = {}, items = {}, vendors = {}, worldMinLevel = 5 },
-    [2770] = { creatures = {}, objects = { { id = 990101, chance = 1 } }, items = {}, vendors = {} },
+    [2770] = { creatures = {}, objects = { { id = 990101, chance = 1 }, { id = 990107, chance = 0.6 } }, items = {},
+        vendors = {} },
     [2447] = { creatures = {}, objects = { { id = 990102, chance = 1 } }, items = {}, vendors = {} },
     [2678] = { creatures = {}, objects = {}, items = {}, vendors = { 990011, 990012, 990013 } },
     [2318] = { creatures = {}, objects = {}, items = {}, vendors = {} },
     -- Tigerseye ties to all six sections (TS-3 of docs/test-sim/2026-12-14, IS-7: one hover shows every
     -- heading's icon): these drops, the deposit and a vendor here, its quests, the shipped recipe table's
     -- crafting rows, and a skinned beast below.
-    [818] = { creatures = { { id = 990004, chance = 0.05 }, { id = 990005, chance = 0.08 } },
+    -- Sample Forge Sentry's is thin, as its shard below is: 12 corpses recorded, so its Worth per kill rests on
+    -- two thin drops and neither is over half of it (docs/test-sim/2026-12-30 TS-1).
+    [818] = { creatures = { { id = 990004, chance = 0.05 }, { id = 990005, chance = 0.08 },
+        { id = 990007, chance = 0.1667, seen = 2, looted = 12 }, { id = 990023, chance = 0.125, seen = 1, looted = 8 } },
         objects = { { id = 990103, chance = 0.03 } }, items = {}, vendors = { 990011 } },
     -- The shard and the potion are Sample Gnoll Scout's two world drops (ItemSearch#13: one under the 0.1%
     -- floor, one with no chance), so its Drops tab hides them by default and its World drops filter shows them.
     -- Sample Quarry Overseer dropped it once, from the one corpse recorded: a thin drop, "1 of 1", so its Worth
-    -- per kill is rough (SearchMaster#21).
-    [10978] = { creatures = { { id = 990001, chance = 0.0005 }, { id = 990005, chance = 1, seen = 1, looted = 1 } },
-        objects = { { id = 990104, chance = 0.1 }, { id = 990105, chance = 0.15 } },
+    -- per kill is rough (SearchMaster#21). The two crates' opens add up to 70 of 500, 14%.
+    [10978] = { creatures = { { id = 990001, chance = 0.0005 }, { id = 990005, chance = 1, seen = 1, looted = 1 },
+            { id = 990007, chance = 0.0833, seen = 1, looted = 12 } },
+        objects = { { id = 990104, chance = 0.1 }, { id = 990105, chance = 0.15, seen = 60, looted = 400 },
+            { id = 990106, chance = 0.1, seen = 10, looted = 100 } },
         items = { { id = 4632, chance = 0.25 } }, vendors = {} },
     [117] = { creatures = { { id = 990002, chance = 0.12 } }, objects = {}, items = {}, vendors = {} },
-    [13459] = { creatures = { { id = 990006, chance = 0.04 }, { id = 990001 } }, objects = {}, items = {},
-        vendors = {} },
+    -- Off Sample Ridge Bear it is thin and counts at its auction net, so that creature's Auction worth is rough and
+    -- its Vendor worth is not (docs/test-sim/2026-12-30 TS-2). Sample Crag Basilisk is the other way round: the
+    -- potion's chance is sure, and its one vendor-priced drop is the thin Tigerseye above (TS-5).
+    [13459] = { creatures = { { id = 990006, chance = 0.04 }, { id = 990001 },
+        { id = 990022, chance = 0.1429, seen = 2, looted = 14 }, { id = 990023, chance = 0.02 } }, objects = {},
+        items = {}, vendors = {} },
     [4865] = { creatures = { { id = 990001, chance = 0.45 }, { id = 990021, chance = 0.3 } }, objects = {},
         items = {}, vendors = {} },
     [7073] = { creatures = { { id = 990006, chance = 0.7 }, { id = 990022, chance = 0.5 } }, objects = {},
@@ -301,6 +318,7 @@ local MORE_SPOTS = {
     [990004] = { { x = 0.38, y = 0.7 }, { x = 0.47, y = 0.61 } },
     [990005] = { { x = 0.51, y = 0.72 } },
 }
+local CRATE_SPOT = { [990106] = { x = 0.45, y = 0.69 } }   -- the second crate's own, so the merged row counts two
 
 -- Every canned creature's and quest's id, ascending (modules/TestModeCreatures.lua lists and searches them).
 TMODE.NPC_IDS, TMODE.QUEST_IDS = {}, {}
@@ -420,7 +438,7 @@ end
 
 function R.Spots(kind, id)
     if (kind == "npc" and CREATURES[id] and not CREATURES[id].noSpots) or (kind == "object" and OBJECTS[id]) then
-        local spots = { copy(SPOT) }
+        local spots = { copy(kind == "object" and CRATE_SPOT[id] or SPOT) }
         for _, s in ipairs(kind == "npc" and MORE_SPOTS[id] or {}) do spots[#spots + 1] = copy(s) end
         return { [SPOT_MAP] = spots }
     end

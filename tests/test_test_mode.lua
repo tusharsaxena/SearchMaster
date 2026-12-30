@@ -400,6 +400,36 @@ test("test mode: the canned drops and nodes hold every kind the tabs filter on",
     assertTrue(skill > 100, "a node above a new character's skill: " .. skill)
 end)
 
+-- docs/test-sim/2026-12-30: two crates of one name are one row, their opens added up, and a vein nobody knows the
+-- skill of reads "?".
+test("test mode: the canned crates of one name draw one row with their samples pooled (2026-12-30 TS-3)", function()
+    local NS = enabled()
+    NS.ToggleTestMode()
+    local crate
+    for _, r in ipairs(NS.ItemSearchCells.Drops(NS.ItemSearch.Get(10978), {}, {})) do
+        if r.id == 990105 then crate = r end
+    end
+    local tip = {}
+    for _, r in ipairs(crate.tip.rows) do tip[r[1]] = r[2] end
+    -- red under: one crate, so no canned row ever drew the hover's Merged line
+    assertEqual(tip.Merged, "2 kinds of Sample Supply Crate")
+    assertTrue(tip.Zone:find("(1 spot)", 1, true) == nil, "both crates' spots: " .. tip.Zone)
+    assertEqual(tip.Chance, "14%", "70 of 500 opens, not the likelier crate's 15%")
+end)
+
+test("test mode: a canned vein whose skill nobody knows reads a muted ? in Gathered from (2026-12-30 TS-4)", function()
+    local NS = enabled()
+    NS.ToggleTestMode()
+    local unknown
+    for _, g in ipairs(NS.ItemSearch.Get(2770).gathered) do
+        if g.name == "Sample Ore Vein" then unknown = g end
+    end
+    -- red under: every canned node in the curated list, so the unknown skill was never drawn
+    assertTrue(unknown ~= nil, "the vein is a node")
+    local cell = NS.ItemSearchCells.GatherSkillCell(unknown, {})
+    assertEqual(cell.text, "?"); assertEqual(cell.tone, "muted")
+end)
+
 -- TS-7: the Matches list full and overflowing, in four qualities, with a long name.
 test("test mode: the canned matches overflow the list and span four qualities", function()
     local NS = enabled()
