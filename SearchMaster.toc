@@ -72,7 +72,8 @@ core\DebugTrace.lua
 # LOAD-BEARING: NewAddon(NS, ...) and the NS.Print reclaim at FILE SCOPE, so it follows core\CoreSetup.lua.
 core\SearchMaster.lua
 # LOAD-BEARING: straight after core\SearchMaster.lua, so its stand-up step (the load-time notice's
-# Announce host, LN-AD-ItemSearch) is the first in NS.STAND_UP, before any idle job is queued.
+# Announce host, LN-AD-ItemSearch) comes in NS.STAND_UP before any step that queues an idle job. Only
+# core\DebugTiming.lua's step, which queues none, is earlier.
 core\AnnounceSetup.lua
 core\Database.lua
 # Conventional: NS.IndexStore, the saved ForeverDB indexes; Apply() runs from OnInitialize.
