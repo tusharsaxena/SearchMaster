@@ -720,6 +720,22 @@
       "answer": null,
       "date": null,
       "applied": false
+    },
+    {
+      "id": "STD:docs/automated-tests/README.md:evaluated by bump-version",
+      "asked_by": "standard",
+      "apply_in": "standard",
+      "kind": "docs",
+      "question": "Should the automated-test README say which commands judge the release gate today, instead of saying bump-version does it?",
+      "evidence": "docs/automated-tests/README.md:22",
+      "before": "evaluated by `/dev-copilot:bump-version` from the run's `manifest.json`.",
+      "after": "judged from the run's `manifest.json` by `/dev-copilot:wow-automated-tests release=X.Y.Z`; `/dev-copilot:wow-release-checklist` answers releasing-§2.B4 from it, and `/dev-copilot:bump-version` refuses without that ready result (automated-tests-§3).",
+      "recommendation": "Yes. The standard changed this in v2.151.0. It is one sentence in a developer doc and players see nothing.",
+      "changes_files": true,
+      "blocks_release": false,
+      "answer": null,
+      "date": null,
+      "applied": false
     }
   ],
   "version": null,
