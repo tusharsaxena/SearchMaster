@@ -395,7 +395,9 @@ end)
 -- The worth hover's rows as `label=value` (NS.NPCSearchCells.WorthRows), coins as "<copper>c".
 local function worthRows(NS, npcID)
     local out = {}
-    for _, r in ipairs(NS.NPCSearchCells.WorthRows(NS.NPCSearch.Static(npcID), { coin = function(c) return c .. "c" end })) do
+    -- the rows in a local, not in the loop's header: a function written there hides this one from lizard
+    local rows = NS.NPCSearchCells.WorthRows(NS.NPCSearch.Static(npcID), { coin = function(c) return c .. "c" end })
+    for _, r in ipairs(rows) do
         out[#out + 1] = r[1] .. "=" .. r[2]
     end
     return table.concat(out, " / ")
