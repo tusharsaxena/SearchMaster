@@ -154,7 +154,7 @@ Total.
 ### test_recipe_idle.lua (7)
 
 - recipe idle: the stand-up queues the idle job, which builds the index a step a frame
-- recipe idle: every step keeps to the step budget
+- recipe idle: the stepper is given the step budget, and the build takes more than one step
 - recipe idle: an item hover after the idle build builds nothing
 - recipe idle: a hover before the build finishes it from where the steps were
 - recipe idle: combat puts the job and the steps off until its end

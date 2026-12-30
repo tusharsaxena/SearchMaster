@@ -85,7 +85,7 @@ test("recipe idle: the stand-up queues the idle job, which builds the index a st
 end)
 
 -- red under: a build in one go (the sync fallback's single call), or a budget over the owner's 5 ms
-test("recipe idle: every step keeps to the step budget", function()
+test("recipe idle: the stepper is given the step budget, and the build takes more than one step", function()
     local NS, m, _, R, S, spy = enabled()
     world(S)
     frame(m, spy)
@@ -96,9 +96,8 @@ test("recipe idle: every step keeps to the step budget", function()
     assertEqual(st.budget, budget)
     assertTrue(budget <= 5, "the owner's step budget")
     assertTrue(stats.steps >= 2, "more than one step: " .. tostring(stats.steps))
-    -- the kit's machine factor of 2 (tests/_kit/perf_budget.lua) over the budget, the real clock
-    assertTrue(stats.largest <= budget * 2, ("largest step %.2f ms"):format(stats.largest))
-    assertEqual(stats.over, 0, "no step over the stepper's own OVER_FACTOR line")
+    -- no check on real milliseconds here (testing-§7): tests/perf.lua judges the largest step against
+    -- this budget (recipeIndexStep)
 end)
 
 -- red under: the index unbuilt before the hover (today's first hover builds it in its own frame)
