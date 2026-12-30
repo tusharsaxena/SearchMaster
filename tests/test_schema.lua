@@ -84,3 +84,41 @@ test("schema: Reset all settings refuses in combat on the press and on the accep
     popup.OnAccept()
     assertEqual(iNS.GetSetting("scale"), iNS.defaults.profile.scale, "the accept reset the profile")
 end)
+
+-- options-ui-§12's wording: the weights and quest lists a player added go too.
+test("schema: the Reset all settings question names what you added as well as what you configured", function()
+    local _, _, m = T.enableAddon()
+    -- red under: "Everything you have configured in it is discarded"
+    assertTrue(m.StaticPopupDialogs.SEARCHMASTER_RESET_ALL.text:find("Everything you have configured or added in it is discarded", 1, true) ~= nil)
+end)
+
+-- options-ui-§13: a page's Defaults that reaches what the player built by hand asks first.
+test("schema: the Items, Creatures and Keep or Sell Defaults ask first, name what is lost and refuse in combat", function()
+    local iNS, _, m = T.enableAddon()
+    local pages = {
+        { key = "itemSearch", path = "tooltip.rows", to = 7, lost = "section order and section icons" },
+        { key = "creatures", path = "creatures.questHide", to = { 42 }, lost = "Always hide and Never hide quest lists" },
+        { key = "comparison", path = "auction.cut", to = 20, lost = "stat weights and unwanted types" },
+    }
+    for _, page in ipairs(pages) do
+        local which = "SEARCHMASTER_DEFAULTS_" .. page.key:upper()
+        local press, popup = iNS.Helpers.__panelFor(page.key).panel.defaultsOnClick, m.StaticPopupDialogs[which]
+        assertTrue(popup ~= nil and popup.text:find(page.lost, 1, true) ~= nil, page.key .. ": the question names what is lost")
+        assertTrue((iNS.SchemaRuntime.Set(page.path, page.to)), page.path)
+        local stored = iNS.GetSetting(page.path)
+        m.inCombat = true
+        local before = #m.popupsShown
+        press()
+        assertEqual(#m.popupsShown, before, page.key .. ": no question in combat")
+        popup.OnAccept()
+        assertEqual(iNS.GetSetting(page.path), stored, page.key .. ": an accept in combat writes nothing")
+        m.inCombat = false
+        press()
+        -- red under: a press that resets at once
+        assertEqual(m.popupsShown[#m.popupsShown][1], which, page.key .. ": the question shows")
+        assertEqual(iNS.GetSetting(page.path), stored, page.key .. ": the press alone resets nothing")
+        popup.OnAccept()
+        local now = iNS.GetSetting(page.path)
+        assertTrue(type(now) == "table" and #now == 0 or (type(now) == "number" and now ~= page.to), page.key .. ": Yes resets the page")
+    end
+end)

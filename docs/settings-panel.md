@@ -13,7 +13,8 @@ login; each page body builds on its first show.
 | Profiles | AceDB profiles: switch, copy, reset, delete |
 
 Every page but the landing has a Defaults button that resets that page's rows; the global reset
-is General's. The Items, Creatures and Keep or Sell pages are registered by `settings/Pages.lua`. The
+is General's. On Items, Creatures and Keep or Sell it asks Yes or No first and names what you built by
+hand and would lose (options-ui-§13); the press and the accept are refused in combat. The Items, Creatures and Keep or Sell pages are registered by `settings/Pages.lua`. The
 layout is the settings reorg of 2026-11-29 (`docs/superpowers/plans/2026-11-29-settings-reorg.md`),
 relabeled by the settings rework of 2026-12-09 (`docs/settings-rework/2026-12-09/`) so no heading
 restates its tab's name or a stem of it (options-ui-§7): a tab is a row's `group` and a heading inside

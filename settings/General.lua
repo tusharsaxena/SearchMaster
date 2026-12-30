@@ -25,7 +25,7 @@ local function refusedInCombat()
     return type(H.RefuseInCombat) == "function" and H.RefuseInCombat("reset", "all") == true
 end
 StaticPopupDialogs.SEARCHMASTER_RESET_ALL = {
-    text         = L["Reset this profile to the addon's defaults? Everything you have configured in it is discarded \226\128\148 your other profiles are not affected."],
+    text         = L["Reset this profile to the addon's defaults? Everything you have configured or added in it is discarded \226\128\148 your other profiles are not affected."],
     button1      = YES,
     button2      = NO,
     timeout      = 0,

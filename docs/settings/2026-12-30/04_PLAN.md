@@ -52,7 +52,7 @@ Items are cut when the rulings are in. One item is one commit, and each commit k
 
 | Item | From | What | State |
 |---|---|---|---|
-| SET-01 | D-1 | Defaults asks first on three pages | waiting |
+| SET-01 | D-1 | Defaults asks first on three pages | built 2026-12-31 |
 | SET-02 | D-2 | Arrow opacity | waiting |
 | SET-03 | D-3 | Skin texture on the drop chance bars | waiting |
 | SET-04 | D-4 | Fixed by design rows | waiting |
@@ -61,7 +61,7 @@ Items are cut when the rulings are in. One item is one commit, and each commit k
 | SET-07 | D-7 | Drops settings together | built 2026-12-31 |
 | SET-08 | D-8 | Search finds and the drops sort order | built 2026-12-31 |
 | SET-09 | D-9 | Default sentences | waiting |
-| SET-10 | D-10 | Reset question | waiting |
+| SET-10 | D-10 | Reset question | built 2026-12-31 |
 | SET-11 | D-11 | Page Defaults tooltips | built 2026-12-31 |
 | SET-12 | D-12 | Words on Item tooltip | waiting |
 | SET-13 | D-13 | Hide completed quests: dimming and words | waiting |

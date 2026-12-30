@@ -23,7 +23,7 @@ free number in its theme, and a retired number is never reused.
 | NS-SN-1..9 | NPC Search Still need | Still need on the creature tooltip (ItemSearch#16): world-drop recipes left out by default and back with Include world-drop recipes in Still need, recipes, pets and mounts only, an uncached recipe filled in without a second hover, no item flood, combat and no loop; toys (IS-TOY-2): a toy you lack listed, one you have not, and whether the verdict engine recognizes a toy on WoW Forever |
 | NS-CT-1..8 | NPC Search common turn-ins | The common turn-in quests left out of the creature tooltip's Quests (ItemSearch#15): the rule over a cloth dropper, its switch, a quest in your log, the Always hide and Never hide lists and their precedence, the window's Common turn-ins filter, a creature's own turn-ins kept, Top drops and Worth per kill unchanged, ForeverDB_Full coming in |
 | WH-1..11 | Wowhead link | The Wowhead key (Ctrl-Alt-W) over a bag item, a creature and a quest, the window's Wowhead button, `/sm wowhead`, Ctrl+C and a paste into a browser, Escape and Close, a rebind, the window's look, no link for test mode's canned creatures and quests, a tracked quest and the map's quest list |
-| PANEL-1..7 | Panel | The landing page, General's tabs, the Minimap button row, Reset all settings ending test mode, General's Window tab; Tool window scale (PANEL-5); a composed row's tooltip says its default (PANEL-6); the windows Tool window scale's tooltip names (PANEL-7) |
+| PANEL-1..8 | Panel | The landing page, General's tabs, the Minimap button row, Reset all settings ending test mode, General's Window tab; Tool window scale (PANEL-5); a composed row's tooltip says its default (PANEL-6); the windows Tool window scale's tooltip names (PANEL-7); a page's Defaults asking first (PANEL-8) |
 | PROFILE-1 | Profile | A profile switch re-applies the window |
 | STATE-1 | State | Disable and enable |
 | COMBAT-1..2 | Combat | Combat ends test mode; the panel refuses in combat; Reset all settings refused in combat |
@@ -1907,6 +1907,13 @@ window titled "Wowhead Link" (a line, a one-line box holding the address, a Clos
   Separate from Master scale.", then "Default: 1." Open each: `/sm debug`, the console's **Copy**, `/sm perf`,
   the icon browser (Items → Contents → Section icons) and `/sm skin`. **Fail:** an export or simulator window
   named, one of the five missing, or a Lua error. Result:
+- **PANEL-8. A page's Defaults asks first (settings review 2026-12-30, D-1).** On Items, drag a section and
+  press Defaults → "Reset the Items page to its defaults? Your section order and section icons are discarded,
+  ..."; No → nothing changes; press again, Yes → the default order. The same on Creatures (add a quest to
+  Always hide first) and Keep or Sell (move a stat weight first), each naming its own lists. Press Reset all
+  settings → "Everything you have configured or added in it is discarded"; answer No. Press Defaults out of
+  combat, enter combat with the question up and press Yes → nothing is written, one gray line in chat.
+  Failure: a reset with no question, a No that resets, a reset in combat, or a Lua error. Result:
 
 ## Profile
 
@@ -2020,6 +2027,7 @@ window titled "Wowhead Link" (a line, a one-line box holding the address, a Clos
 | ID | Origin | Why it is owed |
 |---|---|---|
 | IS-80, NS-SET-11 | the settings review of 2026-12-30 (`docs/settings/2026-12-30/`, D-5 to D-8 and D-11), built 2026-12-31: rows regrouped and moved | new and not yet run in the client |
+| PANEL-8 | the same review, D-1 and D-10: the question before a page's Defaults, and the reset question's words | new and not yet run in the client |
 | NS-SET-1, PANEL-1 | the same: the tabs and headings each lists changed | the expectation changed, so its Result is cleared; not yet run in the client |
 | IS-79 | `LIB:ForeverDB:RecipeTaught` (2026-12-31; `docs/revendor/2026-12-30-v1.150.0/`): the Crafting tab names a recipe's trainer and pins them | new and not yet run in the client |
 | WINDOW-27, NS-TM-10 | TS-1 to TS-5, the test-sim re-look of 2026-12-30 (docs/test-sim/2026-12-30): test mode's other rough worths, two crates merged into one row, and a vein of unknown skill | new and not yet run in the client |

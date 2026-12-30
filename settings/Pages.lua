@@ -39,6 +39,7 @@ local CP  = NS.Settings.CreaturePage
 local PAGES = {
     { key = "itemSearch", title = L["Items"],
       tip = L["Restore every Items setting on this profile to its default: your section order and section icons, the item tooltip, the badge, the Search Master window and the waypoint arrow."],
+    ask = L["Reset the Items page to its defaults? Your section order and section icons are discarded, with every other setting on the page."],
       keep = true,
       -- The Contents tab's drag list under Sections (FU-IS-SECTLIST), its icon choosers under Section
       -- icons (IS-7), the Waypoints tab's probe on its choice, and the arrow Position block's Reset
@@ -56,6 +57,7 @@ local PAGES = {
     -- quest lists under Quests (ItemSearch#15).
     { key = NS.Settings.CREATURES_PAGE, title = L["Creatures"], keep = true,
       tip = L["Restore every Creatures setting on this profile to its default: your Always hide and Never hide lists, your section order, and what the creature tooltip shows."],
+    ask = L["Reset the Creatures page to its defaults? Your Always hide and Never hide quest lists and your section order are discarded, with every other setting on the page."],
       afterSubgroup = { [NS.Settings.CREATURE_SECTIONS_HEADING] = function(ctx) CP.Sections(ctx) end,
           -- the Always hide and Never hide quest lists under Quests (ItemSearch#15, IS15-2)
           [NS.Settings.CREATURE_QUESTS_HEADING] = function(ctx) CP.QuestLists(ctx) end } },
@@ -93,16 +95,34 @@ end
 -- The page draws without the library too: its Prices tab is this addon's own.
 PAGES[#PAGES + 1] = { key = NS.Settings.KEEP_OR_SELL_PAGE, title = L["Keep or Sell"],
     tip = L["Restore every Keep or Sell setting on this profile to its default: every spec's stat weights and unwanted types, the scoring and the auction prices."],
+    ask = L["Reset the Keep or Sell page to its defaults? Every spec's stat weights and unwanted types are discarded, with the scoring and price settings."],
     tabs = VS and VS.Tabs(H, NS.COMPARISON_SPEC) or nil }
 
 -- ── the builder ─────────────────────────────────────────────────────────────────────────────
+
+-- A page's Defaults asks first (options-ui-§13): each of these pages holds what the player built by hand
+-- (stat weights, quest lists, a section order), which no undo brings back. The popup sits above the page's
+-- combat cover, so the press and the accept are both refused in combat (options-ui-§2): the press here, the
+-- accept by O.RestoreDefaults itself, each with the library's one notice.
+local function askFirst(page, restore)
+    local which = "SEARCHMASTER_DEFAULTS_" .. page.key:upper()
+    StaticPopupDialogs[which] = {
+        text = page.ask, button1 = YES, button2 = NO,
+        timeout = 0, whileDead = true, hideOnEscape = true,
+        OnAccept = restore,
+    }
+    return function()
+        if H.RefuseInCombat and H.RefuseInCombat("defaults", page.key) then return end
+        StaticPopup_Show(which)
+    end
+end
 
 local function builder(page)
     return function(parentCategory)
         local ctx = H.CreatePanel(addonName .. page.key .. "Panel", page.title, {
             pageKey = page.key, defaultsButton = true, defaultsTooltip = page.tip,
         })
-        ctx.panel.defaultsOnClick = function() H.RestoreDefaults(page.key, ctx) end
+        ctx.panel.defaultsOnClick = askFirst(page, function() H.RestoreDefaults(page.key, ctx) end)
         local opts = { tabs = page.tabs, afterSubgroup = page.afterSubgroup, keep = page.keep }
         local function render(c)
             if page.beforeClear then page.beforeClear(c) end
