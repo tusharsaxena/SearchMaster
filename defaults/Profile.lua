@@ -50,7 +50,7 @@ NS.defaults = {
         window = {
             enabled = true, barFromSkin = true, barClassColor = false,
             barColor = { r = 0.90, g = 0.75, b = 0.30 }, pins = true, minimized = false,
-            -- NPC Search (ItemSearch#10, the Creatures page's Search Master window tab): what the search box finds
+            -- NPC Search (ItemSearch#10): what the search box finds (Items > Search Master window)
             -- (items, creatures, quests) and the order a creature's Drops table starts in ("chance",
             -- "quality", "value", the Value column, or "quests"). The Auction column's switch
             -- (`auctionColumn`) retired with the column (IR-IS-W4; core/Database.lua's step 4).

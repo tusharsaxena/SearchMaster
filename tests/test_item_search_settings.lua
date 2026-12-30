@@ -34,31 +34,34 @@ local ROWS = {
     { "tooltip.sections.crafting", "Contents", "Sections" },
     { "tooltip.sections.skinned",  "Contents", "Sections" },
     { "tooltip.order",             "Contents", "Sections" },
-    { "tooltip.hideCompleted",     "Contents", "Details" },
     { "tooltip.sectionIcons",      "Contents", "Section icons" },
     { "tooltip.icons",             "Contents", "Section icons" },
     { "tooltip.iconColors",        "Contents", "Section icons" },
+    { "tooltip.hideCompleted",     "Contents", "Filters and data" },
     { "myProfessionsOnly",         "Contents", "Filters and data" },
     { "hideOtherFaction",          "Contents", "Filters and data" },
     { "recordPrices",              "Contents", "Filters and data" },
     { "tooltip.badge",             "Badge", "In the tooltip" },
     { "tooltip.reasons",           "Badge", "In the tooltip" },
-    { "tooltip.badgeSize",           "Badge", "Look" },
-    { "tooltip.badgeFlags",          "Badge", "Look" },
-    { "tooltip.badgeColorsFromSkin", "Badge", "Look" },
-    { "tooltip.badgeColors.keep.text", "Badge", "Look" },
-    { "tooltip.badgeColors.keep.background", "Badge", "Look" },
-    { "tooltip.badgeColors.hold.text", "Badge", "Look" },
-    { "tooltip.badgeColors.hold.background", "Badge", "Look" },
-    { "tooltip.badgeColors.auction.text", "Badge", "Look" },
-    { "tooltip.badgeColors.auction.background", "Badge", "Look" },
-    { "tooltip.badgeColors.vendor.text", "Badge", "Look" },
-    { "tooltip.badgeColors.vendor.background", "Badge", "Look" },
-    { "tooltip.badgeColors.toss.text", "Badge", "Look" },
-    { "tooltip.badgeColors.toss.background", "Badge", "Look" },
+    { "tooltip.badgeSize",           "Badge", "Font" },
+    { "tooltip.badgeFlags",          "Badge", "Font" },
+    { "tooltip.badgeColorsFromSkin", "Badge", "Colors" },
+    { "tooltip.badgeColors.keep.text", "Badge", "Colors" },
+    { "tooltip.badgeColors.keep.background", "Badge", "Colors" },
+    { "tooltip.badgeColors.hold.text", "Badge", "Colors" },
+    { "tooltip.badgeColors.hold.background", "Badge", "Colors" },
+    { "tooltip.badgeColors.auction.text", "Badge", "Colors" },
+    { "tooltip.badgeColors.auction.background", "Badge", "Colors" },
+    { "tooltip.badgeColors.vendor.text", "Badge", "Colors" },
+    { "tooltip.badgeColors.vendor.background", "Badge", "Colors" },
+    { "tooltip.badgeColors.toss.text", "Badge", "Colors" },
+    { "tooltip.badgeColors.toss.background", "Badge", "Colors" },
     { "window.enabled",            "Search Master window", "Opening and data" },
     { "fullDB",                    "Search Master window", "Opening and data" },
     { "global.keepIndexes",        "Search Master window", "Opening and data" },
+    { "window.searchItems",        "Search Master window", "Search finds" },
+    { "window.searchNPCs",         "Search Master window", "Search finds" },
+    { "window.searchQuests",       "Search Master window", "Search finds" },
     { "window.barColor",           "Search Master window", "Bars" },
     { "window.barClassColor",      "Search Master window", "Bars" },
     { "window.barFromSkin",        "Search Master window", "Bars" },
@@ -335,9 +338,9 @@ test("item search settings: Sections is one drag list, a row a section with its 
     end
     walk(NS.Helpers.EnsureScroll(ctx))
     local heads = table.concat(found, ",")
-    assertTrue(heads:find("Sections,Details", 1, true) == 1, "Sections then Details lead the tab: " .. heads)
+    assertTrue(heads:find("Sections,Section icons,Filters and data", 1, true) == 1, "Sections, the icons, then Filters and data: " .. heads)
     assertTrue(not heads:find("Sections shown", 1, true) and not heads:find("Section order", 1, true), heads)
-    assertTrue(boxes["Hide completed quests"], "Hide completed quests stays a plain checkbox under the list")
+    assertTrue(boxes["Hide completed quests"], "Hide completed quests stays a plain checkbox, under Filters and data")
     assertNil(boxes["Drops from"], "no section switch drawn in the flow: the list's rows are its checkboxes")
     assertEqual(labels(ctx), "Drops from,Gathered from,Sold by,Quests,Crafting,Skinned from")
     assertEqual(ticks(ctx), "111111")
@@ -456,9 +459,9 @@ end)
 -- headed by this addon's words (settings/ItemSearchArrowRows.lua).
 local SUBSECTIONS = {
     { "Item tooltip", ",Display,Text size" },
-    { "Contents", "Sections,Details,Section icons,Filters and data" },
-    { "Badge", "In the tooltip,Look" },
-    { "Search Master window", "Opening and data,Bars" },
+    { "Contents", "Sections,Section icons,Filters and data" },
+    { "Badge", "In the tooltip,Font,Colors" },
+    { "Search Master window", "Opening and data,Search finds,Bars" },
     { "Waypoints", "Map pins,Arrow look,Arrow text,Arrow position" },
 }
 
@@ -488,7 +491,8 @@ test("item search settings: each tab's subsections in strip order; none restates
     for g, subs in pairs(runs) do
         for _, sg in ipairs(subs) do
             local low = sg:lower()
-            for word in g:lower():gmatch("%a+") do
+            -- the addon's own name in "Search Master window" is a name, not the tab's subject
+            for word in g:lower():gsub("search master ", ""):gmatch("%a+") do
                 if #word >= 4 then
                     local stem = word:sub(1, 5)
                     assertTrue(not low:find(stem, 1, true), ("%q restates %q (stem %q)"):format(sg, g, stem))

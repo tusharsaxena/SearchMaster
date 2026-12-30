@@ -1045,14 +1045,14 @@ Total.
 - item search settings: a profile switch, copy and reset forget a settings box's unsaved text (LibKa0s v1.151.0)
 - item search settings: a profile whose Waypoints choice hides the arrow's rows builds the tab anew (IR-IS-ADOPT, #160 probe)
 
-### test_npc_search_settings.lua (14)
+### test_npc_search_settings.lua (15)
 
 - npc settings: every spec §6 row is on the Creatures page, in order, on its tab, with its default
 - npc settings: the spec's defaults: on, always, chance, every section, gray kept, others left out, grouped
 - npc settings: the choices check their values; a bad one is refused through the seam
 - npc settings: the block's rows dim with either switch off; the window rows with the window off
 - npc settings: the page's Defaults puts every row back and touches no other page
-- npc settings: Sections is one drag list of the block's eight sections with their checkboxes; Rare and spawn count and Hide gray drops under Details
+- npc settings: Sections is one drag list of the block's eight sections with their checkboxes; what shapes the drops sits under Drops
 - npc settings: a move writes creatures.sectionOrder whole; a row's box switches its section; Defaults restores both
 - npc settings: the in-log highlight is the owner token is.inLog, orange under Ka0s Default
 - npc settings: Search finds Items off lists no item; Creatures and Quests still list theirs
@@ -1061,6 +1061,7 @@ Total.
 - npc settings: /sm npc is in the slash table, after search
 - npc settings: /sm npc <id> shows that creature, /sm npc <name> its first match, with the search listed
 - npc settings: /sm npc with the window switched off says so and opens nothing
+- npc settings: each page's Defaults tooltip follows the shared pattern and names what the player built first
 
 ### test_no_foreverdb.lua (4)
 
@@ -1360,7 +1361,7 @@ Total.
 | test_item_search_panel.lua | 17 |
 | test_item_search_round7.lua | 5 |
 | test_item_search_settings.lua | 30 |
-| test_npc_search_settings.lua | 14 |
+| test_npc_search_settings.lua | 15 |
 | test_no_foreverdb.lua | 4 |
 | test_test_mode.lua | 28 |
 | test_npc_test_mode.lua | 19 |
@@ -1383,4 +1384,4 @@ Total.
 | test_toc_paths.lua | 2 |
 | test_foreverdb_loads.lua | 3 |
 | Skipped | 1 |
-| **Total** | **1069** |
+| **Total** | **1070** |

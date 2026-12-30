@@ -12,15 +12,17 @@ local _, NS = ...
 --   * Contents: Sections (FU-IS-SECTLIST: one drag list, a row a section with its enabled checkbox,
 --     settings/SectionList.lua over LibKa0s-Widgets-1.0's ReorderPool, drawn by the page's
 --     afterSubgroup hook over the `tooltip.sections.*` rows and the `tooltip.order` map row, all
---     skipRender); Details (Hide completed quests); Section icons (IS-7: one icon chooser per
+--     skipRender); Section icons (IS-7: one icon chooser per
 --     section over the `tooltip.icons` and `tooltip.iconColors` map rows, skipRender, written whole,
---     drawn by the same hook); Filters and data (Only
+--     drawn by the same hook); Filters and data (Hide completed quests; Only
 --     professions you know, one switch for the tooltip and the window, feedback spec §4; Hide the
 --     other faction's vendors, the same, R4-DW-08; Record vendor prices, round 3 spec §4.4).
 --   * Badge: In the tooltip (Show the Keep / Hold / Auction / Vendor / Toss badge, Explain the
---     badge, dimmed with the badge off; round 3 spec §4.5); Look (the badge's size, flags, colors).
+--     badge, dimmed with the badge off; round 3 spec §4.5); Font (its size
+--     and flags); Colors.
 --   * Search Master window: Opening and data (its switch and Load ForeverDB (Full), round 3 spec
---     §4.6, and Keep the search indexes, SearchMaster#19); Bars (Use class color, else Use the skin's color, else the swatch; IS-18). Density, Font
+--     §4.6, and Keep the search indexes, SearchMaster#19); Search finds (Items, Creatures, Quests: what
+--     the window's search box lists; from the Creatures page, docs/settings/2026-12-30/ D-8); Bars (Use class color, else Use the skin's color, else the swatch; IS-18). Density, Font
 --     size, Zone and level columns and Remember recent searches went in ISF-DW-05 (feedback spec
 --     §5.1, §5.2, §5.4; schema step 17). The window remembers its size and last tab with no
 --     setting; its lock is the Master controls' Lock row.
@@ -167,7 +169,7 @@ local function textSizes(sub)
 end
 
 -- The verdict badge's look (the owner, 2026-11-28: "give it an outline (make this text configurable -
--- font color, font flags, background colors per verdict type, etc)"), under Look on the Badge tab,
+-- font color, font flags, background colors per verdict type, etc)"), under Font and Colors on the Badge tab,
 -- after In the tooltip: the text's size and flags, then Use the skin's colors and each look's text and
 -- background swatches on one line (modules/ItemSearchTipBadge.lua). The tooltip's pill and the
 -- window's verdict panel's read them both, so no row dims with the tooltip block's switch. Each
@@ -202,8 +204,8 @@ local function badgeColorRows(at)
 end
 
 -- The Badge tab (settings reorg 2026-11-29): In the tooltip (the badge's switch and its reasons, which
--- need the tooltip block on the Item tooltip tab), then Look (the rows above, read by the tooltip's
--- pill and the window's verdict panel alike).
+-- need the tooltip block on the Item tooltip tab), then Font and Colors (the rows above, read by the
+-- tooltip's pill and the window's verdict panel alike).
 local function badgeTab()
     local T, S = D.tooltip, K.ITEM_SEARCH.BADGE.SIZE
     local inTip = { page = PAGE, group = L["Badge"], subgroup = L["In the tooltip"] }
@@ -214,7 +216,7 @@ local function badgeTab()
     M.bool("tooltip.reasons", T.reasons, L["Explain the badge"],
         L["Under the badge, name the two things that weigh most in it and the largest thing that pulls it down, then, when Search Master isn't sure, what would make it surer (open your profession window, wait for the item info). Needs Show the Keep / Hold / Auction / Vendor / Toss badge."],
         M.with(inTip, { disabledIf = function() return off() or NS.GetSetting("tooltip.badge") ~= true end }))
-    local at = { page = PAGE, group = L["Badge"], subgroup = L["Look"], onChange = badgeChanged }
+    local at = { page = PAGE, group = L["Badge"], subgroup = L["Font"], onChange = badgeChanged }
     local both = " " .. L["Used by the tooltip's badge and the Search Master window's verdict panel."]
     M.slider("tooltip.badgeSize", T.badgeSize, S.MIN, S.MAX, 1, L["Font size"],
         L["The size, in points, of the Keep / Hold / Auction / Vendor / Toss badge's text. The pill grows with it."] .. both,
@@ -222,7 +224,7 @@ local function badgeTab()
     M.pick("tooltip.badgeFlags", T.badgeFlags, M.choices({
         "", L["None"], "OUTLINE", L["Outline"], "THICKOUTLINE", L["Thick outline"],
     }), L["Font flags"], L["The outline around the badge's text: an outline keeps it readable on every verdict's color."] .. both, at)
-    badgeColorRows(at)
+    badgeColorRows(M.with(at, { subgroup = L["Colors"] }))
 end
 
 -- The Item tooltip tab: the block's switch leads unheaded (options-ui-§7's master switch), then
@@ -255,7 +257,7 @@ end
 -- The Contents tab, what Search Master shows: Sections (FU-IS-SECTLIST: each section's switch and the
 -- `tooltip.order` map row, all skipRender; its heading heads the one drag list, a row a section with
 -- its enabled checkbox, that settings/Pages.lua's afterSubgroup hook draws after them,
--- settings/SectionList.lua), Details (Hide completed quests, a plain checkbox), Section icons, then
+-- settings/SectionList.lua), Section icons, then
 -- Filters and data (the rows that shape the tooltip and the window alike).
 Settings.ITEM_SEARCH_SECTIONS_HEADING = L["Sections"]
 Settings.ITEM_SEARCH_SECTION_ICONS = L["Section icons"]
@@ -273,11 +275,6 @@ local function contentsTab()
     M.map("tooltip.order", T.order, validOrder, L["Section order"],
         L["The order the tooltip writes its sections in. Drag a section by its handle to move it."],
         sections)
-    -- Details: what the list's sections draw, plain checkboxes under it.
-    M.bool("tooltip.hideCompleted", T.hideCompleted, L["Hide completed quests"],
-        L["Leave the quests you have completed out of the tooltip. The Search Master window still lists them. Needs Quests."],
-        { page = PAGE, group = L["Contents"], subgroup = L["Details"],
-            disabledIf = function() return off() or NS.GetSetting("tooltip.sections.quests") ~= true end })
     -- Each section heading's icon (IS-7, ItemSearch#7): the switch, off by default (the owner,
     -- 2026-12-27), a plain checkbox; then two map rows written whole, skipRender, drawn
     -- as one O.IconChooser per section by the page's afterSubgroup hook under Section icons
@@ -294,6 +291,9 @@ local function contentsTab()
     M.map(HI.COLORS_PATH, T.iconColors, HI.ValidColors, L["Section icon colors"],
         L["The color each section's glyph icon is drawn in. Only a glyph takes a color; white is none."] .. needsIcons, icons)
     local data = { page = PAGE, group = L["Contents"], subgroup = L["Filters and data"] }
+    M.bool("tooltip.hideCompleted", T.hideCompleted, L["Hide completed quests"],
+        L["Leave the quests you have completed out of the tooltip. The Search Master window still lists them. Needs Quests."],
+        M.with(data, { disabledIf = function() return off() or NS.GetSetting("tooltip.sections.quests") ~= true end }))
     -- One switch for the tooltip and the window's Crafting tab (spec §4).
     M.bool("myProfessionsOnly", D.myProfessionsOnly, L["Only professions you know"],
         L["Show only the recipes of professions you have, in the tooltip and, to start with, in the Search Master window's Crafting tab. The tooltip counts the rest on one line. Until your skills are read, every recipe shows."],
@@ -308,6 +308,23 @@ local function contentsTab()
 end
 
 -- ── Search Master window ──────────────────────────────────────────────────────────────────────
+
+-- A Search finds switch moved: an open window runs its search again, else it repaints.
+local function searchAgain()
+    local W = NS.ItemSearchWindow
+    if W and W.IsShown and W.IsShown() and W.SearchNow then W.SearchNow() else repaintSearchWindow() end
+end
+
+-- Search finds: what the window's search box lists (NPC Search, ItemSearch#10).
+local function searchFinds(at)
+    local W, needs = D.window, " " .. L["Needs Enable the Search Master window."]
+    M.bool("window.searchItems", W.searchItems, L["Items"],
+        L["The Search Master window's search box lists the items whose name matches, or the item with that id."] .. needs, at)
+    M.bool("window.searchNPCs", W.searchNPCs, L["Creatures"],
+        L["The search box lists the creatures whose name matches, or the creature with that id, under Creatures."] .. needs, at)
+    M.bool("window.searchQuests", W.searchQuests, L["Quests"],
+        L["The search box lists the quests whose title matches, or the quest with that id, under Quests."] .. needs, at)
+end
 
 local function window()
     local W = D.window
@@ -340,6 +357,7 @@ local function window()
             end,
             onChange = function() NS.IndexStore.Apply() end,
         }))
+    searchFinds(M.with(at, { subgroup = L["Search finds"], disabledIf = on, onChange = searchAgain }))
     local bars = M.with(at, { subgroup = L["Bars"] })
     -- The swatch and its Use class color companion on one line, Use the skin's color on the next
     -- (options-ui-§17, IS-18): class, then skin, then swatch (modules/ItemSearchWindow.lua's

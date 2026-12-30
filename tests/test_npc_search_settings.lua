@@ -31,7 +31,7 @@ end
 local ROWS = {
     { "creatures.enabled",            "General", "" },
     { "creatures.modifier",           "General", "Display" },
-    { "creatures.order",              "General", "Display" },
+    { "creatures.sections.rare",      "General", "Display" },
     { "creatures.sections.inLog",     "Contents", "Sections" },
     { "creatures.sections.quests",    "Contents", "Sections" },
     { "creatures.sections.drops",     "Contents", "Sections" },
@@ -41,19 +41,16 @@ local ROWS = {
     { "creatures.sections.trainer",   "Contents", "Sections" },
     { "creatures.sections.skins",     "Contents", "Sections" },
     { "creatures.sectionOrder",       "Contents", "Sections" },
-    { "creatures.sections.rare",      "Contents", "Details" },
-    { "creatures.hideGray",           "Contents", "Details" },
+    { "creatures.order",              "Contents", "Drops" },
+    { "creatures.hideGray",           "Contents", "Drops" },
     { "creatures.worldDrops",         "Contents", "Drops" },
     { "creatures.stillNeedWorld",     "Contents", "Drops" },
+    { "window.dropsSort",             "Contents", "Drops" },
     { "creatures.hideOther",          "Contents", "Quests" },
     { "creatures.groupRepeat",        "Contents", "Quests" },
     { "creatures.hideCommon",         "Contents", "Quests" },
     { "creatures.questHide",          "Contents", "Quests" },
     { "creatures.questShow",          "Contents", "Quests" },
-    { "window.searchItems",           "Search Master window", "Search finds" },
-    { "window.searchNPCs",            "Search Master window", "Search finds" },
-    { "window.searchQuests",          "Search Master window", "Search finds" },
-    { "window.dropsSort",             "Search Master window", "Drops table" },
 }
 
 local function rowOf(NS, path) return NS.FindSchemaRow(path) end
@@ -128,7 +125,10 @@ test("npc settings: the block's rows dim with either switch off; the window rows
     assertFalse(R("window.searchNPCs").disabledIf(), "the window rows do not follow the block")
     NS.SetByPath("window.enabled", false)
     assertTrue(R("window.searchItems").disabledIf()); assertTrue(R("window.dropsSort").disabledIf())
-    -- a dependent row names its parent and where it is (options-ui-§21)
+    -- a dependent row names its parent, and where it is when that is another tab or page (options-ui-§21)
+    assertEqual(R("creatures.order").tooltip:match(" Needs .*$"), " Needs Add Search Master to creature tooltips (Creatures > General).")
+    assertEqual(R("creatures.sections.rare").tooltip:match(" Needs .*$"), " Needs Add Search Master to creature tooltips.")
+    assertEqual(R("window.searchItems").tooltip:match(" Needs .*$"), " Needs Enable the Search Master window.")
     assertTrue(R("creatures.sections.quests").tooltip:find("(Creatures > General)", 1, true) ~= nil)
     assertTrue(R("window.dropsSort").tooltip:find("(Items > Search Master window)", 1, true) ~= nil)
 end)
@@ -138,13 +138,21 @@ test("npc settings: the page's Defaults puts every row back and touches no other
     NS.SetByPath("creatures.order", "quality")
     NS.SetByPath("creatures.sections.vendor", false)
     NS.SetByPath("window.searchQuests", false)
+    NS.SetByPath("window.dropsSort", "value")
     NS.SetByPath("tooltip.rows", 7)
     local ctx = NS.Helpers.__panelFor("creatures")
     NS.Helpers.RestoreDefaults("creatures", ctx)
     -- red under: a page Defaults that misses a row, or resets the Items page's
     assertEqual(NS.GetSetting("creatures.order"), "chance")
     assertTrue(NS.GetSetting("creatures.sections.vendor"))
+    assertEqual(NS.GetSetting("window.dropsSort"), "chance")
+    -- red under: the search switches still on this page (they reset with the window's own settings)
+    assertFalse(NS.GetSetting("window.searchQuests"), "the Items page's Defaults resets it")
+    NS.Helpers.RestoreDefaults("itemSearch", NS.Helpers.__panelFor("itemSearch"))
     assertTrue(NS.GetSetting("window.searchQuests"))
+    assertEqual(NS.GetSetting("tooltip.rows"), 3, "and the row count, its own")
+    NS.SetByPath("tooltip.rows", 7)
+    NS.Helpers.RestoreDefaults("creatures", ctx)
     assertEqual(NS.GetSetting("tooltip.rows"), 7, "Rows per section is the Items page's")
 end)
 
@@ -174,7 +182,7 @@ end
 
 local NT_DEFAULT = "In your log,Quests,Top drops,Still need (recipes and collectibles),Worth per kill,Vendor stock,Trainer spells,Skinned into"
 
-test("npc settings: Sections is one drag list of the block's eight sections with their checkboxes; Rare and spawn count and Hide gray drops under Details", function()
+test("npc settings: Sections is one drag list of the block's eight sections with their checkboxes; what shapes the drops sits under Drops", function()
     local NS = enabled({ load = false })
     -- red under: no creature order to drag (the block's order fixed in NT.ORDER); In your log first (IS17-1)
     assertEqual(table.concat(NS.GetSetting("creatures.sectionOrder"), ","),
@@ -192,8 +200,9 @@ test("npc settings: Sections is one drag list of the block's eight sections with
         for _, c in ipairs(w.children or {}) do walk(c) end
     end
     walk(NS.Helpers.EnsureScroll(ctx))
-    assertEqual(table.concat(heads, ","), "Sections,Details,Drops,Quests")
-    assertTrue(boxes["Rare and spawn count"] and boxes["Hide gray drops"], "the two plain checkboxes under Details")
+    assertEqual(table.concat(heads, ","), "Sections,Drops,Quests")
+    assertTrue(boxes["Hide gray drops"] and boxes["Show world drops"], "plain checkboxes under Drops")
+    assertNil(boxes["Rare and spawn count"], "the spawn count is on the General tab")
     assertNil(boxes["Top drops"], "no section switch drawn in the flow")
 end)
 
@@ -311,4 +320,19 @@ test("npc settings: /sm npc with the window switched off says so and opens nothi
     assertFalse(NS.ItemSearchWindow.IsShown())
     assertTrue(table.concat(m.__printed(), "\n"):find("switched off", 1, true) ~= nil)
     assertNil(NS.ItemSearchWindow.Subject())
+end)
+
+-- ── the pages' Defaults tooltips (options-ui-§13, §33) ───────────────────────────────────────
+
+test("npc settings: each page's Defaults tooltip follows the shared pattern and names what the player built first", function()
+    local NS = enabled({ load = false })
+    local want = {
+        itemSearch = "Restore every Items setting on this profile to its default: your section order and section icons, the item tooltip, the badge, the Search Master window and the waypoint arrow.",
+        creatures = "Restore every Creatures setting on this profile to its default: your Always hide and Never hide lists, your section order, and what the creature tooltip shows.",
+        comparison = "Restore every Keep or Sell setting on this profile to its default: every spec's stat weights and unwanted types, the scoring and the auction prices.",
+    }
+    -- red under: "Reset the Items page's settings (...) to their defaults."
+    for key, tip in pairs(want) do
+        assertEqual(NS.Helpers.__panelFor(key).panel.defaultsTooltip, tip, key)
+    end
 end)

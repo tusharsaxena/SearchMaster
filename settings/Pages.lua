@@ -8,8 +8,8 @@ local addonName, NS = ...
 --                 the sections' drag list under its Sections heading (settings/ItemSearchPage.lua)
 --                 and the arrow's Reset position after its Position block. The Search Master key is
 --                 General > Keybindings' alone.
---   Creatures     the rows of settings/CreatureRows.lua (NPC Search, ItemSearch#10) on three schema tabs
---                 (General, Contents, Search Master window), the sections' drag list under its Sections
+--   Creatures     the rows of settings/CreatureRows.lua (NPC Search, ItemSearch#10) on two schema tabs
+--                 (General, Contents), the sections' drag list under its Sections
 --                 heading (settings/CreaturePage.lua).
 --   Keep or Sell  every input that decides the badge's word: the Prices tab (the Auctionator
 --                 comparison, settings/ItemSearchRows.lua), then the verdict's six settings,
@@ -38,7 +38,7 @@ local CP  = NS.Settings.CreaturePage
 
 local PAGES = {
     { key = "itemSearch", title = L["Items"],
-      tip = L["Reset the Items page's settings (the item tooltip's block, its sections, filters and their order, the section icons, the badge, the Search Master window, the waypoints and Search Master's arrow) to their defaults."],
+      tip = L["Restore every Items setting on this profile to its default: your section order and section icons, the item tooltip, the badge, the Search Master window and the waypoint arrow."],
       keep = true,
       -- The Contents tab's drag list under Sections (FU-IS-SECTLIST), its icon choosers under Section
       -- icons (IS-7), the Waypoints tab's probe on its choice, and the arrow Position block's Reset
@@ -51,11 +51,11 @@ local PAGES = {
           for name, fn in pairs(NS.Settings.ITEM_SEARCH_ARROW_HOOKS or {}) do hooks[name] = fn end
           return hooks
       end)() },
-    -- NPC Search (ItemSearch#10): the creature block and the window's creature rows (settings/CreatureRows.lua).
+    -- NPC Search (ItemSearch#10): the creature block's rows (settings/CreatureRows.lua).
     -- The Contents tab's drag list under Sections (FU-IS-SECTLIST, settings/CreaturePage.lua), and the
     -- quest lists under Quests (ItemSearch#15).
     { key = NS.Settings.CREATURES_PAGE, title = L["Creatures"], keep = true,
-      tip = L["Reset the Creatures page's settings (the creature tooltip's block, its sections, their order and quests, and what the Search Master window's search finds and how a creature's drops start sorted) to their defaults."],
+      tip = L["Restore every Creatures setting on this profile to its default: your Always hide and Never hide lists, your section order, and what the creature tooltip shows."],
       afterSubgroup = { [NS.Settings.CREATURE_SECTIONS_HEADING] = function(ctx) CP.Sections(ctx) end,
           -- the Always hide and Never hide quest lists under Quests (ItemSearch#15, IS15-2)
           [NS.Settings.CREATURE_QUESTS_HEADING] = function(ctx) CP.QuestLists(ctx) end } },
@@ -92,7 +92,7 @@ if VS then
 end
 -- The page draws without the library too: its Prices tab is this addon's own.
 PAGES[#PAGES + 1] = { key = NS.Settings.KEEP_OR_SELL_PAGE, title = L["Keep or Sell"],
-    tip = L["Reset the Keep or Sell page's settings (auction prices, scoring, every spec's weights and unwanted types) to their defaults."],
+    tip = L["Restore every Keep or Sell setting on this profile to its default: every spec's stat weights and unwanted types, the scoring and the auction prices."],
     tabs = VS and VS.Tabs(H, NS.COMPARISON_SPEC) or nil }
 
 -- ── the builder ─────────────────────────────────────────────────────────────────────────────

@@ -7,8 +7,8 @@ login; each page body builds on its first show.
 |---|---|
 | Ka0s Search Master (landing) | The logo, the tagline and the slash command list |
 | General | Master controls, the window fade and Tool window scale, the skin, the three key bindings |
-| Items | The item tooltip's block, its sections, filters and their order, the badge, the Search Master window, the waypoints and the arrow |
-| Creatures | NPC Search (ItemSearch#10): the creature tooltip's block, when it shows, its sections and quests, what the window's search finds and how a creature's drops start sorted |
+| Items | The item tooltip's block, its sections, filters and their order, the badge, the Search Master window and what its search finds, the waypoints and the arrow |
+| Creatures | NPC Search (ItemSearch#10): the creature tooltip's block, when it shows, its sections, drops and quests, and how a creature's drops start sorted |
 | Keep or Sell | Every input that decides the badge's word: auction prices, then the verdict's six settings (scoring, every spec's stat weights, unwanted item types) |
 | Profiles | AceDB profiles: switch, copy, reset, delete |
 
@@ -116,23 +116,24 @@ What Search Master shows, in the tooltip and the window alike.
 | Subsection | Rows |
 |---|---|
 | Sections | one drag list, a row a section (FU-IS-SECTLIST, the owner 2026-12-23: Sections shown and Section order merged): each row the drag handle, then an enabled checkbox carrying the section's label and its tooltip (Drops from, Gathered from, Sold by, Quests, Crafting, Skinned from; Quests lists every quest the item ties to, each line labeled with its relation, IS-9). Dragging a row reorders the sections, written whole to `tooltip.order` (a map row); a row's box writes that section's switch, the same keys as before (`tooltip.sections.drops`, `.gathered`, `.vendors`, `.quests`, `.crafting`, `.skinned`). Every one of those rows stays in the schema, skipRender, so the page's Defaults, `/sm set` and `/sm list` reach them. The boxes dim with the tooltip block off (options-ui-§21); a box and a drop are refused in combat (`O.RefuseInCombat`, options-ui-§2), the box going back to the stored value. The list is `settings/SectionList.lua` over LibKa0s-Widgets-1.0's pooled ReorderPool (LibKa0s#161: built once with its host, bound again on every render, `IsDragging` the drag's read), an AceGUI CheckBox made once a pooled row; drawn by the subsection's afterSubgroup hook (`settings/ItemSearchPage.lua`, `ISP.Sections`); its one-line help keeps the row gap above the list (`O.TextRow`'s `gapBelow`, LibKa0s#127) |
-| Details | Hide completed quests (`tooltip.hideCompleted`, a plain checkbox under the list: what the Quests section draws, not a section); dims with the tooltip block off or Quests off |
 | Section icons | Show section icons (`tooltip.sectionIcons`, a plain checkbox, off by default, the owner 2026-12-27: until it is on, the headings of both tooltip blocks and the window are words alone; the picks are kept and stay editable), then one LibKa0s `O.IconChooser` per section (IS-7, ItemSearch#7: preview, Choose icon..., Reset icon, Icon color) over `tooltip.icons` and `tooltip.iconColors` (map rows, skipRender, written whole through `NS.ItemSearchHeadIcons`), drawn by the subsection's afterSubgroup hook (`settings/ItemSearchPage.lua` `ISP.SectionIcons`). The browser is the Options instance's own lease (Game icons, Markers, Glyphs, search), built on the first click; a color is kept only for a glyph; Reset icon puts the shipped icon back (`C.ITEM_SEARCH.HEAD_ICONS`), and so does the page's Defaults. Not dimmed with the tooltip block: the window's section header draws the same icon. The addon's stand-down closes the browser (`O.IconChooserStandDown`) |
-| Filters and data | Only professions you know (`myProfessionsOnly`), Hide the other faction's vendors (`hideOtherFaction`), Record vendor prices (`recordPrices`): each shapes the tooltip and the Search Master window alike |
+| Filters and data | Hide completed quests (`tooltip.hideCompleted`, the tooltip's alone; dims with the tooltip block off or Quests off), Only professions you know (`myProfessionsOnly`), Hide the other faction's vendors (`hideOtherFaction`), Record vendor prices (`recordPrices`): these three shape the tooltip and the Search Master window alike |
 
 ### Badge
 
 | Subsection | Rows |
 |---|---|
 | In the tooltip | Show the Keep / Hold / Auction / Vendor / Toss badge (`tooltip.badge`), Explain the badge (`tooltip.reasons`, dims with the badge off); both dim with the tooltip block off, which their tooltips name with its location |
-| Look | Font size (`tooltip.badgeSize`, 10, 8 to 16 points), Font flags (`tooltip.badgeFlags`: None (the default), Outline, Thick outline), Use the skin's colors (`tooltip.badgeColorsFromSkin`, on), then per verdict (Keep, Hold, Auction, Vendor, Toss) a text color and a background color on one line (`tooltip.badgeColors.<look>.text`, `.background`; Ka0s Default's colors), dimmed while Use the skin's colors is on (the narrow reading of options-ui-§17). Read by the tooltip's badge and the window's verdict panel; none dims with the tooltip block off |
+| Font | Font size (`tooltip.badgeSize`, 10, 8 to 16 points), Font flags (`tooltip.badgeFlags`: None (the default), Outline, Thick outline) |
+| Colors | Use the skin's colors (`tooltip.badgeColorsFromSkin`, on), then per verdict (Keep, Hold, Auction, Vendor, Toss) a text color and a background color on one line (`tooltip.badgeColors.<look>.text`, `.background`; Ka0s Default's colors), dimmed while Use the skin's colors is on (the narrow reading of options-ui-§17). Read, like Font, by the tooltip's badge and the window's verdict panel; none dims with the tooltip block off |
 
 ### Search Master window
 
 | Subsection | Rows |
 |---|---|
 | Opening and data | Enable the Search Master window (`window.enabled`, solo), Load ForeverDB (Full) (`fullDB`: When the Search Master window opens, Never; dims while ForeverDB_Full is not installed), Keep the search indexes (`global.keepIndexes`, on; account-wide, SearchMaster#19: the saved ForeverDB indexes, emptied when it goes off; dims while neither the tooltip block nor the window is on) |
-| Bars | Bar color (`window.barColor`, `classColorSource = "player"`) beside Use class color (`window.barClassColor`, off by default), then Use the skin's color (`window.barFromSkin`) on the next line. The bars draw the player's class color while Use class color is on and it resolves, else the skin's accent while Use the skin's color is on, else the swatch, its opacity kept under every mode (`modules/ItemSearchWindow.lua` through the library's `FollowColor`; options-ui-§17, IS-18). No row dims (anti-pattern #74) |
+| Search finds | Items (`window.searchItems`), Creatures (`window.searchNPCs`), Quests (`window.searchQuests`), all on: what the window's search box lists; a change searches again at once. They dim with the window off |
+| Bars | Bar color (`window.barColor`, `classColorSource = "player"`) beside Use class color (`window.barClassColor`, off by default), then Use the skin's color (`window.barFromSkin`) on the next line. The bars draw the player's class color while Use class color is on and it resolves, else the skin's accent while Use the skin's color is on, else the swatch, its opacity kept under every mode (`modules/ItemSearchWindow.lua` through the library's `FollowColor`; options-ui-§17, IS-18). No Bars row dims (anti-pattern #74) |
 
 ### Waypoints
 
@@ -161,8 +162,8 @@ faithful re-show).
 
 ## Creatures
 
-NPC Search's page (ItemSearch#10, schema v3), rows from `settings/CreatureRows.lua` on three schema
-tabs: General, Contents, Search Master window. Rows per section is the item block's (`tooltip.rows`,
+NPC Search's page (ItemSearch#10, schema v3), rows from `settings/CreatureRows.lua` on two schema
+tabs: General, Contents. Rows per section is the item block's (`tooltip.rows`,
 Items > Item tooltip > Display), so it is not drawn twice; the tooltips of Show it and the
 sections say so. The in-log highlight is the skin's owner token `is.inLog` beside the quest marks, a
 skin color rather than a row.
@@ -171,33 +172,23 @@ skin color rather than a row.
 
 *Add Search Master to creature tooltips* (`creatures.enabled`, solo, on) leads the tab with no heading.
 It dims while Add Search Master to item tooltips (`tooltip.enabled`) is off, and its tooltip ends with
-that row's name and location (options-ui-§21). Every other General and Contents row dims while either
-switch is off.
+that row's name and location (options-ui-§21). Every other row dims while either switch is off, but Show
+world drops and Drops table starts sorted by, which the window reads.
 
 | Subsection | Rows (schema paths) |
 |---|---|
-| Display | Show it (`creatures.modifier`: Always (the default), While holding Shift, While holding Ctrl, While holding Alt), Top drops order (`creatures.order`: Chance (the default), Quality, Value, Quests first; a drop a quest in your log needs always leads) |
+| Display | Show it (`creatures.modifier`: Always (the default), While holding Shift, While holding Ctrl, While holding Alt), Rare and spawn count (`creatures.sections.rare`, on: a part of the label line, not a section, so it has no place in the order) |
 
 ### Contents
 
 | Subsection | Rows |
 |---|---|
 | Sections | one drag list, a row a section of the creature block (FU-IS-SECTLIST), the same list as the Items page's (`settings/CreaturePage.lua` over `settings/SectionList.lua`): each row the drag handle and an enabled checkbox with the section's label and tooltip. In your log (`creatures.sections.inLog`, ItemSearch#17: the quests in your log, ready to turn in too, each title with its progress on every objective this creature answers; first), Quests (`creatures.sections.quests`, every other quest), Top drops (`.drops`), Still need (recipes and collectibles) (`.stillNeed`), Worth per kill (`.worth`), Vendor stock (`.vendor`), Trainer spells (`.trainer`), Skinned into (`.skins`), all on. Dragging writes the order the block writes its sections in, whole, to `creatures.sectionOrder` (a map row, new with this list; default `inLog, quests, drops, stillNeed, worth, vendor, trainer, skins`; schema v6 writes `inLog` just before `quests` in an order stored before ItemSearch#17); the block reads it at paint (`NT.Options().sectionOrder`) and the lines cache keys on it, so a move refills the next hover. The order alone has a schema step, the 5 → 6 one in docs/schema.md (`insertInLog` in `core/Database.lua`); the switches need none, an older profile reading their defaults through AceDB. The switches and the order stay schema rows, skipRender (Defaults, `/sm set`, `/sm list`). The boxes dim with either block switch off; a box and a drop are refused in combat |
-| Details | Rare and spawn count (`creatures.sections.rare`, on: the label line's rank and spawns, a part of the label line, not a section, so it has no place in the order) and Hide gray drops (`creatures.hideGray`, off), plain checkboxes under the list |
-| Drops | Show world drops (`creatures.worldDrops`, off, ItemSearch#13): a creature's drops with no chance or one under 0.1% that no quest wants, left out of the block's Top drops and, to start with, out of the window's Drops tab, whose World drops filter shows them while you look; never dimmed, since it is the window's default too. Then Include world-drop recipes in Still need (`creatures.stillNeedWorld`, off, ItemSearch#16): Still need judges the recipes that are world drops 20 or more creatures drop too, after the creature's own finds; off, it lists the creature's own recipes, pets, mounts and toys and the world drops' pets, mounts and toys (IS-TOY-2). It dims with either block switch off |
+| Drops | Top drops order (`creatures.order`: Chance (the default), Quality, Value, Quests first; a drop a quest in your log needs always leads), Hide gray drops (`creatures.hideGray`, off), Show world drops (`creatures.worldDrops`, off, ItemSearch#13): a creature's drops with no chance or one under 0.1% that no quest wants, left out of the block's Top drops and, to start with, out of the window's Drops tab, whose World drops filter shows them while you look; never dimmed, since it is the window's default too. Then Include world-drop recipes in Still need (`creatures.stillNeedWorld`, off, ItemSearch#16): Still need judges the recipes that are world drops 20 or more creatures drop too, after the creature's own finds; off, it lists the creature's own recipes, pets, mounts and toys and the world drops' pets, mounts and toys (IS-TOY-2). It dims with either block switch off. Last, Drops table starts sorted by (`window.dropsSort`: Chance (the default), Quality, Value, Quests first; the start of the window's Drops tab each session and what its Reset goes back to), which dims with the window off and names that row and its location. The Auction column's switch went with the column (IR-IS-W4: one Value column, per kill at the vendor price or the auction net the Keep or Sell verdict picks, FU-IS-WORTH) |
 | Quests | Leave out other factions', races' and classes' quests (`creatures.hideOther`, on; also the ones ForeverDB marks unobtainable or gone, which the window's Quests tab lists behind its filter), Group repeatable turn-ins into one row (`creatures.groupRepeat`, on), Hide common turn-in quests (`creatures.hideCommon`, on, ItemSearch#15: a quest that reaches the creature only through drops 100 or more creatures drop, none a quest item, left out of the block's Quests; the window's Quests tab lists it behind its Common turn-ins filter), then two quest id lists, LibKa0s IdLists over map rows (skipRender, so Defaults, `/sm set` and `/sm list` reach them): Always hide these quests (`creatures.questHide`) and Never hide these quests (`creatures.questShow`), both empty. An entry is a quest id or a shift-clicked quest link, named from ForeverDB once it is loaded; a quest is on one list only (the writers, `CP.AddQuest` and `CP.RemoveQuest` in `settings/CreaturePage.lua`, refuse it on the other with a sentence, and store a new list each write). Precedence, highest first: a quest in your log always shows, then Never hide, then Always hide, then the rule while its switch is on. The lists dim with either block switch off |
 
-### Search Master window
-
-Every row dims while Enable the Search Master window (`window.enabled`) is off, and its tooltip names
-that row and its location.
-
-| Subsection | Rows |
-|---|---|
-| Search finds | Items (`window.searchItems`), Creatures (`window.searchNPCs`), Quests (`window.searchQuests`), all on: what the window's search box lists; a change searches again at once |
-| Drops table | Drops table starts sorted by (`window.dropsSort`: Chance (the default), Quality, Value, Quests first; the start of each session's Drops tab and what its Reset goes back to). The Auction column's switch went with the column (IR-IS-W4: one Value column, per kill at the vendor price or the auction net the Keep or Sell verdict picks, FU-IS-WORTH) |
-
-The page's Defaults resets these rows alone.
+What the window's search box finds is on Items > Search Master window with the window's other rows, so the
+Items page's Defaults resets it (docs/settings/2026-12-30/, D-8). The page's Defaults resets these rows alone.
 
 ## Keep or Sell
 

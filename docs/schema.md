@@ -55,10 +55,10 @@ SearchMasterDB
       barColor = { r = 0.90, g = 0.75, b = 0.30 },
       pins = true,               -- Waypoint pins
       minimized = false,         -- folded to its title bar (the minimize mark, MIN-IS); see Writers
-      searchItems = true,        -- Creatures > Search Master window > Search finds: Items (NPC Search, v3)
+      searchItems = true,        -- Items > Search Master window > Search finds: Items (NPC Search, v3)
       searchNPCs = true,         --   ... Creatures
       searchQuests = true,       --   ... Quests
-      dropsSort = "chance",      -- a creature's Drops tab starts in: "chance" | "quality" | "value" | "quests"
+      dropsSort = "chance",      -- Creatures > Contents > Drops; a creature's Drops tab starts in: "chance" | "quality" | "value" | "quests"
       -- drag-, resize- and pick-only state, no default (see Writers): point, size, tab
     }
     myProfessionsOnly = true     -- Only professions you know (tooltip and window)

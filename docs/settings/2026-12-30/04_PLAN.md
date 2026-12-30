@@ -1,4 +1,4 @@
-Status: awaiting rulings
+Status: building
 Lenses: coverage, layout, words
 
 # 04 Plan: Ka0s Search Master settings (2026-12-30)
@@ -7,30 +7,35 @@ Lenses: coverage, layout, words
 
 | Decision | Question id | Ruling | Date |
 |---|---|---|---|
-| D-1 | `SETTINGS:gap:settings/Pages.lua:page-defaults` | pending | |
-| D-2 | `SETTINGS:gap:settings/ItemSearchArrowRows.lua:arrow-opacity` | pending | |
-| D-3 | `SETTINGS:gap:modules/ItemSearchGrid.lua:bar-texture` | pending | |
-| D-4 | `SETTINGS:gap:docs/settings-panel.md:fixed-by-design` | pending | |
-| D-5 | `SETTINGS:move:Items/Badge` | pending | |
-| D-6 | `SETTINGS:move:Items/Contents` | pending | |
-| D-7 | `SETTINGS:move:Creatures/Contents` | pending | |
-| D-8 | `SETTINGS:move:Creatures/Search Master window` | pending | |
-| D-9 | `SETTINGS:words:all/defaults` | pending | |
-| D-10 | `SETTINGS:words:General/Master controls` | pending | |
-| D-11 | `SETTINGS:words:all/page-defaults` | pending | |
-| D-12 | `SETTINGS:words:Items/Item tooltip` | pending | |
-| D-13 | `SETTINGS:words:Items/Contents` | pending | |
-| D-14 | `SETTINGS:words:Items/Badge` | pending | |
-| D-15 | `SETTINGS:words:Items/Search Master window` | pending | |
-| D-16 | `SETTINGS:words:Items/Waypoints` | pending | |
-| D-17 | `SETTINGS:words:Keep or Sell/Prices` | pending | |
-| D-18 | `SETTINGS:words:Creatures/General` | pending | |
-| D-19 | `SETTINGS:words:Creatures/Contents` | pending | |
-| D-20 | `SETTINGS:words:LibKa0s/Sidegrade band` | pending | |
+| D-1 | `SETTINGS:gap:settings/Pages.lua:page-defaults` | yes, as recommended | 2026-12-31 |
+| D-2 | `SETTINGS:gap:settings/ItemSearchArrowRows.lua:arrow-opacity` | yes, as recommended | 2026-12-31 |
+| D-3 | `SETTINGS:gap:modules/ItemSearchGrid.lua:bar-texture` | yes, as recommended | 2026-12-31 |
+| D-4 | `SETTINGS:gap:docs/settings-panel.md:fixed-by-design` | yes, as recommended | 2026-12-31 |
+| D-5 | `SETTINGS:move:Items/Badge` | yes, as recommended | 2026-12-31 |
+| D-6 | `SETTINGS:move:Items/Contents` | yes, as recommended | 2026-12-31 |
+| D-7 | `SETTINGS:move:Creatures/Contents` | yes, as recommended | 2026-12-31 |
+| D-8 | `SETTINGS:move:Creatures/Search Master window` | yes, as recommended | 2026-12-31 |
+| D-9 | `SETTINGS:words:all/defaults` | yes, as recommended | 2026-12-31 |
+| D-10 | `SETTINGS:words:General/Master controls` | yes, as recommended | 2026-12-31 |
+| D-11 | `SETTINGS:words:all/page-defaults` | yes, as recommended | 2026-12-31 |
+| D-12 | `SETTINGS:words:Items/Item tooltip` | yes, as recommended | 2026-12-31 |
+| D-13 | `SETTINGS:words:Items/Contents` | yes, as recommended | 2026-12-31 |
+| D-14 | `SETTINGS:words:Items/Badge` | yes, as recommended | 2026-12-31 |
+| D-15 | `SETTINGS:words:Items/Search Master window` | leave (not in this release) | 2026-12-31 |
+| D-16 | `SETTINGS:words:Items/Waypoints` | yes, as recommended | 2026-12-31 |
+| D-17 | `SETTINGS:words:Keep or Sell/Prices` | yes, as recommended | 2026-12-31 |
+| D-18 | `SETTINGS:words:Creatures/General` | yes, as recommended | 2026-12-31 |
+| D-19 | `SETTINGS:words:Creatures/Contents` | yes, as recommended | 2026-12-31 |
+| D-20 | `SETTINGS:words:LibKa0s/Sidegrade band` | yes, as recommended (reported on LibKa0s by the main session) | 2026-12-31 |
 
 ## Final layout
 
-Written from the rulings, starting from the target panel in `03_PROPOSAL.md`.
+The target panel in `03_PROPOSAL.md` as written, with one difference: D-15 is not taken, so the tooltips of Enable the Search Master window and Bar color keep today's words. Every other decision is a yes.
+
+- **General** > Master controls, Window, Skin, Keybindings: no row moves.
+- **Items** > Item tooltip (master switch; Display 6; Font size 3), Contents (Sections; Section icons; Filters and data 4), Badge (In the tooltip 2; Font 2; Colors 11), Search Master window (Opening and data 3; Search finds 3; Bars 3), Waypoints (Map pins 2; Arrow look 6; Arrow text 12; Arrow position 3 and its button).
+- **Creatures** > General (master switch; Display 2), Contents (Sections 8 and the order; Drops 5; Quests 3 and the two lists).
+- **Keep or Sell** > Prices, Scoring, Weights, Unwanted types: no row moves.
 
 ## Claude's calls
 
@@ -51,19 +56,19 @@ Items are cut when the rulings are in. One item is one commit, and each commit k
 | SET-02 | D-2 | Arrow opacity | waiting |
 | SET-03 | D-3 | Skin texture on the drop chance bars | waiting |
 | SET-04 | D-4 | Fixed by design rows | waiting |
-| SET-05 | D-5 | Badge: Font and Colors | waiting |
-| SET-06 | D-6 | Hide completed quests into Filters and data | waiting |
-| SET-07 | D-7 | Drops settings together | waiting |
-| SET-08 | D-8 | Search finds and the drops sort order | waiting |
+| SET-05 | D-5 | Badge: Font and Colors | built 2026-12-31 |
+| SET-06 | D-6 | Hide completed quests into Filters and data | built 2026-12-31 |
+| SET-07 | D-7 | Drops settings together | built 2026-12-31 |
+| SET-08 | D-8 | Search finds and the drops sort order | built 2026-12-31 |
 | SET-09 | D-9 | Default sentences | waiting |
 | SET-10 | D-10 | Reset question | waiting |
-| SET-11 | D-11 | Page Defaults tooltips | waiting |
+| SET-11 | D-11 | Page Defaults tooltips | built 2026-12-31 |
 | SET-12 | D-12 | Words on Item tooltip | waiting |
 | SET-13 | D-13 | Hide completed quests: dimming and words | waiting |
 | SET-14 | D-14 | Badge label | waiting |
-| SET-15 | D-15 | Words on Search Master window | waiting |
+| SET-15 | D-15 | Words on Search Master window | not taken (leave) |
 | SET-16 | D-16 | Words on Waypoints | waiting |
 | SET-17 | D-17 | Needs lines on Prices | waiting |
 | SET-18 | D-18 | Show the block | waiting |
 | SET-19 | D-19 | Words and dimming on Creatures > Contents | waiting |
-| SET-20 | D-20 | Reported on LibKa0s, no commit here | waiting |
+| SET-20 | D-20 | Reported on LibKa0s, no commit here | done by the main session |

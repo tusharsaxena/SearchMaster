@@ -16,7 +16,7 @@ local _, NS = ...
 --                                    tooltip's lines cache sees the change by identity).
 --
 -- Rare and spawn count is not a row here: it is a part of the block's label line, not a section, so it
--- has no place in the order (a plain checkbox under Details, settings/CreatureRows.lua).
+-- has no place in the order (a plain checkbox on the General tab, settings/CreatureRows.lua).
 
 local Settings = NS.Settings
 local L        = NS.L

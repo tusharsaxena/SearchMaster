@@ -13,10 +13,10 @@ free number in its theme, and a retired number is never reused.
 | INSTALL-1..3 | Install | Load on Forever, absent on Retail, the first-run skin picker |
 | SLASH-1..2 | Slash | `/sm` and `/searchmaster`, help, the bare command |
 | WINDOW-1..27 | Window | Toggle, drag and lock, test mode, the key binding, the title-bar marks' tooltips, the lock mark's face, test mode's badge words, test mode's tabs and kinds, test mode never naming the player, the fold to the title bar, the folded window's test-mode word, test mode's unknown-quest item, completed quest and six-section item, the window's fade in and out, its reversal, 0 s and the fade off, the folded marker on the library fold, the locked window's hidden grip, test mode through the fade, test mode expanding a folded locked window, test mode's merged crates and unknown skill |
-| IS-1..79 | Item Search | The tooltip block and badge, the Search Master key, the window's search, tabs, pins, bars and verdict panel, ForeverDB and ForeverDB_Full, recorded prices, Auctionator, the profession window, the gathering nodes, the Keep or Sell page; the shared waypoint list and Chat only, the withdrawn load and a failed Full, the pooled section order list, kept settings bodies, the 0.08 icon crop; a Skyborne character's race-limited quests (FU-IS-RACEBIT); the Search Master key on a quest (IS-76) |
+| IS-1..80 | Item Search | The tooltip block and badge, the Search Master key, the window's search, tabs, pins, bars and verdict panel, ForeverDB and ForeverDB_Full, recorded prices, Auctionator, the profession window, the gathering nodes, the Keep or Sell page; the shared waypoint list and Chat only, the withdrawn load and a failed Full, the pooled section order list, kept settings bodies, the 0.08 icon crop; a Skyborne character's race-limited quests (FU-IS-RACEBIT); the Search Master key on a quest (IS-76) |
 | NS-TIP-1..38 | NPC Search tooltip | The creature block on unit tooltips (ItemSearch#10): its label facts and sections, the in-log quests and drops, the badge glyphs, the first-hover load and index build, the gates and modifier, never on players or pets, the refill, combat and the stand-down; the game's quest marks (R1): ready to turn in, too low, completed; the verbs and progress (R2, R3); item icons (R4), their edge neutral and the name in its quality color (FU-IS-EDGE); worth per kill at the vendor price or the auction net the verdict picks (R5, C4); a gap after each item icon (F1), measured (FU-IS-GAP2); no dot before Quests or Worth per kill rows (FU-IS-NODOT) nor any "and N more" (FU-IS-MOREBULLET); the same small gap above and below every section heading (FU-IS-HEADGAP, FU-IS-HEADGAP2); the creature block spaced like the item block, no line between its sections (FU-IS-HEADGAP3); no stutter on the first tooltips (FU-IS-STUT1); a Skyborne character's race-limited quests (FU-IS-RACEBIT); the shared Ka0s header on both blocks (LibKa0s v1.146.0) |
 | NS-WIN-1..29 | NPC Search window | The window as one browser (ItemSearch#10): the grouped search (Items, Creatures, Quests), the group folds and sorts, the creature and quest panes, back and forward, the cross-links from an item's creature sources, the Search Master key over a creature; the creature's header (con color, worth, Nearest spawn) and its tabs, their sorts and filters, the Drops tab's columns and its Value hover (R8), the one column grammar of every creature and quest tab (R9), the quest view, row clicks through the history; the worth and per kill at the vendor price or the auction net the verdict picks (R5, C4); the worth kept in view at the 900 px minimum, the Drops Item header's words, a search the index finished while the window was closed (IR-IS-REV); one spawn's word on the facts line (TS-6); a rough worth and a thin drop's cell (SearchMaster#21) |
-| NS-SET-1..10 | NPC Search settings and slash | The Creatures page (ItemSearch#10): its tabs and rows, the switches, Show it and dimming, the top drops order and the sections, the quest switches, what the search finds, the Drops table's start order, `/sm npc`; the Sections drag list with a checkbox a row and its order (FU-IS-SECTLIST); Keep the search indexes (NS-SET-10) |
+| NS-SET-1..11 | NPC Search settings and slash | The Creatures page (ItemSearch#10): its tabs and rows, the switches, Show it and dimming, the top drops order and the sections, the quest switches, what the search finds, the Drops table's start order, `/sm npc`; the Sections drag list with a checkbox a row and its order (FU-IS-SECTLIST); Keep the search indexes (NS-SET-10) |
 | NS-TM-1..10 | NPC Search test mode | Test mode's canned creatures and quests (ItemSearch#10): the canned groups, the creature sample tooltip, every state, the quest view, the sample's end, the common turn-ins, Still need, Worth per kill's three states, a thin drop, the other rough worths |
 | NS-DIAG-1..2 | NPC Search diagnostics and perf | The report's creatures section and the creature index builds' cost (ItemSearch#10); a creature hover's cost in a perf capture |
 | NS-PERF-1..23 | NPC Search hitches | The stepped creature index build (NS-FIX-3): the Search Master key over a creature right after `/reload`, the first creature hover after `/reload`, the Drops tab gaining ForeverDB_Full's rows; the window's creature badges (NS-FIX-8): no freeze over a creature with hundreds of drops, an instant reopen, no hitches once a second after, a light creature hover; the virtual rows and the badges in view (NS-FIX-9): no frame-rate drop after the open, a fast scroll, the Badge sort's fill, every tab's rows, no stray index step and the long frame's heap figure; the uncached badges (NS-FIX-10): no Hold the tooltip contradicts over 7431 and 7444 without a hover, nothing asked once the window is closed; no item load per drop on a first creature hover (FU-IS-FLOOD); what the saved indexes cost and save (NS-PERF-23) |
@@ -653,8 +653,7 @@ free number in its theme, and a retired number is never reused.
   no Sections shown grid and no separate Section order list. Hover a row's box → the section's tooltip as
   before. Untick Sold by → hover an item a vendor sells: no Sold by section; tick it → back. Drag Quests to
   the top → the rows show the new order and the next item tooltip writes Quests first; drag an unticked
-  row → its box stays unticked in the new place. Under the list, Details holds Hide completed quests,
-  dimmed while Quests is unticked. Untick Add Item Search to item tooltips → every box in the list dims.
+  row → its box stays unticked in the new place. Untick Add Item Search to item tooltips → every box in the list dims.
   Press Defaults → all six ticked, in the default order. Failure: a box on the wrong section after a
   drag, a section that ignores its box, the old grid still drawn, or a Lua error. Result: owner reported pass (2026-12-25)
 - **IS-72. Sections refuse in combat (FU-IS-SECTLIST).** Open Settings → Item Search → Contents, enter
@@ -701,6 +700,13 @@ free number in its theme, and a retired number is never reused.
   there. A recipe from an item still names its vendor, quest or drop. Drag the window to its narrowest → the
   columns still fit. Failure: a trainer of the other faction in the For you column, a waypoint named after the
   recipe, a wrong spot, a stutter when the tab opens, or a Lua error. Result:
+- **IS-80. The Items page's regrouped tabs (settings review 2026-12-30, D-5, D-6, D-8).** Settings → Items.
+  Contents reads Sections, Section icons, Filters and data, with Hide completed quests first under the last.
+  Badge reads In the tooltip, Font (size, flags) and Colors (Use the skin's colors, then the ten swatches).
+  Search Master window reads Opening and data, Search finds (Items, Creatures, Quests), Bars; untick Enable
+  the Search Master window → the three dim. Hover the page's Defaults button → "Restore every Items setting on
+  this profile to its default: ...". Failure: a Look or Details heading, a row missing or drawn twice, or a Lua
+  error. Result:
 
 ## NPC Search tooltip
 
@@ -1192,18 +1198,19 @@ one-line summaries.
 NS-SET-1..7 came with the Creatures page, the window's creature rows and `/sm npc` (NS-IS-05); NS-SET-8..9 with
 the Sections drag list (FU-IS-SECTLIST).
 
-- **NS-SET-1. The Creatures page.** `/sm config` → the sidebar lists Item Search, Creatures, Keep or
-  Sell in that order. Open Creatures → three tabs: General (Add Item Search to creature tooltips,
-  unheaded; Display: Show it, Top drops order), Contents (Sections: a drag list of seven sections, each
-  row a checkbox; Details: Rare and spawn count, Hide gray drops; Drops: Show world drops; Quests: Leave out other factions', races' and classes' quests, Group repeatable turn-ins into
-  one row), Item Search window (Search finds: Items, Creatures, Quests; Drops table: Drops table starts
-  sorted by; no Auction column switch since IR-IS-W4). Hover each row → its tooltip. Failure: a row
-  on the wrong tab, a missing tooltip, or a Lua error. Result: owner reported pass (2026-12-25)
+- **NS-SET-1. The Creatures page.** `/sm config` → the sidebar lists Items, Creatures, Keep or
+  Sell in that order. Open Creatures → two tabs: General (Add Search Master to creature
+  tooltips, unheaded; Display: Show it, Rare and spawn count) and Contents (Sections: a drag list of
+  eight sections, each row a checkbox; Drops: Top drops order, Hide gray drops, Show world drops, Include
+  world-drop recipes in Still need, Drops table starts sorted by; Quests: Leave out other factions', races'
+  and classes' quests, Group repeatable turn-ins into one row, Hide common turn-in quests, and the two
+  quest lists). Hover each row → its tooltip. Failure: a row on the wrong tab, a Details heading, a missing
+  tooltip, or a Lua error. Result:
 - **NS-SET-2. The switches and Show it.** Untick Add Item Search to creature tooltips → hover a creature:
   no block, and every other General and Contents row dims. Tick it; set Show it to While holding Shift
   → a hover shows no block until you hold Shift as the tooltip opens; Ctrl and Alt the same. On Item
   Search > Item tooltip untick Add Item Search to item tooltips → the Creatures page's rows dim too.
-  Failure: a block that ignores a switch or the key, or a row that stays lit. Result: owner reported pass (2026-12-25)
+  (Since 2026-12-31 Show world drops and Drops table starts sorted by stay lit.) Failure: a block that ignores a switch or the key, or a row that stays lit. Result: owner reported pass (2026-12-25)
 - **NS-SET-3. Top drops order and the sections.** Set Top drops order to Quality, then Value, then
   Quests first → the next hover's Top drops heading names the order and the rows follow it (a drop a
   quest in your log needs still leads). Untick each section in turn → that section leaves the block;
@@ -1214,10 +1221,10 @@ the Sections drag list (FU-IS-SECTLIST).
   not listed; untick Leave out ... → it is listed. Hover a cloth donation quest giver in a capital
   with Group repeatable turn-ins on → one row; off → one row per quest. Failure: a quest you cannot
   take listed with the switch on. Result: owner reported pass (2026-12-25)
-- **NS-SET-5. Search finds.** Type `kurzen` in the window: untick Items → no item listed, the
+- **NS-SET-5. Search finds.** On Items > Search Master window > Search finds, type `kurzen` in the window: untick Items → no item listed, the
   creatures and quests stay; untick Creatures → the Creatures group goes at once; untick Quests → the
   Quests group goes. Failure: a group that stays listed, or a search that needs retyping. Result: owner reported pass (2026-12-25)
-- **NS-SET-6. Drops table.** Set Drops table starts sorted by to Value → open a creature: its Drops
+- **NS-SET-6. Drops table.** On Creatures > Contents > Drops, set Drops table starts sorted by to Value → open a creature: its Drops
   tab says "sorted: Value, high to low"; sort by Quality, then press Reset → Value again. A profile
   that had Show the Auction column off before IR-IS-W4 loads with no error and no such row. Failure: a
   start order that ignores the setting, or a Reset to another order. Result: owner reported pass (2026-12-25)
@@ -1228,8 +1235,7 @@ the Sections drag list (FU-IS-SECTLIST).
 - **NS-SET-8. Creature Sections: a drag list with a checkbox a row (FU-IS-SECTLIST).** Settings →
   Creatures → Contents → Sections: seven rows (Quests, Top drops, Still need (recipes and collectibles),
   Worth per kill, Vendor stock, Trainer spells, Skinned into), each its drag handle and a ticked checkbox
-  with the section's name and tooltip; Rare and spawn count and Hide gray drops are plain checkboxes under
-  Details. Hover a rare with drops and skins (a Winterspring yeti) → Top drops, Worth per kill, Skinned
+  with the section's name and tooltip. Hover a rare with drops and skins (a Winterspring yeti) → Top drops, Worth per kill, Skinned
   into in that order. Drag Skinned into to the top → hover the same creature again: Skinned into leads,
   with no `/reload`. Untick Worth per kill → it leaves the block; drag it → it stays unticked. Untick Add
   Item Search to creature tooltips → every box dims. Failure: the old order after a drag, a stale block on
@@ -1245,6 +1251,12 @@ the Sections drag list (FU-IS-SECTLIST).
   Untick it → `/sm diagnostics` says `keep=false entries=0`. Log in another character → it is unticked there
   too. Tick it, `/reload`, wait 20 s → `keep=true` and `entries` above 0. Failure: entries left after
   unticking, or a Lua error. Result: pass (owner-marked 2026-12-29)
+- **NS-SET-11. The moved rows keep their values (settings review 2026-12-30, D-7, D-8).** Before updating,
+  set Top drops order to Value, tick Hide gray drops and untick Quests under Search finds; update and log
+  in → Creatures > Contents > Drops shows Value and the tick, Items > Search Master window > Search finds
+  shows Quests unticked. Press the Creatures page's Defaults → the drops rows go back and Search finds'
+  Quests stays unticked; press the Items page's Defaults → Quests is ticked. Failure: a value lost, a
+  Defaults that resets the other page's row, or a Lua error. Result:
 
 ## NPC Search test mode
 
@@ -1597,7 +1609,7 @@ build may move them a little.
   cold line's `collect(Judge)` part shows again. Failure: a `collect(Judge)` part with the section off,
   no Still need with it on, or a Lua error. Result: owner reported pass (2026-12-25)
 - **NS-WD-13. A profile switch takes the new Drops sort (IS13-R2).** In profile A set Settings → Creatures
-  → Item Search window → Drops table starts sorted by to Value, and Show world drops on; in profile B set it
+  → Contents → Drops → Drops table starts sorted by to Value, and Show world drops on; in profile B set it
   to Quality, and Show world drops off. In A, open 7448 (sorted by Value, `Drops 505`). With the window
   open, switch to B → the Drops tab is sorted by Quality, reads `Drops 11`, World drops is unchecked, and
   the header shows no Reset mark. Switch back to A → Value, `Drops 505`, no Reset. Failure: the old
@@ -1853,18 +1865,19 @@ window titled "Wowhead Link" (a line, a one-line box holding the address, a Clos
 
 - **PANEL-1. Pages.** Settings → AddOns → Ka0s Item Search: the landing page shows the logo and the
   slash commands; General has the Master controls, Skin and Keybindings tabs, and Keybindings lists
-  Toggle Item Search window and Item Search under the line about Ctrl-Alt-S; Item Search has Item
-  tooltip, Contents, Badge, Item Search window and Waypoints (no Keybindings tab), each tab's
-  headings as `docs/settings-panel.md` lists them, none repeating its tab's name (Contents: Sections
-  shown, Section order, Filters and data; Item Search window: Opening and data, Bars; Waypoints: Map
-  pins, Arrow look, Arrow text, Arrow position), the Section order drag list under its own heading;
+  Toggle Item Search window and Item Search under the line about Ctrl-Alt-S; Items has Item
+  tooltip, Contents, Badge, Search Master window and Waypoints (no Keybindings tab), each tab's
+  headings as `docs/settings-panel.md` lists them, none repeating its tab's name (Contents: Sections,
+  Section icons, Filters and data; Badge: In the tooltip, Font, Colors; Search Master window: Opening and data,
+  Search finds, Bars; Waypoints: Map
+  pins, Arrow look, Arrow text, Arrow position), the Sections drag list under its own heading;
   on Waypoints, Waypoint pins comes before Waypoints, and hovering Waypoint pins ends "Needs Enable the
-  Item Search window (Item Search > Item Search window).";
+  Search Master window (Items > Search Master window).";
   Keep or Sell has Prices, Scoring, Weights and Unwanted types, and Prices dims while Auctionator is
   not loaded; Profiles works. On Badge, untick Add Item Search to item tooltips first (on Item
-  tooltip) → Show the badge and Explain the badge dim, Look's rows do not. Each page's Defaults resets
-  its own tabs only: Keep or Sell's puts the auction prices back, Item Search's does not touch
-  them. Result: pass (owner-marked 2026-12-10)
+  tooltip) → Show the badge and Explain the badge dim, Font's and Colors' rows do not. Each page's Defaults resets
+  its own tabs only: Keep or Sell's puts the auction prices back, Items' does not touch
+  them. Result:
 - **PANEL-2. Minimap button.** Uncheck Minimap button → the button hides; Reset all settings does not
   bring it back. Hovering the button (checked again) shows the status tooltip; right-click shows
   Enabled, Locked, Test mode, Show window. Result: owner reported pass (2026-12-25)
@@ -2006,6 +2019,8 @@ window titled "Wowhead Link" (a line, a one-line box holding the address, a Clos
 
 | ID | Origin | Why it is owed |
 |---|---|---|
+| IS-80, NS-SET-11 | the settings review of 2026-12-30 (`docs/settings/2026-12-30/`, D-5 to D-8 and D-11), built 2026-12-31: rows regrouped and moved | new and not yet run in the client |
+| NS-SET-1, PANEL-1 | the same: the tabs and headings each lists changed | the expectation changed, so its Result is cleared; not yet run in the client |
 | IS-79 | `LIB:ForeverDB:RecipeTaught` (2026-12-31; `docs/revendor/2026-12-30-v1.150.0/`): the Crafting tab names a recipe's trainer and pins them | new and not yet run in the client |
 | WINDOW-27, NS-TM-10 | TS-1 to TS-5, the test-sim re-look of 2026-12-30 (docs/test-sim/2026-12-30): test mode's other rough worths, two crates merged into one row, and a vein of unknown skill | new and not yet run in the client |
 | IS-16 | R2-SM (2026-12-29, LibKa0s#176): a gathering node's skill read from ForeverDB by the object's id | the expectation changed, so its Result is cleared; not yet run in the client |

@@ -87,7 +87,7 @@ position says so beside its TOC line (toc-file-§5).
 | `settings/SectionList.lua` | the Contents tabs' Sections list (FU-IS-SECTLIST): one drag list a page, a row a section with its drag handle and an enabled checkbox, over LibKa0s-Widgets-1.0's ReorderPool; the move and switch writes, refused in combat | before ItemSearchPage and CreaturePage |
 | `settings/ItemSearchPage.lua` | the Contents tab's host pieces: the Sections list's spec (`ISP.Sections`, over `tooltip.order` and `tooltip.sections.*`) and the Section icons rows, one `O.IconChooser` per section (`ISP.SectionIcons`, IS-7) | before Pages |
 | `settings/ItemSearchArrowRows.lua` | the arrow's rows (LibKa0s-WaypointArrow-1.0's WaypointArrowSettings) | after OptionsSetup |
-| `settings/CreatureRows.lua` | the Creatures page's rows (NPC Search: General, Contents, Search Master window) | before Pages, which takes `NS.Settings.CREATURES_PAGE` |
+| `settings/CreatureRows.lua` | the Creatures page's rows (NPC Search: General, Contents) | before Pages, which takes `NS.Settings.CREATURES_PAGE` |
 | `settings/CreaturePage.lua` | the Creatures Contents tab's Sections list spec (`CP.Sections`, over `creatures.sectionOrder` and `creatures.sections.*`) | after CreatureRows, before Pages |
 | `settings/Pages.lua` | registers the Items page, the Creatures page and the Keep or Sell page (the Prices tab, then LibKa0s-Verdict-1.0's settings section) | after General, before Profiles |
 | `settings/Profiles.lua` | the AceDBOptions Profiles page | last page registered |
