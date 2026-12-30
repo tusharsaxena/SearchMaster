@@ -54,7 +54,7 @@ Items are cut when the rulings are in. One item is one commit, and each commit k
 |---|---|---|---|
 | SET-01 | D-1 | Defaults asks first on three pages | built 2026-12-31 |
 | SET-02 | D-2 | Arrow opacity | built 2026-12-31 |
-| SET-03 | D-3 | Skin texture on the drop chance bars | waiting |
+| SET-03 | D-3 | Skin texture on the drop chance bars | built 2026-12-31 |
 | SET-04 | D-4 | Fixed by design rows | waiting |
 | SET-05 | D-5 | Badge: Font and Colors | built 2026-12-31 |
 | SET-06 | D-6 | Hide completed quests into Filters and data | built 2026-12-31 |

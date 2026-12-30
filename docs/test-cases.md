@@ -1006,13 +1006,14 @@ Total.
 - verdict panel: still loading after its retries, a repaint or coming back to the item works it out again
 - verdict panel: the auction house closing repaints it, as the verdict reads Auctionator's prices again (R6-REV)
 
-### test_item_search_round7.lua (5)
+### test_item_search_round7.lua (6)
 
 - item search window: a corner drag moves the columns and the panel, painting nothing until the mouse comes up (R7-DW-01)
 - verdict panel: its first header reads Why this verdict (R7-DW-03)
 - verdict panel: every line but the blank one explains itself on hover (R7-DW-02)
 - verdict tips: every part and How sure key the scorer emits has a tooltip, its numbers read live (R7-DW-02)
 - verdict tips: every breakdown line the scorer builds carries a key with a tooltip (R7-DW-02)
+- item search window: a bar texture picked on the Skin tab draws the chance bars in their color; none picked is the flat color
 
 ### test_item_search_settings.lua (32)
 
@@ -1363,7 +1364,7 @@ Total.
 | test_item_search_fade.lua | 10 |
 | test_item_search_head_icons.lua | 7 |
 | test_item_search_panel.lua | 17 |
-| test_item_search_round7.lua | 5 |
+| test_item_search_round7.lua | 6 |
 | test_item_search_settings.lua | 32 |
 | test_npc_search_settings.lua | 15 |
 | test_no_foreverdb.lua | 4 |
@@ -1388,4 +1389,4 @@ Total.
 | test_toc_paths.lua | 2 |
 | test_foreverdb_loads.lua | 3 |
 | Skipped | 1 |
-| **Total** | **1074** |
+| **Total** | **1075** |

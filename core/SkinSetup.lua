@@ -144,6 +144,27 @@ function NS.SkinBodyFont()
     return type(path) == "string" and path or STANDARD_TEXT_FONT
 end
 
+-- The bar texture picked on General > Skin, resolved once: nil while not asked, false for none.
+local barTexture
+
+local function pickedTexture()
+    if not (Skin and type(Skin.GetOverride) == "function") then return nil end
+    local _, key = Skin:GetOverride(addonName)
+    if type(key) ~= "string" or key == "" then return nil end
+    if key:find("\\", 1, true) then return key end
+    local LSM = LibStub and LibStub("LibSharedMedia-3.0", true)
+    return LSM and LSM:Fetch("statusbar", key, true) or nil
+end
+
+--- The file of the bar texture the player picked, or nil while none is picked or no media pack has
+--- registered it. Only a pick answers: the skin's own `bar.texture` never does, so the drop chance bars
+--- stay flat until a texture is chosen. Kept until the skin's looks change (a hot paint reads it).
+--- @return string|nil
+function NS.BarTexturePath()
+    if barTexture == nil then barTexture = pickedTexture() or false end
+    return barTexture or nil
+end
+
 -- AceGUI keeps ONE callback per event name (options-ui-§19): without the library's chain the host's
 -- work takes the callback.
 local function releaseByCallback(widget, fn)
@@ -317,6 +338,7 @@ Skin:RegisterOwner(addonName, {
 -- refilled tones (the library fires listeners in registration order).
 NS.RefillPalette()
 NS.Skin.OnLooksChanged(function()
+    barTexture = nil
     NS.RefillPalette()
     NS.SkinRepaint()
 end)

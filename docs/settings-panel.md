@@ -72,7 +72,8 @@ console, copy, performance, icon and skin picker windows. Separate from Master s
 
 The library's Appearance tab over `skin.source`, `skin.skin`, `skin.ignorePanel`, `skin.ignoreFonts`,
 `skin.font`, `skin.texture` and `skin.outline`, written through `NS.WriteSkinChoice`.
-*Ignore settings panel* defaults to on (skinning-§3).
+*Ignore settings panel* defaults to on (skinning-§3). A Texture picked here draws the drop chance bars too
+(`NS.BarTexturePath`, `core/SkinSetup.lua`); with none picked they are flat, whatever the skin.
 
 ### Keybindings
 

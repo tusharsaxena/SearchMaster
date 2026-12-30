@@ -2,7 +2,7 @@
 -- (Ka0sAddonsCommonTasks docs/2026-11-27-OWNER_FEEDBACK_ROUND7/): a corner drag that only moves
 -- things until the mouse comes up (R7-DW-01, "The resize drag behavior for this window is quite
 -- laggy"), a tooltip on every verdict panel line (R7-DW-02) and the first section's header renamed
--- Why this verdict (R7-DW-03). Every ForeverDB value is the kit fake's invented data
+-- Why this verdict (R7-DW-03). Also the picked bar texture (docs/settings/2026-12-30/, D-3). Every ForeverDB value is the kit fake's invented data
 -- (tests/_kit/mock_foreverdb.lua); every count below is invented.
 
 local T = _G.IS_TEST
@@ -144,4 +144,43 @@ test("verdict tips: every breakdown line the scorer builds carries a key with a 
         for _, line in ipairs(b.lines) do assertTrue(IVT.Has(line.key or ""), "keyed: " .. line.text) end
         for _, s in ipairs(b.sure) do assertTrue(IVT.Has(s.key or ""), "keyed: " .. s.text) end
     end
+end)
+
+-- ── the Skin tab's Texture on the drop chance bars (docs/settings/2026-12-30/, D-3) ─────────────
+
+local function ink(tex)
+    local r, g, b, a = tex:GetVertexColor()
+    return table.concat({ r, g, b, a }, ",")
+end
+
+test("item search window: a bar texture picked on the Skin tab draws the chance bars in their color; none picked is the flat color", function()
+    local NS, m = enabled()
+    local W, Set = NS.ItemSearchWindow, NS.SchemaRuntime.Set
+    local FILE = "Interface\\AddOns\\Media\\stripes"
+    local lsm = m.LibStub:NewLibrary("LibSharedMedia-3.0", 1)
+    if lsm then
+        function lsm.Fetch(_, kind, key) if kind == "statusbar" and key == "Test Stripes" then return FILE end end
+        function lsm.RegisterCallback() end
+    end
+    assertTrue((Set("window.barFromSkin", false)))
+    assertTrue((Set("window.barColor", { r = 0.1, g = 0.2, b = 0.3, a = 0.5 })))
+    W.ShowItem(IDS.blade)
+    local bar
+    for _, row in ipairs(W.TableRows()) do
+        if not bar and row.barFill and row.barFill.__colorTexture then bar = row.barFill end
+    end
+    assertTrue(bar ~= nil, "a flat bar was drawn")
+    assertTrue(NS.BarTexturePath() == nil, "none picked, whatever the skin's own texture")
+    assertTrue((Set("skin.texture", "Test Stripes")))
+    W.ShowItem(IDS.blade)
+    -- red under: a flat SetColorTexture whatever the Skin tab's Texture says
+    assertEqual(bar:GetTexture(), FILE, "the picked file")
+    assertEqual(ink(bar), "0.1,0.2,0.3,0.5", "tinted with the bar's color")
+    bar.__colorTexture = nil
+    assertTrue((Set("skin.texture", "")))
+    W.ShowItem(IDS.blade)
+    assertTrue(NS.BarTexturePath() == nil, "the kept path is dropped")
+    assertTrue(bar.__colorTexture ~= nil, "flat again")
+    -- red under: the tint left on a flat color, which multiplies it
+    assertEqual(ink(bar), "1,1,1,1", "its tint given back")
 end)
