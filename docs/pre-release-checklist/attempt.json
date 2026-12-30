@@ -752,6 +752,22 @@
       "answer": null,
       "date": null,
       "applied": false
+    },
+    {
+      "id": "IS-57",
+      "asked_by": "audit",
+      "apply_in": "fixes",
+      "kind": "code",
+      "question": "Should two checks that measure real milliseconds be taken out of the test suite, since they can fail at random on a busy machine? (Row P5 of docs/audits/2026-12-30/05_EXECUTION_PLAN.md, rule testing-§7, graded Low)",
+      "evidence": "tests/test_recipe_idle.lua:100",
+      "before": "The case \"every step keeps to the step budget\" checks the real clock. It failed in one of six full runs today with no code change.",
+      "after": "The suite no longer checks real time there. The same limit stays in tests/perf.lua, which already measures this step.",
+      "recommendation": "Yes, before the release's test run. It is a test change only and players see nothing.",
+      "changes_files": true,
+      "blocks_release": false,
+      "answer": null,
+      "date": null,
+      "applied": false
     }
   ],
   "version": null,

@@ -9,6 +9,14 @@ No behavior changes in any of these. No setting, stored value or slash command i
   `core\DebugTiming.lua`'s step, which queues none, is earlier. This matches `core/AnnounceSetup.lua:16-18`.
 - **Risk:** none. A comment only; no line moves.
 
+## IS-57 — the timing checks in the suite
+
+- **Before:** the case "every step keeps to the step budget" checks real milliseconds and fails at random under load.
+- **After:** the case keeps its deterministic checks (the stepper is given the 5 ms budget, and the build takes
+  more than one step) and loses `:100` and `:101`. `tests/perf.lua`'s `recipeIndexStep` budget keeps the time limit.
+- **Risk:** none for players; a test change only. If one behavior check on slicing is wanted, use the fake clock of
+  `tests/test_npc_search_step.lua:33`, which moves 1 ms a read.
+
 ## IS-53 — the six large files
 
 - **Before:** five files tracked under this ID, three of which took a feature before their split, and a sixth

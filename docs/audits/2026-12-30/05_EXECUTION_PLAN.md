@@ -4,12 +4,15 @@ Gate after every step: `KA0S_KIT_CLIENT=forever lua tests/run.lua` with 0 failed
 `~/.claude/dev-copilot/bin/ka0s-bounded luacheck .` at 0/0. When a test is added, regenerate
 `docs/test-cases.md` and the README Tests badge with it. A fix commit's subject starts with the row's id.
 
-Counts, as in `02_DEVIATIONS.md`: **4 roots** (Low 3, Info 1), no dependents; **2 MUST failures**, both Low.
+Counts, as in `02_DEVIATIONS.md`: **5 roots** (Low 4, Info 1), no dependents; **3 MUST failures**, all Low.
 Nothing here blocks the release (`releasing-§2.B17`).
 
 ## Small and safe
 
 - [ ] **P1 (IS-56)** Correct the comment at `SearchMaster.toc:74-75`.
+
+- [ ] **P5 (IS-57)** Drop the two real-clock checks at `tests/test_recipe_idle.lua:100-101`. Best done before the
+      release's test run, which they can fail at random.
 
 ## Later
 

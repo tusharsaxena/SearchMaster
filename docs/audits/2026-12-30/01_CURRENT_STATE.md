@@ -34,7 +34,7 @@ unchanged rule that no check covers, broken by code older than `64c78f8`, could 
 | `debug-logging` | Library console and diagnostics. New since the last audit: refusal and answer lines (`core/DebugTrace.lua`). |
 | `performance` | Harness wired. `tests/perf.lua`: 83 budget checks. One time budget went over in one of four runs on a loaded machine (E-6). |
 | `automated-tests` | Newest record `20261226-134324`, 87 commits behind (IS-23). Complexity passes on this tree: 0 warnings, highest CCN 15. |
-| `testing` | 1061 passed, 0 failed, 1 skipped. |
+| `testing` | 1061 passed, 0 failed, 1 skipped, in five of six runs. One timing case failed once on the loaded machine (IS-57). |
 | `documentation` | Tier 1 and Tier 2 files present, four map tables, hub 360 lines. README title, badges and Usage length are in shape. |
 | `packaging`, `lint`, `line-endings` | Clean. |
 

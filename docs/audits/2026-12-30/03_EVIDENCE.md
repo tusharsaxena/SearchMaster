@@ -1,12 +1,12 @@
 # 03 — Evidence: Ka0s Search Master (2026-12-30)
 
-Every command ran on tree `a0153e9`. The machine was busy throughout (load average 12 to 26).
+Every command ran on tree `a0153e9`; the five repeat test runs of E-8 ran with this bundle committed on top. The machine was busy throughout (load average 12 to 26).
 
 ## Commands and results
 
 | Check | Command | Scope | Result |
 |---|---|---|---|
-| Tests | `KA0S_KIT_CLIENT=forever ka0s-bounded lua tests/run.lua --jobs auto` | whole suite | `1061 passed, 0 failed, 1 skipped, 1062 total (16 shards)` |
+| Tests | `KA0S_KIT_CLIENT=forever ka0s-bounded lua tests/run.lua --jobs auto` | whole suite | `1061 passed, 0 failed, 1 skipped, 1062 total (16 shards)`; one of six runs failed a timing case, see E-8 |
 | Lint | `ka0s-bounded luacheck .` | repo config | `0 warnings / 0 errors in 160 files` |
 | Complexity | `ka0s-bounded bash tests/_kit/run-automated-tests.sh --suite complexity --no-bundle` | authored Lua | `pass — 0 warnings ... 5332 funcs ... avg CCN 2.7 (max 15)` |
 | Performance | `KA0S_KIT_CLIENT=forever ka0s-bounded lua tests/perf.lua` | 83 budget checks | see E-6 |
@@ -99,6 +99,20 @@ time. The machine was loaded, so this is not filed, but the margin is thin: run 
 `docs/smoke-tests.md`, 17 rows, by the line of the Result: `:83` WINDOW-5, `:269` IS-16, `:300` IS-21,
 `:334` IS-25, `:367` IS-29, `:378` IS-30, `:384` IS-31, `:390` IS-32, `:396` IS-33, `:400` IS-34, `:407` IS-35,
 `:412` IS-36, `:417` IS-37, `:426` IS-38, `:687` IS-78, `:1871` PANEL-7, `:1962` DIAG-15.
+
+## E-8 — IS-57
+
+- `tests/test_recipe_idle.lua:26` — `mm.debugprofilestop = function() return os.clock() * 1000 end` (the real clock)
+- `tests/test_recipe_idle.lua:100` — `assertTrue(stats.largest <= budget * 2, ("largest step %.2f ms"):format(stats.largest))`
+- `tests/test_recipe_idle.lua:101` — `assertEqual(stats.over, 0, "no step over the stepper's own OVER_FACTOR line")`
+- Added by `fffeb7a` (2026-12-23), after the exception's v2.136.0 wording; the kit's `perf_budget.lua` is named in the
+  comment at `:99` but not used.
+- Six full runs: five `1061 passed, 0 failed`; one `1060 passed, 1 failed`, the failure being "recipe idle: every step
+  keeps to the step budget". The failing run's message was not kept, so which of the two lines failed is not known.
+- `tests/perf.lua` already judges the same step: `budget: recipeIndexStep step ok ms=5.120/10`.
+- Census: `git ls-files 'tests/test_*.lua' | xargs grep -nE '\.largest|\.over\b|os\.clock|perf_budget'`. Two other suites
+  read the real clock (`tests/test_announce.lua:129`, `tests/test_debug_timing.lua:318`); the search found no
+  millisecond check in them.
 
 ## Limits
 
