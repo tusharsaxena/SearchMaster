@@ -94,10 +94,12 @@ whole addon off until `/sm enable`.
 Search by name or item id. The results list items, creatures and quests in separate groups; click any
 of them anywhere in the window to open it, and the back and forward arrows beside the title step
 through what you opened. An item opens on the Drops from, Gathered from, Sold by, Quests, Crafting and
-Skinned from tabs, a quest on its Start and end, Objectives and Rewards tabs. Each is a table you can
-sort by any column, filter and reset. While an item is shown, the bottom 40% of the left column
-repeats its badge with the reasons spelled out and how many you have, even none; for a creature or a
-quest the search results take the whole column.
+Skinned from tabs, a quest on its Start and end, Objectives and Rewards tabs. On the Crafting tab, a
+recipe you can still learn from a trainer names one of your faction and their zone, with a map pin.
+Hover the row to see who else teaches it. Each tab is a table you can sort by any column, filter and
+reset. While an item is shown, the bottom 40% of the left column repeats its badge with the reasons
+spelled out and how many you have, even none; for a creature or a quest the search results take the
+whole column.
 
 ### Waypoints and the window's frame
 
