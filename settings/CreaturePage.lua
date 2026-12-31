@@ -146,16 +146,16 @@ local function write(fn, key, id)
 end
 
 --- Quests' afterSubgroup: the two lists, each an IdList under its label (drawn dimmed while the block is
---- off, as the rows above). The library takes its own kept-body probe on each list's entries.
+--- off, as the rows above) with its map row's tooltip (settings/CreatureRows.lua). The library takes its
+--- own kept-body probe on each list's entries.
 --- @param ctx table
 function CP.QuestLists(ctx)
     local h = NS.Helpers
     if type(h.IdList) ~= "function" then return end
-    local tip = L["Type a quest id, or shift-click a quest link into the box."]
     for _, key in ipairs(QUEST_LIST_ORDER) do
         h.IdList(ctx, {
             heading = nil, kind = CP.QUEST_KIND, columns = 2, removeStyle = "icon", disabled = off(),
-            label = QUEST_LISTS[key].label, tooltip = tip,
+            label = QUEST_LISTS[key].label, tooltip = NS.SchemaRuntime.FindRow("creatures." .. key).tooltip,
             entries = function() return CP.Entries(key) end,
             onAdd = function(id) write(CP.AddQuest, key, id) end,
             onRemove = function(id) write(CP.RemoveQuest, key, id) end,

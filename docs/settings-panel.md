@@ -25,7 +25,8 @@ Every row's tooltip says its default, "Default: <value>.", between its words and
 (options-ui-§32). `settings/RowMakers.lua` stamps the words (`defaultAfter`) and takes the tail as the row's
 `needs`; the library works the sentence out at the hover, so it follows a changed default. The section
 lists' boxes, which this addon draws, take the default and their row's tail from `SL.TipOf`
-(`settings/SectionList.lua`). Color and map rows carry none.
+(`settings/SectionList.lua`). Color and map rows carry none. The two quest
+lists on Creatures show their map row's words: what the list does, how to add a quest, then the tail.
 
 ## Landing
 

@@ -184,13 +184,16 @@ local function contents()
         L["Draw a repeatable quest offered under one title in many places (a cloth donation in every capital) as one row, after the others."], quests)
     -- ItemSearch#15 (IS15-2): the common turn-in rule's switch and the two lists (precedence: in your log,
     -- Never hide, Always hide, the rule). An open window repaints: its Quests tab's filter reads them.
+    -- A list's tooltip says what it does, then how to add a quest, then what it needs; settings/CreaturePage.lua
+    -- draws the list and hands it these words.
     local lists = M.with(quests, { onChange = repaintSearchWindow })
+    local howToAdd = " " .. L["Type a quest id, or shift-click a quest link into the box."]
     M.bool("creatures.hideCommon", C.hideCommon, L["Hide common turn-in quests"],
         L["Leave out of Quests the quests that reach a creature only through a trade good %d or more creatures drop, such as a cloth donation's Runecloth. A quest in your log always shows. The Search Master window's Quests tab lists them behind its filter, and Top drops and Worth per kill still count them."]:format(NS.Constants.ITEM_SEARCH.COMMON_DROPPERS), lists)
     M.map("creatures.questHide", C.questHide, questIds, L["Always hide these quests"],
-        L["Quests the creature tooltip never lists, whatever the rule, unless they are in your log."], lists)
+        L["Quests the creature tooltip never lists, whatever the rule, unless they are in your log."] .. howToAdd, lists)
     M.map("creatures.questShow", C.questShow, questIds, L["Never hide these quests"],
-        L["Quests the creature tooltip always lists, even when they are common turn-ins or on Always hide."], lists)
+        L["Quests the creature tooltip always lists, even when they are common turn-ins or on Always hide."] .. howToAdd, lists)
 end
 
 NS.SchemaRuntime.AddRows(M.Collect(function()

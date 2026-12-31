@@ -325,6 +325,11 @@ test("npc common: the page draws both lists under Quests (IS15-2)", function()
     ctx.panel:Show()
     ctx.panel:__fire("OnShow")
     ctx.activeTab = "Contents"
+    local tips, idList = {}, NS.Helpers.IdList
+    NS.Helpers.IdList = function(c, spec)
+        tips[spec.label] = spec.tooltip
+        return idList(c, spec)
+    end
     NS.Helpers.RefreshPanel(ctx, true)
     NS.SetByPath("creatures.questHide", { DONATE_A })
     NS.Helpers.RefreshPanel(ctx, true)
@@ -344,6 +349,13 @@ test("npc common: the page draws both lists under Quests (IS15-2)", function()
     assertTrue(all:find("Always hide these quests", 1, true) ~= nil, all)
     assertTrue(all:find("Never hide these quests", 1, true) ~= nil, all)
     assertTrue(all:find("Invented Donation", 1, true) ~= nil, "the entry named")
+    -- red under: both lists given the typing hint alone, so neither says what it does (options-ui-§32)
+    local rest = " Type a quest id, or shift-click a quest link into the box."
+        .. " Needs Add Search Master to creature tooltips (Creatures > General)."
+    assertEqual(tips["Always hide these quests"],
+        "Quests the creature tooltip never lists, whatever the rule, unless they are in your log." .. rest)
+    assertEqual(tips["Never hide these quests"],
+        "Quests the creature tooltip always lists, even when they are common turn-ins or on Always hide." .. rest)
 end)
 
 -- ── the window's Quests tab (IS15-3) ────────────────────────────────────────────────────────
