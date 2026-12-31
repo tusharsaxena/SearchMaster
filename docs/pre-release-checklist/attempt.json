@@ -1264,6 +1264,22 @@
       "answer": null,
       "date": null,
       "applied": false
+    },
+    {
+      "id": "DEBUG:missing:core/SkinSetup.lua:MaybeShowSkinPicker",
+      "asked_by": "debug",
+      "apply_in": "debug",
+      "kind": "debug",
+      "question": "Should the debug log say why the skin picker opened on its own, or why it did not? (DC-21 of docs/debug-coverage/2026-12-31-2/03_FIX_LIST.md)",
+      "evidence": "core/SkinSetup.lua:251",
+      "before": "After a new or reset profile the log shows only \"[Test] test mode on\", not that the skin picker opened and started it. When the profile is loaded in combat the picker does not come, and the log says nothing.",
+      "after": "One line each time: \"[Skin] picker shown: this profile has not closed it yet\", \"[Skin] picker not shown: in combat\" or \"[Skin] picker waiting behind another addon's\". Nothing on a profile that has closed the picker.",
+      "recommendation": "Yes: one debug line, small and safe, and players see nothing new.",
+      "changes_files": true,
+      "blocks_release": false,
+      "answer": null,
+      "date": null,
+      "applied": false
     }
   ],
   "version": null,
