@@ -61,8 +61,8 @@ test("item search tabs: each tab draws the one column grammar: name first, then 
     assertEqual(keys(D.vendors.columns), "vendor,level,zone,faction,price,pin")
     -- red under: the mark and Min columns (R9: the mark in the Quest cell, Min folded into For you)
     assertEqual(keys(D.quests.columns), "quest,role,level,giver,status,pin")
-    -- red under: the glyph and Uses columns (R9: the glyph in the Recipe cell, Uses on its hover); no
-    -- pin: ForeverDB names no trainer for a recipe, so no row has a place
+    -- red under: the glyph and Uses columns (R9: the glyph in the Recipe cell, Uses on its hover); the
+    -- pin last is a trainer's (LIB:ForeverDB:RecipeTaught)
     assertEqual(keys(D.crafting.columns), "recipe,profession,makes,skill,status,pin")
     -- red under: Skill before Zone (R9: Zone and Skill swap to match Drops from)
     assertEqual(keys(D.skinned.columns), "creature,level,zone,skill,chance,pin")
