@@ -1232,6 +1232,38 @@
       "answer": null,
       "date": null,
       "applied": false
+    },
+    {
+      "id": "SETTINGS:words:Creatures/Contents:quest lists",
+      "asked_by": "settings",
+      "apply_in": "settings",
+      "kind": "settings",
+      "question": "Should the Always hide these quests and Never hide these quests lists say what they do when you hover them? (D-1 of docs/settings/2026-12-31-2/03_PROPOSAL.md)",
+      "evidence": "settings/CreaturePage.lua:154",
+      "before": "Hovering either list on Creatures > Contents says only \"Type a quest id, or shift-click a quest link into the box.\" Nothing says that a quest in your log shows even when it is on Always hide.",
+      "after": "Each list first says what it does (\"Quests the creature tooltip never lists, whatever the rule, unless they are in your log.\"), then how to add a quest, then \"Needs Add Search Master to creature tooltips (Creatures > General).\" Hover text only; no saved setting changes.",
+      "recommendation": "Yes: tooltip text only, small and safe.",
+      "changes_files": true,
+      "blocks_release": false,
+      "answer": null,
+      "date": null,
+      "applied": false
+    },
+    {
+      "id": "SETTINGS:words:LibKa0s/Icon chooser",
+      "asked_by": "settings",
+      "apply_in": "settings",
+      "kind": "other",
+      "question": "Should LibKa0s be asked for a way to gray its icon choosers, so the section icon choosers dim while Show section icons is off? A yes reports it on LibKa0s. (D-2 of docs/settings/2026-12-31-2/03_PROPOSAL.md)",
+      "evidence": "settings/ItemSearchPage.lua:115",
+      "before": "On Items > Contents you can pick a section's icon while Show section icons is off. The pick is kept and shows once the switch is on. The page says the icons need the switch.",
+      "after": "The request is on LibKa0s. Nothing changes in Search Master until the library ships it.",
+      "recommendation": "Leave: the page already says it, and picking first does no harm.",
+      "changes_files": false,
+      "blocks_release": false,
+      "answer": null,
+      "date": null,
+      "applied": false
     }
   ],
   "version": null,
