@@ -265,10 +265,15 @@ test("item search settings: every row of the three pages says its default once, 
     assertTrue(hover(R("auction.cut")):find(" Default: 5%. Needs the Auctionator addon", 1, true) ~= nil, "a percent")
     assertTrue(hover(R("creatures.modifier")):find(" Default: Always. ", 1, true) ~= nil, "a choice's own words")
     assertTrue(hover(R("waypoints")):find(" Default: Automatic. Now: ", 1, true) ~= nil, "a function tooltip")
-    -- the section lists' boxes are the addon's own widgets
+    -- the section lists' boxes are the addon's own widgets. red under: SL.TipOf leaving out the row's
+    -- tail, so a dimmed box does not say which switch it needs (IS-58)
     local SL = NS.Settings.SectionList
-    local tip = SL.TipOf({ pathOf = function(k) return "tooltip.sections." .. k end }, NS.Settings.ITEM_SEARCH_SECTIONS[1])
-    assertTrue(tip:find("Default: on.", 1, true) ~= nil, tip)
+    for spec, tail in pairs({ [NS.Settings.ItemSearchPage.SPEC] = "item tooltips (Items > Item tooltip).",
+        [NS.Settings.CreaturePage.SPEC] = "creature tooltips (Creatures > General)." }) do
+        for _, s in ipairs(spec.sections) do
+            assertEqual(SL.TipOf(spec, s), s.tip .. " Default: on. Needs Add Search Master to " .. tail, s.key)
+        end
+    end
 end)
 
 -- The words and the dimming of docs/settings/2026-12-30/, D-12, D-13, D-14 and D-17.

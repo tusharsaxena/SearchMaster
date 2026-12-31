@@ -10,7 +10,7 @@ local addonName, NS = ...
 --   Settings.SectionList.Moved(order, from, to)   a fresh order with one entry moved (pure)
 --   Settings.SectionList.Move(spec, from, to)     move one section and store the whole order
 --   Settings.SectionList.Toggle(spec, key, on)    store one section's switch
---   Settings.SectionList.TipOf(spec, s)           a section box's tooltip, its default said
+--   Settings.SectionList.TipOf(spec, s)           a section box's tooltip: its default, then what it needs
 --   Settings.SectionList.Render(ctx, spec)        the subsection's afterSubgroup: the help, then the list
 --   Settings.SectionList.Park(ctx)                end a drag in flight, park the host off its placeholder
 --
@@ -144,14 +144,17 @@ local function defaultWords()
 end
 
 --- A section box's tooltip: the section's words, then its switch's default, as every other row says it
---- (options-ui-§32). The box is drawn here, not by the library, so the sentence is put in here.
+--- (options-ui-§32), then the switch row's own "Needs ..." tail (IS-58). The box is drawn here, not by
+--- the library, so both are put in here; the tail is read off the row (settings/RowMakers.lua writes it
+--- after `defaultAfter`), so the words have one home.
 --- @param spec table
 --- @param s table the section { key, label, tip }
 --- @return string
 function SL.TipOf(spec, s)
     local row, words = NS.SchemaRuntime.FindRow(spec.pathOf(s.key)), defaultWords()
     if not (row and words) then return s.tip end
-    return s.tip .. " " .. words.LINE:format(row.default and words.ON or words.OFF)
+    local tail = row.tooltip:sub(#row.defaultAfter + 1)
+    return s.tip .. " " .. words.LINE:format(row.default and words.ON or words.OFF) .. tail
 end
 
 -- Row `i` names the section the block writes `i`th (the list's `bind`); answers the carried copy's words.
