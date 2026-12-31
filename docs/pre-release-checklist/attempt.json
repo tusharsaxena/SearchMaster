@@ -1280,6 +1280,22 @@
       "answer": "yes, as recommended",
       "date": "2026-12-31",
       "applied": true
+    },
+    {
+      "id": "DOCS:comments:diagnostics-readers",
+      "asked_by": "checklist",
+      "apply_in": "checklist",
+      "kind": "docs",
+      "question": "Should six code comments stop saying the diagnostics report reads a value that only the tests read?",
+      "evidence": "modules/ItemSearch.lua:352",
+      "before": "Six comments name the diagnostics as a reader, and modules/Diagnostics.lua calls none of the six functions: modules/ItemSearch.lua:352 (IS.RecipeStepper), modules/ItemSearchTip.lua:1138 (IST.BadgeOf), modules/ItemSearchTipIcons.lua:331 (ISTI.Of), modules/ItemSearchTipCache.lua:100 (ISC.Of), modules/NPCSearchTipCache.lua:126 (NTC.Of) and modules/NPCSearchBadges.lua:432 (NB.State).",
+      "after": "Each says \"for the tests\". No code changes.",
+      "recommendation": "Leave it for after this release: players see nothing, and a changed Lua file means running the four-suite release battery again. With yes, it is comments only.",
+      "changes_files": true,
+      "blocks_release": false,
+      "answer": null,
+      "date": null,
+      "applied": false
     }
   ],
   "version": null,
