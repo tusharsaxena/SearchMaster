@@ -1151,7 +1151,7 @@
       "blocks_release": false,
       "answer": "yes, as recommended",
       "date": "2026-12-31",
-      "applied": false
+      "applied": true
     },
     {
       "id": "BLIND:tests/test_npc_test_mode.lua",
@@ -1179,6 +1179,22 @@
       "before": "\"... Uses on its hover); no pin: ForeverDB names no trainer for a recipe, so no row has a place\"",
       "after": "\"... Uses on its hover); the pin last is a trainer's (LIB:ForeverDB:RecipeTaught)\"",
       "recommendation": "Yes. Comment only, and the check under it already expects the pin.",
+      "changes_files": true,
+      "blocks_release": false,
+      "answer": null,
+      "date": null,
+      "applied": false
+    },
+    {
+      "id": "README:the trainer who teaches a recipe",
+      "asked_by": "readme",
+      "apply_in": "readme",
+      "kind": "readme",
+      "question": "Should the README say that the Crafting tab names the trainer who teaches a recipe?",
+      "evidence": "README.md:96 (code: modules/ItemSearchCells.lua:775)",
+      "before": "The README lists the Crafting tab but never says that it names a recipe's trainer, their zone and a map pin, which is new in this release.",
+      "after": "Added to The Search Master window, after the sentence that lists the tabs: \"On the Crafting tab, a recipe you can still learn from a trainer names one of your faction and their zone, with a map pin. Hover the row to see who else teaches it.\"",
+      "recommendation": "Yes. It is new in this release and easy to miss, and Usage stays within its word limits (about 1,440 of 1,500).",
       "changes_files": true,
       "blocks_release": false,
       "answer": null,

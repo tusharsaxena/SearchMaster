@@ -174,6 +174,7 @@ help` (or `/searchmaster help`) lists every command.
 - It adds what it sees for itself. Opening a vendor writes down the price of everything that vendor sells, so a later search names it, and opening a profession window teaches it any recipe its own list is missing.
 - The badge's word comes from how useful the item still is to this character. When nothing gives it a reason to stay, the price decides between Auction and Vendor. While something is still unknown (ForeverDB loading, the item's details, Pawn's score) the badge says Hold with a low score and works the word out again once that arrives.
 - ForeverDB (Full), if you have it, knows where far more creatures and vendors stand, so more rows get a zone and a map pin. It is large (some 80 MB), so Search Master loads it only on the window's first open of a session and never in combat. Set Load ForeverDB (Full) on Settings → Items → Search Master window to Never to keep it from loading at all.
+- The search lists it builds from ForeverDB are saved for your next login, about 3.5 MB on disk. To have them built after each login instead, untick Keep the search indexes on Settings → Items → Search Master window.
 
 ## FAQ
 
