@@ -1181,8 +1181,8 @@
       "recommendation": "Yes. Comment only, and the check under it already expects the pin.",
       "changes_files": true,
       "blocks_release": false,
-      "answer": null,
-      "date": null,
+      "answer": "yes, as recommended",
+      "date": "2026-12-31",
       "applied": false
     },
     {
@@ -1197,8 +1197,8 @@
       "recommendation": "Yes. It is new in this release and easy to miss, and Usage stays within its word limits (about 1,440 of 1,500).",
       "changes_files": true,
       "blocks_release": false,
-      "answer": null,
-      "date": null,
+      "answer": "yes, as recommended",
+      "date": "2026-12-31",
       "applied": false
     }
   ],
