@@ -39,7 +39,7 @@ SavedVariables, so players start fresh (design ruling R5).
 
 **NPC Search (ItemSearch#10, 2026-12-18).** Search Master answers the same question for a creature:
 a second tooltip block, on unit tooltips, lists the quests the creature belongs to (the ones in your
-log first, in the owner token `is.inLog`), its top drops with their verdict glyphs and the quest drops
+log first, in the owner token `is.inLog`), its top drops with their icons and chances and the quest drops
 marked, the drops you would still collect, its worth per kill, what it sells or trains, what it skins
 into and its rank and spawn count. The window becomes one browser over items, creatures and quests:
 one search box lists all three in groups, the right pane shows one subject (an item, a creature with

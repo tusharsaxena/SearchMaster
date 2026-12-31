@@ -1119,7 +1119,7 @@
       "blocks_release": false,
       "answer": "yes, as recommended",
       "date": "2026-12-31",
-      "applied": false
+      "applied": true
     },
     {
       "id": "DOCS:core/CompatSearch.lua:the tooltip hook and TomTom",
@@ -1135,7 +1135,7 @@
       "blocks_release": false,
       "answer": "yes, as recommended",
       "date": "2026-12-31",
-      "applied": false
+      "applied": true
     },
     {
       "id": "README:Keep the search indexes",
@@ -1168,6 +1168,22 @@
       "answer": "yes, as recommended",
       "date": "2026-12-31",
       "applied": true
+    },
+    {
+      "id": "DOCS:tests/test_item_search_tabs.lua:ForeverDB names no trainer for a recipe",
+      "asked_by": "docs",
+      "apply_in": "docs",
+      "kind": "docs",
+      "question": "Should a comment in a test that says the Crafting tab has no pin be corrected?",
+      "evidence": "tests/test_item_search_tabs.lua:64",
+      "before": "\"... Uses on its hover); no pin: ForeverDB names no trainer for a recipe, so no row has a place\"",
+      "after": "\"... Uses on its hover); the pin last is a trainer's (LIB:ForeverDB:RecipeTaught)\"",
+      "recommendation": "Yes. Comment only, and the check under it already expects the pin.",
+      "changes_files": true,
+      "blocks_release": false,
+      "answer": null,
+      "date": null,
+      "applied": false
     }
   ],
   "version": null,

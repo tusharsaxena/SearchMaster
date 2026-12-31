@@ -18,7 +18,7 @@ I keep it?
 - the profession window's recipes the shipped table lacks, learned as you open it, and the vendor
   prices you see, recorded;
 - NPC Search (ItemSearch#10): the same question for a creature. A block on creature tooltips (its
-  quests, yours first; its top drops with their badges; what you still need from it; worth per kill;
+  quests, yours first; its top drops with their chances; what you still need from it; worth per kill;
   what it sells, trains and skins into; its rank and spawns), and the window as one browser over
   items, creatures and quests, with back and forward and the creature's Drops, Quests, Where,
   Related, Sells, Trains and Skinned into tabs, configured on the Creatures page;

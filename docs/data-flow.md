@@ -306,8 +306,8 @@ in game (offline 1.2 ms), so that stepper took one badge a frame at 19 ms for se
   an item not pending does nothing; the window's hide forgets what it asked
   (`NB.Hidden`), so a hidden window does nothing; the pass waits out combat as ever. The verdict's own
   memo (`IVD.For`) marks an answer worked out from an uncached item, and that answer is stale as soon
-  as the client has the item, for the item tooltip too. The creature tooltip asks for nothing: an
-  uncached drop there shows no badge glyph yet. A gear item whose Pawn score is still pending keeps
+  as the client has the item, for the item tooltip too. The creature tooltip asks for nothing, and
+  its Top drops draw no badge (IR-IS-T3). A gear item whose Pawn score is still pending keeps
   NS-FIX-8's rule (kept until its retry time, worked out again at the next paint of its row after
   that): the item is loaded, only the scorer is not ready, and the item tooltip's judge answers the
   same unscored verdict until it is. Once the score settles the badge can trail the tooltip until

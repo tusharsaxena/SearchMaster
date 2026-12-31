@@ -3,8 +3,8 @@ local _, NS = ...
 -- §4.3): who the player is (race and class ids, for a quest's masks), where a quest stands (in the
 -- log, completed), the player's rank in each profession, an item the
 -- client has cached, the client's build and the open profession window's recipes and reagents;
--- and the item tooltip's hook and reads (spec §4.4: the post call, the item a post call names, the
--- comparison tooltips, the bound key, Shift, a coin string).
+-- and the reads the tooltip, the window and the two keys make (the bound key, the held modifier, a
+-- coin string, the quest of the frame under the mouse).
 -- modules/ItemSearch.lua, modules/ItemSearchLearn.lua, modules/ItemSearchTip.lua and the window
 -- are the callers. Moved from Ka0s Drop Watcher with Item Search (DropWatcher#19).
 --
