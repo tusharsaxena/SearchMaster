@@ -247,7 +247,9 @@ function NS.HideSkinPicker()
 end
 
 --- Show the first-run picker when this profile has not closed it yet. Never in combat, never
---- while stood down. Answers the window or nil.
+--- while stood down. Answers the window or nil. One console line says how it went (DC-21), held
+--- until debug logging is on, since the login's comes before any `/sm debug on`; none for a profile
+--- that has closed the picker.
 function NS.MaybeShowSkinPicker()
     local O = NS.Helpers
     if not (O and type(O.SkinPicker) == "function" and NS.db) then return nil end
@@ -255,8 +257,29 @@ function NS.MaybeShowSkinPicker()
         NS.HideSkinPicker()
         return nil
     end
-    if NS.Compat.InCombatLockdown() then return nil end
-    return O.SkinPicker(pickerSpec())
+    if NS.Compat.InCombatLockdown() then
+        NS.DebugAtEnable("Skin", "picker not shown: in combat")
+        return nil
+    end
+    -- The opening's line goes in as the picker starts test mode, so it stands above test mode's own; a
+    -- picker that finds test mode on starts nothing and is told after the call. `said` keeps it to one
+    -- line, whatever a queued picker does later.
+    local spec, said = pickerSpec(), false
+    local function shown()
+        if said then return end
+        said = true
+        NS.DebugAtEnable("Skin", "picker shown: this profile has not closed it yet")
+    end
+    local enter = spec.preview.enter
+    spec.preview.enter = function() shown() enter() end
+    local win, why = O.SkinPicker(spec)
+    if win then
+        shown()
+    elseif why == "queued" then
+        said = true
+        NS.DebugAtEnable("Skin", "picker waiting behind another addon's")
+    end
+    return win
 end
 
 --- The `skin` verb's act (slash-commands-§2): the library's SkinVerb, or one honest line.

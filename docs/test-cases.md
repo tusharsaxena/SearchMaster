@@ -726,7 +726,7 @@ Total.
 - debug timing: the idle recipe build says when it finished, its steps and its largest step
 - debug timing: with debug logging off an item hover and the first blocks write nothing
 
-### test_debug_trace.lua (22)
+### test_debug_trace.lua (23)
 
 - debug trace: with logging off, hovers, a window show, a search and both keys build no text (DC-1)
 - debug trace: an item hover that writes no block says why, once per reason (DC-2)
@@ -750,6 +750,7 @@ Total.
 - debug trace: with logging off, the prewarm and Full's load build no text (DC-1)
 - debug trace: a press of either key that finds nothing names the frame under the pointer (DC-18)
 - debug trace: the search indexes' line says how many came from the saved copy, were built or were kept (DC-19)
+- debug trace: the skin picker that opens on its own, waits or stays away in combat says so (DC-21)
 
 ### test_npc_search_step.lua (11)
 
@@ -1351,7 +1352,7 @@ Total.
 | test_item_search_browse.lua | 20 |
 | test_npc_search_pane.lua | 18 |
 | test_debug_timing.lua | 12 |
-| test_debug_trace.lua | 22 |
+| test_debug_trace.lua | 23 |
 | test_npc_search_step.lua | 11 |
 | test_npc_search_badges.lua | 15 |
 | test_npc_search_view.lua | 15 |
@@ -1394,4 +1395,4 @@ Total.
 | test_toc_paths.lua | 2 |
 | test_foreverdb_loads.lua | 3 |
 | Skipped | 1 |
-| **Total** | **1080** |
+| **Total** | **1081** |

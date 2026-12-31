@@ -708,3 +708,59 @@ test("debug trace: the search indexes' line says how many came from the saved co
     assertTrue(n.kept > 0, "precondition: some are kept")
     assertTrue(last:find(("%d from the saved copy, %d built, %d kept ("):format(n.saved, n.built, n.kept), 1, true) ~= nil, last)
 end)
+
+test("debug trace: the skin picker that opens on its own, waits or stays away in combat says so (DC-21)", function()
+    local SHOWN = "[Skin] picker shown: this profile has not closed it yet"
+    local COMBAT = "[Skin] picker not shown: in combat"
+    local WAITING = "[Skin] picker waiting behind another addon's"
+    local c = up()
+    -- where the one line holding `needle` stands in the buffer
+    local function at(needle)
+        c.one(needle)
+        for i = c.from + 1, #c.buf do if tostring(c.buf[i]):find(needle, 1, true) then return i end end
+    end
+    -- a new profile out of combat: the picker opens, its line above the test mode it starts
+    c.mark()
+    c.NS.db:SetProfile("Fresh")
+    -- red under: MaybeShowSkinPicker without its line, or with it written after O.SkinPicker
+    assertTrue(at(SHOWN) < at("[Test] test mode on"), "the picker's line stands above test mode's")
+    assertEqual(#c.said("[Skin]"), 1, "one line")
+    c.NS.HideSkinPicker()
+    -- with test mode on already the picker starts nothing, and still says it opened
+    c.NS.ToggleTestMode()
+    c.mark()
+    c.NS.db:SetProfile("Fresh with test mode on")
+    c.one(SHOWN)
+    assertEqual(#c.said("[Skin]"), 1, "one line")
+    c.NS.HideSkinPicker()
+    c.NS.ToggleTestMode()
+    -- behind another addon's picker: waiting, and no word that it opened
+    local queue = c.m.LibStub("LibKa0s-Options-1.0").__pickerQueue
+    queue.current = { owner = "AnotherAddon" }
+    c.mark()
+    c.NS.db:SetProfile("Behind")
+    c.one(WAITING)
+    assertEqual(#c.said("[Skin]"), 1, "one line")
+    c.NS.HideSkinPicker()
+    queue.current = nil
+    -- in combat: it stays away
+    c.m.inCombat = true
+    c.mark()
+    c.NS.db:SetProfile("In combat")
+    c.one(COMBAT)
+    assertEqual(#c.said("[Skin]"), 1, "one line")
+    c.m.inCombat = false
+    -- a profile that has closed it says nothing
+    c.NS.SetByPath("skin.pickerSeen", true)
+    c.mark()
+    for _ = 1, 100 do c.NS.MaybeShowSkinPicker() end
+    assertEqual(#c.buf, c.from, "a profile that closed the picker writes nothing")
+    -- logging off: nothing written; the line is held until logging is on, as a login's is
+    c.NS.DebugLog:SetEnabled(false)
+    c.mark()
+    c.NS.db:SetProfile("Off")
+    assertEqual(#c.said("[Skin]"), 0, "nothing written with logging off")
+    c.NS.HideSkinPicker()
+    c.NS.DebugLog:SetEnabled(true)
+    c.one(SHOWN, "the held line")
+end)

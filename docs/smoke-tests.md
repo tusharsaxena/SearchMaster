@@ -27,7 +27,7 @@ free number in its theme, and a retired number is never reused.
 | PROFILE-1 | Profile | A profile switch re-applies the window |
 | STATE-1 | State | Disable and enable |
 | COMBAT-1..2 | Combat | Combat ends test mode; the panel refuses in combat; Reset all settings refused in combat |
-| DIAG-1..16 | Diagnostics | The report, the perf workflow, feature verbs during a capture, the capture's client line, the debug console's fold, the debug console's fade, the load-time indexing lines in chat, the hitch watch stopped while disabled, the debug trace's hover lines, the debug trace's window and refusal lines, the debug trace in combat, the debug trace of a click and a setting, the report's window line, how each ForeverDB index was made (DIAG-14), a held hover's quest line, a key press over nothing and how the indexes came in |
+| DIAG-1..17 | Diagnostics | The report, the perf workflow, feature verbs during a capture, the capture's client line, the debug console's fold, the debug console's fade, the load-time indexing lines in chat, the hitch watch stopped while disabled, the debug trace's hover lines, the debug trace's window and refusal lines, the debug trace in combat, the debug trace of a click and a setting, the report's window line, how each ForeverDB index was made (DIAG-14), a held hover's quest line, a key press over nothing and how the indexes came in, the first-run skin picker's line |
 | DEGRADED-1 | Degraded | A library-absent install |
 | LOC-1 | Non-English client | What the addon reads that a translation could break |
 | SMR-1..10 | Rename to Search Master | The rename from Ka0s Item Search (ItemSearch#11): the AddOns list and icon, `/sm` and `/searchmaster` with `/is` and `/itemsearch` gone, the launcher logo, the settings pages and landing logo, the key bindings and their defaults, fresh saved data, the names in the window, tooltip, chat, debug console and perf window, the old keys carried over |
@@ -2053,6 +2053,12 @@ window titled "Wowhead Link" (a line, a one-line box holding the address, a Clos
   `EllesmereUI tracker shown` only while that tracker is on screen. Press over a tracked quest → the quest opens and
   the line has no such ending. Failure: `built` for indexes read back, no frame named, a wrong tracker word, or a
   Lua error. Result:
+- **DIAG-17. The first-run skin picker says why it opened (DC-21).** `/sm debug on`, then make a new profile on
+  the Profiles page → the skin picker opens over the sample window, and the console holds one `[Skin] picker shown:
+  this profile has not closed it yet` line above `[Test] test mode on`. Leave the picker open and `/reload`, then
+  `/sm debug on` → the same `[Skin]` line is there from the login. Close the picker, `/reload` and turn debug on
+  again → no `[Skin] picker` line. Go back to your own profile and delete the new one. Failure: no line, two
+  lines, a line for a profile that closed the picker, or a Lua error. Result:
 
 ## Degraded
 
@@ -2074,6 +2080,7 @@ window titled "Wowhead Link" (a line, a one-line box holding the address, a Clos
 
 | ID | Origin | Why it is owed |
 |---|---|---|
+| DIAG-17 | DC-21, the debug coverage check of 2026-12-31, second run (docs/debug-coverage/2026-12-31-2): why the first-run skin picker opened, or did not | new and not yet run in the client |
 | NS-SET-13 | the settings review of 2026-12-31, second run (`docs/settings/2026-12-31-2/`, D-1): the two quest lists' own hover text | new and not yet run in the client |
 | IS-84 | IS-58, the standards audit of 2026-12-31, second run (docs/audits/2026-12-31-2): the Sections boxes' tooltips name the switch they need | new and not yet run in the client |
 | WINDOW-28 | TS-1 to TS-3, the test-sim re-look of 2026-12-31 (docs/test-sim/2026-12-31): test mode's recipe trainers, more than the hover lists, one with no place, and the other faction's alone | new and not yet run in the client |

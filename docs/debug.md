@@ -11,7 +11,7 @@ the item facts' counts, the default key, the profession window's learner), `[TIP
 once per new font: `tip icon room: asked <W>, drawn <w>, now asking <W'> (font <face> <size>)`, FU-IS-GAP2: the
 spacer escape asked W units drawn w units wide on the tooltip's probe, so W' is asked; see
 `modules/ItemSearchTipIcons.lua`; and the hovers that wrote no block, below), `[Init]` (a dispatcher
-handler that raised), `[Migrate]`, `[Bus]`, the verdict engine's own lines (through `host.debug`),
+handler that raised), `[Migrate]`, `[Bus]`, `[Skin]` (the first-run skin picker, below), the verdict engine's own lines (through `host.debug`),
 plus the library's own `[Cmd]`, `[Cfg]`, `[Launcher]` and `[Lifecycle]` lines.
 
 ## Why nothing happened
@@ -53,6 +53,11 @@ that ended in nothing. Each is gated on debug logging and written on change, so 
 - **How the search indexes came in (DC-19):** `[SEARCH] search indexes ready: 7 from the saved copy, 0 built
   (<n> steps this session)`, once a build, with `, 2 kept` after `built` when ForeverDB_Full came in and
   changed nothing in two of them.
+- **The skin picker that opens on its own (DC-21):** when a profile that has not closed it is loaded, at login
+  or after a profile change or reset, one line: `[Skin] picker shown: this profile has not closed it yet`,
+  above the `[Test] test mode on` it starts, `[Skin] picker not shown: in combat`, or `[Skin] picker waiting
+  behind another addon's`. A login's line is held until logging is turned on. Nothing for a profile that has
+  closed the picker, and none for `/sm skin`, which the library's own lines cover.
 - **The optional addons:** `[Init] optional addons: ForeverDB yes, ForeverDB_Full no, Auctionator yes, TomTom
   no, Pawn no`, once a session, when logging is first turned on.
 
