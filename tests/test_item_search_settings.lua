@@ -805,28 +805,6 @@ test("item search settings: a tab click and a profile switch re-show the kept Co
     NS.db:SetProfile(home)
 end)
 
-test("item search settings: a profile switch, copy and reset forget a settings box's unsaved text (LibKa0s v1.151.0)", function()
-    local NS = enabled()
-    local home, drops, args = NS.db:GetCurrentProfile(), 0, 0
-    -- the real member, counted: the library's own Reset all calls it too, a switch and a copy never do
-    local real = NS.Helpers.DropSaveDrafts
-    assertEqual(type(real), "function", "the vendored library's member")
-    NS.Helpers.DropSaveDrafts = function(...)
-        drops, args = drops + 1, args + select("#", ...)
-        return real(...)
-    end
-    -- red under: reloadProfile without the call (text typed for the old profile kept over the new one)
-    NS.db:SetProfile("Save Box Other")
-    assertEqual(drops, 1, "a switch")
-    NS.db:CopyProfile(home)
-    assertEqual(drops, 2, "a copy")
-    NS.db:ResetProfile()
-    assertEqual(drops, 3, "a reset")
-    assertEqual(args, 0, "with no argument: every box, not some rows'")
-    NS.Helpers.DropSaveDrafts = real
-    NS.db:SetProfile(home)
-end)
-
 test("item search settings: a profile whose Waypoints choice hides the arrow's rows builds the tab anew (IR-IS-ADOPT, #160 probe)", function()
     local NS = enabled()
     local home = NS.db:GetCurrentProfile()

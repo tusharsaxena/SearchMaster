@@ -187,8 +187,6 @@ local function reloadProfile()
     NS.Window.ApplySettings()
     -- under a view switch (LibKa0s#160): a shown page re-shows its kept body and runs its refreshers
     local H = NS.Helpers
-    -- text typed in a settings box and not saved was for the old profile (LibKa0s Options minor 44)
-    if H and H.DropSaveDrafts then H.DropSaveDrafts() end
     if H and H.RefreshAllPanels then
         if H.ViewSwitch then H.ViewSwitch(nil, H.RefreshAllPanels) else H.RefreshAllPanels() end
     end

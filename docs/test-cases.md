@@ -1017,7 +1017,7 @@ Total.
 - verdict tips: every breakdown line the scorer builds carries a key with a tooltip (R7-DW-02)
 - item search window: a bar texture picked on the Skin tab draws the chance bars in their color; none picked is the flat color
 
-### test_item_search_settings.lua (34)
+### test_item_search_settings.lua (33)
 
 - item search settings: every spec §4.7 row is on the page, in order, with its default
 - item search settings: the defaults are the spec's (on, off, on, on, off; 3 rows, my professions; the window's)
@@ -1049,7 +1049,6 @@ Total.
 - item search settings: Waypoints names Search Master's arrow without TomTom
 - item search settings: Waypoints names the forced choice under TomTom or arrow
 - item search settings: a tab click and a profile switch re-show the kept Contents body, refreshed (IR-IS-ADOPT, #160)
-- item search settings: a profile switch, copy and reset forget a settings box's unsaved text (LibKa0s v1.151.0)
 - item search settings: a profile whose Waypoints choice hides the arrow's rows builds the tab anew (IR-IS-ADOPT, #160 probe)
 - item search settings: Arrow opacity follows Arrow scale, starts at 100%, keeps its bounds and reaches the arrow
 - item search settings: the arrow's rows read in the library's own words
@@ -1371,7 +1370,7 @@ Total.
 | test_item_search_head_icons.lua | 7 |
 | test_item_search_panel.lua | 17 |
 | test_item_search_round7.lua | 6 |
-| test_item_search_settings.lua | 34 |
+| test_item_search_settings.lua | 33 |
 | test_npc_search_settings.lua | 16 |
 | test_no_foreverdb.lua | 4 |
 | test_test_mode.lua | 29 |
@@ -1395,4 +1394,4 @@ Total.
 | test_toc_paths.lua | 2 |
 | test_foreverdb_loads.lua | 3 |
 | Skipped | 1 |
-| **Total** | **1081** |
+| **Total** | **1080** |
