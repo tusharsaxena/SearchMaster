@@ -45,6 +45,14 @@ that ended in nothing. Each is gated on debug logging and written on change, so 
   tooltip held through quest log events adds none.
 - **A waypoint click:** one line, `[SEARCH] waypoint: <place> at map 9901, shown by TomTom` (or `Search
   Master's arrow`, or `chat only`), or `waypoint not set: <why>`. A point TomTom refused says so.
+- **A key press that finds nothing (DC-18):** the key's `[TIMING]` line ends with what was under the pointer,
+  `act=close, nothing known under the pointer (frame EUI_CustomQuestTracker.Row3, EllesmereUI tracker shown)`,
+  on both keys: the frame's debug name, `frame unnamed`, `a forbidden frame` or `no frame`, and whether
+  EllesmereUI's quest tracker is on screen. A tracker's own frame here, over a quest, says that an update
+  renamed the fields the quest is read from. No line of its own.
+- **How the search indexes came in (DC-19):** `[SEARCH] search indexes ready: 7 from the saved copy, 0 built
+  (<n> steps this session)`, once a build, with `, 2 kept` after `built` when ForeverDB_Full came in and
+  changed nothing in two of them.
 - **The optional addons:** `[Init] optional addons: ForeverDB yes, ForeverDB_Full no, Auctionator yes, TomTom
   no, Pawn no`, once a session, when logging is first turned on.
 
@@ -93,9 +101,9 @@ and nothing at all while it is off:
   line), and `ItemSearch-recipes step <n>: <ms> ms (over the 5 ms budget)` for a step past twice it.
   None prints when something else built the index first (a hover, or `/sm diagnostics`' recipe count).
 - **The Wowhead key:** `wowhead key: <ms> ms (decide …) act=<item|npc|quest>=<id>`, or `act=none`
-  over nothing. `decide` is the read of what is under the pointer (modules/Wowhead.lua, WH.Hovered).
+  over nothing, with what was there (DC-18, above). `decide` is the read of what is under the pointer (modules/Wowhead.lua, WH.Hovered).
 - **The Search Master key:** `key press: <ms> ms (decide …) act=<show|quest|creature> <item|quest|creature>=<id>`,
-  or `act=<close|open>` with nothing under the pointer. The
+  or `act=<close|open>` with nothing under the pointer and what was there (DC-18, above). The
   window's own line follows: `window show <kind> <id>` or `window open`, with its `ForeverDB_Full`,
   `ForeverDB` and `paint` parts. The `paint` part carries its own parts in brackets (NS-DBG-2), in
   the order they ran: `panel` (the title, the verdict panel and the back and forward buttons),

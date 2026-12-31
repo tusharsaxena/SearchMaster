@@ -120,7 +120,7 @@ local function finish()
         local S = LibStub and LibStub("LibKa0s-Stepper-1.0", true)
         if S and S.WhenIdle then S.WhenIdle("ItemSearch-npc-prewarm", NPC.Prewarm) end
     end
-    NS.Debug("SEARCH", "creature indexes built (%d steps this session)", step.steps)
+    NS.Trace.IndexesReady(step.steps)
     NS.Debug("TIMING", "index build: %d steps, %.0f ms of steps in all, largest step %.1f ms", step.steps,
         step.ms or 0, step.largest or 0)
     afterBuild(first)

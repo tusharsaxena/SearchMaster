@@ -321,9 +321,9 @@ function WH.RowSubject(focus)
 end
 
 --- What is under the pointer (see the header), or nil.
+--- @param focus table|nil Compat.MouseFocus's frame
 --- @return string|nil kind, number|nil id
-function WH.Hovered()
-    local focus = Compat.MouseFocus()
+function WH.Hovered(focus)
     local kind, id = WH.RowSubject(focus)
     if kind then return kind, id end
     kind, id = IK().Hovered(focus)
@@ -342,10 +342,15 @@ function WH.Press()
         return "refused"
     end
     local t = NS.Timing.Start("wowhead key")
-    local kind, id = WH.Hovered()
+    local focus = Compat.MouseFocus()
+    local kind, id = WH.Hovered(focus)
     NS.Timing.Mark(t, "decide")
     local act = kind and WH.Show(kind, id) and kind or "none"
-    if kind then NS.Timing.Done(t, "act=%s=%d", kind, id) else NS.Timing.Done(t, "act=none") end
+    if kind then
+        NS.Timing.Done(t, "act=%s=%d", kind, id)
+    else
+        NS.Timing.Done(t, "act=none%s", NS.Trace.Pointer(focus))
+    end
     return act
 end
 

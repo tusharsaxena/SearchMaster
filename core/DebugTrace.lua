@@ -1,8 +1,9 @@
 local _, NS = ...
 -- core/DebugTrace.lua — the debug console's lines about why nothing happened (the debug coverage check of
 -- 2026-12-28, docs/debug-coverage/2026-12-28/): a hover that wrote no block and the answer of one that did,
--- a window or a key refused, and what the window's right pane shows, work combat holds, a visit not read, an error
--- caught, where a waypoint went, a setting's table value and the optional addons found.
+-- a window or a key refused, a key press that found nothing, how the search indexes came in, what the
+-- window's right pane shows, work combat holds, a visit not read, an error caught, where a waypoint went, a
+-- setting's table value and the optional addons found.
 --
 -- Every function is gated on debug logging first: off, nothing is read, built or remembered
 -- (debug-logging-§4). A line that a repeating path would repeat goes through the console's own gate
@@ -160,6 +161,38 @@ function Trace.CreatureBlock(t, tip, static, cold, reads, paintAt)
             reads.ask, (NS.Timing.Clock() or paintAt) - paintAt)
     end
     NS.Timing.DoneHover(t, tip, answer, "%s", note)
+end
+
+-- ── a key press that finds nothing (DC-18) ──────────────────────────────────────────────────
+
+--- The end of a key's timing line when nothing known is under the pointer: what is there, and whether
+--- EllesmereUI's quest tracker is shown, whose rows are read by fields an update may rename. Empty while
+--- debug logging is off, with nothing read.
+--- @param focus table|nil NS.Compat.MouseFocus's frame
+--- @return string
+function Trace.Pointer(focus)
+    if not on() then return "" end
+    local Compat, what = NS.Compat, "no frame"
+    if focus then
+        what = Compat.IsForbiddenFrame(focus) and "a forbidden frame" or "frame " .. (Compat.FrameName(focus) or "unnamed")
+    end
+    return (", nothing known under the pointer (%s%s)"):format(what,
+        Compat.EllesmereTrackerShown() and ", EllesmereUI tracker shown" or "")
+end
+
+-- ── the search indexes are in (DC-19) ───────────────────────────────────────────────────────
+
+--- An index build ended after `steps` steps this session: how many indexes came from the last session's
+--- saved copy, how many were built, and how many ForeverDB_Full left as they were.
+--- @param steps number
+function Trace.IndexesReady(steps)
+    if not on() then return end
+    local n = { saved = 0, built = 0, kept = 0 }
+    for _, st in pairs((NS.ForeverDB.IndexStatus())) do
+        if st.built and n[st.how] then n[st.how] = n[st.how] + 1 end
+    end
+    NS.Debug("SEARCH", "search indexes ready: %d from the saved copy, %d built%s (%d steps this session)", n.saved,
+        n.built, n.kept > 0 and (", %d kept"):format(n.kept) or "", steps)
 end
 
 -- ── the window (DC-3, DC-4) ─────────────────────────────────────────────────────────────────

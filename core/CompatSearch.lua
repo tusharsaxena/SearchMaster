@@ -512,13 +512,19 @@ local function blockQuest(f)
     return isQuestModule(plainTable(rawget(block, "parentModule"))) and plainId(rawget(block, "id")) or nil
 end
 
+-- EllesmereUI's quest tracker while it is on screen and may be read, or nil.
+local function ellesmereTracker()
+    local tracker = readable(_G.EUI_CustomQuestTracker)
+    return tracker and ask(tracker, "IsShown") == true and tracker or nil
+end
+
 -- 3. EllesmereUI's quest tracker (read in EllesmereUI 10.2.5): a row holds its `kind` and `id`, an objective
 -- line ("obj") its title row in `head`, and the click overlay, which hangs outside the tracker, its row in
 -- `line`. Zone headers and recipes are rows too, so the kind must be "quest". These fields are private: an
 -- update that renames them ends in no quest here, never in an error.
 local function ellesmereQuest(f)
-    local tracker = readable(_G.EUI_CustomQuestTracker)
-    if not (tracker and ask(tracker, "IsShown") == true) then return nil end
+    local tracker = ellesmereTracker()
+    if not tracker then return nil end
     local row = readable(rawget(f, "line")) or f
     if plainString(rawget(row, "kind")) == "obj" then row = readable(rawget(row, "head")) end
     if not row or plainString(rawget(row, "kind")) ~= "quest" then return nil end
@@ -539,6 +545,21 @@ function Compat.QuestOfFrame(f)
     if not f then return nil end
     return fieldQuest(f) or climb(f, blockQuest) or climb(f, ellesmereQuest) or logTitleQuest(f)
 end
+
+--- Frame `f`'s name for a debug line: GetDebugName's, which places an unnamed frame under its parent, else
+--- GetName's, each in pcall. Nil for a forbidden frame, which is asked nothing, a secret name or no name.
+--- @param f table|nil
+--- @return string|nil
+function Compat.FrameName(f)
+    f = readable(f)
+    if not f then return nil end
+    local name = plainString(ask(f, "GetDebugName")) or plainString(ask(f, "GetName"))
+    return name ~= "" and name or nil
+end
+
+--- Whether EllesmereUI's quest tracker is on screen and may be read (a debug line's word).
+--- @return boolean
+function Compat.EllesmereTrackerShown() return ellesmereTracker() ~= nil end
 
 -- ── spells and professions ──────────────────────────────────────────────────────────────────
 

@@ -27,7 +27,7 @@ free number in its theme, and a retired number is never reused.
 | PROFILE-1 | Profile | A profile switch re-applies the window |
 | STATE-1 | State | Disable and enable |
 | COMBAT-1..2 | Combat | Combat ends test mode; the panel refuses in combat; Reset all settings refused in combat |
-| DIAG-1..14 | Diagnostics | The report, the perf workflow, feature verbs during a capture, the capture's client line, the debug console's fold, the debug console's fade, the load-time indexing lines in chat, the hitch watch stopped while disabled, the debug trace's hover lines, the debug trace's window and refusal lines, the debug trace in combat, the debug trace of a click and a setting, the report's window line, how each ForeverDB index was made (DIAG-14) |
+| DIAG-1..16 | Diagnostics | The report, the perf workflow, feature verbs during a capture, the capture's client line, the debug console's fold, the debug console's fade, the load-time indexing lines in chat, the hitch watch stopped while disabled, the debug trace's hover lines, the debug trace's window and refusal lines, the debug trace in combat, the debug trace of a click and a setting, the report's window line, how each ForeverDB index was made (DIAG-14), a held hover's quest line, a key press over nothing and how the indexes came in |
 | DEGRADED-1 | Degraded | A library-absent install |
 | LOC-1 | Non-English client | What the addon reads that a translation could break |
 | SMR-1..10 | Rename to Search Master | The rename from Ka0s Item Search (ItemSearch#11): the AddOns list and icon, `/sm` and `/searchmaster` with `/is` and `/itemsearch` gone, the launcher logo, the settings pages and landing logo, the key bindings and their defaults, fresh saved data, the names in the window, tooltip, chat, debug console and perf window, the old keys carried over |
@@ -2027,6 +2027,13 @@ window titled "Wowhead Link" (a line, a one-line box holding the address, a Clos
   progress → one `quest <id> objectives: N (<read>)` line for that quest, and no other while N stays the same.
   The tooltip's own counts still move. Failure: the same line again and again, a tooltip count that stands
   still, or a Lua error. Result:
+- **DIAG-16. A key press over nothing, and how the indexes came in (DC-18, DC-19).** Log in after a session in
+  which the indexes finished, `/sm debug on` at once and wait 20 s → one `search indexes ready:` line that says
+  `7 from the saved copy, 0 built`. Press the Search Master key and the Wowhead key with the pointer on empty
+  ground, then on a tracker's header → each key's line ends `nothing known under the pointer (frame ...)`, with
+  `EllesmereUI tracker shown` only while that tracker is on screen. Press over a tracked quest → the quest opens and
+  the line has no such ending. Failure: `built` for indexes read back, no frame named, a wrong tracker word, or a
+  Lua error. Result:
 
 ## Degraded
 
@@ -2058,6 +2065,7 @@ window titled "Wowhead Link" (a line, a one-line box holding the address, a Clos
 | WINDOW-27, NS-TM-10 | TS-1 to TS-5, the test-sim re-look of 2026-12-30 (docs/test-sim/2026-12-30): test mode's other rough worths, two crates merged into one row, and a vein of unknown skill | new and not yet run in the client |
 | IS-16 | R2-SM (2026-12-29, LibKa0s#176): a gathering node's skill read from ForeverDB by the object's id | the expectation changed, so its Result is cleared; not yet run in the client |
 | PANEL-7, IS-78 | R2-SM (2026-12-29, LibKa0s v1.149.0; `docs/revendor/2026-12-29-v1.149.0/`, Ka0sAddonsCommonTasks `docs/2026-12-29-ISSUE_BATCH_2/`): the windows Tool window scale's tooltip names, and same-named chests judged by their samples added up | new and not yet run in the client |
+| DIAG-16 | DC-18 and DC-19, the debug coverage check of 2026-12-30 (docs/debug-coverage/2026-12-30), built 2026-12-31: what was under a key press that found nothing, and how the indexes came in | new and not yet run in the client |
 | DIAG-15 | SM-22 (SearchMaster#22, 2026-12-29; Ka0sAddonsCommonTasks `docs/2026-12-29-ISSUE_BATCH_2/`): the quest objectives line written on change | new and not yet run in the client |
 | IS-77, NS-WD-2, NS-WD-7, NS-WD-8 | SM-144 (LibKa0s#144, 2026-12-28; Ka0sAddonsCommonTasks `docs/2026-12-28-ISSUE_BATCH/`): an item's source rows, the gathering kinds and the chance text from LibKa0s | IS-77 is new; NS-WD-2, NS-WD-7 and NS-WD-8 show chances such as `0.05%` where they showed `<0.1%`, so their Results are cleared; not yet run in the client |
 | NS-TIP-38, NS-WIN-29, NS-TM-9 | SM-21B (SearchMaster#21, 2026-12-28; Ka0sAddonsCommonTasks `docs/2026-12-28-ISSUE_BATCH/`): a thinly recorded drop as "1 of 1", and a worth that rests on one marked rough | new and not yet run in the client |

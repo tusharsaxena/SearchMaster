@@ -150,7 +150,8 @@ function IK.Press()
         return "off"
     end
     local t = NS.Timing.Start("key press")
-    local kind, id = IK.Hovered(Compat.MouseFocus())
+    local focus = Compat.MouseFocus()
+    local kind, id = IK.Hovered(focus)
     local act = IK.Decide(W.IsShown(), W.ShownItem(), kind == "item" and id or nil, kind == "npc" and id or nil,
         kind == "quest" and id or nil)
     NS.Timing.Mark(t, "decide")
@@ -158,7 +159,7 @@ function IK.Press()
     if kind then
         NS.Timing.Done(t, "act=%s %s=%d", act, kind == "npc" and "creature" or kind, id)
     else
-        NS.Timing.Done(t, "act=%s", act)
+        NS.Timing.Done(t, "act=%s%s", act, NS.Trace.Pointer(focus))
     end
     return act
 end
