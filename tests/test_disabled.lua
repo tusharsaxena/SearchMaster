@@ -222,13 +222,15 @@ test("disabled 6: firing every baseline event writes nothing, says nothing, show
         end
     end
     assertTrue(events.PLAYER_REGEN_DISABLED, "the combat-entry event is in the baseline by name")
-    -- red under: drop addon:UnregisterAllEvents() from NS.StandDown (core/SearchMaster.lua):
-    -- OnEnterCombat runs on PLAYER_REGEN_DISABLED, ends test mode and prints.
+    -- red under: drop addon:UnregisterAllEvents() from NS.StandDown (core/SearchMaster.lua): a fire
+    -- then reaches a handler, though no handler writes, prints or shows anything here (IS-60).
     disable()
     M.__resetSvWrites()
     M.__resetPrinted()
     local shown = shownTop()
-    for event in pairs(events) do M.__fire(event) end
+    for event in pairs(events) do
+        assertEqual(M.__fire(event), 0, event .. " reached a handler while disabled")
+    end
     assertEqual(#M.__svWrites(), 0, "SavedVariables writes from a game event")
     assertEqual(#M.__printed(), 0, "lines printed: " .. joined(M.__printed()))
     assertEqual(joined(newShows(shown, shownTop())), "", "frames shown by a game event")
