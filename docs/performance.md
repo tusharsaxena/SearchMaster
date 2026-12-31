@@ -1245,6 +1245,27 @@ no client info, which allocates less gross (a fresh world show 1,420,740 bytes a
 moved the collector's pace past the net ceilings. In `tests/perf_budgets.lua` (no API in its mock)
 `npcHoverCold` fell from 852,837 to 706,021 bytes; no ceiling moved.
 
+### The window shows judged on gross bytes (IS-59, 2026-12-31)
+
+`npcWindowShowWorld` failed its 225,000-byte ceiling on every run, at a different figure each time: 293,344
+to 730,174 bytes. The code did not get heavier. A fresh show allocates 1,915,909 bytes with the collector
+stopped, the same in every run, and keeps under 30 of them once a full collection has run. The ceiling
+judged the net growth over 50 shows, which is what the collector has not yet freed when the loop ends, and
+that moves with its pace.
+
+`tests/perf.lua` now holds the three window shows to one show's gross bytes (`grossOf`, the collector
+stopped), measured after the 50. What is judged has changed; no allowance has been raised for a dearer show.
+
+| Scenario | Gross bytes a show | Ceiling (some 2% over) | Net ceiling it replaces |
+|---|---|---|---|
+| `npcWindowShowMany` | 4,195,615 | 4,280,000 | 1,150,000 |
+| `npcWindowShowWorld` | 1,915,909 | 1,955,000 | 225,000 |
+| `npcWindowShowRelated` | 73,331 | 74,800 | 78,100 |
+
+The net figures stay in the printed table for orientation. The two ratio checks (hidden against shown, the
+long Related list against the short) are as they were, and so are the hover and index ceilings, whose net
+bytes repeat from run to run.
+
 ### The gear snapshot stays lazy (FU-IS-STUT3, not built, 2026-12-23)
 
 The verdict's gear snapshot is read on the first gear item judged (`StandUp{ lazy = true }`,
