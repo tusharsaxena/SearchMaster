@@ -103,8 +103,8 @@ test("test mode: the canned reader answers the ForeverDB reader's shapes", funct
     assertEqual(table.concat(R.ItemVendors(2678).vendors, ","), table.concat(R.ItemSources(2678).vendors, ","))
     assertTrue(R.ItemVendors(2589) == nil and R.ItemVendors(1) == nil, "no vendor: nil")
     assertEqual(#R.QuestsForItem(1), 0); assertEqual(#R.RewardFrom(1), 0); assertEqual(#R.SkinnedFrom(1), 0)
-    -- RecipeTaught (LibKa0s v1.150.0): a trainer of each side and one for both, each with a spot; a Cooking
-    -- recipe has none, so its row still reads Trainer; an unknown spell nil
+    -- RecipeTaught (LibKa0s v1.150.0): a trainer of each side and one for both, each with a spot; most
+    -- Cooking recipes have none, so their rows still read Trainer; an unknown spell nil
     local taught = R.RecipeTaught(2152)
     assertEqual(#taught.trainers, 4); assertEqual(#taught.items, 0)
     local sides = {}
@@ -116,6 +116,9 @@ test("test mode: the canned reader answers the ForeverDB reader's shapes", funct
     assertTrue(sides.A and sides.H and sides.AH, "both sides and one for both")
     assertEqual(#R.RecipeTaught(2538).trainers, 0, "Charred Wolf Meat, a Cooking recipe")
     assertTrue(R.RecipeTaught(1) == nil)
+    for _, spell in ipairs({ 1244431, 1244432, 1259342, 2544, 2546 }) do   -- Mild Spices' own (2026-12-31)
+        for _, t in ipairs(R.RecipeTaught(spell).trainers) do assertTrue(t.name:find("^Sample ") ~= nil, t.name) end
+    end
     local p, origin = R.VendorPriceAt(990011, 2678)
     assertEqual(p, 10); assertEqual(origin, "vendx")
     assertTrue(R.Item(TM.FIRST) ~= R.Item(TM.FIRST), "a fresh table each call, as the library's")
@@ -441,6 +444,49 @@ test("test mode: a canned vein whose skill nobody knows reads a muted ? in Gathe
     assertTrue(unknown ~= nil, "the vein is a node")
     local cell = NS.ItemSearchCells.GatherSkillCell(unknown, {})
     assertEqual(cell.text, "?"); assertEqual(cell.tone, "muted")
+end)
+
+-- docs/test-sim/2026-12-31: every way a trainer's recipe can read, on Mild Spices' own Cooking and First Aid
+-- recipes, so the two professions anyone can learn show them all.
+local function mildSpicesTrainers(side)
+    local NS = T.enableAddon{ mock = function(mm)
+        FDB.install(mm, { preset = "missing" })
+        local lines = { { name = "Cooking", rank = 1, skillID = 185 }, { name = "First Aid", rank = 1, skillID = 129 } }
+        mm.C_SkillInfo = { GetNumSkillLines = function() return #lines end, GetSkillLineInfo = function(i) return lines[i] end }
+        mm.UnitFactionGroup = function() return side, side end
+    end }
+    NS.ToggleTestMode()
+    local W, by = NS.ItemSearchWindow, {}
+    W.ShowItem(2678)
+    W.SelectTab("crafting")
+    for _, r in ipairs(W.TableRows()) do
+        if r._tip and r:IsShown() then
+            local n, last = 0, nil
+            for _, line in ipairs(r._tip.rows) do if line[1] == "Trainer" then n, last = n + 1, line[2] end end
+            by[r._tip.title] = { status = r._row.cells.status.text, pin = r.pin:IsShown(), n = n, last = last }
+        end
+    end
+    NS.ToggleTestMode()
+    return by
+end
+
+test("test mode: Mild Spices' trainer recipes read every way: many trainers, one with no place, the other side's alone, none (2026-12-31 TS-1 to TS-3)", function()
+    for side, own in pairs({ Alliance = { mine = "Crab Cake", other = "Dry Pork Ribs", only = "(Horde only)" },
+        Horde = { mine = "Dry Pork Ribs", other = "Crab Cake", only = "(Alliance only)" } }) do
+        local by = mildSpicesTrainers(side)
+        local many, lost, none = by["Lesser Healing Potion"], by["Simple Poultice"], by["Spiced Wolf Meat"]
+        -- red under: four trainers at most, so the hover's cap was never drawn
+        assertTrue(many ~= nil and many.status:find("^Trainer: Sample ") ~= nil and many.pin, side .. ": the crowd")
+        assertEqual(many.n, 7, "six and the rest"); assertEqual(many.last, "and 2 more")
+        -- red under: every canned trainer with a spot
+        assertEqual(lost.status, "Trainer: Sample Wandering Trainer"); assertFalse(lost.pin, "no place, no pin")
+        -- red under: no recipe only the other side teaches
+        local mine, other = by[own.mine], by[own.other]
+        assertTrue(mine.status:find("^Trainer: Sample ") ~= nil and mine.pin, side .. ": " .. mine.status)
+        assertEqual(other.status, "Trainer"); assertFalse(other.pin); assertEqual(other.n, 1)
+        assertTrue(other.last:find(own.only, 1, true) ~= nil, other.last)
+        assertEqual(none.status, "Trainer"); assertEqual(none.n, 0); assertFalse(none.pin)
+    end
 end)
 
 -- TS-7: the Matches list full and overflowing, in four qualities, with a long name.

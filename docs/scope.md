@@ -24,7 +24,8 @@ I keep it?
   Related, Sells, Trains and Skinned into tabs, configured on the Creatures page;
 - test mode, which shows a canned item set, and canned creatures and quests, without ForeverDB: In your
   log's objectives and a ready quest, the common turn-ins and Still need among them (docs/test-sim/2026-12-26), Worth per
-  kill with and without an auction price (docs/test-sim/2026-12-28) and marked rough (docs/test-sim/2026-12-30), and no Wowhead link for a canned creature or quest, whose ids are invented.
+  kill with and without an auction price (docs/test-sim/2026-12-28) and marked rough (docs/test-sim/2026-12-30), a recipe's trainers
+  (docs/test-sim/2026-12-31), and no Wowhead link for a canned creature or quest, whose ids are invented.
 
 Everything Drop Watcher's Item Search did at the split (DropWatcher#19) is here; Drop Watcher keeps
 none of it.

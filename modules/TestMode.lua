@@ -40,8 +40,11 @@ local _, NS = ...
 -- the first one's row merges with (TS-3), and a vein whose skill neither ForeverDB nor the curated list knows, "?"
 -- (TS-4).
 -- LIB:ForeverDB:RecipeTaught (2026-12-31): four sample trainers teach every shipped recipe but Cooking's, one for
--- each side and two for both, so a trainer's recipe of a profession you have names one and has a pin; a Cooking
--- recipe has none and still reads Trainer.
+-- each side and two for both, so a trainer's recipe of a profession you have names one and has a pin; most Cooking
+-- recipes have none and still read Trainer.
+-- docs/test-sim/2026-12-31: five of Mild Spices' own Cooking and First Aid recipes read the other ways a trainer's
+-- recipe can: eight trainers (the hover's "and 2 more", TS-1), one trainer with no place (named, no pin; TS-2) and a
+-- trainer of one side alone, one recipe for each side (TS-3).
 --
 -- NPC SEARCH (ItemSearch#10). The reader's creature lookups (DropsOf, QuestsOf, VendorItems, Trains,
 -- SearchNPCs, QuestInfo, ...) and the creature sample tooltip are modules/TestModeCreatures.lua's, over
@@ -312,15 +315,35 @@ local SKINNED = {
 }
 
 -- A recipe's trainers (RecipeTaught's `trainers`), in ForeverDB's shape and order; apart from CREATURES, so the
--- window's creature list stays as it is. NO_TRAINER is the skill line ForeverDB "names none" for (Cooking).
+-- window's creature list stays as it is. NO_TRAINER is the skill line ForeverDB "names none" for (Cooking), but for
+-- the recipes in TAUGHT_BY.
 local TRAINERS = {
     { id = 990034, name = "Sample Camp Trainer", subname = "Trade Trainer", faction = "H" },
     { id = 990032, name = "Sample Workshop Trainer", subname = "Trade Trainer", faction = "AH" },
     { id = 990033, name = "Sample Guild Trainer", subname = "Trade Trainer", faction = "A" },
     { id = 990035, name = "Sample Harbor Trainer", subname = "Trade Trainer", faction = "AH" },
 }
-local IS_TRAINER, NO_TRAINER = {}, 185
-for _, t in ipairs(TRAINERS) do IS_TRAINER[t.id] = true end
+local NO_TRAINER = 185
+
+-- The recipes that read another way, by spell, all on Mild Spices (docs/test-sim/2026-12-31): Lesser Healing Potion
+-- and Minor Healing Potion have more trainers than the hover lists (ISC.SOURCE_ROWS), Simple Poultice one with no
+-- place, Crab Cake an Alliance trainer alone and Dry Pork Ribs a Horde one alone. Spiced Wolf Meat keeps none.
+local CROWD = {
+    TRAINERS[1], TRAINERS[2], TRAINERS[3], TRAINERS[4],
+    { id = 990036, name = "Sample Mill Trainer", subname = "Trade Trainer", faction = "AH" },
+    { id = 990037, name = "Sample Quarry Trainer", subname = "Trade Trainer", faction = "AH" },
+    { id = 990038, name = "Sample Orchard Trainer", subname = "Trade Trainer", faction = "AH" },
+    { id = 990039, name = "Sample Bridge Trainer", subname = "Trade Trainer", faction = "AH" },
+}
+local NO_PLACE = { { id = 990040, name = "Sample Wandering Trainer", subname = "Trade Trainer", faction = "AH" } }
+local TAUGHT_BY = {
+    [1244431] = CROWD, [1244432] = CROWD, [1259342] = NO_PLACE,
+    [2544] = { TRAINERS[3] }, [2546] = { TRAINERS[1] },
+}
+
+-- The trainers with a spot: every one but the wandering one.
+local IS_TRAINER = {}
+for _, t in ipairs(CROWD) do IS_TRAINER[t.id] = true end
 
 local PRICES = { ["990011:2678"] = 10, ["990012:2678"] = 10, ["990013:2678"] = 12, ["990011:818"] = 400 }
 
@@ -389,7 +412,8 @@ function R.RewardFrom(id) return copy(REWARD_FROM[id]) or {} end
 function R.RecipeTaught(spell)
     local r = NS.Recipes and NS.Recipes.Get(spell)
     if type(r) ~= "table" then return nil end
-    return { skillLine = r.skillLine, skill = r.min, trainers = r.skillLine ~= NO_TRAINER and copy(TRAINERS) or {}, items = {} }
+    local trainers = TAUGHT_BY[spell] or (r.skillLine ~= NO_TRAINER and TRAINERS) or {}
+    return { skillLine = r.skillLine, skill = r.min, trainers = copy(trainers), items = {} }
 end
 function R.StartsQuest(id) return copy(STARTS[id]) end
 function R.SkinnedFrom(id) return copy(SKINNED[id]) or {} end

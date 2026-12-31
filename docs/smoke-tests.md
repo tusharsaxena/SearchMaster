@@ -12,7 +12,7 @@ free number in its theme, and a retired number is never reused.
 |---|---|---|
 | INSTALL-1..3 | Install | Load on Forever, absent on Retail, the first-run skin picker |
 | SLASH-1..2 | Slash | `/sm` and `/searchmaster`, help, the bare command |
-| WINDOW-1..27 | Window | Toggle, drag and lock, test mode, the key binding, the title-bar marks' tooltips, the lock mark's face, test mode's badge words, test mode's tabs and kinds, test mode never naming the player, the fold to the title bar, the folded window's test-mode word, test mode's unknown-quest item, completed quest and six-section item, the window's fade in and out, its reversal, 0 s and the fade off, the folded marker on the library fold, the locked window's hidden grip, test mode through the fade, test mode expanding a folded locked window, test mode's merged crates and unknown skill |
+| WINDOW-1..28 | Window | Toggle, drag and lock, test mode, the key binding, the title-bar marks' tooltips, the lock mark's face, test mode's badge words, test mode's tabs and kinds, test mode never naming the player, the fold to the title bar, the folded window's test-mode word, test mode's unknown-quest item, completed quest and six-section item, the window's fade in and out, its reversal, 0 s and the fade off, the folded marker on the library fold, the locked window's hidden grip, test mode through the fade, test mode expanding a folded locked window, test mode's merged crates and unknown skill, test mode's recipe trainers |
 | IS-1..83 | Item Search | The tooltip block and badge, the Search Master key, the window's search, tabs, pins, bars and verdict panel, ForeverDB and ForeverDB_Full, recorded prices, Auctionator, the profession window, the gathering nodes, the Keep or Sell page; the shared waypoint list and Chat only, the withdrawn load and a failed Full, the pooled section order list, kept settings bodies, the 0.08 icon crop; a Skyborne character's race-limited quests (FU-IS-RACEBIT); the Search Master key on a quest (IS-76) |
 | NS-TIP-1..38 | NPC Search tooltip | The creature block on unit tooltips (ItemSearch#10): its label facts and sections, the in-log quests and drops, the badge glyphs, the first-hover load and index build, the gates and modifier, never on players or pets, the refill, combat and the stand-down; the game's quest marks (R1): ready to turn in, too low, completed; the verbs and progress (R2, R3); item icons (R4), their edge neutral and the name in its quality color (FU-IS-EDGE); worth per kill at the vendor price or the auction net the verdict picks (R5, C4); a gap after each item icon (F1), measured (FU-IS-GAP2); no dot before Quests or Worth per kill rows (FU-IS-NODOT) nor any "and N more" (FU-IS-MOREBULLET); the same small gap above and below every section heading (FU-IS-HEADGAP, FU-IS-HEADGAP2); the creature block spaced like the item block, no line between its sections (FU-IS-HEADGAP3); no stutter on the first tooltips (FU-IS-STUT1); a Skyborne character's race-limited quests (FU-IS-RACEBIT); the shared Ka0s header on both blocks (LibKa0s v1.146.0) |
 | NS-WIN-1..29 | NPC Search window | The window as one browser (ItemSearch#10): the grouped search (Items, Creatures, Quests), the group folds and sorts, the creature and quest panes, back and forward, the cross-links from an item's creature sources, the Search Master key over a creature; the creature's header (con color, worth, Nearest spawn) and its tabs, their sorts and filters, the Drops tab's columns and its Value hover (R8), the one column grammar of every creature and quest tab (R9), the quest view, row clicks through the history; the worth and per kill at the vendor price or the auction net the verdict picks (R5, C4); the worth kept in view at the 900 px minimum, the Drops Item header's words, a search the index finished while the window was closed (IR-IS-REV); one spawn's word on the facts line (TS-6); a rough worth and a thin drop's cell (SearchMaster#21) |
@@ -206,6 +206,13 @@ free number in its theme, and a retired number is never reused.
   spots and "Merged: 2 kinds of Sample Supply Crate". Click Copper Ore → Gathered from lists Copper Vein at 1 and
   Sample Ore Vein with a gray "?" under Skill. Failure: two crate rows, no Merged line, a blank Skill, or a Lua
   error. Result:
+- **WINDOW-28. Test mode's recipe trainers (docs/test-sim/2026-12-31 TS-1 to TS-3).** On a character with Cooking and
+  First Aid at a low rank (a recipe you know reads Known instead), `/sm test`, click Mild Spices → Crafting. Lesser
+  Healing Potion reads "Trainer: Sample ..." with a pin; hover it → six trainers and "and 2 more". Simple Poultice
+  reads "Trainer: Sample Wandering Trainer", with no zone and no pin. Crab Cake (as Horde) or Dry Pork Ribs (as
+  Alliance) reads a plain "Trainer" with no pin; hover it → the one trainer, marked "(Alliance only)" or "(Horde
+  only)". Spiced Wolf Meat reads a plain "Trainer" and its hover names nobody. Failure: a pin that leads nowhere, the
+  other faction's trainer under For you, more than seven Trainer lines, or a Lua error. Result:
 
 ## Item Search
 
@@ -2055,6 +2062,7 @@ window titled "Wowhead Link" (a line, a one-line box holding the address, a Clos
 
 | ID | Origin | Why it is owed |
 |---|---|---|
+| WINDOW-28 | TS-1 to TS-3, the test-sim re-look of 2026-12-31 (docs/test-sim/2026-12-31): test mode's recipe trainers, more than the hover lists, one with no place, and the other faction's alone | new and not yet run in the client |
 | IS-83, NS-SET-12 | the same review, D-9, D-12 to D-14 and D-17 to D-19: defaults in every tooltip, words and dimming | new and not yet run in the client |
 | IS-82 | the same review, D-3: the Skin tab's Texture on the drop chance bars | new and not yet run in the client |
 | IS-81 | the same review, D-2 and D-16: the arrow's opacity and the library's words | new and not yet run in the client |

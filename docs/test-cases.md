@@ -1080,7 +1080,7 @@ Total.
 - no foreverdb: loading late, the first hover shows no block and loads nothing in its post call; after the load, the block
 - no foreverdb: a reshaped or failing ForeverDB says it did not load, and the tooltip stays quiet
 
-### test_test_mode.lua (28)
+### test_test_mode.lua (29)
 
 - test mode: without ForeverDB the window shows the canned set and the strip
 - test mode: the sample tooltip is the first canned item's, beside the window, with the canned block
@@ -1100,6 +1100,7 @@ Total.
 - test mode: the canned drops and nodes hold every kind the tabs filter on
 - test mode: the canned crates of one name draw one row with their samples pooled (2026-12-30 TS-3)
 - test mode: a canned vein whose skill nobody knows reads a muted ? in Gathered from (2026-12-30 TS-4)
+- test mode: Mild Spices' trainer recipes read every way: many trainers, one with no place, the other side's alone, none (2026-12-31 TS-1 to TS-3)
 - test mode: the canned matches overflow the list and span four qualities
 - test mode: with no Widgets library the title carries the mode word
 - test mode: Reset all settings previews it through the re-armed picker; the picker's close leaves it off
@@ -1373,7 +1374,7 @@ Total.
 | test_item_search_settings.lua | 34 |
 | test_npc_search_settings.lua | 16 |
 | test_no_foreverdb.lua | 4 |
-| test_test_mode.lua | 28 |
+| test_test_mode.lua | 29 |
 | test_npc_test_mode.lua | 19 |
 | test_launcher.lua | 4 |
 | test_keybinds.lua | 4 |
@@ -1394,4 +1395,4 @@ Total.
 | test_toc_paths.lua | 2 |
 | test_foreverdb_loads.lua | 3 |
 | Skipped | 1 |
-| **Total** | **1080** |
+| **Total** | **1081** |
