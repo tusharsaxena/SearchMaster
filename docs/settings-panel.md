@@ -97,8 +97,8 @@ key Ctrl-Alt-W (stored `ALT-CTRL-W`) by the same rules. Before either default, e
 still bound to a pre-rename `CLICK ItemSearch*` command to its Search Master command
 (`IK.MoveOldBindings`, the 2026-12-25 rename).
 
-The launcher's right-click menu lists Enabled, Locked, Test mode and Show window; Show window shares
-its handler with `/sm toggle` and the key binding (launcher-§2, launcher-§6).
+The launcher's right-click menu lists Enabled, Locked, Test mode and Show window, then the library's
+Open settings and Open skin selector; Show window shares its handler with `/sm toggle` and the key binding (launcher-§2, launcher-§6).
 
 ## Items
 
