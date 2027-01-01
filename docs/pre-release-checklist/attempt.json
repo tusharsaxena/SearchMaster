@@ -1293,8 +1293,8 @@
       "recommendation": "Leave it for after this release: players see nothing, and a changed Lua file means running the four-suite release battery again. With yes, it is comments only.",
       "changes_files": true,
       "blocks_release": false,
-      "answer": null,
-      "date": null,
+      "answer": "leave",
+      "date": "2027-01-01",
       "applied": false
     }
   ],
