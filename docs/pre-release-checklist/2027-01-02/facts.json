@@ -1,20 +1,20 @@
 {
   "repo": "/mnt/d/Profile/Users/Tushar/Documents/GIT/SearchMaster",
   "addon": "SearchMaster",
-  "head": "a79356198852d2a737f9c7d7379f11377b078f91",
+  "head": "4fbcabfef597787030f6ec0c8e2c50ca021bb1ce",
   "roster": {
     "roster": "/mnt/d/Profile/Users/Tushar/Documents/GIT/WowAddonStandards/standards/ADDONS.md",
     "clients": "forever",
     "slug": "tusharsaxena/SearchMaster"
   },
   "branch": {
-    "current": "feat/2026-12-30-pre-release",
+    "current": "master",
     "default": "master",
     "dirty": [],
     "record": [],
-    "upstream": null,
-    "ahead": null,
-    "behind": null,
+    "upstream": "origin/master",
+    "ahead": 0,
+    "behind": 0,
     "note": "ahead/behind are as of the last fetch; the command fetches first"
   },
   "tag": {
@@ -24,7 +24,7 @@
     "date": "2026-12-26",
     "ancestor_of_head": true
   },
-  "commits_since_tag": 132,
+  "commits_since_tag": 134,
   "smoke": {
     "file": "docs/smoke-tests.md",
     "checks": 325,
@@ -872,10 +872,10 @@
     "note": "whether each number is the current Live one is judged by the command (wow-bump-interface, clients-§1)"
   },
   "version": {
-    "toc": "2.2.0",
+    "toc": "2.3.0",
     "at_tag": "2.2.0",
-    "readme_top": "2.2.0",
-    "readme_top_date": "2026-12-26"
+    "readme_top": "2.3.0",
+    "readme_top_date": "2027-01-02"
   },
   "proposal": {
     "base": "2.2.0",
@@ -908,6 +908,18 @@
       }
     ],
     "commits": [
+      {
+        "sha": "e43fdf7b9a",
+        "subject": "Release 2.3.0",
+        "level": "patch",
+        "why": "player files changed, nothing new named"
+      },
+      {
+        "sha": "bf3dd1aa50",
+        "subject": "Record release checklist 2027-01-02",
+        "level": "none",
+        "why": "touches only paths .pkgmeta ignores"
+      },
       {
         "sha": "a793561988",
         "subject": "Docs: last sync before 2.3.0 (every entry of the minimap button's menu)",
@@ -1790,6 +1802,13 @@
         "markers_in_file": []
       },
       {
+        "path": "core/Namespace.lua",
+        "vendored": false,
+        "debug_named": false,
+        "markers_in_diff": [],
+        "markers_in_file": []
+      },
+      {
         "path": "core/RecipesSetup.lua",
         "vendored": false,
         "debug_named": false,
@@ -2415,8 +2434,294 @@
     "note": "changed=null means migration or database files changed with no clear step; the command reads the diff (releasing-§2.B10)"
   },
   "screenshots": {
-    "last_commit_date": "2027-01-02",
-    "visual_candidates": [],
+    "last_commit_date": "2026-12-27",
+    "visual_candidates": [
+      {
+        "sha": "e43fdf7b9a",
+        "date": "2027-01-02",
+        "subject": "Release 2.3.0"
+      },
+      {
+        "sha": "079f8023b8",
+        "date": "2027-01-02",
+        "subject": "Docs: last sync before 2.3.0 (result tabs, when the badge panel shows, Defaults buttons, Tool window scale)"
+      },
+      {
+        "sha": "08b5d4d2c8",
+        "date": "2026-12-31",
+        "subject": "DC-21: say why the skin picker opened on its own, or did not"
+      },
+      {
+        "sha": "eed4b89126",
+        "date": "2026-12-31",
+        "subject": "SET-01: The two quest lists say what they do on hover"
+      },
+      {
+        "sha": "e990febb2c",
+        "date": "2026-12-31",
+        "subject": "IS-58: a gray section checkbox's tooltip says which switch it needs"
+      },
+      {
+        "sha": "d7b6279b5c",
+        "date": "2026-12-31",
+        "subject": "README: say that the Crafting tab names a recipe's trainer"
+      },
+      {
+        "sha": "4972b3172f",
+        "date": "2026-12-31",
+        "subject": "SB-SET: Drop the settings save box wiring, with LibKa0s v1.152.0"
+      },
+      {
+        "sha": "884d86bf04",
+        "date": "2026-12-31",
+        "subject": "README: explain the saved search lists and ask about the recipe trainer"
+      },
+      {
+        "sha": "43fdf29f21",
+        "date": "2026-12-31",
+        "subject": "Sync the docs with the settings, trainer and debug work and fix two file headers"
+      },
+      {
+        "sha": "f8a88a8b92",
+        "date": "2026-12-31",
+        "subject": "TS-1 + TS-2 + TS-3 + TS-4: test mode shows every way a trainer's recipe reads"
+      },
+      {
+        "sha": "10486c65b9",
+        "date": "2026-12-31",
+        "subject": "DC-18 + DC-19: say what a key press found nothing over, and how the indexes came in"
+      },
+      {
+        "sha": "15b061bcaf",
+        "date": "2026-12-31",
+        "subject": "SET-04 + SET-09 + SET-12 + SET-13 + SET-14 + SET-17 + SET-18 + SET-19: Say what each setting does, needs and starts at"
+      },
+      {
+        "sha": "589a7307f1",
+        "date": "2026-12-31",
+        "subject": "SET-03: Draw the drop chance bars in the picked bar texture"
+      },
+      {
+        "sha": "96392d0e8a",
+        "date": "2026-12-31",
+        "subject": "SET-02 + SET-16: Add Arrow opacity and take the library's words for the arrow"
+      },
+      {
+        "sha": "fe295ae2fc",
+        "date": "2026-12-31",
+        "subject": "SET-01 + SET-10: Ask before a page's Defaults clears what the player built"
+      },
+      {
+        "sha": "d8a6e48df8",
+        "date": "2026-12-31",
+        "subject": "SET-05 + SET-06 + SET-07 + SET-08 + SET-11: Group the settings by what they shape"
+      },
+      {
+        "sha": "826dddc959",
+        "date": "2026-12-31",
+        "subject": "IS-56: Correct the load-order comment for the announce step"
+      },
+      {
+        "sha": "2b37ecef7d",
+        "date": "2026-12-31",
+        "subject": "Name the trainer who teaches a recipe"
+      },
+      {
+        "sha": "156168d061",
+        "date": "2026-12-31",
+        "subject": "Re-vendor LibKa0s v1.151.0"
+      },
+      {
+        "sha": "6c992bed1b",
+        "date": "2026-12-30",
+        "subject": "README: creature drops show chances, not badges, and ask one question"
+      },
+      {
+        "sha": "89ac135fb8",
+        "date": "2026-12-30",
+        "subject": "TS-1 + TS-2 + TS-3 + TS-4 + TS-5 + TS-6: test mode shows the other rough worths, merged crates and an unknown skill"
+      },
+      {
+        "sha": "d042ba17eb",
+        "date": "2026-12-30",
+        "subject": "Re-vendor LibKa0s v1.150.0"
+      },
+      {
+        "sha": "b7ce102bbe",
+        "date": "2026-12-29",
+        "subject": "R2-SM (fix): read a gathering node's skill from ForeverDB by the object's id"
+      },
+      {
+        "sha": "8a2c6633de",
+        "date": "2026-12-29",
+        "subject": "R2-SM: re-vendor LibKa0s v1.149.0 and name this addon's own tool windows"
+      },
+      {
+        "sha": "d4196de484",
+        "date": "2026-12-29",
+        "subject": "SM-22: write a quest's objectives line on change, drop an unused function and the unused services read"
+      },
+      {
+        "sha": "717e519d46",
+        "date": "2026-12-29",
+        "subject": "SM-144-F: clear two smoke Results the new chance text touches, fix the Tests badge"
+      },
+      {
+        "sha": "a7a5e39ff7",
+        "date": "2026-12-28",
+        "subject": "SM-144: read source rows, gathering kinds and chance text from LibKa0s"
+      },
+      {
+        "sha": "fb7818ed13",
+        "date": "2026-12-28",
+        "subject": "SM-21B: show thin drops as counts and mark a rough worth"
+      },
+      {
+        "sha": "4b6cfb3ff2",
+        "date": "2026-12-28",
+        "subject": "SM-21A: count thinly recorded drops closer to a typical rate"
+      },
+      {
+        "sha": "9e3a13b016",
+        "date": "2026-12-28",
+        "subject": "SM-19B: save the base indexes between sessions, on by default"
+      },
+      {
+        "sha": "1948fb3a4c",
+        "date": "2026-12-28",
+        "subject": "SM-19A: drop the item-name warm and report how each index was made"
+      },
+      {
+        "sha": "8dbbe70b02",
+        "date": "2026-12-28",
+        "subject": "SM-20B: Ctrl-Alt-S opens the quest under the pointer"
+      },
+      {
+        "sha": "9fe9c9f282",
+        "date": "2026-12-28",
+        "subject": "SM-20A: one quest resolver for the map log and both trackers"
+      },
+      {
+        "sha": "e98030a8e7",
+        "date": "2026-12-28",
+        "subject": "RV-SM: re-vendor LibKa0s v1.148.0 and add Tool window scale"
+      },
+      {
+        "sha": "3199a4803b",
+        "date": "2026-12-28",
+        "subject": "DOCS:comments:stale-statements-2: correct four more comments that describe older behavior"
+      },
+      {
+        "sha": "68fe564576",
+        "date": "2026-12-28",
+        "subject": "DEAD:settings/CreatureRows.lua:Settings.CREATURE_ORDER_KEYS: remove the unused export"
+      },
+      {
+        "sha": "eead2dfb67",
+        "date": "2026-12-28",
+        "subject": "DEAD:settings/ItemSearchRows.lua:Settings.ValidSectionOrder: remove the unused export"
+      },
+      {
+        "sha": "f3974e19cd",
+        "date": "2026-12-28",
+        "subject": "DEAD:modules/ItemSearchBrowse.lua:B.TITLE: remove the unused group names table"
+      },
+      {
+        "sha": "8c3778c9bb",
+        "date": "2026-12-28",
+        "subject": "SIM:2026-12-28:TS-6:followup: the window says \"1 spawn\" for a creature with a single spawn"
+      },
+      {
+        "sha": "49854f1f49",
+        "date": "2026-12-28",
+        "subject": "README: explain the \"Indexing done\" chat line and the waypoint arrow's drag and menu"
+      },
+      {
+        "sha": "4f56bf0d57",
+        "date": "2026-12-28",
+        "subject": "DOCS:comments:stale-statements: correct the comments that describe older behavior"
+      },
+      {
+        "sha": "05e233c148",
+        "date": "2026-12-28",
+        "subject": "DC-1: the prewarm, the badge passes and Full's load build no text while logging is off"
+      },
+      {
+        "sha": "d5d9e0fa0b",
+        "date": "2026-12-28",
+        "subject": "DC-9: one guarded read of the verdict engine, so PeekJudge is back under CCN 15"
+      },
+      {
+        "sha": "e56818e78a",
+        "date": "2026-12-28",
+        "subject": "DC-6 + DC-7 + DC-9 + DC-11 + DC-12 + DC-13: trace settings, visits, errors, waypoints and addons"
+      },
+      {
+        "sha": "9806f7c933",
+        "date": "2026-12-28",
+        "subject": "DC-3 + DC-4 + DC-5 + DC-8 + DC-15: trace the window, its refusals and the work combat holds"
+      },
+      {
+        "sha": "b373c6580d",
+        "date": "2026-12-28",
+        "subject": "DC-1 + DC-2 + DC-10 + DC-14: explain a hover in the trace, once, and build nothing while it is off"
+      },
+      {
+        "sha": "2cfcf6fa88",
+        "date": "2026-12-28",
+        "subject": "DEAD:modules/TipMarks.lua:TM.ItemName: remove it with its test"
+      },
+      {
+        "sha": "18e2227eb1",
+        "date": "2026-12-28",
+        "subject": "DEAD:modules/ItemSearchModel.lua:IS.Cap: remove it with its test cases"
+      },
+      {
+        "sha": "d35c14dbe8",
+        "date": "2026-12-28",
+        "subject": "DEAD:settings/Schema.lua:NS.ResolvePath: remove the unused name"
+      },
+      {
+        "sha": "3f083f4b49",
+        "date": "2026-12-28",
+        "subject": "DEAD:modules/ItemSearchGrid.lua:ISG.PaintLabel: remove the unused name"
+      },
+      {
+        "sha": "35a2412a4a",
+        "date": "2026-12-28",
+        "subject": "SIM:2026-12-28:TS-6: say \"1 spawn\" for a creature with a single spawn"
+      },
+      {
+        "sha": "99e7dc31cf",
+        "date": "2026-12-28",
+        "subject": "IS-52: end the Show section icons tooltip with its default"
+      },
+      {
+        "sha": "b402fa4783",
+        "date": "2026-12-28",
+        "subject": "IS-49: name the Wowhead Link window's layers in the layers table"
+      },
+      {
+        "sha": "2c1b55a6b9",
+        "date": "2026-12-28",
+        "subject": "IS-47: stop the hitch watch while the addon is stood down"
+      },
+      {
+        "sha": "810f97a97b",
+        "date": "2026-12-28",
+        "subject": "TS4-1 + TS4-2 + TS4-3 + TS4-4 + TS4-5: test mode draws Worth per kill's three states, a losing auction price and the rares' spawns"
+      },
+      {
+        "sha": "0bf6490d83",
+        "date": "2026-12-28",
+        "subject": "Link the README's License, Standard and Tests badges (LibKa0s#174)"
+      },
+      {
+        "sha": "d8ea6a7ed0",
+        "date": "2026-12-28",
+        "subject": "Tooltip block: the small gap under the title and over the key hint, through LibKa0s v1.147.0"
+      }
+    ],
     "note": "player-file commits newer than the newest screenshot commit; which change what a player sees is judged by the command (releasing-§2.W3)"
   },
   "pkgmeta": {
@@ -2449,6 +2754,7 @@
       "core/DebugTrace.lua",
       "core/ForeverDBSetup.lua",
       "core/IndexStore.lua",
+      "core/Namespace.lua",
       "core/RecipesSetup.lua",
       "core/SearchMaster.lua",
       "core/SkinSetup.lua",
