@@ -1,23 +1,27 @@
 # SearchMaster: release checklist, 2027-01-01
 
 Moment: check. Standard v2.154.0, fetched from the standard repo's default branch. Last release 2.2.0-release
-(2026-12-26), 123 commits since without merges. HEAD 76642eb on feat/2026-12-30-pre-release.
+(2026-12-26), 126 commits since without merges. HEAD fd46ce4 on feat/2026-12-30-pre-release.
+
+Second run of the day. Since the first, at 76642eb, only docs/smoke-tests.md (Result text alone) and files under
+docs/pre-release-checklist/ changed. The mechanical facts, the smoke rows and the issue lists were read again. The
+judgments below on code, docs and README were made at 76642eb and still stand, because none of what they read has changed.
 
 | Id | Check | State | Evidence |
 |---|---|---|---|
 | releasing-§2.B1 | Clean, current branch | pass | `git status --porcelain` empty; after `git fetch`, `git rev-list --count HEAD..origin/master` prints 0. Branch feat/2026-12-30-pre-release |
-| releasing-§2.B2 | Vendored LibKa0s is the newest tag | pass | CLAUDE.md:51 v1.152.0 = newest remote tag v1.152.0; the payload byte-identity cases pass in the gate (B4) |
+| releasing-§2.B2 | Vendored LibKa0s is the newest tag | pass | CLAUDE.md:51 v1.152.0 = newest remote tag v1.152.0; the payload byte-identity cases passed in the gate at 76642eb, and libs/ has not changed since |
 | releasing-§2.B3 | Standard reference current | pass | three places present (SearchMaster.toc:14, README.md:7, CLAUDE.md:4); docs/forever-quirks.md stamped v2.154.0 = current |
-| releasing-§2.B4 | Four-suite battery | pass | quick gate at HEAD green: 1081 passed, 0 failed, 1 skipped, serially and with `--jobs 4`; luacheck 0/0 in 160 files. Battery: docs/automated-tests/20270101-041142/manifest.json, release 2.3.0, all four suites pass, 0 failed, `warnings` 0, `blindFiles` 0, `crashedFiles` 0; `holds --step tests --version 2.3.0` prints `holds` |
+| releasing-§2.B4 | Four-suite battery | not evaluated | The commit gate was not run at HEAD fd46ce4: this run was told to run no suite. Last green at 76642eb earlier today (1081 passed, 0 failed, 1 skipped; luacheck 0/0 in 160 files); only docs changed since. The battery half holds: docs/automated-tests/20270101-041142/manifest.json, release 2.3.0, all four suites pass, 0 failed, `warnings` 0, `blindFiles` 0, `crashedFiles` 0; `holds --step tests --version 2.3.0` prints `holds` |
 | releasing-§2.B5 | Interface numbers current | pass | SearchMaster.toc:1-3 `16001`, `AllowLoadGameType: camelot`, `ExcludeLoadGameType: standard`, the roster's Forever-only shape; 16001 = clients-§1's table and `forever=16001`, passed by the chain; `badges_match` true. No Retail slot, so `retail=120107` does not apply |
 | releasing-§2.B6 | Quirks catalogs current | pass | docs/forever-quirks.md present, stamped v2.154.0; no docs/midnight-quirks.md, none expected |
 | releasing-§2.B7 | Loads clean on each client | n/a | roster Clients `forever`, not dual-client |
-| releasing-§2.B8 | No smoke debt since the last release | block | 55 checks new since the tag, 20 with a blank Result (listed below) |
+| releasing-§2.B8 | No smoke debt since the last release | pass | `smoke.blocking` is empty: all 55 checks new since the tag are cleared, 20 of them by fd46ce4 on the owner's word of 2027-01-01 (listed below) |
 | releasing-§2.B9 | No open critical or high bug | pass | `gh issue list --repo tusharsaxena/SearchMaster --state open --label bug` with `severity:critical`, then `severity:high`: both empty, exit 0 |
 | releasing-§2.B10 | Changed schema has an upgrade test | n/a | NS.SCHEMA_VERSION 6 at the tag and at HEAD (core/Database.lua:6); no migration or database file changed |
 | releasing-§2.B11 | Changed hot paths have a fresh capture | block (waived by the owner 2026-12-28: "skip perf capture for now"; the capture is still to be taken) | both tooltip fills changed after the newest capture (docs/perf-analysis/20261210-122253, committed 2026-12-10, before the tag); handlers listed below |
 | releasing-§2.B12 | Version named everywhere | owed | after the bump; the TOC still says 2.2.0 (SearchMaster.toc:7) |
-| releasing-§2.B13 | No doc drift outside the README | block | sync-docs' analysis over the files changed since the last docs sync (eb94b77), and its scans over the whole addon: 1 finding, asked and unanswered: six comments name the diagnostics report as a reader of values it does not read, modules/ItemSearch.lua:352 first (`DOCS:comments:diagnostics-readers`) |
+| releasing-§2.B13 | No doc drift outside the README | pass | No new finding. The one finding, six comments that name the diagnostics report as a reader (modules/ItemSearch.lua:352 first, `DOCS:comments:diagnostics-readers`), is ruled by the owner 2027-01-01: leave |
 | releasing-§2.B14 | CurseForge page matches the repo | owed | docs/curseforge.json is at HEAD; published (SearchMaster.toc:15, id 1864875); the page is read after the bump (/dev-copilot:wow-update-curseforge-project apply) |
 | releasing-§2.B15 | Test and sim data re-looked at | pass | docs/automated-tests/20270101-041142/ANALYSIS.md, `## Preview and simulation data`: Deferred, for P2 row D9 only (`SIM:2026-12-09:TS-8`, the owner's `leave`). docs/test-sim/2026-12-31-3/03_FIX_LIST.md has no P1 row |
 | releasing-§2.B16 | README passes wow-readme check | pass | no finding; 236 lines, Usage 1445 words (cap 1500), rows listed below |
@@ -31,44 +35,45 @@ Moment: check. Standard v2.154.0, fetched from the standard repo's default branc
 | releasing-§2.W6 | Open MUST deviations graded Low | warn | 1: IS-28, a shift-click can open the chat box from addon code (core/Compat.lua:189-192), which smoke IS-38 decides |
 | releasing-§2.W7 | Noisy debug output, small gaps | pass | no open row. Counts from the same bundle: 63 lines in a normal session, 1 in the steady-state passes, 53 in the report |
 
-Verdict: blocked by B8, B13, and the one open question behind B13, `DOCS:comments:diagnostics-readers`.
+Verdict: blocked by B4 (not evaluated). B11 is waived. No question is open.
 
 The fetched list holds B1 to B18 and W1 to W7. Every id matches the command's description; none is retired or stale.
 
-## B4: the commit gate, run at 76642eb
+## B4: the commit gate
 
-Through `ka0s-bounded`, the suite under `KA0S_KIT_CLIENT=forever`:
+Not run at fd46ce4. The standard asks for it at HEAD on every checklist run, so the earlier green run does not stand in.
+At 76642eb, through `ka0s-bounded` under `KA0S_KIT_CLIENT=forever`:
 
 - `lua tests/run.lua`: 1081 passed, 0 failed, 1 skipped, 1082 total
-- `lua tests/run.lua --jobs 4`: the same totals, 4 shards. CLAUDE.md writes `--jobs auto`; this chain allows at most 4 jobs.
+- `lua tests/run.lua --jobs 4`: the same totals
 - `luacheck .`: 0 warnings / 0 errors in 160 files
 
-The battery ran at 0fa5c36. The one commit after it, 76642eb, records it and touches only docs/.
+The battery ran at 0fa5c36. Every file changed since is under docs/.
 
-## B8: smoke checks new since the tag, not cleared
+## B8: the 20 checks cleared on the owner's word, 2027-01-01
 
-- WINDOW-27 (docs/smoke-tests.md:204), blank: new since tag. Test mode's merged crates and unknown skill.
-- WINDOW-28 (docs/smoke-tests.md:209), blank: new since tag. Test mode's recipe trainers.
-- IS-35 (docs/smoke-tests.md:415), blank: id line changed since tag. Font sizes across two tooltips.
-- IS-78 (docs/smoke-tests.md:696), blank: new since tag. A chest's chance over all its kinds.
-- IS-79 (docs/smoke-tests.md:702), blank: new since tag. Who teaches a recipe.
-- IS-80 (docs/smoke-tests.md:710), blank: new since tag. The Items page's regrouped tabs.
-- IS-81 (docs/smoke-tests.md:717), blank: new since tag. Arrow opacity.
-- IS-82 (docs/smoke-tests.md:722), blank: new since tag. The picked bar texture on the drop chance bars.
-- IS-83 (docs/smoke-tests.md:728), blank: new since tag. Every tooltip says its default; words and dimming on Items and Prices.
-- IS-84 (docs/smoke-tests.md:734), blank: new since tag. A gray section box says which switch it needs.
-- NS-SET-1 (docs/smoke-tests.md:1231), blank: id line changed since tag. The Creatures page.
-- NS-SET-11 (docs/smoke-tests.md:1284), blank: new since tag. The moved rows keep their values (it starts before the update).
-- NS-SET-12 (docs/smoke-tests.md:1290), blank: new since tag. Words and dimming on the Creatures page.
-- NS-SET-13 (docs/smoke-tests.md:1295), blank: new since tag. The quest lists say what they do.
-- NS-TM-10 (docs/smoke-tests.md:1357), blank: new since tag. Test mode's other rough worths.
-- PANEL-7 (docs/smoke-tests.md:1946), blank: new since tag. Tool window scale names this addon's windows.
-- PANEL-8 (docs/smoke-tests.md:1951), blank: new since tag. A page's Defaults asks first.
-- DIAG-15 (docs/smoke-tests.md:2044), blank: new since tag. A held creature hover writes its quest once.
-- DIAG-16 (docs/smoke-tests.md:2049), blank: new since tag. A key press over nothing, and how the indexes came in.
-- DIAG-17 (docs/smoke-tests.md:2056), blank: new since tag. The first-run skin picker says why it opened.
+Each reads `pass (the owner's word, 2027-01-01)`. The other 35 new checks were cleared before.
 
-The other 35 are cleared.
+- WINDOW-27 (docs/smoke-tests.md:204): Test mode's merged crates and unknown skill.
+- WINDOW-28 (docs/smoke-tests.md:209): Test mode's recipe trainers.
+- IS-35 (docs/smoke-tests.md:415): Font sizes across two tooltips.
+- IS-78 (docs/smoke-tests.md:696): A chest's chance over all its kinds.
+- IS-79 (docs/smoke-tests.md:702): Who teaches a recipe.
+- IS-80 (docs/smoke-tests.md:710): The Items page's regrouped tabs.
+- IS-81 (docs/smoke-tests.md:717): Arrow opacity.
+- IS-82 (docs/smoke-tests.md:722): The picked bar texture on the drop chance bars.
+- IS-83 (docs/smoke-tests.md:728): Every tooltip says its default; words and dimming on Items and Prices.
+- IS-84 (docs/smoke-tests.md:734): A gray section box says which switch it needs.
+- NS-SET-1 (docs/smoke-tests.md:1231): The Creatures page.
+- NS-SET-11 (docs/smoke-tests.md:1284): The moved rows keep their values (it starts before the update).
+- NS-SET-12 (docs/smoke-tests.md:1290): Words and dimming on the Creatures page.
+- NS-SET-13 (docs/smoke-tests.md:1295): The quest lists say what they do.
+- NS-TM-10 (docs/smoke-tests.md:1357): Test mode's other rough worths.
+- PANEL-7 (docs/smoke-tests.md:1946): Tool window scale names this addon's windows.
+- PANEL-8 (docs/smoke-tests.md:1951): A page's Defaults asks first.
+- DIAG-15 (docs/smoke-tests.md:2044): A held creature hover writes its quest once.
+- DIAG-16 (docs/smoke-tests.md:2049): A key press over nothing, and how the indexes came in.
+- DIAG-17 (docs/smoke-tests.md:2056): The first-run skin picker says why it opened.
 
 ## B11: the hot-path changes since 2.2.0-release
 
@@ -99,8 +104,8 @@ hot-path marker in its diff.
 - Finding: six comments say the diagnostics read a value, and modules/Diagnostics.lua calls none of the six functions; only
   the tests do. modules/ItemSearch.lua:352 (`IS.RecipeStepper`), modules/ItemSearchTip.lua:1138 (`IST.BadgeOf`),
   modules/ItemSearchTipIcons.lua:331 (`ISTI.Of`), modules/ItemSearchTipCache.lua:100 (`ISC.Of`),
-  modules/NPCSearchTipCache.lua:126 (`NTC.Of`), modules/NPCSearchBadges.lua:432 (`NB.State`). Asked by this check as
-  `DOCS:comments:diagnostics-readers`. Earlier checks did not see it.
+  modules/NPCSearchTipCache.lua:126 (`NTC.Of`), modules/NPCSearchBadges.lua:432 (`NB.State`). Asked as
+  `DOCS:comments:diagnostics-readers`; the owner answered `leave` on 2027-01-01, so it does not block.
 - Every path and line number cited in the live docs and in the addon's comments. What does not resolve here names another
   repo (LibKa0s, Ka0sAddonsCommonTasks, Ka0s Drop Watcher), a file the text calls removed or not applicable, or a setting's path.
 - Exported functions with no caller in the addon. Those left read live code for the tests,

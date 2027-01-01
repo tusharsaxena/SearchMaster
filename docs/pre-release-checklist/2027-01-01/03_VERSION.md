@@ -6,6 +6,9 @@
 
 | Commit | Level | Reason |
 |---|---|---|
+| fd46ce4 Smoke tests: the open release checks passed, the owner's word 2027-01-01 | none | touches only paths .pkgmeta ignores |
+| 2a7f3fa Pre-release: the owner's answers to the last list, 2027-01-01 | none | touches only paths .pkgmeta ignores |
+| ce340e3 Record release checklist 2027-01-01 | none | touches only paths .pkgmeta ignores |
 | 76642eb Record automated tests 20270101-041142 for 2.3.0 | none | touches only paths .pkgmeta ignores |
 | 0fa5c36 Test and sim data re-look 2026-12-31, third run: nothing to fix | none | touches only paths .pkgmeta ignores |
 | 75e24e1 Debug coverage 2026-12-31, third check: nothing to fix, and DC-21 closed | none | touches only paths .pkgmeta ignores |
