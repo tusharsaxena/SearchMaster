@@ -6,6 +6,7 @@
 
 | Commit | Level | Reason |
 |---|---|---|
+| 54f2a7a Record release checklist 2027-01-01 | none | touches only paths .pkgmeta ignores |
 | fd46ce4 Smoke tests: the open release checks passed, the owner's word 2027-01-01 | none | touches only paths .pkgmeta ignores |
 | 2a7f3fa Pre-release: the owner's answers to the last list, 2027-01-01 | none | touches only paths .pkgmeta ignores |
 | ce340e3 Record release checklist 2027-01-01 | none | touches only paths .pkgmeta ignores |

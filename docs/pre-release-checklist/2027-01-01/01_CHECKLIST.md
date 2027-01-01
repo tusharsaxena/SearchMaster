@@ -1,18 +1,19 @@
 # SearchMaster: release checklist, 2027-01-01
 
 Moment: check. Standard v2.154.0, fetched from the standard repo's default branch. Last release 2.2.0-release
-(2026-12-26), 126 commits since without merges. HEAD fd46ce4 on feat/2026-12-30-pre-release.
+(2026-12-26), 127 commits since without merges. HEAD 54f2a7a on feat/2026-12-30-pre-release.
 
-Second run of the day. Since the first, at 76642eb, only docs/smoke-tests.md (Result text alone) and files under
-docs/pre-release-checklist/ changed. The mechanical facts, the smoke rows and the issue lists were read again. The
-judgments below on code, docs and README were made at 76642eb and still stand, because none of what they read has changed.
+Third run of the day. Since the second, at fd46ce4, only this record changed; since the first, at 76642eb, only
+docs/smoke-tests.md (Result text alone) and files under docs/pre-release-checklist/. This run ran the commit gate and read
+the mechanical facts and the issue lists again. The judgments below on code, docs and README were made at 76642eb and
+still stand, because none of what they read has changed.
 
 | Id | Check | State | Evidence |
 |---|---|---|---|
 | releasing-§2.B1 | Clean, current branch | pass | `git status --porcelain` empty; after `git fetch`, `git rev-list --count HEAD..origin/master` prints 0. Branch feat/2026-12-30-pre-release |
-| releasing-§2.B2 | Vendored LibKa0s is the newest tag | pass | CLAUDE.md:51 v1.152.0 = newest remote tag v1.152.0; the payload byte-identity cases passed in the gate at 76642eb, and libs/ has not changed since |
+| releasing-§2.B2 | Vendored LibKa0s is the newest tag | pass | CLAUDE.md:51 v1.152.0 = newest remote tag v1.152.0; the two payload cases (libs/LibKa0s and tests/_kit against that release) are in the suite that passed at 54f2a7a (B4) |
 | releasing-§2.B3 | Standard reference current | pass | three places present (SearchMaster.toc:14, README.md:7, CLAUDE.md:4); docs/forever-quirks.md stamped v2.154.0 = current |
-| releasing-§2.B4 | Four-suite battery | not evaluated | The commit gate was not run at HEAD fd46ce4: this run was told to run no suite. Last green at 76642eb earlier today (1081 passed, 0 failed, 1 skipped; luacheck 0/0 in 160 files); only docs changed since. The battery half holds: docs/automated-tests/20270101-041142/manifest.json, release 2.3.0, all four suites pass, 0 failed, `warnings` 0, `blindFiles` 0, `crashedFiles` 0; `holds --step tests --version 2.3.0` prints `holds` |
+| releasing-§2.B4 | Four-suite battery | pass | The commit gate at HEAD 54f2a7a: 1081 passed, 0 failed, 1 skipped, serial and with `--jobs 4`; luacheck 0/0 in 160 files (below). The battery: docs/automated-tests/20270101-041142/manifest.json, release 2.3.0, all four suites pass, 0 failed, `warnings` 0, `blindFiles` 0, `crashedFiles` 0; `holds --step tests --version 2.3.0` prints `holds` |
 | releasing-§2.B5 | Interface numbers current | pass | SearchMaster.toc:1-3 `16001`, `AllowLoadGameType: camelot`, `ExcludeLoadGameType: standard`, the roster's Forever-only shape; 16001 = clients-§1's table and `forever=16001`, passed by the chain; `badges_match` true. No Retail slot, so `retail=120107` does not apply |
 | releasing-§2.B6 | Quirks catalogs current | pass | docs/forever-quirks.md present, stamped v2.154.0; no docs/midnight-quirks.md, none expected |
 | releasing-§2.B7 | Loads clean on each client | n/a | roster Clients `forever`, not dual-client |
@@ -35,19 +36,20 @@ judgments below on code, docs and README were made at 76642eb and still stand, b
 | releasing-§2.W6 | Open MUST deviations graded Low | warn | 1: IS-28, a shift-click can open the chat box from addon code (core/Compat.lua:189-192), which smoke IS-38 decides |
 | releasing-§2.W7 | Noisy debug output, small gaps | pass | no open row. Counts from the same bundle: 63 lines in a normal session, 1 in the steady-state passes, 53 in the report |
 
-Verdict: blocked by B4 (not evaluated). B11 is waived. No question is open.
+Verdict: ready. B11 is waived by the owner. No question is open.
 
 The fetched list holds B1 to B18 and W1 to W7. Every id matches the command's description; none is retired or stale.
 
 ## B4: the commit gate
 
-Not run at fd46ce4. The standard asks for it at HEAD on every checklist run, so the earlier green run does not stand in.
-At 76642eb, through `ka0s-bounded` under `KA0S_KIT_CLIENT=forever`:
+Run at 54f2a7a through `ka0s-bounded`, the suites under `KA0S_KIT_CLIENT=forever`. The roster has Search Master as Forever
+only, so there is no Retail pass. Each command exited 0:
 
 - `lua tests/run.lua`: 1081 passed, 0 failed, 1 skipped, 1082 total
-- `lua tests/run.lua --jobs 4`: the same totals
+- `lua tests/run.lua --jobs 4`: the same totals. CLAUDE.md says `--jobs auto`; 4 was the cap on this machine today
 - `luacheck .`: 0 warnings / 0 errors in 160 files
 
+The skip is the diagnostics contract's opt-out case, which does not apply to this addon.
 The battery ran at 0fa5c36. Every file changed since is under docs/.
 
 ## B8: the 20 checks cleared on the owner's word, 2027-01-01

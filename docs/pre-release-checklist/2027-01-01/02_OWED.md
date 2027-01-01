@@ -2,8 +2,6 @@
 
 ## A command
 
-- B4, the only row that blocks: the commit gate of CLAUDE.md at HEAD, under `KA0S_KIT_CLIENT=forever`: `lua tests/run.lua`, the same
-  with `--jobs auto`, and `ka0s-bounded luacheck .`. Then `/dev-copilot:wow-release-checklist commit` again. The battery itself holds.
 - `/dev-copilot:wow-screenshot-showcase` for W3, if the owner wants new screenshots.
 
 ## The owner, in game
@@ -33,7 +31,7 @@ Left out of this release by the owner: `IS-53`, `SIM:2026-12-09:TS-8`, `DEAD:mod
 
 ## The bump
 
-- B12: `/dev-copilot:bump-version 2.3.0`, once the record reads ready. `/dev-copilot:wow-release` runs it.
+- B12: `/dev-copilot:bump-version 2.3.0`. `/dev-copilot:wow-release` runs it.
 
 ## After the bump is merged and pushed
 
