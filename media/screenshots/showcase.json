@@ -11,11 +11,10 @@
       "file": "01-item.png",
       "skin": "ka0s",
       "setup": [
-        "Settings > Items > Contents > Section icons: Show section icons off (the default)",
         "/sm test (the window opens on Linen Cloth with the sample item tooltip beside it)",
         "Drops from tab"
       ],
-      "shows": "The Search Master window on Linen Cloth, Drops from tab, with its rows, map pins and the verdict panel at the bottom left, and the sample item tooltip beside it with the Search Master block, its plain section words and its badge"
+      "shows": "The Search Master window on Linen Cloth, Drops from tab, with its rows, map pins and the verdict panel at the bottom left, and the sample item tooltip beside it with the Search Master block, its section icons and its badge"
     },
     {
       "id": "02-search",
@@ -43,12 +42,11 @@
       "file": "04-creature.png",
       "skin": "ka0s",
       "setup": [
-        "Settings > Items > Contents > Section icons: Show section icons off (the default)",
         "Park the mouse over empty world, away from the window and any unit",
         "Type /sm npc Sample Gnoll Scout in chat and press Enter (the window opens on the creature, Drops tab, with its sample creature tooltip beside it)",
         "Take the screenshot without moving the mouse: any hover replaces the sample tooltip"
       ],
-      "shows": "The window on Sample Gnoll Scout, Drops tab: the Drops, Quests, Where, Related, Sells, Trains and Skinned into tabs, the Nearest spawn button, each drop's chance, quest, verdict and Value, and beside the window the creature tooltip with its Search Master block (level and rank, the quests in your log with progress, the top drops with their badges, what a kill is worth at the vendor and at auction)"
+      "shows": "The window on Sample Gnoll Scout, Drops tab: the Drops, Quests, Where, Related, Sells, Trains and Skinned into tabs, the Nearest spawn button, each drop's chance, quest, verdict and Value, and beside the window the creature tooltip with its Search Master block (level and rank, the quests in your log with progress, the top drops with their badges, what a kill is worth)"
     }
   ],
   "slides": [
@@ -302,7 +300,7 @@
         },
         {
           "title": "Worth a kill",
-          "text": "On average, at the vendor and at auction",
+          "text": "The average a kill brings in",
           "target": [
             0.27,
             0.797
