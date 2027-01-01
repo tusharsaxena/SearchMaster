@@ -205,14 +205,14 @@ free number in its theme, and a retired number is never reused.
   click Small Glimmering Shard → Drops from has one Sample Supply Crate row, "Object ×2", at 14%; hover it → 2
   spots and "Merged: 2 kinds of Sample Supply Crate". Click Copper Ore → Gathered from lists Copper Vein at 1 and
   Sample Ore Vein with a gray "?" under Skill. Failure: two crate rows, no Merged line, a blank Skill, or a Lua
-  error. Result:
+  error. Result: pass (the owner's word, 2027-01-01)
 - **WINDOW-28. Test mode's recipe trainers (docs/test-sim/2026-12-31 TS-1 to TS-3).** On a character with Cooking and
   First Aid at a low rank (a recipe you know reads Known instead), `/sm test`, click Mild Spices → Crafting. Lesser
   Healing Potion reads "Trainer: Sample ..." with a pin; hover it → six trainers and "and 2 more". Simple Poultice
   reads "Trainer: Sample Wandering Trainer", with no zone and no pin. Crab Cake (as Horde) or Dry Pork Ribs (as
   Alliance) reads a plain "Trainer" with no pin; hover it → the one trainer, marked "(Alliance only)" or "(Horde
   only)". Spiced Wolf Meat reads a plain "Trainer" and its hover names nobody. Failure: a pin that leads nowhere, the
-  other faction's trainer under For you, more than seven Trainer lines, or a Lua error. Result:
+  other faction's trainer under For you, more than seven Trainer lines, or a Lua error. Result: pass (the owner's word, 2027-01-01)
 
 ## Item Search
 
@@ -418,7 +418,7 @@ free number in its theme, and a retired number is never reused.
   Now hover a weapon in your bags and move off, then set Section headings to 13 → the pinned
   tooltip's headings grow; hover a few unrelated items with no block (a gray vendor item, a quest
   item) → their lines read at the client's own size, none at 13. Put both sizes back (14 and 12).
-  No Lua error. Result:
+  No Lua error. Result: pass (the owner's word, 2027-01-01)
 - **IS-36. ForeverDB_Full loaded by another addon (IS-38).** With ForeverDB_Full and Ka0s TradeCraft
   installed, set Load ForeverDB (Full) to Never, `/reload` and `/sm debug on`. Hover an item so
   ForeverDB loads, then open TradeCraft's Recipe tree (it loads Full) → the console (`/sm debug`)
@@ -698,7 +698,7 @@ free number in its theme, and a retired number is never reused.
   plain percent when the chests together were opened 20 times or more, and the row sorts by it among the other
   known chances; only a chest rarely opened under every kind reads as a count in gray, such as "2 of 5". The item's
   tooltip says the same for that chest. Failure: 100% or "1 of 1" on a chest that is opened often, a chance above
-  or below that of every kind, two rows for one name, or a Lua error. Result:
+  or below that of every kind, two rows for one name, or a Lua error. Result: pass (the owner's word, 2027-01-01)
 - **IS-79. Who teaches a recipe (LIB:ForeverDB:RecipeTaught).** On a character with a crafting profession, open a
   reagent of it in the window and pick Crafting → a recipe you don't know and that no item teaches reads "Trainer:"
   with a trainer of your faction and their zone (a "Learn at" row keeps its words), and has a map pin at its right
@@ -706,37 +706,37 @@ free number in its theme, and a retired number is never reused.
   only)" or "(Alliance only)". Click the pin → the arrow or chat line names the trainer, and the trainer stands
   there. A recipe from an item still names its vendor, quest or drop. Drag the window to its narrowest → the
   columns still fit. Failure: a trainer of the other faction in the For you column, a waypoint named after the
-  recipe, a wrong spot, a stutter when the tab opens, or a Lua error. Result:
+  recipe, a wrong spot, a stutter when the tab opens, or a Lua error. Result: pass (the owner's word, 2027-01-01)
 - **IS-80. The Items page's regrouped tabs (settings review 2026-12-30, D-5, D-6, D-8).** Settings → Items.
   Contents reads Sections, Section icons, Filters and data, with Hide completed quests first under the last.
   Badge reads In the tooltip, Font (size, flags) and Colors (Use the skin's colors, then the ten swatches).
   Search Master window reads Opening and data, Search finds (Items, Creatures, Quests), Bars; untick Enable
   the Search Master window → the three dim. Hover the page's Defaults button → "Restore every Items setting on
   this profile to its default: ...". Failure: a Look or Details heading, a row missing or drawn twice, or a Lua
-  error. Result:
+  error. Result: pass (the owner's word, 2027-01-01)
 - **IS-81. Arrow opacity (settings review 2026-12-30, D-2, D-16).** Settings → Items → Waypoints, Waypoints on
   Search Master's arrow. Click a pin so the arrow shows, then move Arrow opacity (right of Arrow scale) to 10%
   → the arrow and its distance fade at once; 100% → as before. At 50% turn the arrow off and on (another pin)
   → still 50%. Distance units offers Yards and Compact (4.2k yd). Failure: an arrow that ignores the slider,
-  a jump in place or size, or a Lua error. Result:
+  a jump in place or size, or a Lua error. Result: pass (the owner's word, 2027-01-01)
 - **IS-82. The picked bar texture on the drop chance bars (settings review 2026-12-30, D-3).** Open an item with
   several Drops from rows, and a creature's Drops tab → flat bars, as before. Settings → General → Skin → pick a
   Texture → both tabs' bars take it at once, in the same color and length; scroll and sort → every bar keeps it.
   Change Bar color on Items > Search Master window → the texture takes the color. Clear the Texture → flat again,
   the color right. Failure: a bar with the wrong tint, one left textured, a stutter on scrolling, or a Lua error.
-  Result:
+  Result: pass (the owner's word, 2027-01-01)
 - **IS-83. Every tooltip says its default; words and dimming on Items and Prices (settings review 2026-12-30, D-9,
   D-12 to D-14, D-17).** Hover each row of Items, Creatures and Keep or Sell > Prices, and the boxes of both
   Sections lists → one "Default: ..." each, before "Needs ..." (a color swatch has none). Items > Contents: untick
   Crafting → Show recipe skill levels dims; untick Quests → Hide completed quests stays lit, and it still changes
   a creature's tooltip. Untick Compare with Auctionator prices → the three below it dim and their tooltips name
-  it. Failure: no default, one twice, a wrong value, text cut off, or a Lua error. Result:
+  it. Failure: no default, one twice, a wrong value, text cut off, or a Lua error. Result: pass (the owner's word, 2027-01-01)
 - **IS-84. A gray section box says which switch it needs (IS-58, docs/audits/2026-12-31-2/).** Items > Item tooltip:
   untick Add Search Master to item tooltips, then hover a gray box in Items > Contents > Sections → its tooltip ends
   "Default: on. Needs Add Search Master to item tooltips (Items > Item tooltip)." Tick it back. Creatures > General:
   untick Add Search Master to creature tooltips, then hover a gray box in Creatures > Contents > Sections → it ends
   "Needs Add Search Master to creature tooltips (Creatures > General)." Tick it back. Failure: a gray box with no
-  "Needs ...", the other page's switch named, text cut off, or a Lua error. Result:
+  "Needs ...", the other page's switch named, text cut off, or a Lua error. Result: pass (the owner's word, 2027-01-01)
 
 ## NPC Search tooltip
 
@@ -1235,7 +1235,7 @@ the Sections drag list (FU-IS-SECTLIST).
   world-drop recipes in Still need, Drops table starts sorted by; Quests: Leave out quests you can't take,
   Group repeatable turn-ins into one row, Hide common turn-in quests, and the two
   quest lists). Hover each row → its tooltip. Failure: a row on the wrong tab, a Details heading, a missing
-  tooltip, or a Lua error. Result:
+  tooltip, or a Lua error. Result: pass (the owner's word, 2027-01-01)
 - **NS-SET-2. The switches and Show the block.** Untick Add Item Search to creature tooltips → hover a creature:
   no block, and every other General and Contents row dims. Tick it; set Show the block to While holding Shift
   → a hover shows no block until you hold Shift as the tooltip opens; Ctrl and Alt the same. On Item
@@ -1286,18 +1286,18 @@ the Sections drag list (FU-IS-SECTLIST).
   in → Creatures > Contents > Drops shows Value and the tick, Items > Search Master window > Search finds
   shows Quests unticked. Press the Creatures page's Defaults → the drops rows go back and Search finds'
   Quests stays unticked; press the Items page's Defaults → Quests is ticked. Failure: a value lost, a
-  Defaults that resets the other page's row, or a Lua error. Result:
+  Defaults that resets the other page's row, or a Lua error. Result: pass (the owner's word, 2027-01-01)
 - **NS-SET-12. Words and dimming on the Creatures page (settings review 2026-12-30, D-18, D-19).** Creatures >
   Contents: untick Top drops → Top drops order and Hide gray drops dim, Show world drops stays lit; untick Still
   need → Include world-drop recipes in Still need dims. Hover each → its tooltip ends with the row it needs.
   On General untick Show the spawn count → a rare's label line keeps its level and rank and loses the spawns.
-  Failure: a lit row that does nothing, a tooltip naming another row, or a Lua error. Result:
+  Failure: a lit row that does nothing, a tooltip naming another row, or a Lua error. Result: pass (the owner's word, 2027-01-01)
 - **NS-SET-13. The quest lists say what they do (settings review 2026-12-31, second run, D-1).** Creatures > Contents
   > Quests: hover the box under Always hide these quests → "Quests the creature tooltip never lists, whatever the
   rule, unless they are in your log.", then how to add a quest, then "Needs Add Search Master to creature tooltips
   (Creatures > General)." Hover the box under Never hide these quests → "Quests the creature tooltip always lists,
   even when they are common turn-ins or on Always hide.", then the same two sentences. Failure: both boxes saying
-  the same thing, a sentence missing, text cut off, or a Lua error. Result:
+  the same thing, a sentence missing, text cut off, or a Lua error. Result: pass (the owner's word, 2027-01-01)
 
 ## NPC Search test mode
 
@@ -1362,7 +1362,7 @@ its own invented creatures and quests, every one named "Sample ...".
   corpses"; hover the worth → "Mostly from: Greater Shadow Protection Potion", "Seen: 2 of 14 corpses" and
   "Counted as: 8.8%, not 14.3%". Click Sample Crag Basilisk → Vendor worth "about" 7 copper, Auction worth 11
   silver 47 copper with no "about", and "Rough: 100% is one drop, seen on 1 of 8 corpses". Failure: "about" on the wrong figure, another percent, a cut-off line, or a Lua
-  error. Result:
+  error. Result: pass (the owner's word, 2027-01-01)
 
 ## NPC Search diagnostics and perf
 
@@ -1947,14 +1947,14 @@ window titled "Wowhead Link" (a line, a one-line box holding the address, a Clos
   **Tool window scale** → "Scales this addon's debug console, copy, performance, icon and skin picker windows.
   Separate from Master scale.", then "Default: 1." Open each: `/sm debug`, the console's **Copy**, `/sm perf`,
   the icon browser (Items → Contents → Section icons) and `/sm skin`. **Fail:** an export or simulator window
-  named, one of the five missing, or a Lua error. Result:
+  named, one of the five missing, or a Lua error. Result: pass (the owner's word, 2027-01-01)
 - **PANEL-8. A page's Defaults asks first (settings review 2026-12-30, D-1).** On Items, drag a section and
   press Defaults → "Reset the Items page to its defaults? Your section order and section icons are discarded,
   ..."; No → nothing changes; press again, Yes → the default order. The same on Creatures (add a quest to
   Always hide first) and Keep or Sell (move a stat weight first), each naming its own lists. Press Reset all
   settings → "Everything you have configured or added in it is discarded"; answer No. Press Defaults out of
   combat, enter combat with the question up and press Yes → nothing is written, one gray line in chat.
-  Failure: a reset with no question, a No that resets, a reset in combat, or a Lua error. Result:
+  Failure: a reset with no question, a No that resets, a reset in combat, or a Lua error. Result: pass (the owner's word, 2027-01-01)
 
 ## Profile
 
@@ -2045,20 +2045,20 @@ window titled "Wowhead Link" (a line, a one-line box holding the address, a Clos
   in your log, `/sm debug on` and hold the pointer on a creature it needs while kills or loot move its
   progress → one `quest <id> objectives: N (<read>)` line for that quest, and no other while N stays the same.
   The tooltip's own counts still move. Failure: the same line again and again, a tooltip count that stands
-  still, or a Lua error. Result:
+  still, or a Lua error. Result: pass (the owner's word, 2027-01-01)
 - **DIAG-16. A key press over nothing, and how the indexes came in (DC-18, DC-19).** Log in after a session in
   which the indexes finished, `/sm debug on` at once and wait 20 s → one `search indexes ready:` line that says
   `7 from the saved copy, 0 built`. Press the Search Master key and the Wowhead key with the pointer on empty
   ground, then on a tracker's header → each key's line ends `nothing known under the pointer (frame ...)`, with
   `EllesmereUI tracker shown` only while that tracker is on screen. Press over a tracked quest → the quest opens and
   the line has no such ending. Failure: `built` for indexes read back, no frame named, a wrong tracker word, or a
-  Lua error. Result:
+  Lua error. Result: pass (the owner's word, 2027-01-01)
 - **DIAG-17. The first-run skin picker says why it opened (DC-21).** `/sm debug on`, then make a new profile on
   the Profiles page → the skin picker opens over the sample window, and the console holds one `[Skin] picker shown:
   this profile has not closed it yet` line above `[Test] test mode on`. Leave the picker open and `/reload`, then
   `/sm debug on` → the same `[Skin]` line is there from the login. Close the picker, `/reload` and turn debug on
   again → no `[Skin] picker` line. Go back to your own profile and delete the new one. Failure: no line, two
-  lines, a line for a profile that closed the picker, or a Lua error. Result:
+  lines, a line for a profile that closed the picker, or a Lua error. Result: pass (the owner's word, 2027-01-01)
 
 ## Degraded
 
