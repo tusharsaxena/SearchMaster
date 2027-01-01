@@ -39,7 +39,7 @@ SavedVariables, so players start fresh (design ruling R5).
 
 **NPC Search (ItemSearch#10, 2026-12-18).** Search Master answers the same question for a creature:
 a second tooltip block, on unit tooltips, lists the quests the creature belongs to (the ones in your
-log first, in the owner token `is.inLog`), its top drops with their verdict glyphs and the quest drops
+log first, in the owner token `is.inLog`), its top drops with their icons and chances and the quest drops
 marked, the drops you would still collect, its worth per kill, what it sells or trains, what it skins
 into and its rank and spawn count. The window becomes one browser over items, creatures and quests:
 one search box lists all three in groups, the right pane shows one subject (an item, a creature with
@@ -81,7 +81,7 @@ the settings pages.
 
 Libraries (`library-stack-§3`, vendored under `libs/`): Ace3 (AceAddon, AceEvent, AceTimer, AceDB,
 AceDBOptions, AceConsole, AceGUI, AceConfig), LibStub, CallbackHandler-1.0, LibSharedMedia-3.0,
-LibDataBroker-1.1 and LibDBIcon-1.0 (the launcher), and LibKa0s v1.149.0, whole, its icon catalog
+LibDataBroker-1.1 and LibDBIcon-1.0 (the launcher), and LibKa0s v1.152.0, whole, its icon catalog
 included (`LibKa0s icons: all`, IS-7: the Section icons rows' browser offers every glyph), and its WoW Forever
 data files too (`LibKa0s forever: yes`: `libs\LibKa0s\LibKa0sForever.xml`, listed in the TOC right after
 `LibKa0s.xml`, loads ForeverDB, Recipes and the gathering nodes; library-stack-§7). The addon wires Core, Env, Media, Skin, Bus, Schema, Widgets, Pool, Lifecycle, Perf,
@@ -102,7 +102,8 @@ heading's game icon (`modules/ItemSearchHeadIcons.lua`); glyphs are drawn whole.
 marks on Widgets' `HeaderButtons` strip (`modules/ItemSearchGrid.lua`), and the block's separator (`Header`'s) takes its
 pixel from Core's `PixelSize`. Optional addons, each presence-guarded at its one read
 ([compat-layer.md](compat-layer.md)): ForeverDB, ForeverDB_Full, Auctionator, Pawn; TomTom is read
-through LibKa0s-WaypointArrow-1.0 (by its folder name, its `AddWaypoint` under pcall).
+through LibKa0s-WaypointArrow-1.0 (by its folder name, its `AddWaypoint` under pcall); EllesmereUI gives a
+skin through LibKa0s-Skin-1.0, and both keys read its quest tracker (`Compat.QuestOfFrame`, SearchMaster#20).
 
 ### Per-client features
 
@@ -137,8 +138,9 @@ leave out other factions', races' and classes' quests; group repeatable turn-ins
 quests (`creatures.hideCommon`) and the Always hide and Never hide quest lists (`creatures.questHide`,
 `creatures.questShow`), ItemSearch#15, new keys with no schema step; Include world-drop recipes in Still
 need (`creatures.stillNeedWorld`, ItemSearch#16, a new key with no schema step); one switch per
-section, In your log among them, `creatures.sections.inLog`, ItemSearch#17) and the window's `window.searchItems`, `.searchNPCs`, `.searchQuests` and `.dropsSort`, on the
-Creatures page. Rows per section stays the item block's `tooltip.rows`. The v2 → v3 step is a no-op
+section, In your log among them, `creatures.sections.inLog`, ItemSearch#17) and the window's `window.dropsSort`, on the
+Creatures page, and its `window.searchItems`, `.searchNPCs` and `.searchQuests`, on the Items page's Search
+Master window tab (docs/settings/2026-12-30/, D-8). Maximum rows per section stays the item block's `tooltip.rows`. The v2 → v3 step is a no-op
 that stamps the version: the rows arrive with their defaults and no stored value moves. The v3 → v4
 step (IR-IS-W4, ruling R8) removes `window.auctionColumn` from every stored profile: the Drops tab's
 Vendor, Auction and Per kill columns folded into one Value column, so the Auction column's switch went
@@ -230,7 +232,7 @@ current state.
 ## Taint Notes
 
 Nothing touches a protected function or a secure frame. The window and its rows are plain frames;
-both key bindings click plain, non-secure buttons. The tooltip block writes into the game's tooltip
+all three key bindings click plain, non-secure buttons. The tooltip block writes into the game's tooltip
 from a TooltipDataProcessor post call (LibKa0s-TooltipBlock-1.0's `HookType` trampoline; no
 hooksecurefunc on a secure method) and skips a forbidden or non-writable tooltip (`TB.Writable`); its
 own work is never re-entered (the block's `Guard`). The one-time
@@ -311,11 +313,12 @@ Frozen and generated material is out of the map and named once per directory (do
 `docs/audits/`, `docs/reviews/`, `docs/automated-tests/<run>/`, `docs/perf-analysis/<run>/`,
 `docs/revendor/<date>-v<tag>/`, `docs/test-sim/<date>/` (the test and sim mode re-looks,
 `/dev-copilot:wow-test-sim-mode-data`), `docs/settings-rework/<date>/` (the settings-panel reworks, an
-old store: `/dev-copilot:wow-settings` now writes `docs/settings/<date>/`), `docs/debug-coverage/<date>/` (the debug
+old store), `docs/settings/` (the settings reviews since, `/dev-copilot:wow-settings`, a dated bundle
+each, frozen once ruled), `docs/debug-coverage/<date>/` (the debug
 trace checks, `/dev-copilot:wow-debug-coverage`), `docs/pre-release-checklist/<date>/` (the pre-release check's record,
 frozen once a release tag carries it), `docs/superpowers/` and
 `docs/seed-research/<date>-<flavor>/` (the seed bundles, frozen; historical since ItemSearch#8 moved the table into LibKa0s). `docs/automated-tests/<run>/`,
-`docs/perf-analysis/<run>/`, `docs/seed-research/`, `docs/audits/`, `docs/reviews/`, `docs/revendor/`, `docs/test-sim/`, `docs/settings-rework/`, `docs/debug-coverage/`, `docs/pre-release-checklist/` and `docs/superpowers/` exist today; the split's design, plan and research live in Drop Watcher's
+`docs/perf-analysis/<run>/`, `docs/seed-research/`, `docs/audits/`, `docs/reviews/`, `docs/revendor/`, `docs/test-sim/`, `docs/settings-rework/`, `docs/settings/`, `docs/debug-coverage/`, `docs/pre-release-checklist/` and `docs/superpowers/` exist today; the split's design, plan and research live in Drop Watcher's
 `docs/superpowers/`.
 
 ## Documented deviations

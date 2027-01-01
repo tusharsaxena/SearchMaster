@@ -25,7 +25,7 @@ local function refusedInCombat()
     return type(H.RefuseInCombat) == "function" and H.RefuseInCombat("reset", "all") == true
 end
 StaticPopupDialogs.SEARCHMASTER_RESET_ALL = {
-    text         = L["Reset this profile to the addon's defaults? Everything you have configured in it is discarded \226\128\148 your other profiles are not affected."],
+    text         = L["Reset this profile to the addon's defaults? Everything you have configured or added in it is discarded \226\128\148 your other profiles are not affected."],
     button1      = YES,
     button2      = NO,
     timeout      = 0,
@@ -51,6 +51,7 @@ NS.ConfirmResetAll = confirmResetAll   -- the Reset all settings button's press 
 local DEBUG_CONSOLE_PATH = "state.debugConsole"
 local TEST_MODE_PATH     = "state.testMode"
 
+local ANNOUNCE_TIP = L["Print one line in chat when load-time indexing is done, with the time each part took. The work shared by Ka0s addons (the ForeverDB load, the recipe index) is announced once, by one addon."]
 local masterRows, masterTail = H.MasterControls({
     prefix           = "",
     page             = "general",
@@ -71,8 +72,7 @@ local masterRows, masterTail = H.MasterControls({
     -- (LN-AD-ItemSearch, core/AnnounceSetup.lua), read by the library at each line it would print.
     extra            = { {
         path = "announceLoad", type = "bool", default = P.announceLoad, startsLine = true,
-        label = L["Announce load-time indexing in chat"],
-        tooltip = L["Print one line in chat when load-time indexing is done, with the time each part took. The work shared by Ka0s addons (the ForeverDB load, the recipe index) is announced once, by one addon."],
+        label = L["Announce load-time indexing in chat"], defaultAfter = ANNOUNCE_TIP, tooltip = ANNOUNCE_TIP,
         validate = function(v) return type(v) == "boolean" end,
     } },
 })

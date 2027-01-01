@@ -598,3 +598,169 @@ test("debug trace: with logging off, the prewarm and Full's load build no text (
     -- red under: a note or a cost formatted for a line nobody asked for
     assertEqual(table.concat(found, ", "), "", "built for the console with logging off")
 end)
+
+test("debug trace: a press of either key that finds nothing names the frame under the pointer (DC-18)", function()
+    local c = up()
+    local NS, m = c.NS, c.m
+    NS.ItemSearchKey.HoveredItem = function() return nil end
+    NS.ItemSearchKey.HoveredCreature = function() return nil end
+    local asked, focus = 0, nil
+    m.GetMouseFoci = function() return { focus } end
+    local function frame(fields)
+        local f = m.CreateFrame("Button", nil, m.UIParent)
+        for k, v in pairs(fields) do rawset(f, k, v) end
+        return f
+    end
+    local function named(name) return function() asked = asked + 1; return name end end
+    -- both keys' lines over `f` end with `tail`; the Search Master key opens and closes the window in turn
+    local function both(f, tail, why)
+        focus = f
+        c.mark()
+        local act = NS.ItemSearchKey.Press()
+        NS.Wowhead.Press()
+        for key, did in pairs({ ["key press: "] = act, ["wowhead key: "] = "none" }) do
+            local line = c.one(key, why)
+            local want = ("act=%s%s"):format(did, tail)
+            assertEqual(line:sub(-#want), want, why)
+        end
+    end
+    local tracker = frame({ IsShown = function() return true end })
+    m.EUI_CustomQuestTracker = tracker
+    -- red under: a tracker row whose fields an update renamed, logged as a press over empty ground
+    both(frame({ kind = "renamed", id = IDS.errand, GetDebugName = named("EUI_CustomQuestTracker.Row3") }),
+        ", nothing known under the pointer (frame EUI_CustomQuestTracker.Row3, EllesmereUI tracker shown)", "a renamed row")
+    rawset(tracker, "IsShown", function() return false end)
+    both(frame({ GetDebugName = named("WorldFrame") }), ", nothing known under the pointer (frame WorldFrame)", "tracker hidden")
+    both(frame({ GetDebugName = false, GetName = named("PlainName") }),
+        ", nothing known under the pointer (frame PlainName)", "the plain name when there is no debug name")
+    both(frame({ GetDebugName = named(T.secret("Hidden")) }), ", nothing known under the pointer (frame unnamed)", "a secret name")
+    local function boom() error("attempt to access forbidden object") end
+    both(frame({ GetDebugName = boom, GetName = boom }), ", nothing known under the pointer (frame unnamed)", "a raising name")
+    both(nil, ", nothing known under the pointer (no frame)", "no frame")
+    local before = asked
+    both(frame({ IsForbidden = function() return true end, GetDebugName = named("Secret"), GetName = named("Secret") }),
+        ", nothing known under the pointer (a forbidden frame)", "a forbidden frame")
+    assertEqual(asked, before, "a forbidden frame's name is not asked for")
+    -- a quest is found: no tail
+    focus = frame({ questID = IDS.errand })
+    c.mark()
+    NS.ItemSearchKey.Press()
+    assertEqual(#c.said("nothing known under the pointer"), 0, "over a quest")
+    -- logging off: the name is not read and nothing is built
+    NS.DebugLog:SetEnabled(false)
+    focus = frame({ GetDebugName = named("WorldFrame") })
+    before = asked
+    c.mark()
+    local found = builtFor(function() NS.ItemSearchKey.Press(); NS.Wowhead.Press() end)
+    assertEqual(asked, before, "the name is not asked for with logging off")
+    assertEqual(table.concat(found, ", "), "", "built for the console with logging off")
+    assertEqual(#c.said("key"), 0, "no line")
+end)
+
+test("debug trace: the search indexes' line says how many came from the saved copy, were built or were kept (DC-19)", function()
+    -- one login to the end of its index build over the `saved` table; answers the lines and the IndexStatus calls
+    local function login(saved, off, full)
+        -- Full holds the base's own skin and vendor rows, as the installed databases do
+        local base, fullData = FDB.fixture(), FDB.fullFixture()
+        fullData.skin, fullData.vend = base.skin, base.vend
+        local NS, _, m = T.newAddon{ mock = function(mm)
+            FDB.install(mm, { preset = "present", full = full, fullData = fullData })
+        end }
+        _G.SearchMasterIndexDB = saved
+        NS.addon:OnInitialize()
+        NS.db.profile.skin.pickerSeen = true
+        NS.addon:OnEnable()
+        if not off then NS.DebugLog:SetEnabled(true) end
+        local asked, real = 0, NS.ForeverDB.IndexStatus
+        NS.ForeverDB.IndexStatus = function(...) asked = asked + 1; return real(...) end
+        NS.ItemSearch.Ask()
+        for _ = 1, 200 do m.__fireTimers() end
+        -- the window brings Full in over the base's finished indexes
+        if full then
+            NS.ItemSearchWindow.ShowCreature(IDS.kobold)
+            for _ = 1, 200 do m.__fireTimers() end
+        end
+        NS.ForeverDB.IndexStatus = real
+        assertTrue(NS.NPCSearch.Prepared(), "precondition: the steps ended")
+        local out = {}
+        for _, l in ipairs(NS.DebugLog.buffer) do
+            if tostring(l):find("indexes ready: ", 1, true) then out[#out + 1] = tostring(l) end
+        end
+        return out, asked, _G.SearchMasterIndexDB, NS
+    end
+    local first, asked, saved = login(nil)
+    assertEqual(#first, 1, "one line a build")
+    assertTrue(first[1]:find("search indexes ready: 0 from the saved copy, 7 built (", 1, true) ~= nil, first[1])
+    local again = login(saved)
+    assertEqual(#again, 1, "one line")
+    -- red under: "built" for indexes read back from the last session's copy
+    assertTrue(again[1]:find("search indexes ready: 7 from the saved copy, 0 built %(%d+ steps this session%)") ~= nil, again[1])
+    local none, askedOff = login(nil, true)
+    assertEqual(#none, 0, "nothing written with logging off")
+    assertEqual(askedOff, asked - 1, "with logging off the status is not asked for the line")
+    -- ForeverDB_Full in: what it did not change is kept
+    local withFull, _, _, NS = login(nil, false, "present")
+    assertEqual(NS.ForeverDB.FullStatus(), "loaded", "precondition: Full loaded")
+    assertEqual(#withFull, 2, "one line a build")
+    local last = withFull[2]
+    local n = { saved = 0, built = 0, kept = 0 }
+    for _, st in pairs((NS.ForeverDB.IndexStatus())) do n[st.how] = n[st.how] + 1 end
+    assertTrue(n.kept > 0, "precondition: some are kept")
+    assertTrue(last:find(("%d from the saved copy, %d built, %d kept ("):format(n.saved, n.built, n.kept), 1, true) ~= nil, last)
+end)
+
+test("debug trace: the skin picker that opens on its own, waits or stays away in combat says so (DC-21)", function()
+    local SHOWN = "[Skin] picker shown: this profile has not closed it yet"
+    local COMBAT = "[Skin] picker not shown: in combat"
+    local WAITING = "[Skin] picker waiting behind another addon's"
+    local c = up()
+    -- where the one line holding `needle` stands in the buffer
+    local function at(needle)
+        c.one(needle)
+        for i = c.from + 1, #c.buf do if tostring(c.buf[i]):find(needle, 1, true) then return i end end
+    end
+    -- a new profile out of combat: the picker opens, its line above the test mode it starts
+    c.mark()
+    c.NS.db:SetProfile("Fresh")
+    -- red under: MaybeShowSkinPicker without its line, or with it written after O.SkinPicker
+    assertTrue(at(SHOWN) < at("[Test] test mode on"), "the picker's line stands above test mode's")
+    assertEqual(#c.said("[Skin]"), 1, "one line")
+    c.NS.HideSkinPicker()
+    -- with test mode on already the picker starts nothing, and still says it opened
+    c.NS.ToggleTestMode()
+    c.mark()
+    c.NS.db:SetProfile("Fresh with test mode on")
+    c.one(SHOWN)
+    assertEqual(#c.said("[Skin]"), 1, "one line")
+    c.NS.HideSkinPicker()
+    c.NS.ToggleTestMode()
+    -- behind another addon's picker: waiting, and no word that it opened
+    local queue = c.m.LibStub("LibKa0s-Options-1.0").__pickerQueue
+    queue.current = { owner = "AnotherAddon" }
+    c.mark()
+    c.NS.db:SetProfile("Behind")
+    c.one(WAITING)
+    assertEqual(#c.said("[Skin]"), 1, "one line")
+    c.NS.HideSkinPicker()
+    queue.current = nil
+    -- in combat: it stays away
+    c.m.inCombat = true
+    c.mark()
+    c.NS.db:SetProfile("In combat")
+    c.one(COMBAT)
+    assertEqual(#c.said("[Skin]"), 1, "one line")
+    c.m.inCombat = false
+    -- a profile that has closed it says nothing
+    c.NS.SetByPath("skin.pickerSeen", true)
+    c.mark()
+    for _ = 1, 100 do c.NS.MaybeShowSkinPicker() end
+    assertEqual(#c.buf, c.from, "a profile that closed the picker writes nothing")
+    -- logging off: nothing written; the line is held until logging is on, as a login's is
+    c.NS.DebugLog:SetEnabled(false)
+    c.mark()
+    c.NS.db:SetProfile("Off")
+    assertEqual(#c.said("[Skin]"), 0, "nothing written with logging off")
+    c.NS.HideSkinPicker()
+    c.NS.DebugLog:SetEnabled(true)
+    c.one(SHOWN, "the held line")
+end)

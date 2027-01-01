@@ -861,6 +861,21 @@ chosen format's figures to 3.5 MB and 15 ms.
 - One setting row and one report line more: `reportList` 78,553 bytes and 127 lines, `reportDiagnostics` 330,049 bytes, 138 API
   calls and 53 lines (ceilings 126 lines; 137 and 52, moved).
 
+### The settings review (docs/settings/2026-12-30/, 2026-12-31)
+
+Rows moved between tabs, *Arrow opacity* is new, and every row's tooltip says its default. No hover or window
+path changed but the drop chance bars' fill, which reads the picked texture's kept path
+(`NS.BarTexturePath`) once a painted bar; with none picked no window check passed its ceiling. Ceilings moved
+(three runs, the same figures each time):
+
+- `reportList`: one row more, 79,011 bytes and 128 lines (78,554 and 127).
+- `settingsItemSearchFirst`: 407,097 bytes (403,929), with the defaults now worked out at the hover.
+- `settingsWaypointsTab`: 31 API calls (29), with *Arrow opacity*'s slider. Its bytes fell to 652,390 (688,878).
+- `settingsCreaturesFirst`: 234,326 bytes (191,470), one frame and one API call fewer. The spawn count's checkbox,
+  where a second dropdown stood, costs some 10 KB. The other 32 KB came with the regrouping, as the Waypoints
+  tab, opened just before it in the run, lost about as much; that fits one shared table growing here instead of
+  there, which is not confirmed.
+
 ### Show section icons (2026-12-27)
 
 One new setting, so `/sm list` prints one row more: `reportList`
@@ -1026,7 +1041,7 @@ and search figure the other checks hold), and one that 150 of them drop and the 
 | Quest, history | `questShow`, `questTab_<tab>` for the three tabs; `historyBack`, `historyForward` |
 | Wowhead | `wowheadFirstOpen` |
 | Settings | the Items page (`settingsItemSearchFirst`, then `settingsContentsTab`, which holds the host-built section order list and icon choosers, `settingsSectionOrderRepaint` (a render of that tab: the pooled list's `built` 0 and `binds` 6, IR-IS-ADOPT) and `settingsWaypointsTab`) and the Creatures page (`settingsCreaturesFirst`, `settingsCreaturesTab`, `settingsCreatureSectionsRepaint`: a render of its Contents tab, the pooled Sections list's `built` 0 and `binds` 8, FU-IS-SECTLIST) |
-| Reports, test mode | `reportDiagnostics` (`/sm diagnostics`, 53 lines), `reportList` (`/sm list`, 127 chat lines); `testModeStart`, `testModeEnd` (there is no simulator) |
+| Reports, test mode | `reportDiagnostics` (`/sm diagnostics`, 53 lines), `reportList` (`/sm list`, 128 chat lines); `testModeStart`, `testModeEnd` (there is no simulator) |
 | Stepped | `npcIndexStep`, `npcBadgesInView`, `npcBadgeFill`, on a clock that reads 0.05 ms more at every `debugprofilestop`, so the step count is the same on every run; `recipeIndexStep` (the idle recipe index build, FU-IS-STUT1) on the real clock |
 | Tooltip | `tipHoverLoadFrame` (the frame after the first item hover: the scheduler's base load, `fdbLoads` 1), `npcHoverCold` and `npcHoverWarm` (a creature hover over the 200-drop creature, cold and warm; PL-IS-14), `npcHoverIconsFirst`, `npcHoverIconsCold` and `npcHoverIconsWarm` (3 Top drops and 3 Still need rows with their item icons; IR-IS-T3), `npcHoverColdAuction` (the cold creature hover with Auctionator loaded, every drop priced; IR-IS-REV), `itemHoverFirst` (the first item hover before the idle recipe build: the sync fallback), `itemHoverFirstIdle` and `npcHoverIconsFirstIdle` (the first item hover and badge-on creature hover after it; FU-IS-STUT1) |
 
@@ -1229,6 +1244,27 @@ as they were (`npcWindowShowMany` 492,033 net, `npcWindowShowWorld` 133,300); wi
 no client info, which allocates less gross (a fresh world show 1,420,740 bytes against 1,870,788) but
 moved the collector's pace past the net ceilings. In `tests/perf_budgets.lua` (no API in its mock)
 `npcHoverCold` fell from 852,837 to 706,021 bytes; no ceiling moved.
+
+### The window shows judged on gross bytes (IS-59, 2026-12-31)
+
+`npcWindowShowWorld` failed its 225,000-byte ceiling on every run, at a different figure each time: 293,344
+to 730,174 bytes. The code did not get heavier. A fresh show allocates 1,915,909 bytes with the collector
+stopped, the same in every run, and keeps under 30 of them once a full collection has run. The ceiling
+judged the net growth over 50 shows, which is what the collector has not yet freed when the loop ends, and
+that moves with its pace.
+
+`tests/perf.lua` now holds the three window shows to one show's gross bytes (`grossOf`, the collector
+stopped), measured after the 50. What is judged has changed; no allowance has been raised for a dearer show.
+
+| Scenario | Gross bytes a show | Ceiling (some 2% over) | Net ceiling it replaces |
+|---|---|---|---|
+| `npcWindowShowMany` | 4,195,615 | 4,280,000 | 1,150,000 |
+| `npcWindowShowWorld` | 1,915,909 | 1,955,000 | 225,000 |
+| `npcWindowShowRelated` | 73,331 | 74,800 | 78,100 |
+
+The net figures stay in the printed table for orientation. The two ratio checks (hidden against shown, the
+long Related list against the short) are as they were, and so are the hover and index ceilings, whose net
+bytes repeat from run to run.
 
 ### The gear snapshot stays lazy (FU-IS-STUT3, not built, 2026-12-23)
 

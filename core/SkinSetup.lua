@@ -144,6 +144,27 @@ function NS.SkinBodyFont()
     return type(path) == "string" and path or STANDARD_TEXT_FONT
 end
 
+-- The bar texture picked on General > Skin, resolved once: nil while not asked, false for none.
+local barTexture
+
+local function pickedTexture()
+    if not (Skin and type(Skin.GetOverride) == "function") then return nil end
+    local _, key = Skin:GetOverride(addonName)
+    if type(key) ~= "string" or key == "" then return nil end
+    if key:find("\\", 1, true) then return key end
+    local LSM = LibStub and LibStub("LibSharedMedia-3.0", true)
+    return LSM and LSM:Fetch("statusbar", key, true) or nil
+end
+
+--- The file of the bar texture the player picked, or nil while none is picked or no media pack has
+--- registered it. Only a pick answers: the skin's own `bar.texture` never does, so the drop chance bars
+--- stay flat until a texture is chosen. Kept until the skin's looks change (a hot paint reads it).
+--- @return string|nil
+function NS.BarTexturePath()
+    if barTexture == nil then barTexture = pickedTexture() or false end
+    return barTexture or nil
+end
+
 -- AceGUI keeps ONE callback per event name (options-ui-§19): without the library's chain the host's
 -- work takes the callback.
 local function releaseByCallback(widget, fn)
@@ -226,7 +247,9 @@ function NS.HideSkinPicker()
 end
 
 --- Show the first-run picker when this profile has not closed it yet. Never in combat, never
---- while stood down. Answers the window or nil.
+--- while stood down. Answers the window or nil. One console line says how it went (DC-21), held
+--- until debug logging is on, since the login's comes before any `/sm debug on`; none for a profile
+--- that has closed the picker.
 function NS.MaybeShowSkinPicker()
     local O = NS.Helpers
     if not (O and type(O.SkinPicker) == "function" and NS.db) then return nil end
@@ -234,8 +257,29 @@ function NS.MaybeShowSkinPicker()
         NS.HideSkinPicker()
         return nil
     end
-    if NS.Compat.InCombatLockdown() then return nil end
-    return O.SkinPicker(pickerSpec())
+    if NS.Compat.InCombatLockdown() then
+        NS.DebugAtEnable("Skin", "picker not shown: in combat")
+        return nil
+    end
+    -- The opening's line goes in as the picker starts test mode, so it stands above test mode's own; a
+    -- picker that finds test mode on starts nothing and is told after the call. `said` keeps it to one
+    -- line, whatever a queued picker does later.
+    local spec, said = pickerSpec(), false
+    local function shown()
+        if said then return end
+        said = true
+        NS.DebugAtEnable("Skin", "picker shown: this profile has not closed it yet")
+    end
+    local enter = spec.preview.enter
+    spec.preview.enter = function() shown() enter() end
+    local win, why = O.SkinPicker(spec)
+    if win then
+        shown()
+    elseif why == "queued" then
+        said = true
+        NS.DebugAtEnable("Skin", "picker waiting behind another addon's")
+    end
+    return win
 end
 
 --- The `skin` verb's act (slash-commands-§2): the library's SkinVerb, or one honest line.
@@ -317,6 +361,7 @@ Skin:RegisterOwner(addonName, {
 -- refilled tones (the library fires listeners in registration order).
 NS.RefillPalette()
 NS.Skin.OnLooksChanged(function()
+    barTexture = nil
     NS.RefillPalette()
     NS.SkinRepaint()
 end)

@@ -325,24 +325,30 @@ local PINNED = {
     "2589 drop npc:990002:Sample Shore Brigand:true:9-10:0:-:-:-",
     "2589 counts 0/0",
     "2770 gathered object:990101:Copper Vein:true:---:-:-:mining:1",
+    "2770 gathered object:990107:Sample Ore Vein:true:---:-:-:mining:-",
     "2770 counts 0/0",
     "2447 gathered object:990102:Peacebloom:true:---:-:-:herbalism:1",
     "2447 counts 0/0",
     "2678 counts 0/0",
     "2318 counts 0/0",
+    "818 drop npc:990007:Sample Forge Sentry:true:52-54:0:-:-:-",
+    "818 drop npc:990023:Sample Crag Basilisk:true:30-31:0:-:-:-",
     "818 drop npc:990005:Sample Quarry Overseer:true:26-27:2:-:-:-",
     "818 drop npc:990004:Sample Ridge Prowler:true:24-24:4:-:-:-",
     "818 gathered object:990103:Mithril Deposit:true:---:-:-:mining:175",
     "818 counts 0/0",
     "10978 drop npc:990005:Sample Quarry Overseer:true:26-27:2:-:-:-",
     "10978 drop item:4632:Ornate Bronze Lockbox:true:---:-:-:-:-",
-    "10978 drop object:990105:Sample Supply Crate:true:---:-:-:-:-",
+    "10978 drop object:990105:Sample Supply Crate:true:---:-:990105+990106:-:-",
+    "10978 drop npc:990007:Sample Forge Sentry:true:52-54:0:-:-:-",
     "10978 drop npc:990001:Sample Gnoll Scout:true:7-8:0:-:-:-",
     "10978 gathered object:990104:Floating Wreckage:true:---:-:-:fishing:-",
     "10978 counts 0/0",
     "117 drop npc:990002:Sample Shore Brigand:true:9-10:0:-:-:-",
     "117 counts 0/0",
+    "13459 drop npc:990022:Sample Ridge Bear:true:37-38:0:-:-:-",
     "13459 drop npc:990006:Sample Den Mother:true:18-18:3:-:-:-",
+    "13459 drop npc:990023:Sample Crag Basilisk:true:30-31:0:-:-:-",
     "13459 drop npc:990001:Sample Gnoll Scout:true:7-8:0:-:-:-",
     "13459 counts 0/0",
     "4865 drop npc:990001:Sample Gnoll Scout:true:7-8:0:-:-:-",
@@ -663,7 +669,7 @@ local function enabled()
     return NS, m, tdp
 end
 
-test("item search sources: the tooltip's Gathered from section, after Drops from, capped by Rows per section", function()
+test("item search sources: the tooltip's Gathered from section, after Drops from, capped by Maximum rows per section", function()
     local NS = T.newAddon()
     local IST = NS.ItemSearchTip
     assertEqual(table.concat(IST.ORDER, ","), "drops,gathered,vendors,quests,crafting,skinned")

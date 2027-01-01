@@ -61,9 +61,9 @@ test("item search tabs: each tab draws the one column grammar: name first, then 
     assertEqual(keys(D.vendors.columns), "vendor,level,zone,faction,price,pin")
     -- red under: the mark and Min columns (R9: the mark in the Quest cell, Min folded into For you)
     assertEqual(keys(D.quests.columns), "quest,role,level,giver,status,pin")
-    -- red under: the glyph and Uses columns (R9: the glyph in the Recipe cell, Uses on its hover); no
-    -- pin: ForeverDB names no trainer for a recipe, so no row has a place
-    assertEqual(keys(D.crafting.columns), "recipe,profession,makes,skill,status")
+    -- red under: the glyph and Uses columns (R9: the glyph in the Recipe cell, Uses on its hover); the
+    -- pin last is a trainer's (LIB:ForeverDB:RecipeTaught)
+    assertEqual(keys(D.crafting.columns), "recipe,profession,makes,skill,status,pin")
     -- red under: Skill before Zone (R9: Zone and Skill swap to match Drops from)
     assertEqual(keys(D.skinned.columns), "creature,level,zone,skill,chance,pin")
     assertEqual(D.quests.columns[5].title, "For you"); assertEqual(D.crafting.columns[5].title, "For you")
@@ -501,6 +501,81 @@ test("item search cells: a not-known recipe's Status says where it is learned: a
     assertEqual(by[6].cells.status.text, "Recipe: Fixture Stew", "no source known: the recipe item's name")
     assertEqual(by[6].cells.status.tone, "muted"); assertEqual(tipRow(by[6], "Sources"), "none known")
     assertEqual(by[7].cells.status.text, "Item 506"); assertEqual(tipRow(by[7], "Sources"), "ForeverDB is not loaded")
+end)
+
+-- LIB:ForeverDB:RecipeTaught: who teaches a recipe with no recipe item. Invented trainers: 701 Alliance in
+-- the Vale (map 10), 702 Horde in the Vale, 703 both sides in the Hills (map 20), 704 Alliance with no spot.
+local TRAINERS = {
+    [701] = { id = 701, name = "Vale Cook", faction = "A" }, [702] = { id = 702, name = "Rival Cook", faction = "H" },
+    [703] = { id = 703, name = "Hill Cook", faction = "AH" }, [704] = { id = 704, name = "Lost Cook", faction = "A" },
+    [705] = { id = 705, name = "Cook TEST", faction = "A" },
+}
+local TAUGHT = { [1] = { 702, 703, 701, 705 }, [2] = { 701 }, [3] = {}, [4] = { 702 }, [6] = { 704 },
+    [7] = { 703, 706, 707, 708, 709, 710, 711, 712 }, [8] = { 701 }, [9] = { 701 } }
+
+local function trainerCtx(asked)
+    local ctx = recipeSourceCtx()
+    local AT = { [701] = 10, [702] = 10, [703] = 20 }
+    ctx.taught = function(spell)
+        if asked then asked[spell] = true end
+        if not TAUGHT[spell] then return nil end
+        local out = {}
+        for i, id in ipairs(TAUGHT[spell]) do
+            out[i] = TRAINERS[id] or { id = id, name = "Cook " .. id, faction = "AH" }
+        end
+        return { trainers = out, items = {} }
+    end
+    ctx.spots = function(kind, id) return kind == "npc" and AT[id] and { [AT[id]] = { { x = 0.5, y = 0.25 } } } or nil end
+    ctx.mapName = function(map) return ({ [10] = "Fixture Vale", [20] = "Fixture Hills" })[map] end
+    return ctx
+end
+
+local function trainerRows(r)
+    local out = {}
+    for _, row in ipairs(r.tip.rows) do if row[1] == "Trainer" then out[#out + 1] = row[2] end end
+    return table.concat(out, "; ")
+end
+
+test("item search cells: a trainer's recipe names a trainer of your side, pins it and lists the others (LIB:ForeverDB:RecipeTaught)", function()
+    local NS = T.newAddon()
+    local C = NS.ItemSearchCells
+    local asked = {}
+    local ctx = trainerCtx(asked)
+    local facts = { crafting = {
+        craftRowOf(1, nil), craftRowOf(2, nil, { min = 150 }), craftRowOf(3, nil), craftRowOf(4, nil), craftRowOf(5, nil),
+        craftRowOf(6, nil), craftRowOf(7, nil), craftRowOf(8, nil, { skillLine = 164 }), craftRowOf(9, nil, { known = true }),
+    } }
+    local me = { ranks = { [185] = 100 }, faction = "A", mapID = 10, spots = ctx.spots }
+    local by = {}
+    for _, r in ipairs(C.Crafting(facts, me, ctx)) do by[r.spell] = r end
+    -- red under: ForeverDB's own order kept (the Horde trainer first), or your zone's not before another's
+    assertEqual(by[1].cells.status.text, "Trainer: Vale Cook · Fixture Vale"); assertEqual(by[1].cells.status.tone, "plain")
+    assertEqual(by[1].spot.map, 10); assertEqual(by[1].spot.y, 0.25)
+    assertEqual(by[1].spotTitle, "Vale Cook", "the waypoint is named for the trainer, not the recipe")
+    assertTrue(hint(by[1], "Click the pin: set a waypoint"))
+    -- red under: the other side's trainer unmarked, or a source named like test data listed
+    assertEqual(trainerRows(by[1]), "Vale Cook · Fixture Vale; Hill Cook · Fixture Hills; Rival Cook · Fixture Vale (Horde only)")
+    assertNil(by[1].itemID, "no recipe item to open")
+    assertEqual(tipRow(by[1], "Learn"), "from a profession trainer")
+    -- too high: the Status stays, the pin and the tooltip name the trainer
+    assertEqual(by[2].cells.status.text, "Learn at 150"); assertTrue(by[2].spot ~= nil)
+    assertEqual(trainerRows(by[2]), "Vale Cook · Fixture Vale")
+    -- red under: a blank name where ForeverDB has no answer (an empty list, or no row at all)
+    for _, spell in ipairs({ 3, 5 }) do
+        assertEqual(by[spell].cells.status.text, "Trainer"); assertEqual(by[spell].cells.status.tone, "muted")
+        assertNil(by[spell].spot); assertEqual(trainerRows(by[spell]), "")
+    end
+    -- red under: a character sent to a trainer who will not teach them
+    assertEqual(by[4].cells.status.text, "Trainer"); assertNil(by[4].spot, "no pin to the other side's trainer")
+    assertEqual(trainerRows(by[4]), "Rival Cook · Fixture Vale (Horde only)")
+    -- a trainer with no known spot is named, with no pin and no pin hint
+    assertEqual(by[6].cells.status.text, "Trainer: Lost Cook"); assertNil(by[6].spot)
+    assertFalse(hint(by[6], "Click the pin: set a waypoint"))
+    -- a long list is capped, as each kind of a recipe item's sources is
+    assertTrue(trainerRows(by[7]):find(("; and %d more"):format(8 - C.SOURCE_ROWS), 1, true) ~= nil, trainerRows(by[7]))
+    -- red under: a read for a profession you lack (hundreds of rows on a cold build) or for a known recipe
+    assertEqual(by[8].cells.status.text, "No Blacksmithing"); assertNil(asked[8]); assertNil(by[8].spot)
+    assertEqual(by[9].cells.status.text, "Known"); assertNil(asked[9]); assertNil(by[9].spot)
 end)
 
 test("item search cells: a recipe source's tooltip caps each kind, and of several recipe items the best source wins", function()

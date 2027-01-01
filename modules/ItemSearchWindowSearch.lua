@@ -53,7 +53,7 @@ local matches = {}          -- { query, rows, note, creatures, quests, ran = {},
 local matchSort = "best"    -- the matches' Sort (spec §5.2), for the session
 local groupsMemo = {}       -- ISW.Groups' sorted copies: { of = the matches, sorts, n, out }
 
--- Each group's Search finds switch (the Creatures page).
+-- Each group's Search finds switch (Items > Search Master window).
 local SWITCH = { items = "searchItems", creatures = "searchNPCs", quests = "searchQuests" }
 
 local function setting(key, default)
@@ -149,7 +149,7 @@ local function searchGroup(m, group)
     local db, state = loadedDB(), fdbState()
     m.ran[group] = true
     if group == "items" then
-        local rows, note = {}, nil   -- window.searchItems off: the box lists no item (the Creatures page)
+        local rows, note = {}, nil   -- window.searchItems off: the box lists no item (Search finds)
         if on("items") then
             rows, note = ISV.Matches(query, { state = state, db = db, clientItem = Compat.ItemInfoByID,
                 limit = WIN.MATCHES })

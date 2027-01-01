@@ -281,19 +281,23 @@ do
     local vFor, verdicts = IVD.For, 0
     IVD.For = function(...) verdicts = verdicts + 1; return vFor(...) end
     local most, painted = 0, 0
-    rows[#rows + 1] = measure("npcWindowShowMany", 50, function()
+    local function showMany()
         NS6.ItemSearch.Invalidate()
         verdicts = 0
         W.ShowCreature(HOARDER)
         most, painted = math.max(most, verdicts), math.max(painted, grid.painted or 0)
         W.Close()
         m6.__fireTimers()
-    end)
+    end
+    local manyRow = measure("npcWindowShowMany", 50, showMany)
+    manyRow.gross = grossOf(showMany)
+    rows[#rows + 1] = manyRow
     if most > K.FIRST then
         io.stderr:write(("perf: a many-drops window show worked out %d badges in its frame, past %d\n"):format(most, K.FIRST))
         os.exit(1)
     end
-    print(("npcWindowShowMany: %d of %d rows painted (in view and buffer %d)"):format(painted, DROPS, inView))
+    print(("npcWindowShowMany: %d of %d rows painted (in view and buffer %d); %.0f bytes a show gross"):format(
+        painted, DROPS, inView, manyRow.gross))
     if painted > inView then
         io.stderr:write(("perf: a many-drops window show painted %d rows, past the %d in view and the buffer\n"):format(painted, inView))
         os.exit(1)
@@ -421,6 +425,7 @@ do
     rows[#rows + 1] = hidden
     local hiddenBuilt = built
     local hiddenFresh = grossOf(show)
+    hidden.gross = hiddenFresh
     reopen()
     local hiddenGross = grossOf(reopen)
     NP.SetFilter("npcDrops", "world", true)
@@ -522,6 +527,7 @@ do
     local small = measure("npcWindowShowRelatedFew", 50, reopen(FEW))
     rows[#rows + 1], rows[#rows + 2] = big, small
     local bigGross, smallGross = grossOf(reopen(MANY)), grossOf(reopen(FEW))
+    big.gross = bigGross
     local builtOnShow = relatedBuilt
     W.ShowCreature(MANY)
     collectgarbage("collect")
@@ -710,9 +716,17 @@ end
 -- RAISED (SM-21A, SearchMaster#21): a thin source row keeps its sample (`seen`, `looted`), so the fixture
 -- blade's thin rows outgrow their table's 8 slots. A row that is not thin costs nothing more.
 --   itemSearchTipCold  32234 = 32209.8 + 24
+-- MOVED to gross bytes (IS-59, 2026-12-31; reason in docs/performance.md): the three window shows were held on
+-- the table's net growth, which is what the collector has not yet freed when the loop ends. One world show
+-- allocates 1,915,909 bytes every time and keeps none, yet its net read from 293,344 to 730,174 between runs.
+-- GROSS_CEILINGS judges one show with the collector stopped (`grossOf`), each the figure plus some 2%. The
+-- net figure stays in the table for orientation:
+--   npcWindowShowMany    4280000 (4195615; was 1150000 net)
+--   npcWindowShowWorld   1955000 (1915909; was 225000 net)
+--   npcWindowShowRelated   74800 (73331; was 78100 net)
 local CEILINGS = { itemSearchTipCold = 32234, itemSearchTipWarm = 11041, itemSearchTipAsk = 24,
-    npcTipCold = 13140, npcTipWarm = 10409, npcIndexBuild = 38167, npcIndexStep = 39572,
-    npcWindowShowMany = 1150000, npcWindowShowWorld = 225000, npcWindowShowRelated = 78100 }
+    npcTipCold = 13140, npcTipWarm = 10409, npcIndexBuild = 38167, npcIndexStep = 39572 }
+local GROSS_CEILINGS = { npcWindowShowMany = 4280000, npcWindowShowWorld = 1955000, npcWindowShowRelated = 74800 }
 
 print(("Ka0s Search Master — offline perf  (v%s, label '%s')"):format(NS.Version(), opts.label))
 print("")
@@ -740,6 +754,12 @@ for _, r in ipairs(rows) do
     if cap and r.bytes > cap then
         over = over + 1
         io.stderr:write(("perf: %s allocated %.1f bytes/iter, over its %d-byte ceiling\n"):format(r.name, r.bytes, cap))
+    end
+    local grossCap = GROSS_CEILINGS[r.name]
+    if grossCap and not (r.gross and r.gross <= grossCap) then
+        over = over + 1
+        io.stderr:write(("perf: one %s allocated %.0f bytes gross, over its %d-byte ceiling\n"):format(r.name,
+            r.gross or -1, grossCap))
     end
 end
 if budgetsOver > 0 then io.stderr:write(("perf: %d frame-budget checks over\n"):format(budgetsOver)) end

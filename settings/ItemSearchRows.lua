@@ -7,24 +7,26 @@ local _, NS = ...
 -- (the settings reorg of 2026-11-29, docs/superpowers/plans/2026-11-29-settings-reorg.md):
 --   * Item tooltip: Add Search Master to item tooltips, unheaded (the block's switch; with Search
 --     Master's window switch it decides whether ForeverDB loads at all, spec §2); Display
---     (Comparison tooltips too, Rows per section, Show the key hint, Only while holding Shift,
---     Separator line, Show recipe skill levels; round 3 spec §4.2, §5); Text size.
+--     (Show on comparison tooltips, Maximum rows per section, Show the key hint, Only while holding
+--     Shift, Show the separator line, Show recipe skill levels; round 3 spec §4.2, §5); Font size.
 --   * Contents: Sections (FU-IS-SECTLIST: one drag list, a row a section with its enabled checkbox,
 --     settings/SectionList.lua over LibKa0s-Widgets-1.0's ReorderPool, drawn by the page's
 --     afterSubgroup hook over the `tooltip.sections.*` rows and the `tooltip.order` map row, all
---     skipRender); Details (Hide completed quests); Section icons (IS-7: one icon chooser per
+--     skipRender); Section icons (IS-7: one icon chooser per
 --     section over the `tooltip.icons` and `tooltip.iconColors` map rows, skipRender, written whole,
---     drawn by the same hook); Filters and data (Only
+--     drawn by the same hook); Filters and data (Hide completed quests; Only
 --     professions you know, one switch for the tooltip and the window, feedback spec §4; Hide the
 --     other faction's vendors, the same, R4-DW-08; Record vendor prices, round 3 spec §4.4).
---   * Badge: In the tooltip (Show the Keep / Hold / Auction / Vendor / Toss badge, Explain the
---     badge, dimmed with the badge off; round 3 spec §4.5); Look (the badge's size, flags, colors).
+--   * Badge: In the tooltip (Show the verdict badge, Explain the badge, dimmed with the badge off;
+--     round 3 spec §4.5); Font (its size and flags); Colors.
 --   * Search Master window: Opening and data (its switch and Load ForeverDB (Full), round 3 spec
---     §4.6, and Keep the search indexes, SearchMaster#19); Bars (Use class color, else Use the skin's color, else the swatch; IS-18). Density, Font
---     size, Zone and level columns and Remember recent searches went in ISF-DW-05 (feedback spec
+--     §4.6, and Keep the search indexes, SearchMaster#19); Search finds (Items, Creatures, Quests: what
+--     the window's search box lists; from the Creatures page, docs/settings/2026-12-30/ D-8);
+--     Bars (Use class color, else Use the skin's color, else the swatch; IS-18). Density,
+--     Font size, Zone and level columns and Remember recent searches went in ISF-DW-05 (feedback spec
 --     §5.1, §5.2, §5.4; schema step 17). The window remembers its size and last tab with no
 --     setting; its lock is the Master controls' Lock row.
---   * Waypoints (ISF-DW-07, feedback spec §6): Map pins (Waypoint pins, then Waypoints: Automatic,
+--   * Waypoints (ISF-DW-07, feedback spec §6): Map pins (Show waypoint pins, then Waypoints: Automatic,
 --     TomTom or Search Master's arrow, which only a pin's click uses); then Search Master's arrow's own
 --     blocks, LibKa0s's WaypointArrowSettings rows (settings/ItemSearchArrowRows.lua, after the
 --     Options instance), under Arrow look, Arrow text and Arrow position.
@@ -47,8 +49,9 @@ local PAGE = "itemSearch"
 Settings.KEEP_OR_SELL_PAGE = "comparison"
 
 -- A dependent row's tail when its parent, Add Search Master to item tooltips, is on another tab
--- (options-ui-§21, Dependent rows).
-local NEEDS_BLOCK = " " .. L["Needs Add Search Master to item tooltips (Items > Item tooltip)."]
+-- (options-ui-§21, Dependent rows). A row's `needs` is its tail: settings/RowMakers.lua puts it after the
+-- default sentence.
+local NEEDS_BLOCK = L["Needs Add Search Master to item tooltips (Items > Item tooltip)."]
 
 -- The tooltip block's sections, in their default order (NS.ItemSearchTip.ORDER), each with its
 -- switch's label and tooltip. The section order list names them the same way.
@@ -121,10 +124,11 @@ local function auctionRows()
     local at = { page = Settings.KEEP_OR_SELL_PAGE, group = L["Prices"], disabledIf = missing,
         onChange = auctionChanged }
     local needs = L["Needs the Auctionator addon: while it is not loaded, every sale says Vendor."]
+    at.needs = needs
     M.bool("auction.enabled", AD.enabled, L["Compare with Auctionator prices"],
-        L["When the badge says to sell an item, compare the price Auctionator last saw on the auction house with the vendor's: Auction when an auction brings more, after the house's cut and the deposit, by the margin below; else Vendor. A bound item, or one Auctionator has no price for, always says Vendor."]
-            .. " " .. needs, at)
+        L["When the badge says to sell an item, compare the price Auctionator last saw on the auction house with the vendor's: Auction when an auction brings more, after the house's cut and the deposit, by the margin below; else Vendor. A bound item, or one Auctionator has no price for, always says Vendor."], at)
     local sub = M.with(at, {
+        needs = needs .. " " .. L["Needs Compare with Auctionator prices."],
         disabledIf = function() return missing() or NS.GetSetting("auction.enabled") ~= true end })
     local list = {}
     for _, hours in ipairs(A.DURATIONS) do
@@ -132,14 +136,13 @@ local function auctionRows()
         list[#list + 1] = L["%d hours"]:format(hours)
     end
     M.pick("auction.duration", AD.duration, M.choices(list), L["Auction duration"],
-        L["The auction length the deposit is worked out for: a share of the vendor price, larger for a longer auction. The deposit counts against the auction, as it is lost when the item does not sell."]
-            .. " " .. needs, sub)
+        L["The auction length the deposit is worked out for: a share of the vendor price, larger for a longer auction. The deposit counts against the auction, as it is lost when the item does not sell."], sub)
     M.slider("auction.cut", AD.cut, 0, A.CUT_MAX, 1, L["Auction house cut (%)"],
-        L["The share of the sale price the auction house keeps, 5% on a faction auction house."] .. " " .. needs,
-        M.with(sub, { validate = M.wholeIn(0, A.CUT_MAX) }))
+        L["The share of the sale price the auction house keeps, 5% on a faction auction house."],
+        M.with(sub, { validate = M.wholeIn(0, A.CUT_MAX), defaultText = AD.cut .. "%" }))
     M.slider("auction.margin", AD.margin, 0, A.MARGIN_MAX, 1, L["Auction must beat vendor by (%)"],
-        L["How much more than the vendor's price, in percent, an auction must bring after the cut and the deposit before the badge says Auction."]
-            .. " " .. needs, M.with(sub, { validate = M.wholeIn(0, A.MARGIN_MAX) }))
+        L["How much more than the vendor's price, in percent, an auction must bring after the cut and the deposit before the badge says Auction."],
+        M.with(sub, { validate = M.wholeIn(0, A.MARGIN_MAX), defaultText = AD.margin .. "%" }))
 end
 
 -- The block's text sizes (the owner, 2026-11-28), under their own heading after Display:
@@ -153,21 +156,18 @@ end
 
 local function textSizes(sub)
     local T, F = D.tooltip, K.ITEM_SEARCH.TIP_FONT
-    local at = M.with(sub, { subgroup = L["Text size"], validate = M.wholeIn(F.MIN, F.MAX),
+    local at = M.with(sub, { subgroup = L["Font size"], validate = M.wholeIn(F.MIN, F.MAX),
         onChange = repaintTipFonts })
-    local needs = " " .. L["Needs Add Search Master to item tooltips."]
     M.slider("tooltip.labelSize", T.labelSize, F.MIN, F.MAX, 1, L["Search Master label"],
-        L["The size, in points, of the block's Search Master line, in the tooltip's own font."] .. needs, at)
+        L["The size, in points, of the block's Search Master line on item and creature tooltips, in the tooltip's own font."], at)
     M.slider("tooltip.headingSize", T.headingSize, F.MIN, F.MAX, 1, L["Section headings"],
-        L["The size, in points, of each section's heading (Drops from, Sold by, Crafting ...), in the tooltip's own font."]
-            .. needs, at)
+        L["The size, in points, of each section's heading (Drops from, Sold by, Crafting ...) on item and creature tooltips, in the tooltip's own font."], at)
     M.slider("tooltip.bodySize", T.bodySize, F.MIN, F.MAX, 1, L["Rows and reasons"],
-        L["The size, in points, of every other line of the block: the rows, \"and N more\", the badge's reasons and the key hint, in the tooltip's own font. The item's own lines above the block keep the game's size."]
-            .. needs, at)
+        L["The size, in points, of every other line of the block on item and creature tooltips: the rows, \"and N more\", the badge's reasons and the key hint, in the tooltip's own font. The game's own lines above the block keep their size."], at)
 end
 
 -- The verdict badge's look (the owner, 2026-11-28: "give it an outline (make this text configurable -
--- font color, font flags, background colors per verdict type, etc)"), under Look on the Badge tab,
+-- font color, font flags, background colors per verdict type, etc)"), under Font and Colors on the Badge tab,
 -- after In the tooltip: the text's size and flags, then Use the skin's colors and each look's text and
 -- background swatches on one line (modules/ItemSearchTipBadge.lua). The tooltip's pill and the
 -- window's verdict panel's read them both, so no row dims with the tooltip block's switch. Each
@@ -202,19 +202,20 @@ local function badgeColorRows(at)
 end
 
 -- The Badge tab (settings reorg 2026-11-29): In the tooltip (the badge's switch and its reasons, which
--- need the tooltip block on the Item tooltip tab), then Look (the rows above, read by the tooltip's
--- pill and the window's verdict panel alike).
+-- need the tooltip block on the Item tooltip tab), then Font and Colors (the rows above, read by the
+-- tooltip's pill and the window's verdict panel alike).
 local function badgeTab()
     local T, S = D.tooltip, K.ITEM_SEARCH.BADGE.SIZE
     local inTip = { page = PAGE, group = L["Badge"], subgroup = L["In the tooltip"] }
     local off = M.unless("tooltip.enabled", true)
-    M.bool("tooltip.badge", T.badge, L["Show the Keep / Hold / Auction / Vendor / Toss badge"],
-        L["On the block's Search Master label line, on the tooltip's right side, show a badge that says what to do with the item: Keep, Hold, Auction, Vendor or Toss, with a score from 0 to 100 of how sure it is of that word. The word comes from what the item is still good for to this character (its quests, your recipes, an upgrade, a new collectible). Advice only: Search Master never moves or deletes an item, and when it isn't sure it never says Toss."]
-            .. NEEDS_BLOCK, M.with(inTip, { disabledIf = off }))
+    M.bool("tooltip.badge", T.badge, L["Show the verdict badge"],
+        L["On the block's Search Master label line, on the tooltip's right side, show a badge that says what to do with the item: Keep, Hold, Auction, Vendor or Toss, with a score from 0 to 100 of how sure it is of that word. The word comes from what the item is still good for to this character (its quests, your recipes, an upgrade, a new collectible). Advice only: Search Master never moves or deletes an item, and when it isn't sure it never says Toss."],
+        M.with(inTip, { disabledIf = off, needs = NEEDS_BLOCK }))
     M.bool("tooltip.reasons", T.reasons, L["Explain the badge"],
-        L["Under the badge, name the two things that weigh most in it and the largest thing that pulls it down, then, when Search Master isn't sure, what would make it surer (open your profession window, wait for the item info). Needs Show the Keep / Hold / Auction / Vendor / Toss badge."],
-        M.with(inTip, { disabledIf = function() return off() or NS.GetSetting("tooltip.badge") ~= true end }))
-    local at = { page = PAGE, group = L["Badge"], subgroup = L["Look"], onChange = badgeChanged }
+        L["Under the badge, name the two things that weigh most in it and the largest thing that pulls it down, then, when Search Master isn't sure, what would make it surer (open your profession window, wait for the item info)."],
+        M.with(inTip, { needs = L["Needs Show the verdict badge."],
+            disabledIf = function() return off() or NS.GetSetting("tooltip.badge") ~= true end }))
+    local at = { page = PAGE, group = L["Badge"], subgroup = L["Font"], onChange = badgeChanged }
     local both = " " .. L["Used by the tooltip's badge and the Search Master window's verdict panel."]
     M.slider("tooltip.badgeSize", T.badgeSize, S.MIN, S.MAX, 1, L["Font size"],
         L["The size, in points, of the Keep / Hold / Auction / Vendor / Toss badge's text. The pill grows with it."] .. both,
@@ -222,11 +223,11 @@ local function badgeTab()
     M.pick("tooltip.badgeFlags", T.badgeFlags, M.choices({
         "", L["None"], "OUTLINE", L["Outline"], "THICKOUTLINE", L["Thick outline"],
     }), L["Font flags"], L["The outline around the badge's text: an outline keeps it readable on every verdict's color."] .. both, at)
-    badgeColorRows(at)
+    badgeColorRows(M.with(at, { subgroup = L["Colors"] }))
 end
 
 -- The Item tooltip tab: the block's switch leads unheaded (options-ui-§7's master switch), then
--- Display (what the block draws and when) and Text size.
+-- Display (what the block draws and when) and Font size.
 local function itemTooltipTab()
     local T = D.tooltip
     local at = { page = PAGE, group = L["Item tooltip"] }
@@ -234,28 +235,31 @@ local function itemTooltipTab()
     M.bool("tooltip.enabled", T.enabled, L["Add Search Master to item tooltips"],
         L["Under every item tooltip (your bags, chat links, the loot window, other addons' tooltips), say where the item drops, who sells it, its quests and its recipes. Needs the ForeverDB addon: without it the tooltip shows nothing of Search Master. ForeverDB loads a few seconds after you log in, or sooner when you hover an item or open the Search Master window first, and never in combat. With this and the Search Master window both off, it never loads."],
         M.with(at, { solo = true, onChange = refreshSearch }))
-    local sub = M.with(at, { subgroup = L["Display"], disabledIf = off })
-    M.bool("tooltip.comparison", T.comparison, L["Comparison tooltips too"],
-        L["Add the block to the comparison tooltips beside the item tooltip as well. Needs Add Search Master to item tooltips."], sub)
+    local needs = L["Needs Add Search Master to item tooltips."]
+    local sub = M.with(at, { subgroup = L["Display"], disabledIf = off, needs = needs })
+    M.bool("tooltip.comparison", T.comparison, L["Show on comparison tooltips"],
+        L["Add the block to the comparison tooltips beside the item tooltip as well."], sub)
     M.slider("tooltip.rows", T.rows, NS.ItemSearch.TIP_ROWS_MIN, NS.ItemSearch.TIP_ROWS_MAX, 1,
-        L["Rows per section"],
-        L["How many rows each section of the tooltip shows, 1 to 20, before \"and N more\": drop sources, vendors, quests, recipes and skinned creatures alike. The Search Master window lists every one. Needs Add Search Master to item tooltips."],
+        L["Maximum rows per section"],
+        L["The most rows each section of the item and creature tooltips shows, 1 to 20, before \"and N more\": drop sources, vendors, quests, recipes and skinned creatures alike. The Search Master window lists every one."],
         M.with(sub, { validate = M.wholeIn(NS.ItemSearch.TIP_ROWS_MIN, NS.ItemSearch.TIP_ROWS_MAX) }))
     M.bool("tooltip.hint", T.hint, L["Show the key hint"],
-        L["Close the block with a line naming the key bound to Search Master and what it does. No line while the key is unbound. Needs Add Search Master to item tooltips."], sub)
+        L["Close the block, on item and creature tooltips, with a line naming the key bound to Search Master and what it does. No line while the key is unbound."], sub)
     M.bool("tooltip.shiftOnly", T.shiftOnly, L["Only while holding Shift"],
-        L["Add the block only while you hold Shift as the tooltip opens. Needs Add Search Master to item tooltips."], sub)
-    M.bool("tooltip.header", T.header, L["Separator line"],
-        L["Draw a thin line across the tooltip above Search Master's block, on item and creature tooltips. Needs Add Search Master to item tooltips."], sub)
+        L["Add the block only while you hold Shift as the tooltip opens."], sub)
+    M.bool("tooltip.header", T.header, L["Show the separator line"],
+        L["Draw a thin line across the tooltip above Search Master's block, on item and creature tooltips."], sub)
     M.bool("tooltip.craftSkill", T.craftSkill, L["Show recipe skill levels"],
-        L["On each recipe row of the Crafting section, show the skill levels where the recipe's orange, yellow, green and gray start, each in its color, the band your rank is in bracketed, in place of the profession's name. Needs Add Search Master to item tooltips."], sub)
+        L["On each recipe row of the Crafting section, show the skill levels where the recipe's orange, yellow, green and gray start, each in its color, the band your rank is in bracketed, in place of the profession's name."],
+        M.with(sub, { needs = needs .. " " .. L["Needs Crafting (Items > Contents > Sections)."],
+            disabledIf = function() return off() or NS.GetSetting("tooltip.sections.crafting") ~= true end }))
     textSizes(sub)
 end
 
 -- The Contents tab, what Search Master shows: Sections (FU-IS-SECTLIST: each section's switch and the
 -- `tooltip.order` map row, all skipRender; its heading heads the one drag list, a row a section with
 -- its enabled checkbox, that settings/Pages.lua's afterSubgroup hook draws after them,
--- settings/SectionList.lua), Details (Hide completed quests, a plain checkbox), Section icons, then
+-- settings/SectionList.lua), Section icons, then
 -- Filters and data (the rows that shape the tooltip and the window alike).
 Settings.ITEM_SEARCH_SECTIONS_HEADING = L["Sections"]
 Settings.ITEM_SEARCH_SECTION_ICONS = L["Section icons"]
@@ -268,16 +272,11 @@ local function contentsTab()
     local sections = { page = PAGE, group = L["Contents"], subgroup = Settings.ITEM_SEARCH_SECTIONS_HEADING,
         disabledIf = off, skipRender = true }
     for _, s in ipairs(SECTIONS) do
-        M.bool("tooltip.sections." .. s.key, T.sections[s.key], s.label, s.tip .. NEEDS_BLOCK, sections)
+        M.bool("tooltip.sections." .. s.key, T.sections[s.key], s.label, s.tip, M.with(sections, { needs = NEEDS_BLOCK }))
     end
     M.map("tooltip.order", T.order, validOrder, L["Section order"],
         L["The order the tooltip writes its sections in. Drag a section by its handle to move it."],
         sections)
-    -- Details: what the list's sections draw, plain checkboxes under it.
-    M.bool("tooltip.hideCompleted", T.hideCompleted, L["Hide completed quests"],
-        L["Leave the quests you have completed out of the tooltip. The Search Master window still lists them. Needs Quests."],
-        { page = PAGE, group = L["Contents"], subgroup = L["Details"],
-            disabledIf = function() return off() or NS.GetSetting("tooltip.sections.quests") ~= true end })
     -- Each section heading's icon (IS-7, ItemSearch#7): the switch, off by default (the owner,
     -- 2026-12-27), a plain checkbox; then two map rows written whole, skipRender, drawn
     -- as one O.IconChooser per section by the page's afterSubgroup hook under Section icons
@@ -286,14 +285,17 @@ local function contentsTab()
     local HI = NS.ItemSearchHeadIcons
     local icons = { page = PAGE, group = L["Contents"], subgroup = Settings.ITEM_SEARCH_SECTION_ICONS,
         onChange = repaintSearchWindow }
-    local needsIcons = " " .. L["Needs Show section icons."]
+    local picks = M.with(icons, { needs = L["Needs Show section icons."] })
     M.bool(HI.ON_PATH, T.sectionIcons, L["Show section icons"],
-        L["Put a small icon in front of each section's heading, in the item and creature tooltips and the Search Master window. Pick each section's icon below. Default: off."], icons)
+        L["Put a small icon in front of each section's heading, in the item and creature tooltips and the Search Master window. Pick each section's icon below."], icons)
     M.map(HI.ICONS_PATH, T.icons, HI.ValidIcons, L["Section icons"],
-        L["The icon in front of each section's heading, in the tooltip and the Search Master window. Reset icon puts the section's own icon back."] .. needsIcons, icons)
+        L["The icon in front of each section's heading, in the tooltip and the Search Master window. Reset icon puts the section's own icon back."], picks)
     M.map(HI.COLORS_PATH, T.iconColors, HI.ValidColors, L["Section icon colors"],
-        L["The color each section's glyph icon is drawn in. Only a glyph takes a color; white is none."] .. needsIcons, icons)
+        L["The color each section's glyph icon is drawn in. Only a glyph takes a color; white is none."], picks)
     local data = { page = PAGE, group = L["Contents"], subgroup = L["Filters and data"] }
+    M.bool("tooltip.hideCompleted", T.hideCompleted, L["Hide completed quests"],
+        L["Leave the quests you have completed out of the item and creature tooltips. The Search Master window still lists them."],
+        M.with(data, { disabledIf = off, needs = NEEDS_BLOCK }))
     -- One switch for the tooltip and the window's Crafting tab (spec §4).
     M.bool("myProfessionsOnly", D.myProfessionsOnly, L["Only professions you know"],
         L["Show only the recipes of professions you have, in the tooltip and, to start with, in the Search Master window's Crafting tab. The tooltip counts the rest on one line. Until your skills are read, every recipe shows."],
@@ -309,6 +311,23 @@ end
 
 -- ── Search Master window ──────────────────────────────────────────────────────────────────────
 
+-- A Search finds switch moved: an open window runs its search again, else it repaints.
+local function searchAgain()
+    local W = NS.ItemSearchWindow
+    if W and W.IsShown and W.IsShown() and W.SearchNow then W.SearchNow() else repaintSearchWindow() end
+end
+
+-- Search finds: what the window's search box lists (NPC Search, ItemSearch#10).
+local function searchFinds(at)
+    local W = D.window
+    M.bool("window.searchItems", W.searchItems, L["Items"],
+        L["The Search Master window's search box lists the items whose name matches, or the item with that id."], at)
+    M.bool("window.searchNPCs", W.searchNPCs, L["Creatures"],
+        L["The search box lists the creatures whose name matches, or the creature with that id, under Creatures."], at)
+    M.bool("window.searchQuests", W.searchQuests, L["Quests"],
+        L["The search box lists the quests whose title matches, or the quest with that id, under Quests."], at)
+end
+
 local function window()
     local W = D.window
     local at = { page = PAGE, group = L["Search Master window"], subgroup = L["Opening and data"],
@@ -321,8 +340,9 @@ local function window()
     M.pick("fullDB", D.fullDB, M.choices({
         "window", L["When the Search Master window opens"], "never", L["Never"],
     }), L["Load ForeverDB (Full)"],
-        L["ForeverDB (Full) knows where far more creatures and vendors stand than ForeverDB alone, so more rows get a zone and a waypoint pin. It is large (some 80 MB while loaded), so it loads only on the Search Master window's first open of a session, never in combat and never from a tooltip, or never. Unavailable while ForeverDB_Full is not installed. Needs Enable the Search Master window."],
+        L["ForeverDB (Full) knows where far more creatures and vendors stand than ForeverDB alone, so more rows get a zone and a waypoint pin. It is large (some 80 MB while loaded), so it loads only on the Search Master window's first open of a session, never in combat and never from a tooltip, or never. Unavailable while ForeverDB_Full is not installed."],
         M.with(at, {
+            needs = L["Needs Enable the Search Master window."],
             -- "failed" (LibKa0s#155): a load this session failed, so Full will not load until a /reload.
             disabledIf = function()
                 local st = NS.ForeverDB.FullStatus()
@@ -333,13 +353,16 @@ local function window()
     -- SearchMaster#19: the saved ForeverDB indexes (core/IndexStore.lua), account-wide as their table is.
     -- The cost figures are docs/performance.md's, "The saved indexes".
     M.bool("global.keepIndexes", NS.defaults.global.keepIndexes, L["Keep the search indexes"],
-        L["Account-wide: shared by every profile. Save the indexes Search Master builds from ForeverDB, so the next login reads them instead of building them again. The file adds about 3.5 MB to your saved data and about 15 ms to each login. A new ForeverDB version builds them afresh. Off, the saved copy is deleted and they are built after each login; switched on again, the copy is back at a later login, not at once. Default: on. Needs Enable the Search Master window, or Add Search Master to item tooltips (Items > Item tooltip)."],
+        L["Account-wide: shared by every profile. Save the indexes Search Master builds from ForeverDB, so the next login reads them instead of building them again. The file adds about 3.5 MB to your saved data and about 15 ms to each login. A new ForeverDB version builds them afresh. Off, the saved copy is deleted and they are built after each login; switched on again, the copy is back at a later login, not at once."],
         M.with(at, {
+            needs = L["Needs Enable the Search Master window, or Add Search Master to item tooltips (Items > Item tooltip)."],
             disabledIf = function()
                 return NS.GetSetting("window.enabled") ~= true and NS.GetSetting("tooltip.enabled") ~= true
             end,
             onChange = function() NS.IndexStore.Apply() end,
         }))
+    searchFinds(M.with(at, { subgroup = L["Search finds"], disabledIf = on, onChange = searchAgain,
+        needs = L["Needs Enable the Search Master window."] }))
     local bars = M.with(at, { subgroup = L["Bars"] })
     -- The swatch and its Use class color companion on one line, Use the skin's color on the next
     -- (options-ui-§17, IS-18): class, then skin, then swatch (modules/ItemSearchWindow.lua's
@@ -366,20 +389,22 @@ Settings.ITEM_SEARCH_MAP_PINS = L["Map pins"]   -- its afterSubgroup takes the k
 local function waypoints()
     local at = { page = PAGE, group = Settings.ITEM_SEARCH_WAYPOINTS, subgroup = Settings.ITEM_SEARCH_MAP_PINS }
     local WP = NS.ItemSearchWaypoint
-    M.bool("window.pins", D.window.pins, L["Waypoint pins"],
-        L["Show a map pin on each row of the Search Master window with a known spot. Clicking it sets a waypoint there, with the arrow Waypoints names. Needs Enable the Search Master window (Items > Search Master window)."],
-        M.with(at, { onChange = repaintSearchWindow }))
+    M.bool("window.pins", D.window.pins, L["Show waypoint pins"],
+        L["Show a map pin on each row of the Search Master window with a known spot. Clicking it sets a waypoint there, with the arrow Waypoints names."],
+        M.with(at, { onChange = repaintSearchWindow,
+            needs = L["Needs Enable the Search Master window (Items > Search Master window)."] }))
     -- The shared list (LibKa0s-WaypointArrow-1.0's ProviderValues, LibKa0s#141): Automatic, TomTom,
     -- Search Master's arrow, Chat only, in the library's order and Search Master's words.
+    local who = L["Who shows a waypoint pin's way. Automatic uses TomTom when it is loaded, and Search Master's arrow otherwise. TomTom needs the TomTom addon: while it is not loaded, Search Master's arrow is used instead. Chat only names the place in one chat line and draws no arrow. Search Master's arrow's settings below show while this is Automatic or Search Master's arrow."]
     M.pick(WP.SETTING, D.waypoints, WP.Values(), L["Waypoints"],
         -- A function tooltip (LibKa0s#133, Options 40): read on each hover, so it names who draws now.
         -- WP.Method and WP.MethodLabel are pure reads.
         function()
-            return L["Who shows a waypoint pin's way. Automatic uses TomTom when it is loaded, and Search Master's arrow otherwise. TomTom needs the TomTom addon: while it is not loaded, Search Master's arrow is used instead. Chat only names the place in one chat line and draws no arrow. Search Master's arrow's settings below show while this is Automatic or Search Master's arrow."]
+            return who
                 .. " " .. L["Now: %s."]:format(WP.MethodLabel(WP.Method()))
-                .. " " .. L["Needs Waypoint pins."]
+                .. " " .. L["Needs Show waypoint pins."]
         end,
-        M.with(at, { onChange = function()
+        M.with(at, { defaultAfter = who, onChange = function()
             WP.ApplySettings()
             repaintSearchWindow()
         end }))

@@ -73,7 +73,7 @@ QUEST_LOG_UPDATE ──► NPC Search's quest-log set marked stale; read once on
     a match ──► IS.Get ──► ItemSearchCells' rows per tab ──► the grid; the verdict panel on the Items tab, held or not (FU-IS-PANE)
     a creature ──► NPC.Get (NPC.RelatedOf the frame after) ──► NPCSearchCells' rows per tab ──► NPCSearchPane's tabs
     a quest ──► NPC.Quest ──► the quest view's tabs (Start and end, Objectives, Rewards)
-    every show (a match, a row's click, /sm npc, the key over a creature) ──► pushed on the session
+    every show (a match, a row's click, /sm npc, the key over an item, creature or quest) ──► pushed on the session
                 history; the back and forward marks walk it (50 subjects)
     first open of a session ──► ForeverDB_Full may load (its setting, out of combat, while it stays open)
     every open ──► NPC.PrepareSoon: the creature indexes step from the frame after the loads; the
@@ -229,8 +229,15 @@ after the text in its tone: `ISC.CreatureCell`'s Rare, Elite, Rare Elite or Boss
 its `spot`, or a `lazySpot` (a function and its two arguments) worked out at the row's first paint and
 kept on the row (`ISG.SpotOf`), so a Related list of thousands of rows builds no spot. The creature's
 Worth per kill joined its header's one facts line (`NP.WorthText`, `B.CreatureLine`'s `worth`), its
-hover button laid over that line. Crafting has no pin: neither ForeverDB nor LibKa0s maps a recipe to
-the trainers who teach it.
+hover button laid over that line.
+
+**A trainer's recipe (`LIB:ForeverDB:RecipeTaught`).** A recipe you don't know and that no item teaches is a
+trainer's. The Crafting tab asks LibKa0s-ForeverDB-1.0's `RecipeTaught` (the cells' `ctx.taught`) who teaches
+it and ranks the answer as Sold by does (`IS.Rank.vendors`: your side, your zone, your continent, the name).
+The best one your side can use is the For you cell, "Trainer: <Name> · <Zone>", and the row's pin (`spot`, named
+by `spotTitle`, so the waypoint reads the trainer and not the recipe). The hover lists up to `ISC.SOURCE_ROWS`,
+the other side's last and marked "(Horde only)". With no answer, or none of your side, the cell says "Trainer"
+and there is no pin. "Learn at N" keeps its words and still pins the trainer. A profession you lack asks nothing.
 
 **Thin drops (SearchMaster#21).** ForeverDB's `seen` and `looted` say how often a drop was seen over how
 many corpses or opens. A row is thin (`IS.IsThin`) when that is under 20 corpses and its chance is that
@@ -299,8 +306,8 @@ in game (offline 1.2 ms), so that stepper took one badge a frame at 19 ms for se
   an item not pending does nothing; the window's hide forgets what it asked
   (`NB.Hidden`), so a hidden window does nothing; the pass waits out combat as ever. The verdict's own
   memo (`IVD.For`) marks an answer worked out from an uncached item, and that answer is stale as soon
-  as the client has the item, for the item tooltip too. The creature tooltip asks for nothing: an
-  uncached drop there shows no badge glyph yet. A gear item whose Pawn score is still pending keeps
+  as the client has the item, for the item tooltip too. The creature tooltip asks for nothing, and
+  its Top drops draw no badge (IR-IS-T3). A gear item whose Pawn score is still pending keeps
   NS-FIX-8's rule (kept until its retry time, worked out again at the next paint of its row after
   that): the item is loaded, only the scorer is not ready, and the item tooltip's judge answers the
   same unscored verdict until it is. Once the score settles the badge can trail the tooltip until

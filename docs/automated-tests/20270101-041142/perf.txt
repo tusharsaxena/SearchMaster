@@ -1,0 +1,113 @@
+budget: isFirstOpen open ok ms=5.883/100 bytes=3861077/3948000 api=651/671 rows=0/0 fdbLoads=0/0 frames=110/112
+budget: isLoadFrame1 frame ok ms=0.178/32 bytes=12864/17900 api=22/24 rows=0/0 fdbLoads=1/1 frames=1/1
+budget: isLandedFrame frame ok ms=0.127/32 bytes=8270/9300 api=45/47 rows=0/0 fdbLoads=0/0 frames=0/0
+budget: isFullLoadFrame frame ok ms=0.031/32 bytes=4104/5000 api=17/20 rows=0/0 fdbLoads=1/1 frames=0/0
+budget: isRepaint repaint ok ms=1.023/32 bytes=82182/95900 api=70/70 rows=5/5 fdbLoads=0/0 frames=0/0
+budget: isClose frame ok ms=0.016/32 bytes=736/800 api=0/0 rows=0/0 fdbLoads=0/0 frames=0/0
+budget: isReopen frame ok ms=1.072/32 bytes=82221/96000 api=70/70 rows=5/5 fdbLoads=0/0 frames=0/0
+budget: isApplySettings repaint ok ms=0.665/32 bytes=82781/96600 api=70/70 rows=5/5 fdbLoads=0/0 frames=0/0
+budget: searchTwoLetters repaint ok ms=11.856/32 bytes=4419950/4894900 api=930/1037 rows=55/57 fdbLoads=0/0 frames=50/60
+budget: matchSort repaint ok ms=1.212/32 bytes=143759/151500 api=170/176 rows=55/57 fdbLoads=0/0 frames=0/0
+budget: searchTabSwitch transition ok ms=0.901/32 bytes=173375/180300 api=96/97 rows=6/6 fdbLoads=0/0 frames=2/2
+budget: searchKeystroke frame ok ms=6.859/32 bytes=712518/715600 api=180/181 rows=55/55 fdbLoads=0/0 frames=0/0
+budget: searchTabLater frame ok ms=0.340/32 bytes=26496/27100 api=13/14 rows=0/0 fdbLoads=0/0 frames=0/0
+budget: searchClearMark frame ok ms=0.867/32 bytes=83323/93000 api=79/79 rows=5/5 fdbLoads=0/0 frames=0/0
+budget: foldDown transition ok ms=0.106/32 bytes=2402/2500 api=2/3 rows=0/0 fdbLoads=0/0 frames=0/0
+budget: unfoldPendingSearch transition ok ms=0.089/32 bytes=4116/4200 api=4/4 rows=0/0 fdbLoads=0/0 frames=0/0
+budget: unfoldSearchFrame frame ok ms=6.132/32 bytes=712492/735000 api=180/181 rows=55/57 fdbLoads=0/0 frames=0/0
+budget: itemShowCold transition ok ms=0.922/32 bytes=107608/119900 api=83/84 rows=5/5 fdbLoads=0/0 frames=0/0
+budget: itemShowWarm transition ok ms=0.822/32 bytes=92929/107100 api=77/78 rows=5/5 fdbLoads=0/0 frames=0/0
+budget: itemTab_drops transition ok ms=0.569/32 bytes=57325/57900 api=65/66 rows=5/5 fdbLoads=0/0 frames=0/0
+budget: itemTab_gathered transition ok ms=0.560/32 bytes=57325/57900 api=65/66 rows=5/5 fdbLoads=0/0 frames=0/0
+budget: itemTab_vendors transition ok ms=0.586/32 bytes=87482/89800 api=60/60 rows=2/2 fdbLoads=0/0 frames=1/1
+budget: itemTab_quests transition ok ms=0.652/32 bytes=71058/73000 api=56/61 rows=1/1 fdbLoads=0/0 frames=1/1
+budget: itemTab_crafting transition ok ms=0.551/32 bytes=57339/57900 api=65/66 rows=5/5 fdbLoads=0/0 frames=0/0
+budget: itemTab_skinned transition ok ms=0.549/32 bytes=57325/57900 api=65/66 rows=5/5 fdbLoads=0/0 frames=0/0
+budget: itemSort repaint ok ms=0.550/32 bytes=66859/68000 api=65/66 rows=5/5 fdbLoads=0/0 frames=0/0
+budget: itemFilter repaint ok ms=0.505/32 bytes=56873/57500 api=65/66 rows=5/5 fdbLoads=0/0 frames=0/0
+budget: itemReset repaint ok ms=0.551/32 bytes=59370/60000 api=65/66 rows=5/5 fdbLoads=0/0 frames=0/0
+budget: npcShowCold transition ok ms=7.200/32 bytes=1408711/1658800 api=881/907 rows=28/28 fdbLoads=0/0 frames=0/0
+budget: npcShowWarm transition ok ms=4.297/32 bytes=883327/1009600 api=371/382 rows=28/28 fdbLoads=0/0 frames=0/0
+budget: npcTab_npcDrops transition ok ms=1.574/32 bytes=143561/147600 api=185/189 rows=28/28 fdbLoads=0/0 frames=0/0
+budget: npcTab_npcQuests transition ok ms=0.959/32 bytes=120730/126900 api=75/76 rows=2/2 fdbLoads=0/0 frames=1/1
+budget: npcTab_npcWhere transition ok ms=0.685/32 bytes=77043/83400 api=58/59 rows=1/1 fdbLoads=0/0 frames=1/1
+budget: npcTab_npcRelated transition ok ms=0.956/32 bytes=91920/98700 api=62/63 rows=2/2 fdbLoads=0/0 frames=1/1
+budget: npcTab_npcSells transition ok ms=0.720/32 bytes=76318/77200 api=67/67 rows=2/2 fdbLoads=0/0 frames=1/1
+budget: npcTab_npcTrains transition ok ms=0.520/32 bytes=60098/61700 api=52/54 rows=2/2 fdbLoads=0/0 frames=1/1
+budget: npcTab_npcSkins transition ok ms=0.788/32 bytes=78696/85200 api=68/70 rows=1/1 fdbLoads=0/0 frames=1/1
+budget: npcRelatedRead frame ok ms=0.625/32 bytes=54156/60300 api=27/31 rows=0/0 fdbLoads=0/0 frames=0/0
+budget: npcSort repaint ok ms=1.492/32 bytes=142087/149700 api=186/190 rows=28/28 fdbLoads=0/0 frames=0/0
+budget: npcFilter repaint ok ms=1.633/32 bytes=141507/149100 api=187/191 rows=28/28 fdbLoads=0/0 frames=0/0
+budget: npcWorldFlip transition ok ms=3.548/32 bytes=812197/920400 api=213/218 rows=28/28 fdbLoads=0/0 frames=0/0
+budget: questShow transition ok ms=0.918/32 bytes=89722/90800 api=59/60 rows=3/3 fdbLoads=0/0 frames=1/1
+budget: questTab_questPeople transition ok ms=0.558/32 bytes=42094/43500 api=50/50 rows=3/3 fdbLoads=0/0 frames=0/0
+budget: questTab_questObjectives transition ok ms=0.620/32 bytes=67708/73800 api=60/60 rows=2/2 fdbLoads=0/0 frames=1/1
+budget: questTab_questRewards transition ok ms=0.839/32 bytes=54947/56000 api=56/57 rows=5/5 fdbLoads=0/0 frames=0/0
+budget: historyBack transition ok ms=3.983/32 bytes=817742/924500 api=214/219 rows=28/28 fdbLoads=0/0 frames=0/0
+budget: historyForward transition ok ms=3.527/32 bytes=811639/921300 api=214/222 rows=28/28 fdbLoads=0/0 frames=0/0
+budget: wowheadFirstOpen open ok ms=0.579/100 bytes=123660/131900 api=33/34 rows=0/0 fdbLoads=0/0 frames=10/11
+budget: reportDiagnostics frame ok ms=1.669/32 bytes=330429/336700 api=138/138 frames=18/18 lines=53/53
+budget: reportList frame ok ms=0.557/32 bytes=79011/80600 api=0/0 frames=0/0 lines=128/128
+budget: testModeStart frame ok ms=5.577/32 bytes=1308536/3897900 api=550/1007 rows=72/73 fdbLoads=0/0 frames=4/43
+budget: testModeEnd frame ok ms=0.042/32 bytes=1480/2600 api=0/2 rows=0/0 fdbLoads=0/0 frames=0/0
+budget: settingsItemSearchFirst open ok ms=0.915/100 bytes=407097/415300 api=10/11 frames=7/7 widgets=30/30
+budget: settingsContentsTab transition ok ms=1.781/32 bytes=1117557/1447100 api=38/38 frames=21/21 widgets=85/94
+budget: settingsSectionOrderRepaint repaint ok ms=1.464/32 bytes=810395/953400 api=1/1 binds=6/6 built=0/0 frames=0/0 widgets=79/94
+budget: settingsWaypointsTab transition ok ms=1.515/32 bytes=652390/708200 api=31/32 frames=0/0 widgets=64/64
+budget: settingsCreaturesFirst open ok ms=0.463/100 bytes=234326/239100 api=5/7 frames=3/4 widgets=12/12
+budget: settingsCreaturesTab transition ok ms=1.966/32 bytes=811160/823700 api=46/46 frames=26/26 widgets=48/48
+budget: settingsCreatureSectionsRepaint repaint ok ms=0.846/32 bytes=397257/404400 api=1/1 binds=8/8 built=0/0 frames=0/0 widgets=40/40
+budget: npcIndexStep step ok ms=5.285/10 bytes=3483869/3635400 api=5000/5185 rows=0/0 steps=48/48 fdbLoads=0/0 frames=0/0
+budget: npcBadgesInView step ok ms=1.380/10 bytes=178500/230600 api=343/496 rows=9/12 steps=1/2 fdbLoads=0/0 frames=0/0
+budget: npcBadgeFill step ok ms=1.405/10 bytes=2826180/2970600 api=7030/7694 rows=32/32 steps=199/234 fdbLoads=0/0 frames=0/0
+budget: tipHoverLoadFrame frame ok ms=0.707/32 bytes=11888/16900 api=18/20 rows=0/0 fdbLoads=1/1 frames=1/1
+budget: npcHoverCold frame ok ms=3.682/32 bytes=750122/862757 api=470/480 rows=0/0 fdbLoads=0/0 frames=3/3
+budget: npcHoverWarm frame ok ms=0.292/32 bytes=5279/5920 api=2/2 rows=0/0 fdbLoads=0/0 frames=0/0
+budget: npcHoverCommonCold frame ok ms=1.001/32 bytes=176382/178700 api=33/34 rows=0/0 fdbLoads=0/0 frames=1/1
+budget: npcHoverCommonWarm frame ok ms=0.231/32 bytes=3871/4100 api=2/2 rows=0/0 fdbLoads=0/0 frames=0/0
+budget: npcHoverNeedCold frame ok ms=5.519/32 bytes=850456/867200 api=742/758 rows=0/0 fdbLoads=0/0 frames=3/3
+budget: npcHoverNeedWarm frame ok ms=0.277/32 bytes=5279/5500 api=2/2 rows=0/0 fdbLoads=0/0 frames=0/0
+budget: npcHoverToysCold frame ok ms=6.362/32 bytes=850456/867200 api=742/758 rows=0/0 fdbLoads=0/0 frames=3/3
+budget: npcHoverToysWarm frame ok ms=0.292/32 bytes=5279/5500 api=2/2 rows=0/0 fdbLoads=0/0 frames=0/0
+budget: npcHoverColdAuction frame ok ms=4.836/32 bytes=763463/875700 api=472/485 rows=0/0 fdbLoads=0/0 frames=3/3
+budget: npcHoverIconsFirst frame ok ms=9.684/32 bytes=3933732/4096700 api=301/302 rows=0/0 fdbLoads=0/0 frames=7/7
+budget: npcHoverIconsCold frame ok ms=3.688/32 bytes=632770/753100 api=270/277 rows=0/0 fdbLoads=0/0 frames=0/0
+budget: npcHoverIconsWarm frame ok ms=0.459/32 bytes=8255/9526 api=2/2 rows=0/0 fdbLoads=0/0 frames=0/0
+budget: itemHoverFirst frame ok ms=7.767/32 bytes=3313655/3363600 api=38/38 rows=0/0 fdbLoads=0/0 frames=2/2
+budget: recipeIndexStep step ok ms=5.069/10 bytes=3138609/3187800 api=8 steps=2 frames=1/1
+budget: itemHoverFirstIdle frame ok ms=0.899/32 bytes=178293/181400 api=31/32 rows=0/0 fdbLoads=0/0 frames=1/1
+budget: npcHoverIconsFirstIdle frame ok ms=3.918/32 bytes=796660/930700 api=294/301 rows=0/0 fdbLoads=0/0 frames=6/6
+budget: itemShowColdMany transition ok ms=13.684/32 bytes=6700226/6796100 api=1378/1405 rows=28/28 fdbLoads=0/0 frames=85/86
+budget: itemShowColdMixed transition ok ms=6.240/32 bytes=1032162/1051300 api=280/286 rows=28/28 fdbLoads=0/0 frames=1/1
+budget: itemTabFirstBuild transition ok ms=3.587/32 bytes=561399/573000 api=53/55 rows=28/28 fdbLoads=0/0 frames=1/1
+budget: 82 checks, 0 over (factor 2)
+
+npcIndexStep: 1.0 steps a build, largest step 0.278 ms (budget 5 ms)
+npcWindowShowMany: 28 of 620 rows painted (in view and buffer 32); 4195615 bytes a show gross
+npcFactsFlood: 0 GetItemInfo over 620 unloaded drops (0 on an unloaded item)
+npcBadgesInView: 4 badges in 1 frames, 1.0 ms in all, largest frame 1.038 ms (rate 5 ms)
+npcBadgeFill: 596 badges in 198 frames, 68.7 ms in all, 0.347 ms a frame, largest frame 2.182 ms (share 0.50, slice 5 ms)
+npcWindowShowWorld: 12 of 612 drops built (612 with the world drops shown); 392840 against 950884 bytes a show; gross, a fresh show 1915909 against 4051288, a reopen 122677 against 2170952
+npcWindowShowRelated: Related 1500; 0 Related rows built by 102 shows; 70739 against 70764 bytes a show, 73331 against 73302 gross; selecting Related 13.3 ms, 8455526 bytes
+Ka0s Search Master — offline perf  (v2.2.0, label 'offline')
+
+scenario                  iters      ms/iter     api/iter   bytes/iter
+windowRenderOff            1000      0.03110          8.0       2552.6
+windowRenderOn             1000      0.02942         10.0       2552.9
+settingsRead              10000      0.00055          0.0          0.0
+itemSearchTipCold          1000      0.40409          0.0      32161.7
+itemSearchTipWarm          1000      0.26460          0.0      11016.7
+tooltipFillOnly            1000      0.00432          0.0        544.7
+npcIndexBuild               200      0.08500          0.0      38142.9
+npcIndexStep                200      0.12170          0.0      39547.6
+npcTipCold                 1000      0.48860          0.0      12520.3
+npcTipWarm                 1000      0.27783          0.0       9504.7
+npcTipFillOnly             1000      0.01285          0.0        544.6
+npcWindowShowMany            50     20.59010          0.0     582481.9
+npcWindowShowWorld           50      9.82088          0.0     392839.9
+npcWindowShowWorldAll        50     16.56152          0.0     950884.0
+npcWindowShowRelated         50      0.56728          0.0      70738.9
+npcWindowShowRelatedFew       50      0.59714          0.0      70763.8
+itemSearchTipAsk           1000      0.02045          0.0          0.6
+
+timings are for orientation only — compare scenarios within a run, never across machines

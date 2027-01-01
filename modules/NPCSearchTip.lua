@@ -27,7 +27,7 @@ local _, NS = ...
 -- switched by creatures.sections and capped at tooltip.rows with "and N more"):
 --   * the library's header (block:Header, through IST.Paint): the separator and the label line "Search
 --     Master" in the title gold, whose right side carries the facts, muted, at the client's own size:
---     "Level a-b · <rank> · N spawns" (the spawns with the Rare and spawn count switch);
+--     "Level a-b · <rank> · N spawns" (the spawns with the Show the spawn count switch);
 --   * In your log (ItemSearch#17, IS17-1, the owner's rulings of 2026-12-24): every quest in your log,
 --     ready to turn in too, each a block: the title line (the in-log `?` and the title in is.inLog, the
 --     green `?` and the good tone once ready; no level, nothing on the right), then one objective
@@ -73,7 +73,7 @@ local _, NS = ...
 -- a meaning keeps its own tone and wins (in your log orange, done green, too low red, a quest's level
 -- color, a dim qualifier, an item's quality color in its name). The label line is the header's,
 -- not a role. The sizes stay the block's settings (label, heading, body), a note and the hint a step
--- under the body (NS.ItemSearchTipFonts). The Separator line setting draws the separator above the
+-- under the body (NS.ItemSearchTipFonts). Show the separator line draws the separator above the
 -- label alone, as on the item block: no rule lies between the sections (FU-IS-HEADGAP3, the owner
 -- 2026-12-23: "make npc tooltips also like item tooltips"; IR-IS-T5's rules are gone). Under every
 -- heading with rows a gap line (P.heading's, the library's GAP, 1 point; FU-IS-HEADGAP), and above

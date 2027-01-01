@@ -25,11 +25,12 @@ local _, NS = ...
 --
 -- `ctx`: { spots(kind, id), mapName(map), npc(id), object(id), quest(id), item(id) -> { name,
 -- quality }, profession(skillLine), coin(copper) -> text, dateText(time) -> text, facts(itemID) ->
--- NS.ItemSearch.Get's answer (a recipe item's sources) }. Each is optional; a missing one leaves its
+-- NS.ItemSearch.Get's answer (a recipe item's sources), taught(spell) -> LibKa0s-ForeverDB-1.0's
+-- RecipeTaught answer (a recipe's trainers) }. Each is optional; a missing one leaves its
 -- cell at the dim dash.
 --
 -- A NOT-KNOWN RECIPE'S SOURCE (ISR3-DW-08, the window alone; the tooltip block is unchanged). A
--- recipe the shipped table gives no teaching item is a trainer's: its Status says "Trainer". One with
+-- recipe the shipped table gives no teaching item is a trainer's: A TRAINER'S RECIPE below. One with
 -- a teaching item (`taught`, the recipe item) says where to get that item, read through ctx.facts:
 -- the best vendor, else the best quest that rewards it, else the best drop (each by IS.Rank, the
 -- tabs' own "Best for you"), else the World drop, with its zone; with none known, the item's name.
@@ -39,6 +40,12 @@ local _, NS = ...
 -- keeps its Status, its tooltip and click still naming the source. "No <profession>" keeps its Status
 -- and reads no source (a cold build of a reagent with hundreds of taught recipes would read every
 -- recipe item's facts): its tooltip names the first recipe item and its click opens it.
+--
+-- A TRAINER'S RECIPE (LIB:ForeverDB:RecipeTaught, the owner 2026-12-31). ctx.taught names who teaches it: the
+-- best trainer your side can use (your zone, then your continent, then the name: Sold by's own ranking) is
+-- its Status, "Trainer: <Name> · <Zone>", and its pin (`spot`, titled `spotTitle`); the tooltip lists
+-- ISC.SOURCE_ROWS of them, the other side's last and marked "(Horde only)". With no answer from ForeverDB, or
+-- none of your side, the Status says "Trainer" and there is no pin. A profession you lack reads none.
 --
 -- THE CLIENT GIVES NO DATA FOR (spec §5.4 lets such a column go): Sold by's Stock and Requires
 -- (LibKa0s-ForeverDB-1.0 reads vendx for prices only) and Quests' objective count. A vendor's price
@@ -678,7 +685,7 @@ end
 
 --- A recipe's Status: Known; "No <profession>" for a profession you don't have; "Learn at N" only
 --- when its minimum is above 1 and above your rank; else where it is learned (`source`, ISC.RecipeSource's
---- answer: "Trainer", or the recipe item's best source), or Not known without one.
+--- answer: a trainer, or the recipe item's best source), or Not known without one.
 --- @param source table|nil `{ text, tone }`
 --- @return string text, string tone, number order
 function ISC.CraftStatus(r, ranks, professionName, source)
@@ -753,6 +760,39 @@ local function pickItem(taughtBy, me, ctx)
     return best
 end
 
+-- The trainers ForeverDB names for a recipe, best for you first (IS.Rank.vendors: your side, your zone, your
+-- continent, the name), one named like the database's test data left out.
+local function trainersOf(r, me, ctx)
+    local taught = call(ctx.taught, r.spell)
+    local out = {}
+    for _, t in ipairs(list(type(taught) == "table" and taught.trainers)) do
+        if num(t.id) and type(t.name) == "string" and not IS.IsTestSource(t.name) then out[#out + 1] = t end
+    end
+    return IS.Rank.vendors(out, me)
+end
+
+-- A trainer's recipe (A TRAINER'S RECIPE, the header): RecipeSource's answer, with the pin's `spot` and
+-- `spotTitle` when a trainer of your side has a place.
+local function trainerSource(r, me, ctx)
+    local rows, hints = { { L["Learn"], L["from a profession trainer"] } }, {}
+    local out = { text = L["Trainer"], tone = "muted", rows = rows, hints = hints }
+    local found = ISC.HasProfession(r, me.ranks) and trainersOf(r, me, ctx) or {}
+    for i = 1, math.min(#found, ISC.SOURCE_ROWS) do
+        local line, only = sourceLine("vendor", found[i], me, ctx), ISC.SideOnly(found[i], me)
+        rows[#rows + 1] = { L["Trainer"], only and L["%s (%s)"]:format(line, only) or line }
+    end
+    if #found > ISC.SOURCE_ROWS then
+        rows[#rows + 1] = { L["Trainer"], L["and %d more"]:format(#found - ISC.SOURCE_ROWS) }
+    end
+    local best = found[1]
+    if not best or IS.OtherSide(best, me) then return out end
+    local where = ISC.Where(call(ctx.spots, "npc", best.id), me.mapID, ctx.mapName)
+    out.text, out.tone = L["Trainer: %s"]:format(sourceLine("vendor", best, me, ctx)), "plain"
+    out.spot, out.spotTitle = where and where.spot or nil, best.name
+    pinHint(hints, where)
+    return out
+end
+
 local function itemName(id, ctx)
     local it = call(ctx.item, id)
     return type(it) == "table" and it.name or L["Item %d"]:format(id)
@@ -772,8 +812,8 @@ local function sourceRows(rows, pick, me, ctx)
 end
 
 --- Where a recipe is learned (see the header): nil for a known or learned recipe; else
---- `{ text, tone, item, rows, hints }`: the Status words, the recipe item to open (nil for a trainer's
---- recipe) and the tooltip's rows and hints.
+--- `{ text, tone, item, rows, hints, spot, spotTitle }`: the Status words, the recipe item to open (nil for
+--- a trainer's recipe), the tooltip's rows and hints, and a trainer's place and name for the pin.
 --- @param r table a live crafting row (`known`, `learned`, `taught`, `taughtBy`)
 --- @param me table
 --- @param ctx table
@@ -781,9 +821,7 @@ end
 function ISC.RecipeSource(r, me, ctx)
     if r.known or r.learned then return nil end
     local taughtBy = type(r.taughtBy) == "table" and r.taughtBy or { r.taught }
-    if #taughtBy == 0 then
-        return { text = L["Trainer"], tone = "muted", rows = { { L["Learn"], L["from a profession trainer"] } }, hints = {} }
-    end
+    if #taughtBy == 0 then return trainerSource(r, me, ctx) end
     local hints = { L["Click: search the recipe item"], L["Shift-click: link the recipe item"] }
     -- A profession you lack keeps its Status and reads no source (a reagent like Rune Thread has some
     -- 300 taught recipes): the row names its first recipe item and opens it.
@@ -863,6 +901,7 @@ local function craftRow(r, i, me, ctx)
     return {
         best = i, spell = r.spell, known = r.known == true, mine = ISC.HasProfession(r, me.ranks),
         makesID = num(r.made), itemID = source and source.item or nil,
+        spot = source and source.spot or nil, spotTitle = source and source.spotTitle or nil,
         cells = cells,
         sort = { recipe = lower(name), profession = lower(profession), makes = lower(product), skill = num(r.yellow),
             status = order },

@@ -1179,7 +1179,7 @@ test("npc tip rules: no rule between the sections, only the separator above the 
             assertTrue(beside, "no spacer line but a heading's gap: " .. table.concat(b, "\n"))
         end
     end
-    -- the Separator line setting off: no separator; the gaps stay the same
+    -- Show the separator line off: no separator; the gaps stay the same
     NS.db.profile.tooltip.header = false
     local off = hover(tdp, tip, IDS.stalker)
     assertEqual(#off, #b - 1, "the separator's spacer alone goes")
@@ -1423,10 +1423,10 @@ test("npc tip gap: a creature heading's spacing is the item block's: the same ga
     assertEqual(IST.Block:Rules(tip), 0, "no section rule")
 end)
 
-test("npc tip settings: the Separator line row names the line above the block alone (FU-IS-HEADGAP3)", function()
+test("npc tip settings: the Show the separator line row names the line above the block alone (FU-IS-HEADGAP3)", function()
     local NS = enabled()
     local row = NS.SchemaRuntime.FindRow("tooltip.header")
-    assertEqual(row.label, "Separator line")
+    assertEqual(row.label, "Show the separator line")
     -- red under: "and one between the sections of a creature's block"
     assertTrue(row.tooltip:find("between the sections", 1, true) == nil, row.tooltip)
     assertTrue(row.tooltip:find("above Search Master's block", 1, true) ~= nil, row.tooltip)

@@ -24,9 +24,9 @@ local ROWS = {
     { "tooltip.shiftOnly",         "Item tooltip", "Display" },
     { "tooltip.header",            "Item tooltip", "Display" },
     { "tooltip.craftSkill",        "Item tooltip", "Display" },
-    { "tooltip.labelSize",         "Item tooltip", "Text size" },
-    { "tooltip.headingSize",       "Item tooltip", "Text size" },
-    { "tooltip.bodySize",          "Item tooltip", "Text size" },
+    { "tooltip.labelSize",         "Item tooltip", "Font size" },
+    { "tooltip.headingSize",       "Item tooltip", "Font size" },
+    { "tooltip.bodySize",          "Item tooltip", "Font size" },
     { "tooltip.sections.drops",    "Contents", "Sections" },
     { "tooltip.sections.gathered", "Contents", "Sections" },
     { "tooltip.sections.vendors",  "Contents", "Sections" },
@@ -34,31 +34,34 @@ local ROWS = {
     { "tooltip.sections.crafting", "Contents", "Sections" },
     { "tooltip.sections.skinned",  "Contents", "Sections" },
     { "tooltip.order",             "Contents", "Sections" },
-    { "tooltip.hideCompleted",     "Contents", "Details" },
     { "tooltip.sectionIcons",      "Contents", "Section icons" },
     { "tooltip.icons",             "Contents", "Section icons" },
     { "tooltip.iconColors",        "Contents", "Section icons" },
+    { "tooltip.hideCompleted",     "Contents", "Filters and data" },
     { "myProfessionsOnly",         "Contents", "Filters and data" },
     { "hideOtherFaction",          "Contents", "Filters and data" },
     { "recordPrices",              "Contents", "Filters and data" },
     { "tooltip.badge",             "Badge", "In the tooltip" },
     { "tooltip.reasons",           "Badge", "In the tooltip" },
-    { "tooltip.badgeSize",           "Badge", "Look" },
-    { "tooltip.badgeFlags",          "Badge", "Look" },
-    { "tooltip.badgeColorsFromSkin", "Badge", "Look" },
-    { "tooltip.badgeColors.keep.text", "Badge", "Look" },
-    { "tooltip.badgeColors.keep.background", "Badge", "Look" },
-    { "tooltip.badgeColors.hold.text", "Badge", "Look" },
-    { "tooltip.badgeColors.hold.background", "Badge", "Look" },
-    { "tooltip.badgeColors.auction.text", "Badge", "Look" },
-    { "tooltip.badgeColors.auction.background", "Badge", "Look" },
-    { "tooltip.badgeColors.vendor.text", "Badge", "Look" },
-    { "tooltip.badgeColors.vendor.background", "Badge", "Look" },
-    { "tooltip.badgeColors.toss.text", "Badge", "Look" },
-    { "tooltip.badgeColors.toss.background", "Badge", "Look" },
+    { "tooltip.badgeSize",           "Badge", "Font" },
+    { "tooltip.badgeFlags",          "Badge", "Font" },
+    { "tooltip.badgeColorsFromSkin", "Badge", "Colors" },
+    { "tooltip.badgeColors.keep.text", "Badge", "Colors" },
+    { "tooltip.badgeColors.keep.background", "Badge", "Colors" },
+    { "tooltip.badgeColors.hold.text", "Badge", "Colors" },
+    { "tooltip.badgeColors.hold.background", "Badge", "Colors" },
+    { "tooltip.badgeColors.auction.text", "Badge", "Colors" },
+    { "tooltip.badgeColors.auction.background", "Badge", "Colors" },
+    { "tooltip.badgeColors.vendor.text", "Badge", "Colors" },
+    { "tooltip.badgeColors.vendor.background", "Badge", "Colors" },
+    { "tooltip.badgeColors.toss.text", "Badge", "Colors" },
+    { "tooltip.badgeColors.toss.background", "Badge", "Colors" },
     { "window.enabled",            "Search Master window", "Opening and data" },
     { "fullDB",                    "Search Master window", "Opening and data" },
     { "global.keepIndexes",        "Search Master window", "Opening and data" },
+    { "window.searchItems",        "Search Master window", "Search finds" },
+    { "window.searchNPCs",         "Search Master window", "Search finds" },
+    { "window.searchQuests",       "Search Master window", "Search finds" },
     { "window.barColor",           "Search Master window", "Bars" },
     { "window.barClassColor",      "Search Master window", "Bars" },
     { "window.barFromSkin",        "Search Master window", "Bars" },
@@ -69,6 +72,7 @@ local ROWS = {
     { "arrow.farColor",            "Waypoints", "Arrow look" },
     { "arrow.nearColor",           "Waypoints", "Arrow look" },
     { "arrow.scale",               "Waypoints", "Arrow look" },
+    { "arrow.alpha",               "Waypoints", "Arrow look" },
     { "arrow.font",                "Waypoints", "Arrow text" },
     { "arrow.fontSize",            "Waypoints", "Arrow text" },
     { "arrow.fontColor",           "Waypoints", "Arrow text" },
@@ -87,7 +91,7 @@ local ROWS = {
 }
 -- Gone in ISF-DW-05 (Item Search feedback spec §5.1, §5.2, §5.4; schema step 17): the window takes
 -- Drop Watcher's main-window font and row height, draws every column, and keeps no recent searches.
--- Gone in ISF-DW-03 (feedback spec §7, schema step 16): dropsShown, replaced by Rows per section.
+-- Gone in ISF-DW-03 (feedback spec §7, schema step 16): dropsShown, replaced by the row count (tooltip.rows).
 local RETIRED = { "window.density", "window.fontSize", "window.columns",
     "window.recent", "tooltip.dropsShown", "window.locked" }
 
@@ -186,7 +190,7 @@ test("item search settings: the defaults are the spec's (on, off, on, on, off; 3
     local PATHS = NS.ItemSearchWaypoint.PATHS
     for key, v in pairs(Arrow.DEFAULTS) do
         -- Only the settings Search Master names a path for (a "FromSkin" companion rides its base's
-        -- path): a library key with no path, such as v1.142.0's `alpha`, has no row and no default.
+        -- path): a library key with no path has no row and no default.
         local base = key:match("^(.-)FromSkin$")
         local got = S("arrow." .. key)
         if not (PATHS[key] or (base and PATHS[base])) then
@@ -228,6 +232,80 @@ test("item search settings: the seam refuses an out-of-range count, a fractional
     assertEqual(table.concat(NS.ItemSearchTip.Options().order, ","), "quests,drops,gathered,vendors,crafting,skinned")
 end)
 
+-- A row's tooltip as the panel shows it: the library puts the default sentence in at the hover.
+local function hover(row)
+    local body = row.tooltip or row.desc
+    if type(body) == "function" then body = body(row) end
+    return T.mocks.LibStub("LibKa0s-Options-1.0").__withDefault(row, body)
+end
+
+-- options-ui-§32 (docs/settings/2026-12-30/, D-9): every row with a value a sentence can carry says its
+-- default, once, before any dependent row's tail.
+test("item search settings: every row of the three pages says its default once, before its Needs tail", function()
+    local NS = enabled()
+    local n = 0
+    local function check(row)
+        local tip = hover(row)
+        local _, said = tip:gsub("Default: ", "")
+        -- red under: a row maker that stamps no `defaultAfter`, or a default typed into the words as well
+        assertEqual(said, 1, row.path .. ": " .. tip)
+        local at, needs = tip:find("Default: ", 1, true), tip:find(" Needs %u")
+        assertTrue(not (needs and needs < at) or tip:find(" Needs %u", at) ~= nil or row.solo == true, row.path .. ": the tail comes last: " .. tip)
+        n = n + 1
+    end
+    for _, page in ipairs({ "itemSearch", "creatures", "comparison" }) do
+        for _, row in ipairs(NS.SchemaForPage(page)) do
+            if row.type ~= "map" and row.type ~= "color" then check(row) end
+        end
+    end
+    check(NS.SchemaRuntime.FindRow("announceLoad"))
+    assertTrue(n > 60, "rows read: " .. n)
+    local R = NS.SchemaRuntime.FindRow
+    assertTrue(hover(R("tooltip.rows")):find(" Default: 3. Needs Add Search Master to item tooltips.", 1, true) ~= nil, "a count")
+    assertTrue(hover(R("auction.cut")):find(" Default: 5%. Needs the Auctionator addon", 1, true) ~= nil, "a percent")
+    assertTrue(hover(R("creatures.modifier")):find(" Default: Always. ", 1, true) ~= nil, "a choice's own words")
+    assertTrue(hover(R("waypoints")):find(" Default: Automatic. Now: ", 1, true) ~= nil, "a function tooltip")
+    -- the section lists' boxes are the addon's own widgets. red under: SL.TipOf leaving out the row's
+    -- tail, so a dimmed box does not say which switch it needs (IS-58)
+    local SL = NS.Settings.SectionList
+    for spec, tail in pairs({ [NS.Settings.ItemSearchPage.SPEC] = "item tooltips (Items > Item tooltip).",
+        [NS.Settings.CreaturePage.SPEC] = "creature tooltips (Creatures > General)." }) do
+        for _, s in ipairs(spec.sections) do
+            assertEqual(SL.TipOf(spec, s), s.tip .. " Default: on. Needs Add Search Master to " .. tail, s.key)
+        end
+    end
+end)
+
+-- The words and the dimming of docs/settings/2026-12-30/, D-12, D-13, D-14 and D-17.
+test("item search settings: a row lit for nothing dims and says what it needs; Hide completed quests outlives Quests", function()
+    local NS = enabled()
+    local R, Set = NS.SchemaRuntime.FindRow, NS.SchemaRuntime.Set
+    local function tail(path) return R(path).tooltip:match(" (Needs %u.*)$") end
+    assertFalse(R("tooltip.craftSkill").disabledIf())
+    assertTrue((Set("tooltip.sections.crafting", false)))
+    -- red under: Show recipe skill levels lit with no Crafting section to draw them in
+    assertTrue(R("tooltip.craftSkill").disabledIf(), "dims with Crafting off")
+    assertEqual(tail("tooltip.craftSkill"), "Needs Add Search Master to item tooltips. Needs Crafting (Items > Contents > Sections).")
+    assertTrue((Set("tooltip.sections.quests", false)))
+    -- red under: dimmed with the item block's Quests off, though creature tooltips still read it
+    assertFalse(R("tooltip.hideCompleted").disabledIf(), "creature tooltips read it too")
+    assertEqual(tail("tooltip.hideCompleted"), "Needs Add Search Master to item tooltips (Items > Item tooltip).")
+    assertEqual(R("tooltip.badge").label, "Show the verdict badge")
+    assertEqual(tail("tooltip.reasons"), "Needs Show the verdict badge.")
+    for _, key in ipairs({ "duration", "cut", "margin" }) do
+        assertTrue(R("auction." .. key).tooltip:find(" Needs Compare with Auctionator prices.", 1, true) ~= nil, key)
+    end
+    assertTrue(R("auction.enabled").tooltip:find("Needs Compare", 1, true) == nil, "not the switch itself")
+    for path, label in pairs({ ["tooltip.comparison"] = "Show on comparison tooltips", ["tooltip.rows"] = "Maximum rows per section",
+        ["tooltip.header"] = "Show the separator line", ["window.pins"] = "Show waypoint pins" }) do
+        assertEqual(R(path).label, label, path)
+    end
+    -- the rows creature tooltips read too say so
+    for _, key in ipairs({ "rows", "hint", "header", "labelSize", "headingSize", "bodySize", "hideCompleted" }) do
+        assertTrue(R("tooltip." .. key).tooltip:find("item and creature tooltips", 1, true) ~= nil, key)
+    end
+end)
+
 test("item search settings: a dimmed knob names what it needs; the block's switch dims its sub-rows", function()
     local NS = enabled()
     local R = NS.SchemaRuntime.FindRow
@@ -254,7 +332,8 @@ test("item search settings: Keep the search indexes dims only while neither the 
     assertEqual(NS.GetSetting("global.keepIndexes"), true)
     -- options-ui-§32: the scope opens the tooltip, the default comes before the Needs tail
     assertEqual(row.tooltip:find("Account-wide: shared by every profile. ", 1, true), 1)
-    assertTrue(row.tooltip:find(" Default: on. Needs Enable the Search Master window, or Add Search Master to item tooltips (Items > Item tooltip).", 1, true) ~= nil, row.tooltip)
+    local tip = hover(row)
+    assertTrue(tip:find(" Default: on. Needs Enable the Search Master window, or Add Search Master to item tooltips (Items > Item tooltip).", 1, true) ~= nil, tip)
     assertFalse(row.disabledIf(), "both on")
     NS.SchemaRuntime.Set("window.enabled", false)
     -- red under: a row that dims with the window alone, while the tooltip still has the indexes built
@@ -335,9 +414,9 @@ test("item search settings: Sections is one drag list, a row a section with its 
     end
     walk(NS.Helpers.EnsureScroll(ctx))
     local heads = table.concat(found, ",")
-    assertTrue(heads:find("Sections,Details", 1, true) == 1, "Sections then Details lead the tab: " .. heads)
+    assertTrue(heads:find("Sections,Section icons,Filters and data", 1, true) == 1, "Sections, the icons, then Filters and data: " .. heads)
     assertTrue(not heads:find("Sections shown", 1, true) and not heads:find("Section order", 1, true), heads)
-    assertTrue(boxes["Hide completed quests"], "Hide completed quests stays a plain checkbox under the list")
+    assertTrue(boxes["Hide completed quests"], "Hide completed quests stays a plain checkbox, under Filters and data")
     assertNil(boxes["Drops from"], "no section switch drawn in the flow: the list's rows are its checkboxes")
     assertEqual(labels(ctx), "Drops from,Gathered from,Sold by,Quests,Crafting,Skinned from")
     assertEqual(ticks(ctx), "111111")
@@ -455,10 +534,10 @@ end)
 -- subgroup split by another would show up twice here. The arrow's three blocks are the library's,
 -- headed by this addon's words (settings/ItemSearchArrowRows.lua).
 local SUBSECTIONS = {
-    { "Item tooltip", ",Display,Text size" },
-    { "Contents", "Sections,Details,Section icons,Filters and data" },
-    { "Badge", "In the tooltip,Look" },
-    { "Search Master window", "Opening and data,Bars" },
+    { "Item tooltip", ",Display,Font size" },
+    { "Contents", "Sections,Section icons,Filters and data" },
+    { "Badge", "In the tooltip,Font,Colors" },
+    { "Search Master window", "Opening and data,Search finds,Bars" },
     { "Waypoints", "Map pins,Arrow look,Arrow text,Arrow position" },
 }
 
@@ -479,7 +558,7 @@ test("item search settings: each tab's subsections in strip order; none restates
     end
     local at = {}
     for i, row in ipairs(NS.SchemaForPage("itemSearch")) do at[row.path] = i end
-    assertTrue(at["window.pins"] < at["waypoints"], "Waypoint pins leads the Waypoints choice that needs it")
+    assertTrue(at["window.pins"] < at["waypoints"], "Show waypoint pins leads the Waypoints choice that needs it")
     -- options-ui-§7: a subgroup MUST NOT restate its tab's name, stems included. A stem is a word of
     -- the tab's name of four letters or more, cut back to its first five (Waypoints -> waypo,
     -- Sections -> secti, Window -> windo).
@@ -488,7 +567,8 @@ test("item search settings: each tab's subsections in strip order; none restates
     for g, subs in pairs(runs) do
         for _, sg in ipairs(subs) do
             local low = sg:lower()
-            for word in g:lower():gmatch("%a+") do
+            -- the addon's own name in "Search Master window" is a name, not the tab's subject
+            for word in g:lower():gsub("search master ", ""):gmatch("%a+") do
                 if #word >= 4 then
                     local stem = word:sub(1, 5)
                     assertTrue(not low:find(stem, 1, true), ("%q restates %q (stem %q)"):format(sg, g, stem))
@@ -505,10 +585,10 @@ test("item search settings: the pins and the Waypoints choice each name the row 
     -- tab named with no location
     local pins = R("window.pins").tooltip
     local tail = " Needs Enable the Search Master window (Items > Search Master window)."
-    assertEqual(pins:sub(-#tail), tail, "Waypoint pins names the window's switch and where it is")
+    assertEqual(pins:sub(-#tail), tail, "Show waypoint pins names the window's switch and where it is")
     local tip = R("waypoints").tooltip
     tip = tip(R("waypoints"))
-    tail = " Needs Waypoint pins."
+    tail = " Needs Show waypoint pins."
     assertEqual(tip:sub(-#tail), tail, "Waypoints names the pins, on its own subsection")
 end)
 
@@ -545,7 +625,7 @@ test("item search settings: the arrow's blocks show while Waypoints can pick the
     -- red under: the arrow's rows drawn (dimmed) while TomTom is the choice
     assertNil(words["Arrow style"], "TomTom: the arrow's rows are hidden")
     assertNil(words["Reset position"], "and its Reset position with its block")
-    assertTrue(words["Waypoint pins"] ~= nil, "the pins' row stays")
+    assertTrue(words["Show waypoint pins"] ~= nil, "the pins' row stays")
     assertTrue((NS.SchemaRuntime.Set("waypoints", "arrow")))
     NS.Helpers.RefreshPanel(ctx, true)
     assertTrue(drawnWords(NS, ctx)["Arrow style"], "Search Master's arrow: shown again")
@@ -648,7 +728,7 @@ end)
 local WAYPOINTS_TIP = "Who shows a waypoint pin's way. Automatic uses TomTom when it is loaded, and Search Master's arrow otherwise. TomTom needs the TomTom addon: while it is not loaded, Search Master's arrow is used instead. Chat only names the place in one chat line and draws no arrow. Search Master's arrow's settings below show while this is Automatic or Search Master's arrow."
 
 -- The dependent-row tail (options-ui-§21), after who draws now: only a pin's click sets a waypoint.
-local NEEDS_PINS = " Needs Waypoint pins."
+local NEEDS_PINS = " Needs Show waypoint pins."
 
 local function waypointsTip(NS)
     for _, row in ipairs(NS.SchemaForPage("itemSearch")) do
@@ -743,4 +823,36 @@ test("item search settings: a profile whose Waypoints choice hides the arrow's r
     assertNil(drawnWords(NS, ctx)["Arrow style"], "TomTom: the arrow's rows are hidden")
     NS.db:SetProfile(home)
     assertTrue(drawnWords(NS, ctx)["Arrow style"], "back: shown again")
+end)
+
+-- ── the arrow's opacity and the library's words (docs/settings/2026-12-30/, D-2, D-16) ──────────
+
+test("item search settings: Arrow opacity follows Arrow scale, starts at 100%, keeps its bounds and reaches the arrow", function()
+    local NS = enabled()
+    local row = NS.SchemaRuntime.FindRow("arrow.alpha")
+    -- red under: no `alpha` path (the arrow has a size row and no opacity one)
+    assertTrue(row ~= nil, "the row is declared")
+    assertEqual(row.label, "Arrow opacity"); assertEqual(row.default, 1); assertTrue(row.isPercent)
+    assertEqual(NS.GetSetting("arrow.alpha"), 1, "as drawn before the row")
+    assertFalse((NS.SchemaRuntime.Set("arrow.alpha", 0)), "below 10%")
+    assertFalse((NS.SchemaRuntime.Set("arrow.alpha", 1.5)), "past 100%")
+    local arrow = NS.ItemSearchWaypoint.Instance()
+    assertTrue(arrow ~= nil, "the arrow is built")
+    local drawn
+    local frame = arrow:Frame()
+    frame:Show()
+    frame.SetAlpha = function(_, a) drawn = a end
+    assertTrue((NS.SchemaRuntime.Set("arrow.alpha", 0.5)))
+    assertEqual(drawn, 0.5, "the write reaches the arrow at once")
+end)
+
+test("item search settings: the arrow's rows read in the library's own words", function()
+    local NS, m = enabled()
+    local STR = m.LibStub("LibKa0s-WaypointArrow-1.0").SETTINGS_STRINGS
+    local units = NS.SchemaRuntime.FindRow("arrow.distanceUnits")
+    local seen = {}
+    for _, e in ipairs(units.values) do seen[e.value] = e.text end
+    -- red under: this addon's older copies ("Compact")
+    assertEqual(seen.compact, STR.UNITS_COMPACT); assertEqual(seen.compact, "Compact (4.2k yd)")
+    assertTrue(units.tooltip:find(STR.UNITS_TIP, 1, true) ~= nil)
 end)

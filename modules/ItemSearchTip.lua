@@ -32,7 +32,7 @@ local _, NS = ...
 -- WHAT IT WRITES (IST.Lines, pure; IST.Paint writes it):
 --   * the header, the library's (block:Header, LibKa0s v1.146.0; the owner, 2026-12-27: the one opening
 --     every Ka0s tooltip block shares), which writes the separator and the label line below;
---   * the separator (round 3 spec §4.2, item 14b; the "Separator line" setting): one blank spacer
+--   * the separator (round 3 spec §4.2, item 14b; the "Show the separator line" setting): one blank spacer
 --     line with a hairline lying across its middle, the block's Separator (a texture of the
 --     tooltip's own, one per tooltip, made on first use), C.ITEM_SEARCH.RULE_INSET in from each edge,
 --     one physical pixel tall (LibKa0s-Core's PixelSize) and tinted the owner token `is.tipRule`. It never sets the
@@ -47,8 +47,8 @@ local _, NS = ...
 --   * the label line, always (item 14a): "Search Master" (owner ruling R11) in the title gold (`gtip.title`),
 --     at the label size (the "Search Master label" setting, 14 by default; the owner, 2026-11-28);
 --     see THE SIZES below. The
---     verdict badge on the line's right side (round 4, R4-DW-07; the "Show the Keep / Hold / Auction /
---     Vendor / Toss badge" setting): one rounded pill since R5-DW-02, the verdict's icon and "<Verdict> <score>" in
+--     verdict badge on the line's right side (round 4, R4-DW-07; the "Show the verdict badge"
+--     setting): one rounded pill since R5-DW-02, the verdict's icon and "<Verdict> <score>" in
 --     dark ink on its tone (Keep green, Hold yellow, Sell amber, Toss gray; NS.ItemSearchVerdict,
 --     IST.Badge; see "the verdict badge's frames" below). The pill is textures and font strings on
 --     one frame of the tooltip's own, which the block hangs (block:Hang) and keeps like the
@@ -906,8 +906,8 @@ local SECTION = { drops = dropsLines, gathered = gatheredLines, vendors = vendor
     skinned = skinnedLines }
 
 -- The block's head: the label line, which carries whether the separator is drawn over it (`rule`, the
--- "Separator line" setting; block:Header writes the spacer, so no line of the list is one), with the
--- badge after the label (the "Show the Keep / Hold / Auction / Vendor / Toss badge" setting; the line's `badge`,
+-- "Show the separator line" setting; block:Header writes the spacer, so no line of the list is one), with the
+-- badge after the label (the "Show the verdict badge" setting; the line's `badge`,
 -- IST.Badge's parts, which IST.Paint draws), and the badge's reasons (the "Explain the badge"
 -- setting). While test mode is on (`o.test`), a line straight under the label says the sources are
 -- made up: test mode's canned reader answers every hovered item, so the block is placeholder data on

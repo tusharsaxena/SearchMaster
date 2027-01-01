@@ -57,7 +57,7 @@ test("badge look: the Look rows on the Badge tab, their ranges and values", func
     local NS = enabled()
     local R = NS.SchemaRuntime.FindRow
     local size = R("tooltip.badgeSize")
-    assertEqual(size.group, "Badge"); assertEqual(size.subgroup, "Look"); assertEqual(size.label, "Font size")
+    assertEqual(size.group, "Badge"); assertEqual(size.subgroup, "Font"); assertEqual(size.label, "Font size")
     assertEqual(size.min, 8); assertEqual(size.max, 16); assertEqual(size.step, 1); assertEqual(size.default, 10)
     local flags = R("tooltip.badgeFlags")
     assertEqual(flags.label, "Font flags"); assertEqual(flags.default, "")
@@ -73,7 +73,7 @@ test("badge look: the Look rows on the Badge tab, their ranges and values", func
         for _, part in ipairs({ "text", "background" }) do
             local row = R("tooltip.badgeColors." .. look .. "." .. part)
             assertTrue(row ~= nil, look .. "." .. part)
-            assertEqual(row.type, "color"); assertEqual(row.subgroup, "Look")
+            assertEqual(row.type, "color"); assertEqual(row.subgroup, "Colors")
             -- the narrow reading of options-ui-§17 (standard v2.122.0): a swatch wholly unread while
             -- the skin's colors are on is dimmed then, and only then
             assertTrue(row.disabledIf(), look .. "." .. part .. ": unread while the skin's colors are on, so dimmed")

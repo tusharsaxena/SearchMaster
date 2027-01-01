@@ -186,6 +186,7 @@ local function cellsContext()
         object = db and db.Object or nil, quest = db and db.Quest or nil, item = itemOf,
         profession = NS.ItemSearchTip.ProfessionName, coin = Compat.CoinText, dateText = Compat.DateText,
         facts = IS.Get,   -- a not-known recipe's recipe item, for where it is learned (ISR3-DW-08)
+        taught = db and db.RecipeTaught or nil,   -- a recipe's trainers (LIB:ForeverDB:RecipeTaught)
     }
 end
 

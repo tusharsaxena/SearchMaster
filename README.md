@@ -5,7 +5,7 @@
 <br>
 [![License](https://img.shields.io/badge/License-MIT-orange)](LICENSE)
 [![Standard](https://img.shields.io/badge/Ka0s-WoW_Addon_Standard-yellow)](https://github.com/tusharsaxena/WowAddonStandards)
-[![Tests](https://img.shields.io/badge/Tests-1061%2F1061_passing-green)](docs/automated-tests/RESULTS.md)
+[![Tests](https://img.shields.io/badge/Tests-1081%2F1081_passing-green)](docs/automated-tests/RESULTS.md)
 
 ![Search Master: Every item and creature, where it comes from and what it's worth](https://media.forgecdn.net/attachments/2505/16/searchmaster-showcase-webp.webp)
 
@@ -91,33 +91,36 @@ right-click menu open the window too (`/sm show` and `/sm hide` only open or onl
 search linen` (or an item id, as in `/sm search 2589`) searches from chat. `/sm disable` switches the
 whole addon off until `/sm enable`.
 
-Search by name or item id. The results list items, creatures and quests in separate groups; click any
+Search by name or item id. The results list items, creatures and quests on separate tabs; click any
 of them anywhere in the window to open it, and the back and forward arrows beside the title step
 through what you opened. An item opens on the Drops from, Gathered from, Sold by, Quests, Crafting and
-Skinned from tabs, a quest on its Start and end, Objectives and Rewards tabs. Each is a table you can
-sort by any column, filter and reset. While an item is shown, the bottom 40% of the left column
-repeats its badge with the reasons spelled out and how many you have, even none; for a creature or a
-quest the search results take the whole column.
+Skinned from tabs, a quest on its Start and end, Objectives and Rewards tabs. On the Crafting tab, a
+recipe you can still learn from a trainer names one of your faction and their zone, with a map pin.
+Hover the row to see who else teaches it. Each tab is a table you can sort by any column, filter and
+reset. While an item is shown and the Items results tab is open, the bottom 40% of the left column
+repeats its badge with the reasons spelled out and how many you have, even none; otherwise the search
+results take the whole column.
 
 ### Waypoints and the window's frame
 
 The map pin on a row sets a waypoint: TomTom's arrow when TomTom is installed, Search Master's own
 arrow when it isn't, or only a chat line naming the place if you pick Chat only. Settings → Items →
-Waypoints holds that choice and the look of Search Master's arrow. Drag that arrow to move it.
+Waypoints holds that choice and the look, size and opacity of Search Master's arrow. Drag that arrow to move it.
 Right-click it to clear the waypoint, share it in chat, show it on the map, or lock the arrow in place.
 
 Drag the window by its title and resize it from the corner. The lock mark at its top right (or `/sm
 lock` and `/sm unlock`) holds it in place and hides the corner grip, and the minimize mark beside it
 folds it to its title bar and back. It remembers its size, spot, tab and whether it was folded. The
 window fades in and out; Settings → General → Window turns the fade off or sets its length, from 0 to
-1 second (0.2 by default).
+1 second (0.2 by default). Tool window scale on the same tab resizes the skin picker, the icon browser
+and the debug windows.
 
 ### Creatures
 
 Creatures get the same treatment. Hover one and its tooltip gains a **Search Master** block with its
 level, rank and spawn count, the quests in your log first (each with your progress on what this
 creature gives, such as "3/10 Okra (48%)" with its drop chance), its other quests, its top drops with
-their badges (a drop one of your quests needs comes first), the recipes, pets, mounts and toys you
+their chances (a drop one of your quests needs comes first), the recipes, pets, mounts and toys you
 still lack from it, what a kill is worth on average at the vendor and at auction, and what it sells, trains or skins into.
 A drop seen on only a few corpses shows its count, such as 1 of 1, and counts for less until more kills
 are recorded. Press
@@ -174,6 +177,7 @@ help` (or `/searchmaster help`) lists every command.
 - It adds what it sees for itself. Opening a vendor writes down the price of everything that vendor sells, so a later search names it, and opening a profession window teaches it any recipe its own list is missing.
 - The badge's word comes from how useful the item still is to this character. When nothing gives it a reason to stay, the price decides between Auction and Vendor. While something is still unknown (ForeverDB loading, the item's details, Pawn's score) the badge says Hold with a low score and works the word out again once that arrives.
 - ForeverDB (Full), if you have it, knows where far more creatures and vendors stand, so more rows get a zone and a map pin. It is large (some 80 MB), so Search Master loads it only on the window's first open of a session and never in combat. Set Load ForeverDB (Full) on Settings → Items → Search Master window to Never to keep it from loading at all.
+- The search lists it builds from ForeverDB are saved for your next login, about 3.5 MB on disk. To have them built after each login instead, untick Keep the search indexes on Settings → Items → Search Master window.
 
 ## FAQ
 
@@ -187,8 +191,8 @@ help` (or `/searchmaster help`) lists every command.
 | Can I get Auction prices without Auctionator? | No. Without Auctionator every sale says Vendor. The auction length, the house's cut and how much the auction must beat the vendor by are on Settings → Keep or Sell → Prices. |
 | How does it decide gear is an upgrade? | Through Pawn when Pawn is installed, otherwise through your own stat weights on Settings → Keep or Sell → Weights, where you can also import a Pawn scale. Unwanted types, on the same page, marks the item types that should never count as an upgrade for you. |
 | Why don't I see the other faction's vendors? | Hide the other faction's vendors is on by default (Settings → Items → Contents). The tooltip counts them on one line, and the window's Sold by tab shows them when you turn off its Only my faction filter. |
-| Can I make the tooltip block shorter? | Yes. Settings → Items → Item tooltip sets Rows per section, and Only while holding Shift shows the block only when you want it. The Contents tab turns single sections off and changes their order. |
-| Why does a creature show no block on the first hover? | ForeverDB loads a few seconds after you log in, and then Search Master builds the creature lists it reads, never in combat. A hover before that only starts the work, so hover it again a moment later. Players and pets never get a block. |
+| Can I make the tooltip block shorter? | Yes. Settings → Items → Item tooltip sets Maximum rows per section, and Only while holding Shift shows the block only when you want it. The Contents tab turns single sections off and changes their order. |
+| Why does a creature show no block on the first hover? | ForeverDB loads a few seconds after you log in, and then Search Master gets its creature lists ready, never in combat. A hover before that only starts the work, so hover it again a moment later. Players and pets never get a block. |
 | Can it show which quest rewards an item? | Yes. The Quests section lists every quest the item ties to, and each line says how: Starts quest, Drop for quest, Used in quest or Reward from. A quest item ForeverDB links to no quest reads Quest item (quest unknown). |
 | Can I change how the badge looks? | Settings → Items → Badge sets its font size and outline. Untick Use the skin's colors there to give each word its own text and background color. |
 | Why won't the settings open in combat? | The game protects its settings window during combat, so `/sm config` prints a gray line instead of opening it. Try again once combat ends. |
@@ -224,6 +228,7 @@ Please file reports there rather than in comments, so nothing gets lost.
 
 | Version | Date | Highlights |
 |---|---|---|
+| 2.3.0 | 2027-01-02 | - The window's Crafting tab now names a trainer who teaches a recipe you can still learn, one of your faction with their zone and a map pin. It used to say only "Trainer"<br>- Split a creature's Worth per kill into Vendor worth and Auction worth. Drops seen on fewer than 20 corpses now read as a count, such as 1 of 1, and count for less; a worth that rests mostly on them says "about"<br>- Ctrl-Alt-S now opens the quest under your pointer, in the map's quest list or the quest tracker, as it already did for items and creatures<br>- Turned off the icons in front of section headings by default. To get them back, tick Show section icons on Settings > Items > Contents > Section icons; any icons you picked are kept<br>- The search lists built from ForeverDB are now saved for your next login instead of being built again each time. They take about 3.5 MB on disk; to turn this off, untick Keep the search indexes on Settings > Items > Search Master window |
 | 2.2.0 | 2026-12-26 | - Item Search is now Search Master, typed as `/sm` or `/searchmaster`. Your key bindings carry over, but settings and recorded prices start fresh; the FAQ shows how to bring the old ones across<br>- Hover a creature to see its quests, its own drops, what it is worth per kill, and what it sells, trains or can be skinned into. The window now opens items, creatures and quests, with back and forward, and Items, NPCs and Quests search tabs<br>- The creature tooltip hides common turn-in quests, shows your progress on quests in your log, and lists a Still need section of the recipes, pets, mounts and toys you have not collected yet<br>- Press Ctrl-Alt-W over an item, creature or quest to get its Wowhead link<br>- ForeverDB loads and its search indexes build a little at a time after login, so opening the window or hovering a creature no longer stalls the game |
 | 2.1.0 | 2026-12-17 | - Added how each quest ties to the item, in the tooltip's Quests section and the window's Quests tab: Starts quest, Drop for quest, Used in quest or Reward from. A quest item that ForeverDB ties to no quest reads Quest item (quest unknown)<br>- Added an icon to each tooltip section heading and to the window's section header. Pick one per section on Settings > Item Search > Contents > Section icons<br>- Added a minimize button that folds the Item Search window to its title bar. A locked window now hides its resize grip and its corner no longer resizes it<br>- Added a Window tab under General that sets how long the Item Search window and the library's windows take to fade in and out, or turns fading off<br>- Made ForeverDB a required relation on CurseForge, so the CurseForge app installs it with Item Search |
 | 2.0.0 | 2026-12-13 | - First release, for WoW Forever. Added an Item Search block to item tooltips with where the item drops, how it is made or gathered, what it sells for and a Keep / Hold / Auction / Vendor / Toss badge<br>- Added the Item Search window on Ctrl-Alt-S, with its tabs, waypoints through TomTom or the built-in arrow, and a verdict panel for items you hold<br>- Added vendor prices recorded at merchants and Auctionator prices, shown on separate Vendor and Auction lines<br>- Added settings for tooltip text sizes, section order, the badge's look and skins, on a settings page with a Contents tab<br>- Added a test mode that shows every badge word, every tab and the verdict panel on any character |

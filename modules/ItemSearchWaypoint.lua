@@ -49,7 +49,7 @@ local P = "arrow."
 --- The profile paths the arrow's settings live at: each the library's key under arrow.
 WP.PATHS = {
     style = P .. "style", useSkinColors = P .. "useSkinColors", farColor = P .. "farColor",
-    nearColor = P .. "nearColor", scale = P .. "scale",
+    nearColor = P .. "nearColor", scale = P .. "scale", alpha = P .. "alpha",
     font = P .. "font", fontSize = P .. "fontSize", fontColor = P .. "fontColor",
     useClassColorFont = P .. "useClassColorFont", fontFlags = P .. "fontFlags",
     fontShadow = P .. "fontShadow", textPosition = P .. "textPosition", showLabel = P .. "showLabel",

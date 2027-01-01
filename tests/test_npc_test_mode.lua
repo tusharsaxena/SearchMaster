@@ -389,3 +389,52 @@ test("npc test mode: the canned rares stand at as many spots as their rare row s
     end
     assertEqual(#R.Spots("npc", NS.TestMode.FIRST_NPC)[1429], 1, "the others keep one")
 end)
+
+-- ── the rough worth's other states (docs/test-sim/2026-12-30) ───────────────────────────────
+
+-- The worth hover's rows as `label=value` (NS.NPCSearchCells.WorthRows), coins as "<copper>c".
+local function worthRows(NS, npcID)
+    local out = {}
+    -- the rows in a local, not in the loop's header: a function written there hides this one from lizard
+    local rows = NS.NPCSearchCells.WorthRows(NS.NPCSearch.Static(npcID), { coin = function(c) return c .. "c" end })
+    for _, r in ipairs(rows) do
+        out[#out + 1] = r[1] .. "=" .. r[2]
+    end
+    return table.concat(out, " / ")
+end
+
+test("npc test mode: Sample Forge Sentry's worth is rough on several thin drops, none of them over half (2026-12-30 TS-1)", function()
+    local NS, m, tdp = testMode()
+    NS.ItemSearchWindow.ShowCreature(990007)
+    local tip = m.GameTooltip
+    -- red under: no canned creature with two thin drops, so the "rests on thin drops" words were never drawn
+    assertEqual(plain(keptLine(NS, tip, "Small Glimmering Shard").right), "1 of 12")
+    assertEqual(plain(keptLine(NS, tip, "Tigerseye").right), "2 of 12")
+    assertEqual(plain(keptLine(NS, tip, "Vendor worth").right), "about 32c")
+    assertTrue(has(texts(tdp, tip), "Rough: about 69% rests on thin drops"), texts(tdp, tip))
+    local rows = worthRows(NS, 990007)
+    assertTrue(has(rows, "From thin drops=69%"), rows)
+    assertFalse(has(rows, "Mostly from"), rows)
+end)
+
+test("npc test mode: Sample Ridge Bear's auction figure alone is rough, on a potion seen on 2 of 14 corpses (2026-12-30 TS-2)", function()
+    local NS, m, tdp = testMode()
+    NS.ItemSearchWindow.ShowCreature(990022)
+    local tip = m.GameTooltip
+    -- red under: no canned thin drop that counts at auction, so one figure was never rough beside a sure one
+    assertEqual(plain(keptLine(NS, tip, "Vendor worth").right), "95c", "her coins alone: a sure figure")
+    assertEqual(plain(keptLine(NS, tip, "Auction worth").right), "about 5123c")
+    assertTrue(has(texts(tdp, tip), "Rough: 98% is one drop, seen on 2 of 14 corpses"), texts(tdp, tip))
+    local rows = worthRows(NS, 990022)
+    assertTrue(has(rows, "Drops (with auction)=5028c / Mostly from=Greater Shadow Protection Potion / Seen=2 of 14 corpses"), rows)
+end)
+
+test("npc test mode: Sample Crag Basilisk's vendor figure alone is rough, beside a sure auction one (2026-12-30 TS-5)", function()
+    local NS, m, tdp = testMode()
+    NS.ItemSearchWindow.ShowCreature(990023)
+    local tip = m.GameTooltip
+    -- red under: no canned creature whose sure drop sells at auction and whose vendor price is a thin drop's
+    assertEqual(plain(keptLine(NS, tip, "Vendor worth").right), "about 7c")
+    assertEqual(plain(keptLine(NS, tip, "Auction worth").right), "1147c")
+    assertTrue(has(texts(tdp, tip), "Rough: 100% is one drop, seen on 1 of 8 corpses"), texts(tdp, tip))
+end)

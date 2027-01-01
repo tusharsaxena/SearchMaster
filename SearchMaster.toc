@@ -4,7 +4,7 @@
 ## Title: Ka0s Search Master
 ## Notes: Search any item or creature on WoW Forever: where an item drops, how it is made or gathered, what it sells for and whether to keep it, and what a creature drops and where it stands.
 ## Author: add1kted2ka0s
-## Version: 2.2.0
+## Version: 2.3.0
 ## IconTexture: Interface\AddOns\SearchMaster\media\logos\searchmaster.logo.128.tga
 ## SavedVariables: SearchMasterDB, SearchMasterPerfDB, SearchMasterIndexDB
 ## OptionalDeps: Ace3, LibStub, CallbackHandler-1.0, LibSharedMedia-3.0, LibDataBroker-1.1, LibDBIcon-1.0, EllesmereUI, ForeverDB, ForeverDB_Full, Auctionator, Pawn, TomTom
@@ -72,7 +72,8 @@ core\DebugTrace.lua
 # LOAD-BEARING: NewAddon(NS, ...) and the NS.Print reclaim at FILE SCOPE, so it follows core\CoreSetup.lua.
 core\SearchMaster.lua
 # LOAD-BEARING: straight after core\SearchMaster.lua, so its stand-up step (the load-time notice's
-# Announce host, LN-AD-ItemSearch) is the first in NS.STAND_UP, before any idle job is queued.
+# Announce host, LN-AD-ItemSearch) comes in NS.STAND_UP before any step that queues an idle job. Only
+# core\DebugTiming.lua's step, which queues none, is earlier.
 core\AnnounceSetup.lua
 core\Database.lua
 # Conventional: NS.IndexStore, the saved ForeverDB indexes; Apply() runs from OnInitialize.

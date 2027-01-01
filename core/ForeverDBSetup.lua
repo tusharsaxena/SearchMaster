@@ -94,4 +94,6 @@ NS.ForeverDB = FDB or {
     IsTestSource      = function() return false end,
     ChanceText        = none,
     UseIndexStore     = none,
+    -- 12.6.3.1.1.2 (LibKa0s v1.150.0): who and what teaches a recipe, nil library-absent.
+    RecipeTaught      = none,
 }

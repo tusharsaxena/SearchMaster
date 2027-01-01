@@ -5,7 +5,8 @@ local _, NS = ...
 -- other: `{ path, type, default, label, tooltip, validate, ... }`, its `default` read from
 -- defaults/Profile.lua (savedvariables-§2) by the caller.
 --
---   M.bool / M.pick / M.slider / M.map   a row of that kind, added to the list M.Collect is filling
+--   M.bool / M.pick / M.slider / M.map   a row of that kind, added to the list M.Collect is filling; its
+--                                        `needs` field is the tooltip's tail (options-ui-§21)
 --   M.add(row)                           a row built by hand (a color swatch)
 --   M.with(base, fields)                 a copy of `base` with `fields` over it (shared group fields)
 --   M.unless(path, want)                 the library's `disabledIf` predicate: dimmed while `path` is not `want`
@@ -105,8 +106,18 @@ local function add(row)
     return row
 end
 
+-- A row's own fields over the maker's. Two of them shape its tooltip: `defaultAfter` stamps the words
+-- the library's "Default: <value>." sentence goes after (options-ui-§32, LibKa0s#168: worked out at the
+-- hover, so it follows the default), and `needs`, the dependent row's tail, goes after that sentence.
+-- A function tooltip gives its own `defaultAfter` and writes its own tail.
 local function extend(row, extra)
     for k, v in pairs(extra or {}) do row[k] = v end
+    local needs = row.needs
+    row.needs = nil
+    if type(row.tooltip) == "string" then
+        row.defaultAfter = row.tooltip
+        if needs then row.tooltip = row.tooltip .. " " .. needs end
+    end
     return add(row)
 end
 

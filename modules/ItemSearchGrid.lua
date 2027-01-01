@@ -463,10 +463,24 @@ local function placeBar(row, fs, at, h, cell)
     return w
 end
 
+-- The bar's fill in its color: over the texture picked on General > Skin, else the flat color. A row's
+-- bar that drew a texture gives its tint back first, since a flat color is multiplied by it.
+local function fillBar(row, r, g, b, a)
+    local fill, path = row.barFill, NS.BarTexturePath()
+    if path then
+        fill:SetTexture(path)
+        fill:SetVertexColor(r, g, b, a or 1)
+    else
+        if row.barTextured then fill:SetVertexColor(1, 1, 1, 1) end
+        fill:SetColorTexture(r, g, b, a)
+    end
+    row.barTextured = path ~= nil
+end
+
 local function paintBar(row, fs, at, h, cell, opts)
     local w = placeBar(row, fs, at, h, cell)
     row.barBack:SetShown(cell.known == true)
-    row.barFill:SetColorTexture(opts.barColor())
+    fillBar(row, opts.barColor())
     row.barFill:SetShown(w > 0)
     fs:SetText(cell.pct or "")
     NS.Rows.SetTone(fs, cell.known and "plain" or "muted")
@@ -488,7 +502,8 @@ local function paintPin(row, at, r, opts)
     local pin = row.pin
     local spot = spotOf(r)
     local how = spot and opts.canPin(spot) or nil
-    pin.spot, pin.title, pin.how = spot, r.tip and r.tip.title or nil, how
+    -- `spotTitle`: the place's own name where the row is not named for it (a recipe's trainer)
+    pin.spot, pin.title, pin.how = spot, r.spotTitle or (r.tip and r.tip.title) or nil, how
     pin.where = spot and ("%s %.1f, %.1f"):format(Compat.MapName(spot.map) or L["Map %d"]:format(spot.map),
         spot.x * 100, spot.y * 100) or nil
     ISG.PlacePin(row, at)

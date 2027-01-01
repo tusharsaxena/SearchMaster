@@ -50,7 +50,7 @@ NS.defaults = {
         window = {
             enabled = true, barFromSkin = true, barClassColor = false,
             barColor = { r = 0.90, g = 0.75, b = 0.30 }, pins = true, minimized = false,
-            -- NPC Search (ItemSearch#10, the Creatures page's Search Master window tab): what the search box finds
+            -- NPC Search (ItemSearch#10): what the search box finds (Items > Search Master window)
             -- (items, creatures, quests) and the order a creature's Drops table starts in ("chance",
             -- "quality", "value", the Value column, or "quests"). The Auction column's switch
             -- (`auctionColumn`) retired with the column (IR-IS-W4; core/Database.lua's step 4).
@@ -93,7 +93,7 @@ NS.defaults = {
         -- (under the tooltip block's, tooltip.enabled), when it shows ("always", "shift", "ctrl" or
         -- "alt" held), the top drops' order ("chance", "quality", "value" or "quests"), gray drops no
         -- quest wants left out, the other faction's, race's and class's quests left out, repeatable
-        -- turn-ins grouped to one row, and each section's switch. Rows per section are the item
+        -- turn-ins grouped to one row, and each section's switch. The row count is the item
         -- block's (tooltip.rows). Show world drops (ItemSearch#13), off: a creature's drops with no
         -- chance or one under 0.1% that no quest wants are left out of the block and, to start with, out
         -- of the window's Drops tab. sectionOrder (FU-IS-SECTLIST): the order the block writes its eight
@@ -131,7 +131,7 @@ NS.defaults = {
         arrow = {
             style = "raised", useSkinColors = true,
             farColor = { r = 1, g = 0.82, b = 0, a = 1 }, nearColor = { r = 0.35, g = 0.80, b = 0.45, a = 1 },
-            scale = 1,
+            scale = 1, alpha = 1,
             font = "Ka0s Prototype", fontFromSkin = true, fontSize = 12,
             fontColor = { r = 1, g = 1, b = 1, a = 1 }, fontColorFromSkin = true, useClassColorFont = false,
             fontFlags = "@skin", fontShadow = true, fontShadowFromSkin = true,

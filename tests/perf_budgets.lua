@@ -245,6 +245,12 @@
 -- indexes"): one setting row more, and the report's `index store:` line:
 --   reportDiagnostics                 330,049 bytes, 138 API calls, 53 lines (ceilings 137 and 52)
 --   reportList                        78,553 bytes, lines 127 (ceiling 126)
+-- Moved by the settings review (docs/settings/2026-12-30/, 2026-12-31; three runs, the same figures each
+-- time; reason in docs/performance.md): rows moved between tabs, Arrow opacity, a default in every tooltip:
+--   reportList                        lines 128 (ceiling 127)
+--   settingsItemSearchFirst           407,097 bytes (403,929; ceiling 405,500)
+--   settingsWaypointsTab              31 API calls (29; ceiling 29)
+--   settingsCreaturesFirst            234,326 bytes (191,470; ceiling 194,600)
 local CEIL = {
     isFirstOpen              = { bytes = 3948000, api = 671, frames = 112, rows = 0, fdbLoads = 0 },
     isLoadFrame1             = { bytes = 17900, api = 24, frames = 1, rows = 0, fdbLoads = 1 },
@@ -298,14 +304,14 @@ local CEIL = {
     historyForward           = { bytes = 921300, api = 222, frames = 0, rows = 28, fdbLoads = 0 },
     wowheadFirstOpen         = { bytes = 131900, api = 34, frames = 11, rows = 0, fdbLoads = 0 },
     reportDiagnostics        = { bytes = 336700, api = 138, frames = 18, lines = 53 },
-    reportList               = { bytes = 80100, api = 0, frames = 0, lines = 127 },
+    reportList               = { bytes = 80600, api = 0, frames = 0, lines = 128 },
     testModeStart            = { bytes = 3897900, api = 1007, frames = 43, rows = 73, fdbLoads = 0 },
     testModeEnd              = { bytes = 2600, api = 2, frames = 0, rows = 0, fdbLoads = 0 },
-    settingsItemSearchFirst  = { bytes = 405500, api = 11, frames = 7, widgets = 30 },
+    settingsItemSearchFirst  = { bytes = 415300, api = 11, frames = 7, widgets = 30 },
     settingsContentsTab      = { bytes = 1447100, api = 38, frames = 21, widgets = 94 },
     settingsSectionOrderRepaint = { bytes = 953400, api = 1, frames = 0, widgets = 94, built = 0, binds = 6 },
-    settingsWaypointsTab     = { bytes = 708200, api = 29, frames = 0, widgets = 64 },
-    settingsCreaturesFirst   = { bytes = 194600, api = 7, frames = 4, widgets = 12 },
+    settingsWaypointsTab     = { bytes = 708200, api = 32, frames = 0, widgets = 64 },
+    settingsCreaturesFirst   = { bytes = 239100, api = 7, frames = 4, widgets = 12 },
     settingsCreaturesTab     = { bytes = 823700, api = 46, frames = 26, widgets = 48 },
     settingsCreatureSectionsRepaint = { bytes = 404400, api = 1, frames = 0, widgets = 40, built = 0, binds = 8 },
     npcIndexStep             = { bytes = 3635400, api = 5185, frames = 0, rows = 0, fdbLoads = 0, steps = 48 },
