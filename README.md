@@ -91,15 +91,15 @@ right-click menu open the window too (`/sm show` and `/sm hide` only open or onl
 search linen` (or an item id, as in `/sm search 2589`) searches from chat. `/sm disable` switches the
 whole addon off until `/sm enable`.
 
-Search by name or item id. The results list items, creatures and quests in separate groups; click any
+Search by name or item id. The results list items, creatures and quests on separate tabs; click any
 of them anywhere in the window to open it, and the back and forward arrows beside the title step
 through what you opened. An item opens on the Drops from, Gathered from, Sold by, Quests, Crafting and
 Skinned from tabs, a quest on its Start and end, Objectives and Rewards tabs. On the Crafting tab, a
 recipe you can still learn from a trainer names one of your faction and their zone, with a map pin.
 Hover the row to see who else teaches it. Each tab is a table you can sort by any column, filter and
-reset. While an item is shown, the bottom 40% of the left column repeats its badge with the reasons
-spelled out and how many you have, even none; for a creature or a quest the search results take the
-whole column.
+reset. While an item is shown and the Items results tab is open, the bottom 40% of the left column
+repeats its badge with the reasons spelled out and how many you have, even none; otherwise the search
+results take the whole column.
 
 ### Waypoints and the window's frame
 
@@ -112,7 +112,8 @@ Drag the window by its title and resize it from the corner. The lock mark at its
 lock` and `/sm unlock`) holds it in place and hides the corner grip, and the minimize mark beside it
 folds it to its title bar and back. It remembers its size, spot, tab and whether it was folded. The
 window fades in and out; Settings → General → Window turns the fade off or sets its length, from 0 to
-1 second (0.2 by default).
+1 second (0.2 by default). Tool window scale on the same tab resizes the skin picker, the icon browser
+and the debug windows.
 
 ### Creatures
 

@@ -12,8 +12,8 @@ login; each page body builds on its first show.
 | Keep or Sell | Every input that decides the badge's word: auction prices, then the verdict's six settings (scoring, every spec's stat weights, unwanted item types) |
 | Profiles | AceDB profiles: switch, copy, reset, delete |
 
-Every page but the landing has a Defaults button that resets that page's rows; the global reset
-is General's. On Items, Creatures and Keep or Sell it asks Yes or No first and names what you built by
+Items, Creatures and Keep or Sell each have a Defaults button that resets that page's rows; General's
+is the global reset, and the landing and Profiles have none. On Items, Creatures and Keep or Sell it asks Yes or No first and names what you built by
 hand and would lose (options-ui-§13); the press and the accept are refused in combat. The Items, Creatures and Keep or Sell pages are registered by `settings/Pages.lua`. The
 layout is the settings reorg of 2026-11-29 (`docs/superpowers/plans/2026-11-29-settings-reorg.md`),
 relabeled by the settings rework of 2026-12-09 (`docs/settings-rework/2026-12-09/`) so no heading
